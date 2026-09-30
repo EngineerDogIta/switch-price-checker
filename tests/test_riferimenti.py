@@ -41,6 +41,20 @@ def _funzione():
     return corpo.split(FINE, 1)[0].rsplit("/*", 1)[0]
 
 
+def _js():
+    return open(os.path.join(BASE, "app", "app.js"), encoding="utf-8").read()
+
+
+def _corpo(js, nome):
+    """Il corpo di una funzione, dalla sua riga fino alla funzione successiva.
+    Una finestra a lunghezza fissa si rompe appena il codice cresce: il test
+    fallirebbe perche' non trova piu' la stringa, non perche' il codice e' sbagliato.
+    (Stesso helper di tests/test_ui.py, dove e' nato per questo motivo.)"""
+    i = js.index("function " + nome)
+    m = re.search(r"\nfunction ", js[i + 1:])
+    return js[i:i + 1 + m.start()] if m else js[i:]
+
+
 def _node(codice):
     r = subprocess.run(["node", "-e", codice], capture_output=True, text=True, timeout=30)
     if r.returncode != 0:
@@ -161,6 +175,63 @@ console.log(JSON.stringify([
             testo = json.dumps(d).lower()
             for v in ("affare", "sovrapprezzato", "in linea", "ottimo", "evita"):
                 self.assertNotIn(v, testo)
+
+
+class TestConfrontoSempreVivo(unittest.TestCase):
+    """Il confronto deve usare l'ancora o, se manca, il miglior riferimento
+    disponibile; e non deve mai cancellare il segno dello scarto.
+
+    Il difetto misurato: su 1771 giochi su 2911 (61%) il campo accetta il numero e
+    non succede nulla — indistinguibile da un'app rotta. E con 20,00 € su listino
+    29,90 € si legge «9,95 € sul listino» invece di «−9,95 €»."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.js = _js()
+
+    def test_non_usa_piu_math_abs_sullo_scarto(self):
+        corpo = _corpo(self.js, "bloccoConfronto")
+        self.assertNotIn("Math.abs(c.scarto_euro)", corpo,
+                         "il segno meno dello scarto in euro viene cancellato")
+
+    def test_ripiega_su_un_riferimento_quando_manca_il_listino(self):
+        corpo = _corpo(self.js, "bloccoConfronto")
+        self.assertIn("riferimentiPrezzo", corpo,
+                      "senza listino il confronto deve usare un altro riferimento")
+
+    def test_nomina_il_riferimento_usato(self):
+        corpo = _corpo(self.js, "bloccoConfronto")
+        self.assertIn("fonteLeggibile", corpo,
+                      "il confronto deve dire CONTRO COSA sta confrontando")
+
+    def test_lo_scarto_percento_ha_il_segno_meno_unicode(self):
+        """Il meno tipografico e' U+2212: un trattino ASCII, in una riga di soli
+        numeri, si legge come un separatore."""
+        corpo = _corpo(self.js, "bloccoConfronto")
+        self.assertIn('"\\u2212"', corpo,
+                      "il segno negativo deve essere il meno tipografico, non assente")
+
+    def test_lo_scarto_in_euro_ha_lo_stesso_segno_della_percentuale(self):
+        """Due convenzioni opposte nella stessa riga farebbero leggere il numero
+        al contrario: il segno si calcola UNA volta sola e la magnitudine in euro
+        si ricava dallo stesso valore firmato.
+
+        Nota: il piano indicava il frammento `${segno}${eur(Math.abs(c.scarto_euro))}`,
+        che contraddice il test sopra (vieta proprio `Math.abs(c.scarto_euro)`).
+        Il requisito vero e' che la magnitudine venga dal valore FIRMATO."""
+        corpo = _corpo(self.js, "bloccoConfronto")
+        self.assertIn("const scartoEuro = ", corpo,
+                      "la magnitudine in euro deve derivare dallo scarto firmato")
+        self.assertIn("c.scarto_euro < 0 ? -c.scarto_euro : c.scarto_euro", corpo,
+                      "il segno in euro e quello in percentuale devono venire dallo stesso dato")
+        self.assertIn("${segno}${eur(scartoEuro)}", corpo,
+                      "il segno precede la cifra in euro, come per la percentuale")
+
+    def test_un_riferimento_inutile_non_disegna_nulla(self):
+        """Senza alcun riferimento il blocco e' vuoto: e' la decisione D3, e il
+        campo non viene disegnato da renderRisultato. Mai un «N/D»."""
+        corpo = _corpo(self.js, "bloccoConfronto")
+        self.assertIn('return ""', corpo)
 
 
 if __name__ == "__main__":

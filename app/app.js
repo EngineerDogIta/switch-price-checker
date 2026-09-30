@@ -174,18 +174,41 @@ function bloccoConfronto(g, prezzo) {
   /* Il confronto col prezzo che si ha in mano: SOLO NUMERI e il nome del
      riferimento. Vive in #esito-prezzo e si aggiorna da solo mentre si digita, cosi'
      la scheda non viene ridisegnata e il campo non perde il fuoco.
-     Senza prezzo digitato non si mostra niente: nessun "N/D".
-     Nessun giudizio ("SOVRA-PREZZATO" dice cosa pensare; "+25% sul listino" da' il
-     dato), nessuna frase che spieghi come decidere. */
-  if (prezzo == null || !g.ancora) return "";
-  const c = confrontoPrezzo(prezzo, g.ancora);
+     Il riferimento e' il listino; se manca (1771 giochi su 2911 non ce l'hanno) si
+     usa il riferimento piu' alto disponibile e lo si NOMINA: un numero senza il suo
+     metro non significa niente, e un campo che accetta il numero senza rispondere e'
+     indistinguibile da un'app rotta. Senza alcun riferimento il blocco e' vuoto: la
+     decisione D3 dice che il campo non si disegna affatto, mai un campo muto.
+     Nessun giudizio: «+25% sul listino» da' il dato, «SOVRA-PREZZATO» direbbe cosa
+     pensare. */
+  if (prezzo == null) return "";
+  let rif = g.ancora;
+  let chi = "listino";
+  let fonteRif = "";
+  if (rif == null) {
+    const r = riferimentiPrezzo(g);
+    if (!r.length) return "";               /* niente da confrontare: il campo non si mostra */
+    rif = r[0].valore;                      /* ordinati a ritroso: il piu' alto */
+    chi = r[0].etichetta.toLowerCase();
+    /* Il numero del riferimento va nominato CON la sua fonte (regola P5: mai un
+       numero senza provenienza), e senza underscore. */
+    fonteRif = r[0].fonte ? ` \u00b7 ${fonteLeggibile(r[0].fonte)}` : "";
+  }
+  const c = confrontoPrezzo(prezzo, rif);
   if (!c) return "";
-  const segno = c.scarto_percento > 0 ? "+" : "";
-  const classe = Math.abs(c.scarto_percento) < 1 ? "pari"
-    : c.scarto_percento > 0 ? "sopra" : "sotto";
+  const sopra = c.scarto_percento > 0;
+  /* Il meno tipografico (U+2212), calcolato UNA volta: percentuale ed euro devono
+     portare lo stesso segno, o due convenzioni opposte nella stessa riga fanno
+     leggere il numero al contrario. */
+  const segno = sopra ? "+" : (c.scarto_percento < 0 ? "\u2212" : "");
+  const classe = Math.abs(c.scarto_percento) < 1 ? "pari" : sopra ? "sopra" : "sotto";
   const delta = c.scarto_percento === 0
-    ? "pari al listino"
-    : `${segno}${c.scarto_percento}% <span class="rispetto">sul listino</span>`;
+    ? "uguale al riferimento"
+    : `${segno}${Math.abs(c.scarto_percento)}% <span class="rispetto">su ${chi}</span>`;
+  /* La magnitudine dello scarto in euro si ricava dal suo segno: qui NON si usa
+     Math.abs, che cancellava il meno e faceva leggere «9,90 € sul listino» per
+     20,00 € su un listino di 29,90 €. */
+  const scartoEuro = c.scarto_euro < 0 ? -c.scarto_euro : c.scarto_euro;
   return `
     <div class="confronto-riga ${classe}">
       <span class="etichetta">Il prezzo che hai in mano</span>
@@ -193,7 +216,7 @@ function bloccoConfronto(g, prezzo) {
         <strong>${eur(prezzo)}</strong>
         <span class="delta">${delta}</span>
       </div>
-      <span class="meta">${segno}${eur(Math.abs(c.scarto_euro))} sul listino di ${eur(g.ancora)}</span>
+      <span class="meta">${segno}${eur(scartoEuro)} sul ${chi} di ${eur(rif)}${fonteRif}</span>
     </div>`;
 }
 
@@ -249,12 +272,13 @@ function renderRisultato(g, prezzo, registra) {
           : `<p class="vuoto">Nessun prezzo di riferimento disponibile.</p>`}
         ${note.map((n) => `<div class="avviso">⚠ ${n}</div>`).join("")}
       </div>
+      ${(g.ancora != null || righe.length) ? `
       <div class="confronta">
         <label for="prezzo">Hai un prezzo in mano? Confronta…</label>
         <input id="prezzo" type="number" inputmode="decimal" step="0.01" min="0"
                placeholder="€" aria-label="Prezzo in negozio"
                value="${p == null ? "" : p}">
-      </div>
+      </div>` : ""}
       <details>
         <summary>Listini e statistiche (${(g.listini || []).length + (g.statistiche || []).length})</summary>
         <h3>Listini</h3><ul class="prezzi">${bloccoListini(g)}</ul>
