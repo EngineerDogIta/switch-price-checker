@@ -191,7 +191,7 @@ function renderRisultato(g, prezzo, registra) {
         ${v.avviso ? `<div class="avviso">⚠ ${v.avviso}</div>` : ""}
       </div>
       <div class="intestazione">
-        ${g.boxart ? `<img src="${g.boxart}" alt="" loading="lazy"
+        ${g.boxart ? `<img src="${g.boxart}" alt="" loading="eager"
           onload="this.classList.add('caricata')" onerror="this.remove()">` : ""}
         <div class="chi">
           <h2>${g.titolo}</h2>
@@ -397,6 +397,49 @@ async function scansionaDaImmagine() {
   const formato = letto.format || letto.formatString || "";
   risolviCodice(letto.rawValue != null ? letto.rawValue : letto.rawText, formato, prezzoCorrente());
 }
+
+/* ---------- prezzo onesto: quanto vale la pena pagare ---------- */
+/* === prezzoOnesto: inizio (testato da tests/test_prezzo_onesto.py) === */
+function prezzoOnesto(ancora, minimo, minimoN, tolleranza, sogliaEur) {
+  /* Restituisce il tetto di spesa per un gioco.
+     - offerta : il gioco e' stato visto in offerta molto sotto il listino, il tetto e' quel prezzo
+     - listino : nessuna offerta rilevante, il tetto e' il listino
+     - nessuno : non abbiamo riferimenti, l'app lo dice invece di inventare
+     Regola: perche' un'offerta conti deve essere GRANDE (>= tolleranza sotto il listino)
+     E ben sopra la soglia assoluta. Cosi' si evitano falsi allarmi su 136 giochi con
+     sconto minimo e su 639 giochi il cui minimo e' sopra il listino. */
+  const T = tolleranza != null ? tolleranza : 0.15;
+  const S = sogliaEur != null ? sogliaEur : 5.0;
+  if (minimo != null && ancora != null && minimo <= ancora * (1 - T) && (ancora - minimo) >= S) {
+    return {
+      codice: "offerta",
+      tetto: minimo,
+      etichetta: "PREZZO ONESTO · OFFERTA VISTA",
+      frase: "Non pagare più di",
+      nota: "Già vista in offerta a questo prezzo.",
+      debole: (minimoN || 0) <= 1,
+    };
+  }
+  if (ancora != null) {
+    return {
+      codice: "listino",
+      tetto: ancora,
+      etichetta: "PREZZO ONESTO · SOLO LISTINO",
+      frase: "Fino a",
+      nota: "Prezzo di listino: a questo prezzo sei in linea, non è un affare.",
+      debole: false,
+    };
+  }
+  return {
+    codice: "nessuno",
+    tetto: null,
+    etichetta: "PREZZO ONESTO",
+    frase: "Non sappiamo dirlo",
+    nota: "Di questo gioco non abbiamo né listino né offerte recenti: l'app non può aiutarti sul prezzo.",
+    debole: false,
+  };
+}
+/* === prezzoOnesto: fine === */
 
 /* ---------- avvio ---------- */
 document.getElementById("btn-scanner").addEventListener("click", avviaScanner);

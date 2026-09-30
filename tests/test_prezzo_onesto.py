@@ -17,7 +17,7 @@ import subprocess
 import unittest
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INIZIO = "/* === prezzoOnesto: inizio ==="
+INIZIO = "/* === prezzoOnesto: inizio (testato da tests/test_prezzo_onesto.py) === */"
 FINE = "/* === prezzoOnesto: fine === */"
 
 
@@ -25,8 +25,7 @@ def _funzione():
     js = open(os.path.join(BASE, "app", "app.js"), encoding="utf-8").read()
     if INIZIO not in js or FINE not in js:
         raise AssertionError("app/app.js: mancano i marcatori di prezzoOnesto")
-    corpo = js.split(INIZIO, 1)[1].split(FINE, 1)[0]
-    return INIZIO.replace("/*", "").strip() + corpo
+    return js.split(INIZIO, 1)[1].split(FINE, 1)[0]
 
 
 def _node(codice):
