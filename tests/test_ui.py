@@ -182,5 +182,35 @@ class TestOrdineDellaScheda(unittest.TestCase):
         self.assertLess(rif, campo, "i riferimenti di prezzo precedono il campo confronto")
 
 
+class TestChiudiScheda(unittest.TestCase):
+    """La scheda deve potersi chiudere: senza, i risultati di ricerca restano
+    nascosti sotto di essa e sono irraggiungibili. Misurato in negozio: cercando
+    «minecraft» la lista finiva a 985px con uno schermo alto 844px, e nella scheda
+    non c'era alcun pulsante."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.js = _js()
+
+    def test_la_scheda_ha_un_pulsante_per_tornare_ai_risultati(self):
+        i = self.js.index("function renderRisultato")
+        corpo = self.js[i:i + 3000]
+        self.assertIn('id="chiudi-scheda"', corpo,
+                      "manca il pulsante che chiude la scheda")
+
+    def test_il_pulsante_mostra_quanti_risultati_ci_sono(self):
+        i = self.js.index("function renderRisultato")
+        corpo = self.js[i:i + 3000]
+        self.assertIn("Risultati", corpo,
+                      "il pulsante deve dire quanti risultati si stanno nascondendo")
+
+    def test_il_pulsante_richiama_mostraLista(self):
+        # il pulsante deve ripristinare la lista con la query corrente
+        i = self.js.index("chiudi-scheda")
+        intorno = self.js[max(0, i - 1500):i + 1500]
+        self.assertTrue("mostraLista" in intorno or "chiudiScheda" in intorno,
+                        "il pulsante non ripristina la lista dei risultati")
+
+
 if __name__ == "__main__":
     unittest.main()

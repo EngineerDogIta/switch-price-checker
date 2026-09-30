@@ -197,6 +197,17 @@ function bloccoConfronto(g, prezzo) {
     </div>`;
 }
 
+function chiudiScheda() {
+  /* Svuota la scheda e rimette la lista dei risultati, con la query che e' ancora
+     nel campo di ricerca. Nessuno stato salvato: il campo e' gia' la fonte.
+     Serve a non rendere irraggiungibili i risultati: la scheda arriva a ~975px
+     con uno schermo alto 844px, e la lista resta sotto il bordo. */
+  document.getElementById("risultato").innerHTML = "";
+  const q = document.getElementById("q").value;
+  if (q) mostraLista(q);
+  document.getElementById("q").focus();
+}
+
 function renderRisultato(g, prezzo, registra) {
   const box = document.getElementById("risultato");
   if (!g) {
@@ -215,6 +226,9 @@ function renderRisultato(g, prezzo, registra) {
      poi il campo di confronto, e i dettagli restano richiudibili. */
   box.innerHTML = `
     <article class="scheda">
+      <button type="button" id="chiudi-scheda" class="torna">
+        ‹ Risultati (${cercaTitolo(document.getElementById("q").value).length})
+      </button>
       <div class="intestazione">
         ${g.boxart ? `<img src="${g.boxart}" alt="" loading="eager"
           onload="this.classList.add('caricata')" onerror="this.remove()">` : ""}
@@ -248,6 +262,10 @@ function renderRisultato(g, prezzo, registra) {
         ${g.note ? `<p class="nota">${g.note}</p>` : ""}
       </details>
     </article>`;
+  /* Aggancio diretto dopo il render (stesso pattern di mostraLista e renderStorico):
+     non esiste un contenitore comune fra la lista e la scheda. */
+  const bchiudi = box.querySelector("#chiudi-scheda");
+  if (bchiudi) bchiudi.addEventListener("click", chiudiScheda);
   if (registra !== false) renderStorico(registraStorico(g, p));
 }
 
