@@ -384,6 +384,37 @@ function cercaTitolo(q) {
   return inizio.concat(dentro).slice(0, 60);
 }
 
+function prefissoComune(titoli, titolo) {
+  /* La parte piu' lunga che `titolo` condivide con ALMENO UN altro risultato:
+     quello e' il prefisso che si ripete, cioe' la parte che NON distingue. Tutto
+     cio' che resta in coda e' il suffisso che distingue, ed e' quello da mettere
+     in risalto: e' la parola che cambia fra un'edizione e l'altra.
+
+     Il taglio cade SEMPRE su un confine di parola (spazio, due punti, trattino):
+     spezzare una parola in due farebbe sembrare il titolo scritto male. Se dopo
+     il tratto comune la parola continua (Dungeons/Dungeoneer), si arretra
+     all'ultimo separatore; se non ce n'e' uno, non c'e' nulla da evidenziare. */
+  const SEPARATORI = /[\s:\-\u2013\u2014]/;
+  let migliore = "";
+  for (const t of titoli) {
+    if (t === titolo) continue;
+    let i = 0;
+    while (i < titolo.length && i < t.length && titolo[i] === t[i]) i++;
+    if (i <= migliore.length) continue;
+    const confine = (x) => i >= x.length || SEPARATORI.test(x[i]);
+    let p;
+    if (confine(titolo) && confine(t)) {
+      p = titolo.slice(0, i);
+    } else {
+      let j = -1;
+      for (let k = i - 1; k >= 0; k--) if (SEPARATORI.test(titolo[k])) { j = k; break; }
+      p = j >= 0 ? titolo.slice(0, j + 1) : "";
+    }
+    if (p.length > migliore.length) migliore = p;
+  }
+  return migliore;
+}
+
 function mostraLista(q) {
   /* Un titolo, una cifra, la fonte. La cifra e' il minimo fra i riferimenti
      disponibili (il numero piu' basso e' quello che interessa in negozio), con la
@@ -393,6 +424,7 @@ function mostraLista(q) {
      Svuotarla sembra un guasto mentre si digita in fretta. */
   if (normalizzaRicerca(q).length < 2) return;
   const res = cercaTitolo(q);
+  const titoli = res.map((x) => x.titolo);
   lista.innerHTML = res.map((g, i) => {
     /* La cifra e' il LISTINO (il prezzo che si paga per la cartuccia nuova): e' il
        metro che l'utente ha in mente in negozio. NON il minimo fra i riferimenti:
@@ -407,8 +439,14 @@ function mostraLista(q) {
     const coda = listino
       ? `<span class="cifra">${eur(listino.valore)}<span class="fonte-mini">${fonteLeggibile(listino.fonte)}</span></span>`
       : `<span class="cifra vuota">—</span>`;
+    /* La parte che distingue resta in coda al titolo e prende un peso diverso:
+       cosi' l'occhio cade sulla parola che cambia, non sul prefisso ripetuto. */
+    const comune = prefissoComune(titoli, g.titolo);
+    const testoTitolo = comune && g.titolo.length > comune.length
+      ? `${comune}<span class="t-attr">${g.titolo.slice(comune.length)}</span>`
+      : g.titolo;
     return `<li><button type="button" data-i="${i}">
-      <span class="riga-titolo">${g.titolo}</span>
+      <span class="riga-titolo">${testoTitolo}</span>
       <span class="plat-mini">${g.piattaforma === "nsw2" ? "S2" : "S1"}</span>
       ${coda}</button></li>`;
   }).join("");

@@ -218,7 +218,11 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 /* ---------- lista dei risultati: evidenzia la parte che distingue ---------- */
 #lista .riga-titolo { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
        white-space: nowrap; }
-#lista .t-attr { color: var(--tenue); }
+/* La parte che distingue (il suffisso che cambia fra edizioni simili) e' l'unica
+   cosa da leggere quando il prefisso si ripete su quattro righe: le si da' un peso
+   maggiore del resto del titolo, cosi' l'occhio ci cade sopra. Un colore piu'
+   tenue la affosserebbe, e sarebbe il contrario di quello che serve. */
+#lista .t-attr { color: var(--testo); font-weight: 700; }
 #lista strong { font-weight: 650; }
 
 /* ---------- la cifra di ogni riga: un numero, la sua fonte ---------- */

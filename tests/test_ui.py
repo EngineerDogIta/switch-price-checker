@@ -4,8 +4,10 @@ Il CSS e la marcatura sono sorgenti come gli altri: un blocco CSS senza selettor
 e' CSS morto (il browser lo ignora in silenzio), un id mancante uccide l'app a
 runtime. Lo storico e' locale: nessuna rete, mai.
 """
+import json
 import os
 import re
+import subprocess
 import unittest
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -468,6 +470,75 @@ class TestNessunTonoPrescrittivoNelSorgente(unittest.TestCase):
         trovate = [v for v in self.VIETATE if v in js]
         self.assertEqual(trovate, [],
                          f"etichette di giudizio nel sorgente (anche nei commenti): {trovate}")
+
+
+class TestEvidenziaDifferenza(unittest.TestCase):
+    """Cercando «minecraft» si legge «Minecraft Dungeons Hero Edition», «…Ultimate
+    Edition», «…Deluxe Edition»: il prefisso «Minecraft Dungeons» si ripete per 4
+    righe e LA PAROLA CHE CAMBIA E' IN FONDO. La classe `.t-attr` era gia' nel CSS
+    con il commento «evidenzia la parte che distingue», ma il JS non la emetteva mai.
+
+    `prefissoComune` calcola il piu' lungo inizio condiviso, tagliato all'ultimo
+    spazio (per non spezzare una parola); il suffisso va nel `<span class="t-attr">`.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.js = _js()
+
+    def test_esiste_prefissoComune(self):
+        self.assertIn("function prefissoComune", self.js)
+
+    def test_mostraLista_emette_t_attr(self):
+        corpo = _corpo(self.js, "mostraLista")
+        self.assertIn("t-attr", corpo,
+                      "la parte che distingue deve avere un peso visivo diverso")
+        self.assertIn("prefissoComune", corpo, "mostraLista deve usare prefissoComune")
+        # Il prefisso NON va evidenziato quando e' tutto il titolo: il confronto
+        # con la lunghezza evita uno <span> vuoto su una riga senza suffisso.
+        self.assertIn("comune.length", corpo,
+                      "manca la guardia: un titolo senza suffisso non va avvolto")
+
+    def test_il_prefisso_comune_e_tagliato_su_un_confine_di_parola(self):
+        """Il valore si calcola eseguendo la funzione vera, non leggendo il sorgente.
+
+        Il prefisso e' la parte che `titolo` condivide con ALMENO UN altro risultato:
+        quello che resta in coda e' il suffisso che distingue. Il taglio cade sempre
+        su un confine di parola: spezzare «Dungeons» in «Dungeon»+«s» farebbe sembrare
+        il titolo scritto male.
+        """
+        fn = re.search(r"function prefissoComune[\s\S]*?\n\}", self.js)
+        self.assertIsNotNone(fn, "manca il corpo di prefissoComune")
+        script = fn.group(0) + """
+console.log(JSON.stringify({
+  tre: prefissoComune(["Minecraft Dungeons Hero Edition",
+                       "Minecraft Dungeons Ultimate Edition",
+                       "Minecraft Dungeons Deluxe Edition"], "Minecraft Dungeons Hero Edition"),
+  uno: prefissoComune(["Minecraft"], "Minecraft"),
+  nessuno: prefissoComune(["Minecraft", "Zelda"], "Minecraft"),
+  parola_intera: prefissoComune(["Minecraft Dungeons X", "Minecraft Dungeoneer"], "Minecraft Dungeoneer"),
+  caso_reale: prefissoComune(["Minecraft", "Minecraft Dungeons", "Minecraft Legends"], "Minecraft Legends"),
+  stesso: prefissoComune(["Minecraft", "Minecraft Dungeons"], "Minecraft"),
+  marchio: prefissoComune(["Minecraft: Story Mode - Season Two",
+                           "Minecraft: Story Mode - The Complete Adventure"],
+                          "Minecraft: Story Mode - Season Two")
+}));
+"""
+        r = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
+        self.assertEqual(r.returncode, 0, "node ha fallito: " + r.stderr)
+        d = json.loads(r.stdout.strip())
+        self.assertEqual(d["tre"], "Minecraft Dungeons ",
+                         "«Hero Edition» / «Ultimate Edition» devono restare evidenziati")
+        self.assertEqual(d["uno"], "", "con un solo risultato non c'e' nulla da evidenziare")
+        self.assertEqual(d["nessuno"], "", "senza iniziale comune il titolo resta intero")
+        self.assertEqual(d["parola_intera"], "Minecraft ",
+                         "il taglio deve cadere su un confine di parola, non in mezzo alla parola")
+        self.assertEqual(d["caso_reale"], "Minecraft ",
+                         "nel caso reale di «minecraft» il suffisso e' «Dungeons»/«Legends»")
+        self.assertEqual(d["stesso"], "Minecraft",
+                         "se il prefisso e' tutto il titolo, mostraLista non lo avvolge")
+        self.assertEqual(d["marchio"], "Minecraft: Story Mode - ",
+                         "i titoli col marchio si distinguono dal capitolo, non dal nome")
 
 
 if __name__ == "__main__":
