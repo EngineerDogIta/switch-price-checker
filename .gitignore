@@ -10,6 +10,9 @@ venv/
 # Contengono listini e prezzi raccolti localmente: non vanno pubblicati.
 data/*.json
 
+# File sorgente r/NSCollectors (7 MB): si scarica dalla community, non si versiona
+data/*.xlsx
+
 # app/index.html NON e' ignorato: l'artefatto costruito viene pubblicato cosi' com'e'.
 
 # Bozze usa-e-getta dell'interfaccia: servono a scegliere, non al repo pubblico
