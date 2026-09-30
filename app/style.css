@@ -29,7 +29,10 @@ header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin
 #q, #prezzo { min-width: 0; padding: 12px 13px; border-radius: 12px; border: 1px solid var(--bordo);
        background: var(--superficie); color: var(--testo); font: 1rem inherit; font-family: inherit; }
 #prezzo { flex: 0 0 92px; text-align: right; font-variant-numeric: tabular-nums; }
-#q::placeholder, #prezzo::placeholder { color: #6d7a87; }
+/* Leggibilita' sotto la luce di un negozio: il vecchio colore del segnaposto
+   dava 3,95:1 su #141b22, sotto il minimo 4,5:1. #7f8c99 da 5,05:1. Il contrasto
+   lo verifica test_layout.py dal CSS reale, non da un valore scritto a mano. */
+#q::placeholder, #prezzo::placeholder { color: #7f8c99; }
 #q:focus, #prezzo:focus { outline: 2px solid var(--acc); outline-offset: 1px; }
 
 #azioni { display: flex; gap: 8px; margin-top: 8px; }
@@ -99,7 +102,10 @@ h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: 
        padding: 8px 0; border-top: 1px solid var(--bordo-tenue); }
 .prezzi li .lato { flex: 1; }
 .prezzi li strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.meta { display: block; color: var(--tenue); font-size: .73rem; }
+/* Leggibilita' in negozio: il testo piu' piccolo non puo' stare proprio nella
+   sezione piu' importante (fonti e date, il dato obbligatorio del progetto).
+   Era .73rem (~11,7px): sotto la luce a tubi, in piedi, non si legge. */
+.meta { display: block; color: var(--tenue); font-size: .82rem; }
 .nota { color: var(--tenue); font-size: .84rem; margin: 8px 14px 14px; }
 .vuoto { color: var(--tenue); font-size: .9rem; margin: 14px 0; }
 
@@ -122,7 +128,7 @@ h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: 
 .storico .chi { min-width: 0; }
 .storico .chi strong { display: block; font-size: .88rem; font-weight: 600;
        overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.storico .chi .meta { font-size: .72rem; }
+.storico .chi .meta { font-size: .82rem; }
 .storico .destra { text-align: right; white-space: nowrap; }
 .storico .destra .prezzo { display: block; font-size: .88rem; font-weight: 600;
        font-variant-numeric: tabular-nums; }
@@ -178,7 +184,7 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 .confronto-riga.sotto .delta { color: var(--affare); }
 .confronto-riga.sopra .delta { color: var(--sovrapprezzato-testo); }
 .confronto-riga .delta .rispetto { color: var(--tenue); }
-.confronto-riga .meta { font-size: .72rem; }
+.confronto-riga .meta { font-size: .82rem; }
 
 /* ---------- campo di confronto, in fondo e discreto ---------- */
 .confronta { margin-top: 14px; }
@@ -187,7 +193,7 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
        border: 1px dashed var(--bordo); background: transparent; color: var(--testo);
        font-size: 1rem; font-family: inherit; text-align: right;
        font-variant-numeric: tabular-nums; }
-.confronta #prezzo::placeholder { color: #6d7a87; }
+.confronta #prezzo::placeholder { color: #7f8c99; }
 .confronta #prezzo:focus { outline: 2px solid var(--acc); outline-offset: 1px; border-style: solid; }
 
 /* ---------- bersagli tattili: minimo 44x44 (linea guida Apple) ---------- */

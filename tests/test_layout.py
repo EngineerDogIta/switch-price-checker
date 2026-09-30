@@ -97,6 +97,53 @@ class TestBersagliTattili(unittest.TestCase):
         self.assertGreaterEqual(int(re.match(r"(\d+)", v.get("min-height", "0")).group(1)), 44)
 
 
+class TestLeggibilita(unittest.TestCase):
+    """In negozio, in piedi, sotto la luce a tubi, 11px non si leggono — ed e' il
+    testo piu' piccolo proprio nella sezione piu' importante (fonti e date, il dato
+    che il progetto considera obbligatorio).
+
+    Misurato: `.meta` a ~11,7px (`.73rem`), le etichette a 10,9px; il segnaposto
+    `#6d7a87` su `#141b22` dava un contrasto di 3,95:1, sotto il minimo 4,5:1."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.css = _css()
+
+    def test_le_meta_sono_almeno_13px(self):
+        """Ogni regola `.meta` con font-size deve stare ad almeno .81rem (~13px)."""
+        trovate = 0
+        for m in re.finditer(r"\.meta\s*\{[^}]*font-size:\s*([\d.]+)rem", self.css):
+            trovate += 1
+            self.assertGreaterEqual(float(m.group(1)), 0.81,
+                                    "le .meta devono stare ad almeno 13px (.81rem)")
+        # Se un domani le .meta sparissero dal CSS il ciclo non controllerebbe piu'
+        # nulla e il test passerebbe a vuoto: va detto.
+        self.assertGreaterEqual(trovate, 1, "nessuna regola .meta con font-size trovata")
+
+    def test_il_segnaposto_ha_contrasto_almeno_45(self):
+        """Il contrasto si calcola dal CSS reale, non da un valore scritto a mano:
+        un colore futuro troppo scuro deve far fallire questo test."""
+        def _lum(hexs):
+            h = hexs.lstrip("#")
+            canali = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+            f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+            r, g, b = [f(c) for c in canali]
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b
+        fondo = re.search(r"--superficie:\s*(#[0-9a-fA-F]{6})", self.css).group(1)
+        colori = set(re.findall(r"::placeholder\s*\{[^}]*color:\s*(#[0-9a-fA-F]{6})", self.css))
+        self.assertTrue(colori, "nessuna regola ::placeholder con un colore esadecimale")
+        for c in colori:
+            a, b = _lum(c), _lum(fondo)
+            rapporto = (max(a, b) + 0.05) / (min(a, b) + 0.05)
+            self.assertGreaterEqual(round(rapporto, 2), 4.5,
+                                    f"il segnaposto {c} su {fondo} da {rapporto:.2f}:1 (minimo 4,5:1)")
+
+    def test_il_vecchio_colore_del_segnaposto_e_sparito(self):
+        """#6d7a87 dava 3,95:1: non deve restare in nessuna regola."""
+        self.assertNotIn("#6d7a87", self.css,
+                         "il colore del segnaposto sotto la soglia di contrasto e' tornato")
+
+
 class TestContrastoDelVerdetto(unittest.TestCase):
     """#e74c3c su fondo scuro dava 3,98:1, sotto il minimo 4,5:1: il messaggio
     piu' importante era il meno leggibile sotto la luce di un negozio."""
