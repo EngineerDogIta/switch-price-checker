@@ -86,7 +86,8 @@ class TestImportCatalogo(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.db, cls.c = importa_in_db()
-        cls.cat = json.load(open(os.path.join(BASE, "data", "catalogo.json"), encoding="utf-8"))["righe"]
+        with open(os.path.join(BASE, "data", "catalogo.json"), encoding="utf-8") as f:
+            cls.cat = json.load(f)["righe"]
 
     def test_conteggio_giochi_e_nessuna_fusione(self):
         """2911 righe in, 2911 giochi: la prova che il ripiego tmp:<titolo_norm> non collassa."""

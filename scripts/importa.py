@@ -75,9 +75,10 @@ def dettagli_nscollectors(c, uid):
             _NSC = {}
         else:
             idx = {}
-            for r in json.load(open(p, encoding="utf-8"))["righe"]:
-                cod = (r.get("codice_gioco") or "").strip().upper()
-                if cod: idx[cod] = r
+            with open(p, encoding="utf-8") as f:
+                for r in json.load(f)["righe"]:
+                    cod = (r.get("codice_gioco") or "").strip().upper()
+                    if cod: idx[cod] = r
             _NSC = idx
     cod = None
     if uid.startswith(tuple(f"{p}:" for p in ("nsw1", "nsw2"))) and ":ean:" not in uid and ":tmp:" not in uid:
@@ -89,7 +90,8 @@ def dettagli_nscollectors(c, uid):
 
 
 def carica_catalogo(c):
-    righe = json.load(open(os.path.join(DATI, "catalogo.json"), encoding="utf-8"))["righe"]
+    with open(os.path.join(DATI, "catalogo.json"), encoding="utf-8") as f:
+        righe = json.load(f)["righe"]
     for f in FONTI:
         c.execute("INSERT OR IGNORE INTO fonte(fonte_id,nome,tipo,url,licenza) VALUES(?,?,?,?,?)", f)
     c.execute("INSERT INTO import_run(iniziato_il,stato,fonte) VALUES(datetime('now'),'aperto','catalogo.json')")
@@ -170,7 +172,8 @@ def arricchisci_nintendo(c):
     p = os.path.join(DATI, "nintendo_eu.json")
     if not os.path.exists(p):
         return 0
-    righe = json.load(open(p, encoding="utf-8"))["righe"]
+    with open(p, encoding="utf-8") as f:
+        righe = json.load(f)["righe"]
     n = 0
     for r in righe:
         if r.get("piattaforma") not in ("nsw1", "nsw2"): continue
@@ -187,7 +190,8 @@ def arricchisci_nintendo(c):
 
 
 def carica_costanti(c):
-    a = json.load(open(os.path.join(DATI, "ancore.json"), encoding="utf-8"))
+    with open(os.path.join(DATI, "ancore.json"), encoding="utf-8") as f:
+        a = json.load(f)
     for k in ("tolleranza", "soglia_eur", "soglia_dispersione", "min_comparabili_usato"):
         c.execute("INSERT OR REPLACE INTO costante(chiave,valore,nota) VALUES(?,?,?)",
                   (k, json.dumps(a[k]), None))
