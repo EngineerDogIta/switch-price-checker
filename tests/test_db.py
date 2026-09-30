@@ -1,4 +1,4 @@
-import os, sqlite3, subprocess, tempfile, unittest
+import os, sqlite3, subprocess, sys, tempfile, unittest
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA = os.path.join(BASE, "db", "schema.sql")
 
@@ -59,6 +59,46 @@ class TestSchema(unittest.TestCase):
         c.execute(ins)
         with self.assertRaises(sqlite3.IntegrityError):
             c.execute(ins)
+
+
+class TestRunner(unittest.TestCase):
+    """Task 1.4: `db.py init` e' idempotente — la baseline non si riapplica e
+    user_version resta 1. Non basta guardare l'uscita: il test verifica che il DB
+    non venga ricreato e che le tabelle siano ancora le 9 della baseline."""
+
+    def setUp(self):
+        fd, self.db = tempfile.mkstemp(suffix=".sqlite")
+        os.close(fd)
+        os.remove(self.db)
+
+    def tearDown(self):
+        for coda in ("", "-wal", "-shm"):
+            try:
+                os.remove(self.db + coda)
+            except FileNotFoundError:
+                pass
+
+    def init(self):
+        r = subprocess.run([sys.executable, os.path.join(BASE, "scripts", "db.py"),
+                            "init", "--db", self.db],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, msg=f"init exit={r.returncode}\n{r.stdout}\n{r.stderr}")
+        return r
+
+    def test_init_da_zero_crea_lo_schema(self):
+        r = self.init()
+        self.assertIn("applicata 0001_baseline.sql", r.stdout)
+        c = sqlite3.connect(self.db)
+        self.assertEqual(c.execute("PRAGMA user_version").fetchone()[0], 1)
+        n = c.execute("SELECT count(*) FROM sqlite_master WHERE type='table'").fetchone()[0]
+        self.assertEqual(n, 9)
+
+    def test_init_e_idempotente(self):
+        self.init()
+        r = self.init()
+        self.assertNotIn("applicata", r.stdout)
+        self.assertIn("DB gia' presente, user_version=1; migrazioni da 2 a 1", r.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
