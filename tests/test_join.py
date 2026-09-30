@@ -152,5 +152,60 @@ class TestNoDuplicati(unittest.TestCase):
                          f"minimo_negozio_oggi duplicato: {tipi}")
 
 
+class TestStatisticheCeX(unittest.TestCase):
+    """I tre prezzi CeX diventano voci di statistiche[] con fonte e data, come ogni
+    altro numero del progetto (regola P5). NON vanno nel campo 'ancora': l'ancora e'
+    il listino, e mescolarli renderebbe il confronto col prezzo digitato incoerente."""
+
+    def test_crea_le_tre_statistiche(self):
+        from ingest import statistiche_da_cex
+        r = {"ean": "0045496422004", "prezzo_vendita": 30.0, "prezzo_contanti": 15.0,
+             "prezzo_permuta": 20.0, "negozi": 6, "fonte": "cex_it", "data_lettura": "2026-09-30"}
+        s = statistiche_da_cex(r)
+        tipi = {x["tipo"]: x["valore"] for x in s}
+        self.assertEqual(tipi.get("usato_negozio"), 30.0)
+        self.assertEqual(tipi.get("acquisto_contanti"), 15.0)
+        self.assertEqual(tipi.get("permuta"), 20.0)
+        for x in s:
+            self.assertEqual(x["fonte"], "cex_it")
+            self.assertEqual(x["data_lettura"], "2026-09-30")
+            self.assertTrue(x["etichetta"], "ogni numero ha la sua etichetta")
+
+    def test_salta_i_prezzi_assenti(self):
+        from ingest import statistiche_da_cex
+        r = {"prezzo_vendita": 30.0, "prezzo_contanti": None, "prezzo_permuta": None,
+             "negozi": 1, "fonte": "cex_it", "data_lettura": "2026-09-30"}
+        s = statistiche_da_cex(r)
+        self.assertEqual(len(s), 1)
+        self.assertEqual(s[0]["tipo"], "usato_negozio")
+
+    def test_non_duplica_una_statistica_gia_presente(self):
+        """Se un gioco ha gia' un prezzo dell'usato da un'altra fonte, quello di CeX
+        non lo sostituisce: si tiene la fonte piu' autorevole per tipo."""
+        from ingest import aggiungi_statistiche_cex
+        g = {"id": "nsw1:x", "statistiche": [
+            {"tipo": "usato_negozio", "valore": 25.0, "fonte": "altra", "data_lettura": "2026-01-01",
+             "etichetta": "Vendita usato"}]}
+        r = {"prezzo_vendita": 30.0, "prezzo_contanti": 15.0, "prezzo_permuta": None,
+             "negozi": 2, "fonte": "cex_it", "data_lettura": "2026-09-30"}
+        aggiungi_statistiche_cex(g, r)
+        tipi = [s["tipo"] for s in g["statistiche"]]
+        self.assertEqual(tipi.count("usato_negozio"), 1, "non deve duplicare")
+        self.assertEqual(g["statistiche"][0]["fonte"], "altra", "non deve sovrascrivere")
+        self.assertIn("acquisto_contanti", tipi, "ma deve aggiungere i tipi mancanti")
+
+    def test_etichette_senza_tono(self):
+        """Le etichette sono DATI, non consigli: nessun imperativo, nessun aggettivo
+        di giudizio. E' il requisito esplicito dell'utente."""
+        from ingest import statistiche_da_cex
+        r = {"prezzo_vendita": 30.0, "prezzo_contanti": 15.0, "prezzo_permuta": 20.0,
+             "negozi": 1, "fonte": "cex_it", "data_lettura": "2026-09-30"}
+        vietate = ("non ", "conviene", "affare", "attenzione", "meglio", "evita", "sovrap")
+        for x in statistiche_da_cex(r):
+            bassa = x["etichetta"].lower()
+            for v in vietate:
+                self.assertNotIn(v, bassa, f"etichetta con tono: {x['etichetta']!r}")
+
+
 if __name__ == "__main__":
     unittest.main()
