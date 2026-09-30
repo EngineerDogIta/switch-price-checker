@@ -8,8 +8,13 @@ documentate nel docstring di ciascun test (vedi il report della Fase 3):
     Il filtro rendeva il test rosso su dati corretti.
   - `test_ogni_barcode_valido_e_nel_db`: il piano leggeva `x.get("barcode")` dentro
     `barcode.json`, che invece usa la chiave `ean`: l'unione usciva 959, non 982.
-    L'attesa corretta sono le 982 occorrenze EAN valide di `catalogo.json` (l'unica
-    fonte barcode che `importa.py` legge; `barcode.json` non e' importato affatto).
+    L'attesa corretta sono le 982 occorrenze EAN valide di `catalogo-grezzo.json` (l'unica
+    fonte barcode che `importa.py` legge; `barcode.json` e' gia' fuso dentro di essa
+    da `ingest.py` e non e' importato affatto).
+
+ATTENZIONE — la sorgente del test e' `data/catalogo-grezzo.json`, NON `data/catalogo.json`.
+Quest'ultimo e' l'USCITA della pipeline (lo scrive `scripts/esporta.py`): confrontare l'import
+con l'export verificherebbe la cosa sbagliata e il test passerebbe per finta.
 """
 import atexit, json, os, sqlite3, subprocess, sys, tempfile, unittest
 
@@ -33,7 +38,7 @@ class TestNonPerdita(unittest.TestCase):
             assert r.returncode == 0, r.stdout + r.stderr
         cls.c = sqlite3.connect(cls.db)
         cls.c.row_factory = sqlite3.Row
-        with open(os.path.join(BASE, "data", "catalogo.json"), encoding="utf-8") as f:
+        with open(os.path.join(BASE, "data", "catalogo-grezzo.json"), encoding="utf-8") as f:
             cls.cat = json.load(f)["righe"]
 
     @classmethod

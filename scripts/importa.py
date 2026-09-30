@@ -90,11 +90,11 @@ def dettagli_nscollectors(c, uid):
 
 
 def carica_catalogo(c):
-    with open(os.path.join(DATI, "catalogo.json"), encoding="utf-8") as f:
+    with open(os.path.join(DATI, "catalogo-grezzo.json"), encoding="utf-8") as f:
         righe = json.load(f)["righe"]
     for f in FONTI:
         c.execute("INSERT OR IGNORE INTO fonte(fonte_id,nome,tipo,url,licenza) VALUES(?,?,?,?,?)", f)
-    c.execute("INSERT INTO import_run(iniziato_il,stato,fonte) VALUES(datetime('now'),'aperto','catalogo.json')")
+    c.execute("INSERT INTO import_run(iniziato_il,stato,fonte) VALUES(datetime('now'),'aperto','catalogo-grezzo.json')")
     run = c.execute("SELECT last_insert_rowid()").fetchone()[0]
     letti = scritti = 0
     visti, usati_uid = {}, set()   # codice -> data gia' usata; uid gia' emessi (D8)
@@ -162,7 +162,7 @@ def carica_catalogo(c):
         scritti += 1
     c.execute("UPDATE import_run SET finito_il=datetime('now'), stato='ok' WHERE run_id=?", (run,))
     c.execute("INSERT INTO import_fase(run_id,fase,letti,scritti,scartati) VALUES(?,?,?,?,0)",
-              (run, "catalogo.json", letti, scritti))
+              (run, "catalogo-grezzo.json", letti, scritti))
     return letti, scritti
 
 
@@ -207,7 +207,7 @@ def main(percorso=DB):
     carica_costanti(c)
     n = arricchisci_nintendo(c)
     c.commit()
-    print(f"  catalogo.json: letti {letti} · scritti {scritti}")
+    print(f"  catalogo-grezzo.json: letti {letti} · scritti {scritti}")
     print(f"  nintendo_eu.json: arricchiti {n}")
     print(f"  gioco={c.execute('SELECT count(*) FROM gioco').fetchone()[0]}"
           f" osservazione={c.execute('SELECT count(*) FROM osservazione').fetchone()[0]}"

@@ -1,4 +1,10 @@
-"""Orchestratore: fonti grezze -> data/catalogo.json. Solo stdlib."""
+"""Orchestratore: fonti grezze -> data/catalogo-grezzo.json. Solo stdlib.
+
+Questo file e' l'INGRESSO dell'import, non l'uscita della pipeline: l'uscita che la web app
+consuma e' data/catalogo.json, e la produce scripts/esporta.py dal database. Se l'ingresso
+dell'import e l'uscita della pipeline fossero lo stesso file, il primo export renderebbe
+l'import non riproducibile (provato: 45+2 righe perdevano cart_id_grezzo).
+"""
 import json, os, sys, time
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "scripts"))
@@ -217,7 +223,7 @@ def main():
     totale = len(catalogo)
     catalogo = [g for g in catalogo if fisico(g)]
 
-    out = os.path.join(BASE, "data", "catalogo.json")
+    out = os.path.join(BASE, "data", "catalogo-grezzo.json")
     json.dump({"generato": time.strftime("%Y-%m-%dT%H:%M:%S"),
                "data_lettura": time.strftime("%Y-%m-%d"),
                "ancore": ancore, "righe": catalogo},

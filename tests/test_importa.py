@@ -80,13 +80,17 @@ class TestUid(unittest.TestCase):
 class TestImportCatalogo(unittest.TestCase):
     """Task 2.4 — l'import del catalogo reale non deve fondere ne' perdere righe.
 
-    I numeri attesi sono MISURATI su data/catalogo.json di oggi: se cambiano il dataset,
-    il test racconta cosa e' cambiato invece di aggiustare le soglie.
+    I numeri attesi sono MISURATI su data/catalogo-grezzo.json (la SORGENTE dell'import):
+    se cambiano il dataset, il test racconta cosa e' cambiato invece di aggiustare le soglie.
+
+    NON leggere data/catalogo.json: quello e' l'USCITA della pipeline (la scrive
+    scripts/esporta.py) e NON e' la sorgente dell'import. Se le due cose fossero lo stesso
+    file, il primo export renderebbe l'import non riproducibile.
     """
     @classmethod
     def setUpClass(cls):
         cls.db, cls.c = importa_in_db()
-        with open(os.path.join(BASE, "data", "catalogo.json"), encoding="utf-8") as f:
+        with open(os.path.join(BASE, "data", "catalogo-grezzo.json"), encoding="utf-8") as f:
             cls.cat = json.load(f)["righe"]
 
     def test_conteggio_giochi_e_nessuna_fusione(self):
