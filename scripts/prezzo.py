@@ -1,6 +1,8 @@
 """L'ancora del verdetto e il verdetto stesso. UNICA implementazione in Python
-(gemella di quella in app/app.js). Nessuna scala di priorita': la ancora e' sempre
-la media dei listini disponibili, cosi' ogni gioco e' giudicato con lo stesso metro."""
+(gemella di quella in app/app.js). Nessuna scala di priorita': la ancora e' la media
+dei listini FISICI disponibili (decisione dell'utente: l'app e' dedicata alle versioni
+con cartuccia, quindi il listino digitale non entra nel metro), cosi' ogni gioco e'
+giudicato con lo stesso metro."""
 TOLLERANZA = 0.15      # misurato il 2026-09-30: a 0.10, 341 giochi su 1142 (29,9%) venduti al
 SOGLIA_EUR = 5.0       # scarto minimo assoluto perche' un verdetto sia emesso
 SOGLIA_DISPERSIONE = 0.20   # oltre questa divergenza fra listini la ancora e' dichiarata incerta
@@ -26,6 +28,17 @@ def media_listini(valori):
     return {"ancora": ancora, "n": len(validi), "fonte_unica": len(validi) == 1,
             "dispersione": dispersione, "incerta": dispersione > SOGLIA_DISPERSIONE,
             "minimo": minimo, "massimo": massimo}
+def media_listini_fisici(listini):
+    """L'ancora calcolata sui SOLI listini fisici (decisione dell'utente: l'app e'
+    dedicata alle versioni con cartuccia, quindi il prezzo di un file non e' il metro
+    di una scatola). Scarta i listini di tipo 'listino_digitale'.
+
+    Riceve le RIGHE dei listini (con il campo `tipo`), non i valori: e' l'unico punto
+    in cui il filtro vive, cosi' join.py e il gate non possono divergere. Senza
+    listini fisici l'ancora e' None: e' corretto, perche' per quel gioco non abbiamo
+    un riferimento fisico.
+    """
+    return media_listini([l["valore"] for l in listini if l.get("tipo") == "listino_fisico"])
 def verdetto(prezzo_negozio, ancora, ancora_incerta=False, ancora_dispersione=None,
              tolleranza=TOLLERANZA, soglia_eur=SOGLIA_EUR):
     """{"codice", "testo", "rapporto", "avviso"}. Il codice e' un identificatore stabile,

@@ -33,16 +33,20 @@ class TestUnisci(unittest.TestCase):
             for sparito in ("rif", "rif_tipo", "edizione_rara"):
                 self.assertNotIn(sparito, g)     # i campi della rev. 1 non esistono piu'
     def test_media_dai_listini_grezzi(self):
+        # _deku() porta listini=[49.99, 44.90]: l'indice 0 e' il listino DIGITALE e
+        # l'indice 1 quello FISICO (vedi _riga_listino in join.py). Da quando l'ancora
+        # si calcola sui SOLI listini fisici, il valore e' 44.90, non la media 47.45.
         cat = unisci([{"titolo": "Foo", "titolo_norm": "foo", "piattaforma": "nsw1",
                        "cartuccia": True, "boxart": ""}], [], [_deku()], [], [])
         g = cat[0]
-        self.assertEqual(g["ancora"], 47.45)
-        self.assertEqual(g["ancora_n_listini"], 2)
-        self.assertEqual(len(g["listini"]), 2)
+        self.assertEqual(g["ancora"], 44.90)
+        self.assertEqual(g["ancora_n_listini"], 1)
+        self.assertEqual(len(g["listini"]), 2)   # i listini restano entrambi nel dato
     def test_un_solo_listino_dichiarato(self):
+        # Un solo listino FISICO (indice 1): l'ancora e' quello, dichiarato unico.
         cat = unisci([{"titolo": "Bar", "titolo_norm": "bar", "piattaforma": "nsw2",
                        "cartuccia": False, "boxart": ""}], [],
-                     [_deku(slug="bar", titolo="Bar", titolo_norm="bar", listini=[59.99, None])], [], [])
+                     [_deku(slug="bar", titolo="Bar", titolo_norm="bar", listini=[None, 59.99])], [], [])
         g = cat[0]
         self.assertEqual(g["ancora"], 59.99)
         self.assertTrue(g["ancora_fonte_unica"])
@@ -60,7 +64,9 @@ class TestUnisci(unittest.TestCase):
                        "cartuccia": True, "boxart": ""}], [], [_deku()], [], vinted)
         g = cat[0]
         self.assertEqual([s["tipo"] for s in g["statistiche"]], ["minimo_negozio_oggi", "usato_mediano"])
-        self.assertEqual(g["ancora"], 47.45)         # l'usato NON ha spostato la ancora
+        # L'usato NON ha spostato l'ancora. Il valore e' il solo listino fisico (44.90),
+        # non la media col digitale (47.45): l'ancora e' la media dei listini FISICI.
+        self.assertEqual(g["ancora"], 44.90)
 
 
 class TestGate(unittest.TestCase):

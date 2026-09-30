@@ -4,7 +4,7 @@ import argparse, json, os, re, sys
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "scripts"))
 from normalize import ean13_valido, FORMATI_CODICE, normalizza_scansione
-from prezzo import media_listini
+from prezzo import media_listini_fisici
 MIN_NSW1, MIN_NSW2 = 500, 50
 SOGLIA_INCOERENZA_ANCORA = 0.011
 def _fail(msg):
@@ -24,15 +24,15 @@ def verifica_catalogo(cat):
             if vietato in g:
                 _fail(f"{g['id']}: campo '{vietato}' della rev.1 ancora presente (scala eliminata)")
         if g["ancora"] is not None:
-            m = media_listini([l["valore"] for l in g.get("listini", [])])
+            m = media_listini_fisici(g.get("listini", []))
             if m["ancora"] is None or abs(m["ancora"] - g["ancora"]) > SOGLIA_INCOERENZA_ANCORA:
-                _fail(f"{g['id']}: ancora={g['ancora']} incoerente coi listini (media={m['ancora']})")
+                _fail(f"{g['id']}: ancora={g['ancora']} incoerente coi listini fisici (media={m['ancora']})")
             if (g.get("ancora_n_listini") or 0) != (m["n"] or 0):
-                _fail(f"{g['id']}: ancora_n_listini={g.get('ancora_n_listini')} ma i listini distinti sono {m['n']}")
+                _fail(f"{g['id']}: ancora_n_listini={g.get('ancora_n_listini')} ma i listini fisici distinti sono {m['n']}")
             if bool(g.get("ancora_incerta")) != bool(m["incerta"]):
                 _fail(f"{g['id']}: ancora_incerta incoerente (dispersione {m['dispersione']})")
-        elif g.get("listini"):
-            _fail(f"{g['id']}: ha {len(g['listini'])} listini ma ancora=None")
+        elif any(l["tipo"] == "listino_fisico" for l in g.get("listini", [])):
+            _fail(f"{g['id']}: ha listini fisici ma ancora=None")
         for l in g.get("listini", []):
             for campo in ("tipo", "valore", "fonte", "data_lettura", "etichetta"):
                 if campo not in l:
@@ -60,18 +60,23 @@ def verifica_catalogo(cat):
     print("  per piattaforma: " + json.dumps(per_plat))
     # Il catalogo contiene titoli censiti ma senza listini (arrivano da
     # r/NSCollectors, che non ha prezzi). La copertura dei prezzi va quindi misurata
-    # fra i giochi PER CUI UN LISTINO ESISTE: altrimenti aggiungere un titolo nuovo
-    # abbasserebbe la percentuale senza che nulla sia rotto.
+    # fra i giochi PER CUI UN LISTINO FISICO ESISTE: altrimenti aggiungere un titolo
+    # nuovo abbasserebbe la percentuale senza che nulla sia rotto. Da quando l'app e'
+    # dedicata alle SOLE versioni fisiche, la base sono i listini FISICI: gli 11 giochi
+    # con solo listino digitale sono legittimamente senza ancora.
     con_bc = sum(1 for g in righe if g.get("barcode"))
     con_anc = sum(1 for g in righe if g["ancora"] is not None)
     con_list = sum(1 for g in righe if g.get("listini"))
-    base_anc = con_list if con_list else len(righe)
+    con_list_fis = sum(1 for g in righe
+                       if any(l["tipo"] == "listino_fisico" for l in g.get("listini") or []))
+    base_anc = con_list_fis if con_list_fis else len(righe)
     cop_bc = 100.0 * con_bc / len(righe)
     cop_anc = 100.0 * con_anc / base_anc
     print(f"  copertura barcode: {con_bc}/{len(righe)} = {cop_bc:.1f}%")
-    print(f"  giochi con listini: {con_list}/{len(righe)} ({100.0*con_list/len(righe):.1f}%)")
-    print(f"  copertura ancora (fra i giochi con listini): {con_anc}/{base_anc} = {cop_anc:.1f}%")
-    print(f"  di cui senza ancora: {con_list - con_anc}")
+    print(f"  giochi con listini: {con_list}/{len(righe)} ({100.0*con_list/len(righe):.1f}%)"
+          f"  di cui fisici: {con_list_fis}")
+    print(f"  copertura ancora (fra i giochi con listini FISICI): {con_anc}/{base_anc} = {cop_anc:.1f}%")
+    print(f"  di cui senza ancora: {con_list_fis - con_anc}")
     print(f"  ancore incerte:    {ancore_incerte} ({100.0*ancore_incerte/len(righe):.1f}%)")
     if cop_bc == 0.0:
         _fail("copertura barcode 0%: il join coi barcode non ha funzionato")
@@ -96,12 +101,14 @@ def verifica_catalogo(cat):
     if n_vendita < 500:
         _fail(f"prezzi 'usato_negozio' solo per {n_vendita} giochi: "
               "il merge dei prezzi CeX non ha funzionato")
-    # Ogni gioco che HA listini deve avere un'ancora: questo e' l'errore vero, ed e'
-    # questo che va intercettato (prima era coperto dalla soglia sul totale).
-    if con_list - con_anc > 0:
-        _fail(f"{con_list - con_anc} giochi hanno listini ma ancora=None: il calcolo e' rotto")
+    # Ogni gioco che HA listini FISICI deve avere un'ancora: questo e' l'errore vero,
+    # ed e' questo che va intercettato (prima era coperto dalla soglia sul totale).
+    # Gli 11 giochi con SOLO listino digitale non hanno ancora ed e' corretto: l'app
+    # e' dedicata alle sole versioni fisiche.
+    if con_list_fis - con_anc > 0:
+        _fail(f"{con_list_fis - con_anc} giochi hanno listini fisici ma ancora=None: il calcolo e' rotto")
     if cop_anc < 50.0:
-        _fail(f"copertura ancora {cop_anc:.1f}% fra i giochi con listini: "
+        _fail(f"copertura ancora {cop_anc:.1f}% fra i giochi con listini fisici: "
               "i prezzi stanno sparendo, non e' un effetto dell'import")
     if per_plat.get("nsw1", 0) < MIN_NSW1:
         _fail(f"nsw1={per_plat.get('nsw1',0)}: atteso >= {MIN_NSW1}")

@@ -1,9 +1,10 @@
 """Unisce le fonti. REGOLA: ogni gioco esce con la stessa forma di prezzo.
-ancora = media dei listini (via prezzo.py); le distribuzioni vanno in `statistiche` e non
-diventano mai la ancora."""
+ancora = media dei listini FISICI (via prezzo.py): l'app e' dedicata alle versioni con
+cartuccia, quindi il listino digitale non entra nel metro. Le distribuzioni vanno in
+`statistiche` e non diventano mai la ancora."""
 import collections, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from prezzo import media_listini
+from prezzo import media_listini_fisici
 ETICHETTE = {0: "listino eShop (edizione digitale)", 1: "listino cartuccia"}
 def aggancia_barcode(giochi, barcode):
     """1) chiave (titolo_norm, piattaforma); 2) piattaforma ignota risolta a favore del gioco.
@@ -89,7 +90,9 @@ def unisci(eu, us, deku, barcode, vinted, ancore=None):
                 visti.add((l["tipo"], l["valore"]))
                 unici.append(l)
         g["listini"] = sorted(unici, key=lambda x: x["tipo"])
-        m = media_listini([l["valore"] for l in g["listini"]])
+        # Solo listini FISICI: l'app e' dedicata alle versioni con cartuccia, quindi
+        # il prezzo digitale non entra nel metro di confronto.
+        m = media_listini_fisici(g["listini"])
         g["ancora"] = m["ancora"]
         g["ancora_n_listini"] = m["n"] or None
         g["ancora_fonte_unica"] = m["fonte_unica"]

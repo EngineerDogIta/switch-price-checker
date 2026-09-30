@@ -58,5 +58,54 @@ class TestVerdetto(unittest.TestCase):
     def test_tolleranza_personalizzata(self):
         self.assertEqual(verdetto(51, 45, tolleranza=0.20)["codice"], "in_linea")
         self.assertEqual(verdetto(51, 45, tolleranza=0.10)["codice"], "sovrapprezzato")
+class TestAncoraSoloFisica(unittest.TestCase):
+    """L'app e' dedicata alle versioni fisiche: l'ancora non puo' essere la media
+    fra il prezzo di una scatola e quello di un file.
+
+    `media_listini` riceve una lista di NUMERI e non sa quale sia fisico: il filtro
+    vive in `media_listini_fisici(listini)`, che riceve le righe dei listini (con il
+    campo `tipo`) e delega la media alla funzione storica. E' l'unico punto in cui
+    il digitale viene scartato, cosi' join.py e verify.py non divergono.
+    """
+
+    def test_la_media_ignora_il_listino_digitale(self):
+        # caso reale: Minecraft, digitale 29.99 + cartuccia 29.90
+        from prezzo import media_listini_fisici
+        m = media_listini_fisici([
+            {"tipo": "listino_digitale", "valore": 29.99},
+            {"tipo": "listino_fisico", "valore": 29.90},
+        ])
+        self.assertEqual(m["ancora"], 29.90, "il digitale non deve entrare nella media")
+        self.assertEqual(m["n"], 1)
+
+    def test_senza_listino_fisico_non_c_e_ancora(self):
+        from prezzo import media_listini_fisici
+        m = media_listini_fisici([
+            {"tipo": "listino_digitale", "valore": 29.99},
+            {"tipo": "listino_digitale", "valore": 24.99},
+        ])
+        self.assertIsNone(m["ancora"], "senza listini fisici l'ancora deve essere None")
+
+
+class TestAncoraNelCatalogo(unittest.TestCase):
+    """Verifica sui dati veri: dopo la correzione l'ancora e' la media dei soli
+    listini fisici."""
+
+    def test_ancora_coerente_col_solo_fisico(self):
+        import json
+        with open("data/catalogo.json", encoding="utf-8") as f:
+            c = json.load(f)["righe"]
+        controllati = 0
+        for g in c:
+            fis = [l["valore"] for l in (g.get("listini") or [])
+                   if l.get("tipo") == "listino_fisico"]
+            if not fis:
+                continue
+            controllati += 1
+            self.assertAlmostEqual(g["ancora"], sum(fis) / len(fis), places=2,
+                msg=f"{g['titolo']}: l'ancora non e' la media dei soli listini fisici")
+        self.assertGreater(controllati, 1000, "il test non ha controllato nulla")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -47,9 +47,15 @@ class TestCatalogoDati(unittest.TestCase):
 
     def test_ogni_gioco_con_listini_ha_un_ancora(self):
         """L'invariante che il gate controlla, ma verificato a livello di dati:
-        un gioco con listini ma ancora=None significa calcolo rotto."""
-        senza = [g["id"] for g in self.righe if g.get("listini") and g["ancora"] is None]
-        self.assertEqual(senza, [], f"{len(senza)} giochi con listini e ancora=None")
+        un gioco con listini FISICI ma ancora=None significa calcolo rotto.
+
+        Il controllo e' ristretto ai listini FISICI: da quando l'ancora e' la media
+        dei soli listini fisici, gli 11 giochi con SOLO listino digitale hanno ancora
+        None ed e' corretto (nessuna edizione fisica documentata)."""
+        senza = [g["id"] for g in self.righe
+                 if any(l["tipo"] == "listino_fisico" for l in g.get("listini") or [])
+                 and g["ancora"] is None]
+        self.assertEqual(senza, [], f"{len(senza)} giochi con listini fisici e ancora=None")
 
     def test_mario_tennis_aces_ha_entrambi_i_barcode(self):
         """Il caso che ha originato tutto il lavoro: la scatola italiana (EU) e
