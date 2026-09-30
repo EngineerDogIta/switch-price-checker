@@ -54,6 +54,24 @@ def scarica_opf(pages=6, page_size=100):
         if p * page_size >= d.get("count", 0):
             break
     return out
+def leggi_cex():
+    """EAN europei da CeX Italia (scripts/fetch_cex.py).
+
+    Perche' serve: Rola Games e' un rivenditore AMERICANO. Su 82 barcode Nintendo
+    del catalogo, 58 hanno il prefisso USA (0045496 5xxxxx) e solo 3 quello europeo
+    (0045496 4xxxxx), quindi le scatole comprate in Italia non vengono riconosciute.
+    Su CeX il barcode E' l'identificativo prodotto, con origin IT.
+    """
+    percorso = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "data", "cex.json")
+    if not os.path.exists(percorso):
+        return []
+    out = []
+    for r in json.load(open(percorso, encoding="utf-8"))["righe"]:
+        out.append({"ean": r["ean"], "titolo": r["titolo"], "titolo_norm": r["titolo_norm"],
+                    "piattaforma": r.get("piattaforma", "nsw1"), "fonte": "cex_it",
+                    "fonte_url": "https://it.webuy.com", "data_lettura": r["data_lettura"]})
+    return out
 def costruisci(out="data/barcode.json"):
     righe = []
     for ean, titolo, plat in estrai_rola(_get_text(URL_ROLA)):
@@ -67,6 +85,15 @@ def costruisci(out="data/barcode.json"):
         righe.append({"ean": ean, "titolo": v["titolo"], "titolo_norm": normalizza_titolo(v["titolo"]),
                       "piattaforma": "da_risolvere", "fonte": "openproductsfacts",
                       "fonte_url": URL_OPF, "data_lettura": time.strftime("%Y-%m-%d")})
+        visti.add(ean)
+    # Gli EAN europei vengono da CeX: senza questo, rigenerare i barcode cancellerebbe
+    # l'arricchimento europeo, perche' questo file viene sovrascritto ogni volta.
+    cex = leggi_cex()
+    for r in cex:
+        if r["ean"] not in visti:
+            righe.append(r)
+            visti.add(r["ean"])
+    print(f"  barcode: {len(righe)} totali | di cui europei da CeX: {len(cex)}")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     json.dump({"righe": righe, "totale": len(righe)}, open(out, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
