@@ -155,6 +155,15 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 /* il minimo visto in offerta e' il numero che piu' spesso sorprende: un segno
    discreto, non un allarme */
 .riferimenti .prezzi li.minimo strong { color: var(--in-linea); }
+/* I due gruppi di direzione: chi chiede, chi paga. Titoli sobri, non allarmi. */
+.riferimenti .gruppo { font-size: .78rem; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--tenue); margin: 16px 0 2px; }
+.riferimenti .gruppo:first-of-type { margin-top: 10px; }
+/* Una data per gruppo, non ripetuta su ogni riga. */
+.riferimenti .date-gruppo { font-size: .74rem; color: var(--tenue); margin: 0 0 4px; }
+/* Il caso «pari» e' il piu' frequente: non puo' essere il piu' debole. La sua
+   fascia sinistra era #26303a su #141b22 = 1,29:1, invisibile. */
+.confronto-riga.pari { border-left-color: var(--tenue); }
 
 /* ---------- confronto col prezzo in mano: solo numeri ---------- */
 .confronto-riga { margin-top: 16px; padding: 14px 16px; border-radius: 14px;

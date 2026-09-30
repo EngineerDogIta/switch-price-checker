@@ -93,11 +93,15 @@ class TestRiferimentiBase(unittest.TestCase):
     def test_restituisce_una_riga_per_riferimento(self):
         righe = _righe(GIOCO)
         etichette = [r["etichetta"] for r in righe]
-        self.assertIn("Listino", etichette)
+        # Etichette aggiornate al vocabolario neutro (task B3): con un listino fisico
+        # la riga e' «Listino cartuccia», e i due prezzi di ritiro dicono «Ritiro».
+        # «Vendita usato» -> «Usato in negozio»: «acquisito/venduto» dal punto di
+        # vista del negozio si leggeva come il prezzo che PAGA l'utente.
+        self.assertIn("Listino cartuccia", etichette)
         self.assertIn("Minimo in offerta", etichette)
-        self.assertIn("Vendita usato", etichette)
-        self.assertIn("Acquisto contanti", etichette)
-        self.assertIn("Permuta", etichette)
+        self.assertIn("Usato in negozio", etichette)
+        self.assertIn("Ritiro in contanti", etichette)
+        self.assertIn("Ritiro in permuta", etichette)
 
     def test_ordine_stabile_e_prevedibile(self):
         """Dal prezzo piu' alto al piu' basso, cosi' la lettura e' sempre la stessa
@@ -120,7 +124,7 @@ class TestRiferimentiBase(unittest.TestCase):
         g["ancora"] = None
         g["listini"] = []
         etichette = [r["etichetta"] for r in _righe(g)]
-        self.assertNotIn("Permuta", etichette)
+        self.assertNotIn("Ritiro in permuta", etichette)
         self.assertNotIn("Listino", etichette)
         self.assertIn("Minimo in offerta", etichette)
 
@@ -247,6 +251,53 @@ class TestConfrontoSenzaRipetizioni(unittest.TestCase):
         corpo = _corpo(self.js, "bloccoConfronto")
         self.assertIn('c.scarto_percento === 0 ? "" :', corpo,
                       "nel caso 'pari' lo scarto in euro non va ripetuto")
+
+
+class TestDirezioneDelPrezzo(unittest.TestCase):
+    """Chi chiede il prezzo e chi lo paga devono distinguersi senza spiegazioni.
+    «Acquisto contanti 11,00 €» nella stessa colonna di «Listino 29,90 €» si legge
+    come il prezzo che PAGHI: e' il contrario, sono 11 € che il negozio da' a te."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.js = _js()
+
+    def test_il_ritiro_e_nominato_come_tale(self):
+        for k in ("acquisto_contanti", "permuta"):
+            i = self.js.index(k + ":")
+            riga = self.js[i:i + 60]
+            self.assertIn("Ritiro", riga,
+                          f"'{k}' deve dire che e' un prezzo di RITIRO (il negozio paga)")
+
+    def test_le_etichette_usano_il_vocabolario_neutro(self):
+        attesi = {
+            "usato_negozio": "Usato in negozio",
+            "usato_mediano": "Usato fra privati",
+        }
+        for k, v in attesi.items():
+            i = self.js.index(k + ":")
+            self.assertIn(v, self.js[i:i + 80], f"'{k}' deve chiamarsi '{v}'")
+
+    def test_ogni_riga_dichiara_la_direzione(self):
+        """Il raggruppamento in due gruppi ha bisogno del campo, non di un elenco
+        di tipi ripetuto nel rendering."""
+        corpo = _corpo(self.js, "riferimentiPrezzo")
+        self.assertIn("r.ritiro", corpo,
+                      "ogni riga deve dire se e' un prezzo chiesto o di ritiro")
+
+    def test_la_riga_del_listino_nomina_la_cartuccia(self):
+        corpo = _corpo(self.js, "riferimentiPrezzo")
+        self.assertIn("Listino cartuccia", corpo,
+                      "con un listino fisico la riga e' quella della cartuccia")
+        self.assertIn("tipo === \"listino_fisico\"", corpo,
+                      "il campo si chiama 'tipo', non 'fisico'")
+
+    def test_la_tabella_ha_i_due_gruppi(self):
+        """Il gruppo e' la seconda meta' della correzione: la parola «Ritiro» da'
+        la direzione dentro la riga, il titolo la da' all'insieme."""
+        corpo = _corpo(self.js, "renderRisultato")
+        for g in ("Chiesti in negozio", "Ritiro dal negozio"):
+            self.assertIn(g, corpo, f"manca il gruppo {g!r}")
 
 
 if __name__ == "__main__":

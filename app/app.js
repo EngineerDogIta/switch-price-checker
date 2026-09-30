@@ -268,13 +268,28 @@ function renderRisultato(g, prezzo, registra) {
       <div id="esito-prezzo">${bloccoConfronto(g, p)}</div>
       <div class="riferimenti">
         <span class="etichetta">Riferimenti di prezzo</span>
-        ${righe.length ? `<ul class="prezzi">${righe.map((r) => `
-          <li${r.tipo === "minimo_negozio_oggi" ? ' class="minimo"' : ""}>
-            <span class="lato">${r.etichetta}
-              <span class="meta">${fonteLeggibile(r.fonte)}${r.data ? " · " + dataBreve(r.data) : ""}</span></span>
-            <strong>${eur(r.valore)}</strong>
-          </li>`).join("")}</ul>`
-          : `<p class="vuoto">Nessun prezzo di riferimento disponibile.</p>`}
+        ${righe.length ? (() => {
+          /* Una data sola per gruppo, non ripetuta su cinque righe. Se una riga ha
+             una data diversa dal suo gruppo resta visibile sulla riga: e' li' che
+             la differenza e' il dato. */
+          const chiesti = righe.filter((r) => !r.ritiro);
+          const ritiri = righe.filter((r) => r.ritiro);
+          const gruppo = (titolo, voci) => {
+            if (!voci.length) return "";
+            const date = [...new Set(voci.map((r) => r.data).filter(Boolean))].sort();
+            const comune = date[date.length - 1] || "";
+            return `
+            <h3 class="gruppo">${titolo}</h3>
+            <p class="date-gruppo">${date.map(dataBreve).join(" \u00b7 ")}</p>
+            <ul class="prezzi">${voci.map((r) => `
+              <li${r.tipo === "minimo_negozio_oggi" ? ' class="minimo"' : ""}>
+                <span class="lato">${r.etichetta}
+                  <span class="meta">${fonteLeggibile(r.fonte)}${r.data && r.data !== comune ? " \u00b7 " + dataBreve(r.data) : ""}</span></span>
+                <strong>${eur(r.valore)}</strong>
+              </li>`).join("")}</ul>`;
+          };
+          return gruppo("Chiesti in negozio", chiesti) + gruppo("Ritiro dal negozio", ritiri);
+        })() : `<p class="vuoto">Nessun prezzo di riferimento disponibile.</p>`}
         ${note.map((n) => `<div class="avviso">⚠ ${n}</div>`).join("")}
       </div>
       ${(g.ancora != null || righe.length) ? `
@@ -578,13 +593,19 @@ function fonteListino(g) {
   return lista.length === 1 ? (lista[0].fonte || "") : "media dei listini";
 }
 
+/* Due gruppi per DIREZIONE: chi vende chiede un prezzo, il negozio che ritira
+   paga. Nessuna frase lo spiega: lo dice la parola «Ritiro» (nella riga) e il
+   titolo del gruppo. Il vocabolario e' neutro: «Usato fra privati», non
+   «Usato mediano» — «mediano» e' statistica e non appartiene al soggetto. */
 const ETICHETTE_PREZZO = {
   minimo_negozio_oggi: "Minimo in offerta",
-  usato_negozio: "Vendita usato",
-  acquisto_contanti: "Acquisto contanti",
-  permuta: "Permuta",
-  usato_mediano: "Usato mediano",
+  usato_negozio: "Usato in negozio",
+  usato_mediano: "Usato fra privati",
+  permuta: "Ritiro in permuta",
+  acquisto_contanti: "Ritiro in contanti",
 };
+/* I tipi che sono prezzi di RITIRO: il negozio paga l'utente, non viceversa. */
+const TIPI_RITIRO = ["acquisto_contanti", "permuta"];
 
 function dataBreve(iso) {
   const p = String(iso || "").split("-");
@@ -597,11 +618,16 @@ function riferimentiPrezzo(g) {
      nulla, si restituisce un elenco vuoto e la scheda lo dice in una riga. */
   const righe = [];
   if (g.ancora != null) {
+    /* L'etichetta e la fonte della riga del listino: con un listino FISICO la riga
+       e' quella della cartuccia (l'app e' solo versioni fisiche). Il campo che
+       distingue e' `tipo`, non `fisico`. */
+    const fisici = (g.listini || []).filter((l) => l.tipo === "listino_fisico");
     const date = (g.listini || []).map((l) => l.data_lettura).filter(Boolean).sort();
     righe.push({
-      etichetta: "Listino",
-      valore: g.ancora,
-      fonte: (g.listini || []).length === 1 ? (g.listini[0].fonte || "") : "media dei listini",
+      etichetta: fisici.length ? "Listino cartuccia" : "Listino",
+      valore: fisici.length ? fisici[0].valore : g.ancora,
+      fonte: fisici.length ? fonteLeggibile(fisici[0].fonte)
+        : ((g.listini || []).length === 1 ? fonteLeggibile(g.listini[0].fonte) : "media dei listini"),
       data: date.length ? date[date.length - 1] : "",
       tipo: "listino",
     });
@@ -617,6 +643,9 @@ function riferimentiPrezzo(g) {
       tipo: s.tipo,
     });
   }
+  /* Marca la direzione di ogni riga: serve all'interfaccia per raggruppare, non e'
+     un giudizio. I prezzi di ritiro non possono finire in cima all'ordinamento. */
+  for (const r of righe) r.ritiro = TIPI_RITIRO.indexOf(r.tipo) >= 0;
   return righe.sort((a, b) => b.valore - a.valore);
 }
 /* === riferimentiPrezzo: fine === */
