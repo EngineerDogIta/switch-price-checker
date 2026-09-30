@@ -301,5 +301,57 @@ class TestRicercaCorta(unittest.TestCase):
         self.assertIn("return", corpo)
 
 
+class TestDateUniche(unittest.TestCase):
+    """Un solo formato di data in tutta l'app, e l'intestazione non deve
+    contraddire le date che mostra.
+
+    Misurato: i pannelli laterali mostravano l'ISO grezzo `2026-09-22` mentre la
+    tabella principale mostrava `22/09/2026`, e l'intestazione diceva «prezzi del
+    22/09/2026» prendendo il massimo fra i SOLI listini mentre le righe CeX erano
+    del 30/09: otto giorni piu' recenti. `dataLettura()` esisteva ed era codice
+    morto: mai chiamata."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.js = _js()
+
+    def test_il_pannello_dettagli_usa_dataLettura(self):
+        for nome in ("bloccoListini", "bloccoStatistiche"):
+            corpo = _corpo(self.js, nome)
+            self.assertNotIn("${l.data_lettura}", corpo,
+                             f"{nome}: mostra la data ISO grezza invece di dataLettura()")
+            self.assertNotIn("${x.data_lettura}", corpo,
+                             f"{nome}: mostra la data ISO grezza invece di dataLettura()")
+            self.assertIn("dataLettura(", corpo,
+                          f"{nome}: deve passare da dataLettura(), non dall'ISO grezzo")
+
+    def test_l_intestazione_considera_tutte_le_date(self):
+        """L'header non deve prendere solo i listini: serve una funzione che
+        raccolga TUTTE le date di lettura del catalogo."""
+        self.assertIn("function dateGlobali", self.js)
+
+    def test_dateGlobali_legge_listini_e_statistiche(self):
+        corpo = _corpo(self.js, "dateGlobali")
+        self.assertIn("l.data_lettura", corpo, "dateGlobali deve leggere i listini")
+        self.assertIn("s.data_lettura", corpo,
+                      "dateGlobali deve leggere anche le statistiche (le righe CeX "
+                      "sono piu' recenti dei listini)")
+
+    def test_l_intestazione_usa_dateGlobali(self):
+        # La finestra va presa INTORNO alla riga che scrive il sottotitolo: la
+        # data globale si calcola prima di `const dataPrezzi`, non dentro.
+        i = self.js.index('document.getElementById("sottotitolo")')
+        intorno = self.js[max(0, i - 800):i + 200]
+        self.assertIn("dateGlobali()", intorno,
+                      "l'intestazione deve usare dateGlobali(), non i soli listini")
+
+    def test_una_sola_forma_con_piu_date(self):
+        """Con piu' di una data non si puo' dire «prezzi del …»: quella data
+        sarebbe falsa per meta' delle righe mostrate."""
+        i = self.js.index('document.getElementById("sottotitolo")')
+        intorno = self.js[max(0, i - 800):i + 200]
+        self.assertIn("date piu' recenti", intorno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -154,14 +154,16 @@ function risolviCodice(codiceGrezzo, formato, prezzo) {
 /* ---------- rendering ---------- */
 function eur(v) { return v == null ? "non disponibile" : v.toFixed(2).replace(".", ",") + " €"; }
 function bloccoListini(g) {
+  /* La data passa da dataLettura(): l'ISO grezzo `2026-09-22` nell'interfaccia
+     era il secondo formato di data, accanto a `22/09/2026`. */
   return (g.listini || []).map((l) => `<li><span class="lato">${l.etichetta}
-    <span class="meta">${l.fonte} · ${l.data_lettura}</span></span><strong>${eur(l.valore)}</strong></li>`).join("");
+    <span class="meta">${fonteLeggibile(l.fonte)}${dataLettura(l) ? " · " + dataLettura(l) : ""}</span></span><strong>${eur(l.valore)}</strong></li>`).join("");
 }
 function bloccoStatistiche(g) {
   const s = g.statistiche || [];
   if (!s.length) return `<li><span class="lato">nessuna statistica di distribuzione disponibile</span></li>`;
   return s.map((x) => `<li><span class="lato">${x.etichetta}
-    <span class="meta">${x.fonte} · ${x.data_lettura}</span></span><strong>${eur(x.valore)}</strong></li>`).join("");
+    <span class="meta">${fonteLeggibile(x.fonte)}${dataLettura(x) ? " · " + dataLettura(x) : ""}</span></span><strong>${eur(x.valore)}</strong></li>`).join("");
 }
 
 function minimoNegozio(g) {
@@ -314,10 +316,22 @@ function renderRisultato(g, prezzo, registra) {
 }
 
 function dataLettura(s) {
-  /* 2026-09-22 -> "letto il 22/09/2026". Un solo formato di data, quello della fonte. */
+  /* 2026-09-22 -> "letto il 22/09/2026". Un solo formato di data in tutta l'app. */
   if (!s || !s.data) return "";
   const p = String(s.data).split("-");
   return p.length === 3 ? `letto il ${p[2]}/${p[1]}/${p[0]}` : `letto il ${String(s.data)}`;
+}
+
+function dateGlobali() {
+  /* TUTTE le date di lettura del catalogo, non solo quelle dei listini: l'header
+     diceva «prezzi del 22/09» mentre meta' dei numeri mostrati era del 30/09 —
+     le righe CeX sono otto giorni piu' recenti dei listini. */
+  const d = [];
+  for (const g of GIOCHI) {
+    for (const l of (g.listini || [])) if (l.data_lettura) d.push(l.data_lettura);
+    for (const s of (g.statistiche || [])) if (s.data_lettura) d.push(s.data_lettura);
+  }
+  return d.sort();
 }
 
 function normalizzaRicerca(q) {
@@ -685,15 +699,20 @@ document.getElementById("risultato").addEventListener("input", (e) => {
   if (g && esito) esito.innerHTML = bloccoConfronto(g, prezzoDigitato);
 });
 /* la data che conta e' quella dei PREZZI, non quella di generazione del file:
-   due date diverse confondono. Toglie anche l'uso della tolleranza nel
-   sottotitolo (il gate ne esige esattamente 4 usi in app.js). */
+   due date diverse confondono. E non basta la data dei listini: le righe di
+   statistiche (CeX) sono piu' recenti, quindi la data massima va presa su TUTTE
+   le fonti (dateGlobali). Con piu' di una data non si dice «prezzi del giorno X»:
+   quella data sarebbe falsa per meta' delle righe mostrate. */
+const _date = dateGlobali();
 const dataPrezzi = (() => {
-  const d = GIOCHI.flatMap((g) => (g.listini || []).map((l) => l.data_lettura)).filter(Boolean).sort();
-  if (!d.length) return DATI.generato.slice(0, 10);
-  const p = d[d.length - 1].split("-");
-  return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : d[d.length - 1];
+  if (!_date.length) return DATI.generato.slice(0, 10);
+  const p = _date[_date.length - 1].split("-");
+  return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : _date[_date.length - 1];
 })();
-document.getElementById("sottotitolo").textContent = `prezzi del ${dataPrezzi}`;
+const _dateDistinte = [...new Set(_date.map(dataBreve))];
+document.getElementById("sottotitolo").textContent = _dateDistinte.length > 1
+  ? `date piu' recenti: ${_dateDistinte.slice(-2).join(" · ")}`
+  : `prezzi del ${dataPrezzi}`;
 renderStorico();
 if (location.protocol.startsWith("http") && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
