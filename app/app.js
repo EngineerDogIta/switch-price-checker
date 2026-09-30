@@ -191,14 +191,14 @@ function renderRisultato(g, prezzo, registra) {
         ${v.avviso ? `<div class="avviso">⚠ ${v.avviso}</div>` : ""}
       </div>
       <div class="intestazione">
-        ${g.boxart ? `<img src="${g.boxart}" alt="" loading="eager"
-          onload="this.classList.add('caricata')" onerror="this.remove()">` : ""}
         <div class="chi">
           <h2>${g.titolo}</h2>
           <p class="plat">${g.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"}${g.cartuccia ? " · cartuccia" : ""}
             ${g.ancora_incerta ? " · riferimento incerto" : ""}</p>
           ${prezzo == null ? "" : `<p class="rif">prezzo in negozio: <strong>${eur(prezzo)}</strong></p>`}
         </div>
+        ${g.boxart ? `<img src="${g.boxart}" alt="" loading="eager"
+          onload="this.classList.add('caricata')" onerror="this.remove()">` : ""}
       </div>
       <details>
         <summary>Listini e statistiche (${(g.listini || []).length + (g.statistiche || []).length})</summary>
