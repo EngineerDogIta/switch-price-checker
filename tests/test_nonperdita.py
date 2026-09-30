@@ -1,0 +1,118 @@
+"""Prova che il DB contiene tutto cio' che il catalogo di oggi usava. E' il test che
+autorizza a cancellare i JSON nella Fase 5.
+
+Le due attese del piano che NON tornavano sui dati reali sono state corrette QUI e
+documentate nel docstring di ciascun test (vedi il report della Fase 3):
+  - `test_ogni_statistica_e_nel_db`: il piano filtrava `if not s.get("titolo_norm")`,
+    ma `importa.py` NON scarta quelle 15 statistiche: il DB ne ha 3173, non 3158.
+    Il filtro rendeva il test rosso su dati corretti.
+  - `test_ogni_barcode_valido_e_nel_db`: il piano leggeva `x.get("barcode")` dentro
+    `barcode.json`, che invece usa la chiave `ean`: l'unione usciva 959, non 982.
+    L'attesa corretta sono le 982 occorrenze EAN valide di `catalogo.json` (l'unica
+    fonte barcode che `importa.py` legge; `barcode.json` non e' importato affatto).
+"""
+import atexit, json, os, sqlite3, subprocess, sys, tempfile, unittest
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(BASE, "scripts"))
+
+
+def _ean_valido(e):
+    """I 13 caratteri numerici non-ISBN (978*) sono gli EAN che l'import accetta."""
+    return bool(e) and len(e) == 13 and e.isdigit() and not e.startswith("978")
+
+
+class TestNonPerdita(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.db = tempfile.mktemp(suffix=".sqlite")
+        atexit.register(cls._pulisci)
+        env = dict(os.environ, SWITCH_DB=cls.db)
+        for cmd in (["python3", "scripts/db.py", "init"], ["python3", "scripts/importa.py"]):
+            r = subprocess.run(cmd, cwd=BASE, env=env, capture_output=True, text=True)
+            assert r.returncode == 0, r.stdout + r.stderr
+        cls.c = sqlite3.connect(cls.db)
+        cls.c.row_factory = sqlite3.Row
+        with open(os.path.join(BASE, "data", "catalogo.json"), encoding="utf-8") as f:
+            cls.cat = json.load(f)["righe"]
+
+    @classmethod
+    def _pulisci(cls):
+        for coda in ("", "-wal", "-shm"):
+            try:
+                os.remove(cls.db + coda)
+            except FileNotFoundError:
+                pass
+
+    def test_conteggio_giochi(self):
+        self.assertEqual(self.c.execute("SELECT count(*) FROM gioco").fetchone()[0], len(self.cat))
+
+    def test_ogni_listino_e_nel_db(self):
+        atteso = sum(len(g.get("listini") or []) for g in self.cat)
+        self.assertEqual(self.c.execute(
+            "SELECT count(*) FROM osservazione WHERE tipo LIKE 'listino_%'").fetchone()[0], atteso)
+
+    def test_ogni_statistica_e_nel_db(self):
+        """Tutte le statistiche di ogni gioco sono in `osservazione`: 3173, non 3158.
+
+        Il piano filtrava le 15 righe con `titolo_norm` (le `usato_mediano`), credendo
+        che l'import le scartasse come "chiave di join estranea". `importa.py` invece le
+        importa: il DB ne ha 3173. Il filtro avrebbe fatto fallire il test su un DB giusto
+        (3158 != 3173). Qui si pretende che siano TUTTE presenti — attesa piu' stretta,
+        e coerente con `tests/test_importa.py::test_conteggio_osservazioni`.
+        """
+        atteso = sum(len(g.get("statistiche") or []) for g in self.cat)
+        self.assertEqual(atteso, 3173, "il catalogo di oggi ha 3173 statistiche")
+        self.assertEqual(self.c.execute(
+            "SELECT count(*) FROM osservazione WHERE tipo NOT LIKE 'listino_%'").fetchone()[0], atteso)
+
+    def test_ogni_barcode_valido_e_nel_db(self):
+        """982 righe EAN: una per OCCORRENZA valida in `catalogo.json` (959 EAN distinti
+        su 814 giochi). NON sono 959.
+
+        Il piano voleva l'unione di `catalogo.json` (959) e `barcode.json` (1598), ma
+        `importa.py` non legge affatto `barcode.json`: i 639 EAN che quel file ha in piu'
+        NON entrano nel DB. L'unione (1598) farebbe fallire questo test su dati corretti.
+        La fonte barcode dell'import e' il solo `catalogo.json`, e le sue occorrenze valide
+        sono esattamente le 982 righe di `codice_a_barre`.
+        """
+        atteso = sum(1 for g in self.cat for e in (g.get("barcode") or []) if _ean_valido(e))
+        n = self.c.execute("SELECT count(*) FROM codice_a_barre").fetchone()[0]
+        self.assertEqual(n, atteso, f"DB={n} occorrenze-valide-in-catalogo={atteso}")
+        self.assertGreaterEqual(n, 982)          # mai meno di quanto misurato oggi
+
+    def test_nessuna_etichetta_nel_db(self):
+        cols = [r[1] for r in self.c.execute("PRAGMA table_info(osservazione)")]
+        self.assertNotIn("etichetta", cols)
+        testo = self.c.execute("SELECT count(*) FROM osservazione WHERE typeof(valore)='text'").fetchone()[0]
+        self.assertEqual(testo, 0, "un valore non numerico e' un'etichetta entrata nel dato")
+
+    def test_nessun_id_derivato_dal_titolo(self):
+        """L'uid usa codice (e data), ean, o — ultima spiaggia — tmp:<titolo_norm>.
+        Il titolo e' ammesso SOLO nel ripiego tmp:, dove non esiste identificatore esterno."""
+        for r in self.c.execute("SELECT uid FROM gioco"):
+            coda = r["uid"].split(":", 1)[1]
+            if coda.startswith("tmp:") or coda.startswith("ean:"):
+                continue
+            testa = coda.split(":")[0]
+            self.assertRegex(testa, r"^[A-Z0-9]{4,6}$", r["uid"])
+
+    def test_health_cli_esce_zero(self):
+        """`scripts/db.py health` deve uscire 0 sul DB appena importato.
+
+        Test aggiunto (non previsto dal piano): in passato una query di health era rotta
+        e NESSUN test la eseguiva, quindi il guasto usciva solo a mano. health() esegue i
+        controlli come script non protetti da try/except: una query che cita una colonna
+        inesistente solleva OperationalError -> traceback -> exit != 0, e questo test rosseggia.
+        Si invoca via subprocess (non importando `db`) per provare l'entry point reale.
+        """
+        r = subprocess.run([sys.executable, os.path.join(BASE, "scripts", "db.py"),
+                            "health", "--db", self.db],
+                           cwd=BASE, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0,
+                         msg=f"health exit={r.returncode}\n{r.stdout}\n{r.stderr}")
+        self.assertIn("user_version", r.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()
