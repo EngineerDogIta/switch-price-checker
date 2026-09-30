@@ -55,18 +55,46 @@ class TestCssValido(unittest.TestCase):
 
 
 class TestContrattoDom(unittest.TestCase):
-    """app.js cerca questi id con getElementById: se il template ne perde uno,
-    l'app muore a runtime con un errore su null."""
+    """app.js interroga il documento con getElementById: perdere un id = errore
+    su null a runtime. Gli id statici stanno nel template; quelli della scheda
+    sono generati da renderRisultato()."""
 
-    ID = ["q", "prezzo", "btn-scanner", "btn-foto", "file-foto", "risultato",
-          "lista", "sottotitolo", "storico", "dlg-scan", "video", "stato-scan",
-          "btn-chiudi-scan", "dlg-foto", "canvas-foto", "btn-leggi-foto",
-          "btn-annulla-foto", "dati"]
+    ID_TEMPLATE = ["q", "btn-scanner", "btn-foto", "file-foto", "risultato",
+                   "lista", "sottotitolo", "storico", "dlg-scan", "video",
+                   "stato-scan", "btn-chiudi-scan", "dlg-foto", "canvas-foto",
+                   "btn-leggi-foto", "btn-annulla-foto", "dati"]
 
-    def test_tutti_gli_id_presenti(self):
+    ID_GENERATI = ["prezzo", "esito-prezzo"]
+
+    def test_id_nel_template(self):
         t = _tpl()
-        for i in self.ID:
+        for i in self.ID_TEMPLATE:
             self.assertIn(f'id="{i}"', t, f"template.html: manca id={i} (app.js lo cerca)")
+
+    def test_id_nella_scheda_generata(self):
+        js = _js()
+        for i in self.ID_GENERATI:
+            self.assertIn(f'id="{i}"', js, f"app.js: manca id={i} nel markup della scheda")
+
+    def test_prezzo_non_piu_nel_template(self):
+        """Il campo prezzo sta dentro la scheda, non in cima: cosi' la tastiera
+        non copre i pulsanti di scansione."""
+        self.assertNotIn('id="prezzo"', _tpl())
+
+    def test_nessun_accesso_diretto_al_campo_prezzo(self):
+        """#prezzo e' generato a ogni render della scheda: cercarlo con
+        getElementById all'avvio darebbe un TypeError (null.value) al primo clic
+        sulla lista o al primo codice scansionato, e l'app morirebbe. L'unico
+        accesso legittimo e' la delega di evento su #risultato."""
+        js = _js()
+        self.assertNotIn('getElementById("prezzo")', js)
+        self.assertIn('e.target.id !== "prezzo"', js)
+
+    def test_prezzo_corrente_legge_lo_stato_non_il_dom(self):
+        """Lo stato del prezzo sopravvive al ridisegno: il DOM no."""
+        js = _js()
+        self.assertIn("let prezzoDigitato", js)
+        self.assertRegex(js, r"function prezzoCorrente\(\)\s*\{[^}]*return prezzoDigitato;")
 
 
 class TestNessunaRisorsaEsterna(unittest.TestCase):
@@ -128,24 +156,30 @@ class TestStorico(unittest.TestCase):
         self.assertIn('id="storico"', _tpl())
 
 
-class TestBozzaAApplicata(unittest.TestCase):
-    """La bozza A e' 'verdetto-first': il giudizio precede titolo e listini."""
+class TestFormaDelVerdetto(unittest.TestCase):
+    """Il blocco grande mostra l'etichetta corta (SOVRA-PREZZATO), non la frase."""
 
     def test_verdetto_ha_la_forma_breve(self):
-        """Il blocco grande mostra l'etichetta corta (SOVRA-PREZZATO), non la frase."""
         self.assertIn("breve:", _js())
         for etichetta in ("SOVRA-PREZZATO", "AFFARE", "IN LINEA"):
             self.assertIn(etichetta, _js())
 
-    def test_ordine_nella_scheda(self):
-        """La bozza A e' verdetto-first: nel markup generato, il blocco del
-        verdetto compare prima dell'intestazione col titolo."""
+
+class TestOrdineDellaScheda(unittest.TestCase):
+    """Ordine deciso nella revisione UI/UX: prima si sa QUALE gioco e', poi si
+    legge il verdetto. E il blocco prezzo onesto precede il campo di confronto."""
+
+    def test_titolo_prima_del_verdetto(self):
         js = _js()
-        # la marcatura e' interpolata: class="eroe ${v.codice}" e class="intestazione${...}"
-        eroe = js.index('class="eroe ')
         intest = js.index('class="intestazione')
-        self.assertLess(eroe, intest,
-                        "il blocco del verdetto deve precedere il titolo nel markup")
+        esito = js.index('id="esito-prezzo"')
+        self.assertLess(intest, esito, "il nome del gioco deve precedere il verdetto")
+
+    def test_prezzo_onesto_prima_del_campo_confronto(self):
+        js = _js()
+        po = js.index("eroe prezzo-onesto")
+        campo = js.index('id="prezzo"')
+        self.assertLess(po, campo, "il blocco prezzo onesto precede il campo confronto")
 
 
 if __name__ == "__main__":
