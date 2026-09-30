@@ -11,6 +11,51 @@ for (const g of GIOCHI) {
   if (!indicePerTitolo.has(g.titolo_norm)) indicePerTitolo.set(g.titolo_norm, []);
   indicePerTitolo.get(g.titolo_norm).push(g);
 }
+
+/* ---------- storico delle cartucce viste: solo sul telefono, mai in rete ---------- */
+const CHIAVE_STORICO = "switch-prezzi:storico:v1";
+const MAX_STORICO = 40;
+function memoriaDisponibile() {
+  /* Safari vieta localStorage su file:// e in navigazione privata: senza questa
+     prova l'app morirebbe al primo accesso. Se non c'e', si va avanti senza storico. */
+  try {
+    const p = "switch-prezzi:prova";
+    localStorage.setItem(p, "1");
+    localStorage.removeItem(p);
+    return true;
+  } catch (_) { return false; }
+}
+const CON_MEMORIA = memoriaDisponibile();
+function leggiStorico() {
+  if (!CON_MEMORIA) return [];
+  try {
+    const v = JSON.parse(localStorage.getItem(CHIAVE_STORICO) || "[]");
+    return Array.isArray(v) ? v : [];
+  } catch (_) { return []; }
+}
+function scriviStorico(voci) {
+  if (!CON_MEMORIA) return;
+  try { localStorage.setItem(CHIAVE_STORICO, JSON.stringify(voci)); } catch (_) { /* pieno o vietato */ }
+}
+function registraStorico(g, prezzo) {
+  if (!CON_MEMORIA || !g) return leggiStorico();
+  const v = verdetto(prezzo, g.ancora, g.ancora_incerta, g.ancora_dispersione);
+  const voce = {
+    id: g.id,
+    titolo: g.titolo,
+    piattaforma: g.piattaforma,
+    ancora: g.ancora,
+    prezzo: prezzo == null ? null : prezzo,
+    esito: v.codice,
+    breve: v.breve || "",
+    quando: new Date().toISOString().slice(0, 10),
+  };
+  const voci = [voce].concat(leggiStorico().filter((x) => x.id !== g.id)).slice(0, MAX_STORICO);
+  scriviStorico(voci);
+  return voci;
+}
+
+/* ---------- codici ---------- */
 function checksumEan13(dodici) {
   let tot = 0;
   for (let i = 0; i < 12; i++) tot += Number(dodici[i]) * (i % 2 === 0 ? 1 : 3);
@@ -59,9 +104,11 @@ function normalizzaScansione(grezzo, formato) {
   out.motivo = `formato ${f} non gestito`;
   return out;
 }
+
+/* ---------- verdetto ---------- */
 function verdetto(prezzo, ancora, ancoraIncerta, ancoraDispersione) {
   if (prezzo == null || ancora == null || ancora <= 0)
-    return { codice: "dato_mancante", testo: "riferimento non disponibile", avviso: "" };
+    return { codice: "dato_mancante", breve: "N/D", testo: "riferimento non disponibile", avviso: "" };
   const r = prezzo / ancora;
   const scarto = Math.abs(prezzo - ancora);
   const avviso = ancoraIncerta
@@ -69,11 +116,14 @@ function verdetto(prezzo, ancora, ancoraIncerta, ancoraDispersione) {
     : "";
   const fuori = scarto >= SOGLIA_EUR;
   if (fuori && r > 1 + TOLLERANZA)
-    return { codice: "sovrapprezzato", testo: `SOVRAPPREZZATO: +${Math.round((r - 1) * 100)}% rispetto alla media dei listini`, avviso };
+    return { codice: "sovrapprezzato", breve: "SOVRA-PREZZATO",
+             testo: `+${Math.round((r - 1) * 100)}% rispetto alla media dei listini`, avviso };
   if (fuori && r < 1 - TOLLERANZA)
-    return { codice: "affare", testo: `affare: -${Math.round((1 - r) * 100)}% rispetto alla media dei listini`, avviso };
-  return { codice: "in_linea", testo: "in linea con la media dei listini", avviso };
+    return { codice: "affare", breve: "AFFARE",
+             testo: `-${Math.round((1 - r) * 100)}% rispetto alla media dei listini`, avviso };
+  return { codice: "in_linea", breve: "IN LINEA", testo: "in linea con la media dei listini", avviso };
 }
+
 function risolviCodice(codiceGrezzo, formato, prezzo) {
   const r = normalizzaScansione(codiceGrezzo, formato);
   const box = document.getElementById("risultato");
@@ -96,18 +146,28 @@ function risolviCodice(codiceGrezzo, formato, prezzo) {
   box.innerHTML = `<p class="vuoto">Codice non utilizzabile: ${r.motivo || "formato non riconosciuto"}.</p>`;
   return { esito: "non_usabile", motivo: r.motivo };
 }
+
+/* ---------- rendering ---------- */
 function eur(v) { return v == null ? "non disponibile" : v.toFixed(2).replace(".", ",") + " €"; }
 function bloccoListini(g) {
-  return (g.listini || []).map((l) => `<li><span>${l.etichetta}</span><strong>${eur(l.valore)}</strong>
-    <span class="meta">${l.fonte} · ${l.data_lettura}</span></li>`).join("");
+  return (g.listini || []).map((l) => `<li><span class="lato">${l.etichetta}
+    <span class="meta">${l.fonte} · ${l.data_lettura}</span></span><strong>${eur(l.valore)}</strong></li>`).join("");
 }
 function bloccoStatistiche(g) {
   const s = g.statistiche || [];
-  if (!s.length) return `<li class="meta">nessuna statistica di distribuzione disponibile</li>`;
-  return s.map((x) => `<li><span>${x.etichetta}</span><strong>${eur(x.valore)}</strong>
-    <span class="meta">${x.fonte} · ${x.data_lettura}</span></li>`).join("");
+  if (!s.length) return `<li><span class="lato">nessuna statistica di distribuzione disponibile</span></li>`;
+  return s.map((x) => `<li><span class="lato">${x.etichetta}
+    <span class="meta">${x.fonte} · ${x.data_lettura}</span></span><strong>${eur(x.valore)}</strong></li>`).join("");
 }
-function renderRisultato(g, prezzo) {
+
+function dataLetturaPiuRecente(g) {
+  const date = (g.listini || []).map((l) => l.data_lettura).filter(Boolean).sort();
+  if (!date.length) return "";
+  const p = date[date.length - 1].split("-");   // 2026-09-22 -> 22/09/2026
+  return p.length === 3 ? `letto il ${p[2]}/${p[1]}/${p[0]}` : `letto il ${date[date.length - 1]}`;
+}
+
+function renderRisultato(g, prezzo, registra) {
   const box = document.getElementById("risultato");
   if (!g) {
     box.innerHTML = `<p class="vuoto">Nessun gioco trovato. Prova con un pezzo del titolo
@@ -115,26 +175,42 @@ function renderRisultato(g, prezzo) {
     return;
   }
   const v = verdetto(prezzo, g.ancora, g.ancora_incerta, g.ancora_dispersione);
-  const fonteAncora = g.ancora_n_listini === 1
-    ? `media su 1 solo listino (${g.listini[0] ? g.listini[0].etichetta : "—"})`
-    : `media di ${g.ancora_n_listini} listini`;
+  const fonteAncora = g.ancora_n_listini === 1 ? "1 listino" : `${g.ancora_n_listini} listini`;
+  /* su due righe quando e' lungo, cosi' resta grande senza tagliare il blocco */
+  const breve = v.codice === "sovrapprezzato" ? "SOVRA-<br>PREZZATO" : v.breve;
   box.innerHTML = `
     <article class="scheda ${v.codice}">
-      ${g.boxart ? `<img src="${g.boxart}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}
-      <div class="testi">
-        <h2>${g.titolo}</h2>
-        <p class="plat">${g.piattaforma === "nsw2" ? "Switch 2" : "Switch"}${g.cartuccia ? " · cartuccia" : ""}
-          ${g.ancora_incerta ? " · riferimento incerto" : ""}</p>
-        <p class="verdetto">${v.testo}</p>
-        ${v.avviso ? `<p class="avviso">${v.avviso}</p>` : ""}
-        <p class="rif">ancora: <strong>${eur(g.ancora)}</strong> — ${fonteAncora}</p>
+      <div class="eroe ${v.codice}">
+        <span class="etichetta">${g.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"}${g.cartuccia ? " · edizione fisica" : ""}</span>
+        <div class="giudizio">${breve}</div>
+        <div class="scarto">${v.testo}</div>
+        <div class="ancora-riga">
+          <span><span class="k">ancora (media listini)</span><b>${eur(g.ancora)}</b></span>
+          <span class="media">${fonteAncora}<br>${dataLetturaPiuRecente(g)}</span>
+        </div>
+        ${v.avviso ? `<div class="avviso">⚠ ${v.avviso}</div>` : ""}
+      </div>
+      <div class="intestazione">
+        ${g.boxart ? `<img src="${g.boxart}" alt="" loading="lazy"
+          onload="this.classList.add('caricata')" onerror="this.remove()">` : ""}
+        <div class="chi">
+          <h2>${g.titolo}</h2>
+          <p class="plat">${g.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"}${g.cartuccia ? " · cartuccia" : ""}
+            ${g.ancora_incerta ? " · riferimento incerto" : ""}</p>
+          ${prezzo == null ? "" : `<p class="rif">prezzo in negozio: <strong>${eur(prezzo)}</strong></p>`}
+        </div>
+      </div>
+      <details>
+        <summary>Listini e statistiche (${(g.listini || []).length + (g.statistiche || []).length})</summary>
         <h3>Listini</h3><ul class="prezzi">${bloccoListini(g)}</ul>
         <h3>Altre statistiche</h3><ul class="prezzi">${bloccoStatistiche(g)}</ul>
         ${g.note ? `<p class="nota">${g.note}</p>` : ""}
-      </div>
+      </details>
     </article>`;
+  if (registra !== false) renderStorico(registraStorico(g, prezzo));
   box.scrollIntoView({ block: "start", behavior: "smooth" });
 }
+
 function cercaTitolo(q) {
   const n = q.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, " ").trim();
@@ -156,6 +232,48 @@ function prezzoCorrente() {
   const v = parseFloat(document.getElementById("prezzo").value.replace(",", "."));
   return Number.isFinite(v) ? v : null;
 }
+
+/* ---------- storico: disegno ---------- */
+const ETICHETTA_ESITO = { sovrapprezzato: "sovrapprezzato", affare: "affare", in_linea: "in linea", dato_mancante: "n/d" };
+function renderStorico(voci) {
+  const box = document.getElementById("storico");
+  if (!box) return;
+  const v = voci || leggiStorico();
+  if (!v.length) {
+    box.innerHTML = `<div class="storico-testa"><h3>Cartucce viste</h3></div>
+      <p class="vuoto">Ancora nessuna. Le cartucce che scansioni o cerchi compaiono qui,
+      anche senza rete.</p>`;
+    return;
+  }
+  box.innerHTML = `
+    <div class="storico-testa">
+      <h3>Cartucce viste (${v.length})</h3>
+      <button class="azzera" type="button" id="btn-azzera">azzera</button>
+    </div>
+    <ul>${v.map((x, i) => `
+      <li><button type="button" data-i="${i}">
+        <span class="pallino ${x.esito}"></span>
+        <span class="chi"><strong>${x.titolo}</strong>
+          <span class="meta">${x.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"} · ${x.quando}</span></span>
+        <span class="destra"><span class="prezzo">${eur(x.prezzo == null ? x.ancora : x.prezzo)}</span>
+          <span class="esito ${x.esito}">${ETICHETTA_ESITO[x.esito] || x.esito}</span></span>
+      </button></li>`).join("")}</ul>`;
+  box.querySelectorAll("ul button").forEach((b) => b.addEventListener("click", () => {
+    const voce = v[Number(b.dataset.i)];
+    const g = GIOCHI.find((x) => x.id === voce.id);
+    /* registra=false: riaprire una voce non deve riscriverla e riordinarle tutte */
+    if (g) renderRisultato(g, voce.prezzo != null ? voce.prezzo : prezzoCorrente(), false);
+  }));
+  const azz = document.getElementById("btn-azzera");
+  if (azz) azz.addEventListener("click", () => {
+    if (window.confirm("Cancellare l'elenco delle cartucce viste?")) {
+      scriviStorico([]);
+      renderStorico([]);
+    }
+  });
+}
+
+/* ---------- scanner ---------- */
 let rilevatore = null, stream = null, loopAttivo = false;
 async function preparaRilevatore() {
   if (rilevatore) return rilevatore;
@@ -231,6 +349,8 @@ function chiudiScanner() {
   const dlg = document.getElementById("dlg-scan");
   if (dlg.open) dlg.close();
 }
+
+/* ---------- da una foto ---------- */
 let immagineFoto = null;
 function apriFoto(file) {
   const dlg = document.getElementById("dlg-foto");
@@ -277,6 +397,8 @@ async function scansionaDaImmagine() {
   const formato = letto.format || letto.formatString || "";
   risolviCodice(letto.rawValue != null ? letto.rawValue : letto.rawText, formato, prezzoCorrente());
 }
+
+/* ---------- avvio ---------- */
 document.getElementById("btn-scanner").addEventListener("click", avviaScanner);
 document.getElementById("btn-chiudi-scan").addEventListener("click", chiudiScanner);
 document.getElementById("btn-foto").addEventListener("click", () => document.getElementById("file-foto").click());
@@ -292,7 +414,8 @@ document.getElementById("prezzo").addEventListener("input", () => {
   if (q) mostraLista(q);
 });
 document.getElementById("sottotitolo").textContent =
-  `${GIOCHI.length} giochi fisici · Switch 1 e 2 · ${Math.round(TOLLERANZA * 100)}% di tolleranza · dati al ${DATI.generato.slice(0, 10)}`;
+  `${GIOCHI.length} giochi · ${Math.round(TOLLERANZA * 100)}% tolleranza · ${DATI.generato.slice(0, 10)}`;
+renderStorico();
 if (location.protocol.startsWith("http") && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("sw.js").catch((e) => console.warn("sw non registrato:", e.message));

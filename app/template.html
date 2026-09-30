@@ -15,8 +15,11 @@
 </header>
 <main id="vista">
   <section id="cerca">
-    <input id="q" type="search" placeholder="Titolo…" autocomplete="off" enterkeyhint="search">
-    <input id="prezzo" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Prezzo in negozio €">
+    <div class="ingresso">
+      <input id="q" type="search" placeholder="Titolo…" autocomplete="off" enterkeyhint="search">
+      <input id="prezzo" type="number" inputmode="decimal" step="0.01" min="0" placeholder="€"
+             aria-label="Prezzo in negozio">
+    </div>
     <div id="azioni">
       <button id="btn-scanner" type="button">Scansiona</button>
       <button id="btn-foto" type="button">Da una foto</button>
@@ -25,6 +28,7 @@
   </section>
   <section id="risultato" aria-live="polite"></section>
   <ul id="lista"></ul>
+  <section id="storico" class="storico" aria-live="polite"></section>
 </main>
 <dialog id="dlg-scan"><video id="video" playsinline muted></video>
   <p class="sotto" id="stato-scan"></p>
