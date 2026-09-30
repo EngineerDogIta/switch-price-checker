@@ -54,18 +54,32 @@ def verifica_catalogo(cat):
         if g.get("ancora_incerta"):
             ancore_incerte += 1
     print("  per piattaforma: " + json.dumps(per_plat))
+    # Il catalogo contiene titoli censiti ma senza listini (arrivano da
+    # r/NSCollectors, che non ha prezzi). La copertura dei prezzi va quindi misurata
+    # fra i giochi PER CUI UN LISTINO ESISTE: altrimenti aggiungere un titolo nuovo
+    # abbasserebbe la percentuale senza che nulla sia rotto.
     con_bc = sum(1 for g in righe if g.get("barcode"))
     con_anc = sum(1 for g in righe if g["ancora"] is not None)
-    cop_bc, cop_anc = 100.0 * con_bc / len(righe), 100.0 * con_anc / len(righe)
+    con_list = sum(1 for g in righe if g.get("listini"))
+    base_anc = con_list if con_list else len(righe)
+    cop_bc = 100.0 * con_bc / len(righe)
+    cop_anc = 100.0 * con_anc / base_anc
     print(f"  copertura barcode: {con_bc}/{len(righe)} = {cop_bc:.1f}%")
-    print(f"  copertura ancora:  {con_anc}/{len(righe)} = {cop_anc:.1f}%")
+    print(f"  giochi con listini: {con_list}/{len(righe)} ({100.0*con_list/len(righe):.1f}%)")
+    print(f"  copertura ancora (fra i giochi con listini): {con_anc}/{base_anc} = {cop_anc:.1f}%")
+    print(f"  di cui senza ancora: {con_list - con_anc}")
     print(f"  ancore incerte:    {ancore_incerte} ({100.0*ancore_incerte/len(righe):.1f}%)")
     if cop_bc == 0.0:
         _fail("copertura barcode 0%: il join coi barcode non ha funzionato")
     if cop_bc >= 100.0:
         _fail("copertura barcode 100%: sospetto, quasi certamente un join troppo aggressivo")
+    # Ogni gioco che HA listini deve avere un'ancora: questo e' l'errore vero, ed e'
+    # questo che va intercettato (prima era coperto dalla soglia sul totale).
+    if con_list - con_anc > 0:
+        _fail(f"{con_list - con_anc} giochi hanno listini ma ancora=None: il calcolo e' rotto")
     if cop_anc < 50.0:
-        _fail(f"copertura ancora {cop_anc:.1f}%: troppo bassa per un verdetto utile")
+        _fail(f"copertura ancora {cop_anc:.1f}% fra i giochi con listini: "
+              "i prezzi stanno sparendo, non e' un effetto dell'import")
     if per_plat.get("nsw1", 0) < MIN_NSW1:
         _fail(f"nsw1={per_plat.get('nsw1',0)}: atteso >= {MIN_NSW1}")
     if per_plat.get("nsw2", 0) < MIN_NSW2:

@@ -9,6 +9,96 @@ def carica(nome, default=None):
         print(f"  ATTENZIONE: {nome} assente, uso vuoto", file=sys.stderr)
         return default if default is not None else {"righe": []}
     return json.load(open(p, encoding="utf-8"))
+def ean13_valido(codice):
+    """Stessa regola del gate (P6): 13 cifre e checksum valido."""
+    c = str(codice or "")
+    if not (c.isdigit() and len(c) == 13):
+        return False
+    d = [int(x) for x in c]
+    somma = sum(d[i] * (1 if i % 2 == 0 else 3) for i in range(12))
+    return (10 - somma % 10) % 10 == d[12]
+
+
+def unisci_barcode(gioco, per_titolo):
+    """Aggiunge al gioco l'EAN europeo trovato per il suo titolo normalizzato,
+    SENZA togliere i barcode gia' presenti: edizione europea e americana dello
+    stesso gioco hanno EAN diversi e l'utente puo' avere in mano l'una o l'altra.
+
+    per_titolo: {titolo_norm: ean}
+    Restituisce (barcode_ordinati, quanti_aggiunti)."""
+    presenti = list(gioco.get("barcode") or [])
+    ean = per_titolo.get(gioco.get("titolo_norm"))
+    aggiunti = 0
+    if ean and ean13_valido(ean) and ean not in presenti:
+        presenti.append(ean)
+        aggiunti = 1
+    return sorted(presenti), aggiunti
+
+
+def gioco_da_nscollectors(r):
+    """Un titolo del censimento fisico r/NSCollectors diventa un gioco del catalogo.
+
+    NON ha listini ne' barcode: il file non contiene prezzi (verificato su tutti i
+    fogli). Inventarli violerebbe la regola P5. L'app dira' onestamente che non sa
+    dirlo, e il gioco si arricchira' quando CeX portera' codici e prezzi.
+    """
+    return {
+        "id": f"{r['piattaforma']}:{r['titolo_norm']}",
+        "titolo": r["titolo"],
+        "titolo_norm": r["titolo_norm"],
+        "piattaforma": r["piattaforma"],
+        "cartuccia": True,                       # il file censice uscite con cartuccia
+        "barcode": [],
+        "listini": [],
+        "statistiche": [],
+        "ancora": None,
+        "ancora_tipo": "listino_medio",
+        "ancora_n_listini": None,
+        "ancora_fonte_unica": False,
+        "ancora_dispersione": None,
+        "ancora_incerta": False,
+        "publisher": r.get("editore") or "",
+        "data_uscita": r.get("data_uscita") or "",
+        # informazioni di edizione (il gate vieta 'rif'/'rif_tipo'/'edizione_rara')
+        "cart_id": r.get("cart_id") or "",
+        "codice_gioco": r.get("codice_gioco") or "",
+        "regione_edizione": r.get("suffisso_regione") or "",
+        "edizione": r.get("edizione") or "",
+        "edizione_limitata": bool(r.get("edizione_limitata")),
+        "tirature": r.get("tirature") or [],
+        "numero_catalogo": r.get("numero_catalogo") or "",
+        "note": "",
+    }
+
+
+def aggiungi_mancanti(righe, nuovi):
+    """Aggiunge i titoli assenti dal catalogo e arricchisce i presenti col Cart ID.
+
+    Regola: un gioco che ha GIA' dei listini non va mai toccato nei prezzi. Al
+    massimo si aggiungono le informazioni di edizione che mancavano.
+    Restituisce (righe_aggiornate, quanti_aggiunti).
+    """
+    per_norm = {g["titolo_norm"]: g for g in righe}
+    aggiunti = 0
+    for r in nuovi:
+        g = per_norm.get(r["titolo_norm"])
+        if g is None:
+            g = gioco_da_nscollectors(r)
+            righe.append(g)
+            per_norm[r["titolo_norm"]] = g
+            aggiunti += 1
+        else:
+            # arricchisci solo cio' che manca: mai sovrascrivere i prezzi
+            for campo in ("cart_id", "codice_gioco", "regione_edizione", "tirature",
+                          "numero_catalogo"):
+                if not g.get(campo) and r.get(campo) not in (None, "", []):
+                    g[campo] = r[campo]
+            if not g.get("edizione") and r.get("edizione"):
+                g["edizione"] = r["edizione"]
+                g["edizione_limitata"] = bool(r.get("edizione_limitata"))
+    return righe, aggiunti
+
+
 def main():
     eu = carica("nintendo_eu.json")["righe"]
     us = carica("nintendo_us.json")["righe"]
@@ -19,6 +109,31 @@ def main():
     catalogo = unisci(eu, us, deku, barcode, vinted, ancore)
     for g in catalogo:
         g["cartuccia"] = bool(g.get("cartuccia"))
+
+    # --- barcode EUROPEI da CeX Italia (fonte: fetch_cex.py) ---
+    # I barcode di serie vengono da Rola Games, un rivenditore americano: solo 3
+    # codici Nintendo su 82 erano europei. Su CeX il barcode E' l'id prodotto.
+    cex = carica("cex.json", {"righe": []})["righe"]
+    if cex:
+        per_titolo = {}
+        for r in cex:
+            per_titolo.setdefault(r["titolo_norm"], r["ean"])
+        n_bc_cex = 0
+        for g in catalogo:
+            g["barcode"], agg = unisci_barcode(g, per_titolo)
+            n_bc_cex += agg
+        print(f"  barcode europei da CeX: {len(per_titolo)} titoli, {n_bc_cex} aggiunti")
+    else:
+        print("  data/cex.json assente: esegui scripts/fetch_cex.py per gli EAN europei")
+
+    # --- titoli fisici da r/NSCollectors (fonte: leggi_nscollectors.py) ---
+    nsc = carica("nscollectors.json", {"righe": []})["righe"]
+    if nsc:
+        catalogo, n_agg = aggiungi_mancanti(catalogo, nsc)
+        print(f"  r/NSCollectors: {len(nsc)} titoli letti, {n_agg} aggiunti al catalogo")
+        print(f"    totale giochi ora: {len(catalogo)}")
+    else:
+        print("  data/nscollectors.json assente: esegui scripts/leggi_nscollectors.py")
 
     # DECISIONE DELL'UTENTE: solo edizione fisica con cartuccia.
     # Senza questo filtro il catalogo e' ~23600 titoli (in gran parte solo digitali) e il
