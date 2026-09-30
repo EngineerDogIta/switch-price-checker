@@ -86,10 +86,11 @@ class TestGate(unittest.TestCase):
     def _base_abbondante(self):
         """600 giochi Switch 1 + 60 Switch 2: supera le soglie minime del gate (500 / 50).
         I primi due portano un EAN valido, altrimenti il gate fallisce giustamente sulla
-        copertura barcode a 0%: un catalogo sano ha almeno un barcode."""
+        copertura barcode a 0%: un catalogo sano ha almeno un barcode. Il secondo e'
+        EUROPERO (00454964...): senza, il gate fallisce sul merge CeX andato perso."""
         righe = [self._gioco(id=f"nsw1:g{i}", titolo_norm=f"g{i}") for i in range(600)]
         righe[0]["barcode"] = ["0045496597986"]
-        righe[1]["barcode"] = ["0045496593919"]
+        righe[1]["barcode"] = ["0045496422004"]
         righe += [self._gioco(id=f"nsw2:g{i}", titolo_norm=f"g2{i}", piattaforma="nsw2",
                               barcode=["0045496597986"] if i == 0 else [])
                   for i in range(60)]
@@ -122,6 +123,15 @@ class TestGate(unittest.TestCase):
     def test_gate_fallisce_su_barcode_invalido(self):
         r = self._run(self._catalogo([self._gioco(barcode=["045496642999"])] + self._base_abbondante()))
         self.assertNotEqual(r.returncode, 0)
+    def test_gate_fallisce_senza_barcode_europei(self):
+        """Un catalogo coi soli codici americani e' la regressione silenziosa del merge
+        CeX: le scatole italiane restano invisibili. Il gate deve rifiutarlo."""
+        righe = self._base_abbondante()
+        for g in righe:
+            g["barcode"] = [e for e in g["barcode"] if not (e.startswith("0045496") and len(e) > 7 and e[7] in "24")]
+        r = self._run(self._catalogo(righe))
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("europeo", (r.stdout + r.stderr).lower())
 
 
 if __name__ == "__main__":

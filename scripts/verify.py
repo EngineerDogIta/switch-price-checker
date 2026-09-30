@@ -73,6 +73,15 @@ def verifica_catalogo(cat):
         _fail("copertura barcode 0%: il join coi barcode non ha funzionato")
     if cop_bc >= 100.0:
         _fail("copertura barcode 100%: sospetto, quasi certamente un join troppo aggressivo")
+    # Le edizioni regionali hanno EAN diversi: se dopo l'arricchimento fossero
+    # rimasti solo codici americani, le scatole italiane resterebbero invisibili.
+    nint = [e for g in righe for e in g.get("barcode", []) if e.startswith("0045496")]
+    if nint:
+        eu = sum(1 for e in nint if e[7] in "24")
+        us = sum(1 for e in nint if e[7] == "5")
+        print(f"  barcode Nintendo: {len(nint)} | europei: {eu} | americani: {us}")
+        if eu == 0:
+            _fail("nessun barcode europeo Nintendo: il merge con CeX non ha funzionato")
     # Ogni gioco che HA listini deve avere un'ancora: questo e' l'errore vero, ed e'
     # questo che va intercettato (prima era coperto dalla soglia sul totale).
     if con_list - con_anc > 0:
