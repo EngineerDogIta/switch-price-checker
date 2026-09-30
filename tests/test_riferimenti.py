@@ -300,5 +300,57 @@ class TestDirezioneDelPrezzo(unittest.TestCase):
             self.assertIn(g, corpo, f"manca il gruppo {g!r}")
 
 
+class TestAccorpaMinimo(unittest.TestCase):
+    """Su 695 giochi su 1144 la statistica `minimo_negozio_oggi` e' IDENTICA al listino
+    fisico: la stessa informazione detta due volte (Minecraft: «Listino cartuccia
+    29,90 €» e «Minimo in offerta 29,90 €»). Sui 434 in cui differisce, la differenza
+    e' il dato interessante (1-2-Switch 49,99 -> 37,90 = -24%).
+
+    Regola dell'utente: accorpare il piu' possibile cio' che non serve, lasciando un
+    modo per leggere i dettagli. Soglia: sotto il 2% di distanza si fonde in una riga
+    sola (il minimo viaggia in coda alla riga del listino); sopra resta riga autonoma.
+    """
+
+    def _righe_g(self, listino, minimo, n=3):
+        g = {
+            "ancora": listino,
+            "listini": [{"tipo": "listino_fisico", "valore": listino, "fonte": "deku_deals",
+                         "data_lettura": "2026-09-22", "etichetta": "listino cartuccia"}],
+            "statistiche": [{"tipo": "minimo_negozio_oggi", "valore": minimo, "n": n,
+                             "fonte": "deku_deals", "data_lettura": "2026-09-22",
+                             "etichetta": "minimo in negozio oggi"}],
+        }
+        return _righe(g)
+
+    def test_esiste_la_soglia_di_accorpamento(self):
+        js = _js()
+        self.assertIn("SOGLIA_ACCORPAMENTO", js,
+                      "serve la soglia del 2% sotto la quale minimo e listino si fondono")
+        self.assertIn("0.02", _corpo(js, "riferimentiPrezzo"),
+                      "la soglia deve vivere dentro riferimentiPrezzo")
+
+    def test_minimo_uguale_al_listino_produce_una_riga_sola(self):
+        righe = self._righe_g(29.90, 29.90)
+        self.assertEqual(len(righe), 1, f"due righe per lo stesso numero: {righe}")
+        self.assertEqual(righe[0]["etichetta"], "Listino cartuccia")
+        # Il minimo non sparisce: viaggia in coda alla riga del listino, cosi' resta
+        # leggibile senza occupare una riga uguale.
+        self.assertEqual(righe[0]["minimo"], 29.90)
+        self.assertEqual(righe[0]["n"], 3)
+
+    def test_minimo_a_meno_24_percento_resta_riga_autonoma(self):
+        # 1-2-Switch: listino 49,99 / minimo 37,90 = -24%
+        righe = self._righe_g(49.99, 37.90)
+        self.assertEqual(len(righe), 2,
+                         "sopra il 2% la differenza e' il dato interessante: riga autonoma")
+        self.assertIn("Minimo in offerta", [r["etichetta"] for r in righe])
+
+    def test_la_soglia_e_stretta(self):
+        """«Meno del 2%»: esattamente al 2% (50,00 / 49,00) le righe restano due;
+        appena sotto (50,00 / 49,01) si accorpa."""
+        self.assertEqual(len(self._righe_g(50.0, 49.0)), 2)
+        self.assertEqual(len(self._righe_g(50.0, 49.01)), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

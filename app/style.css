@@ -163,6 +163,9 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 /* il minimo visto in offerta e' il numero che piu' spesso sorprende: un segno
    discreto, non un allarme */
 .riferimenti .prezzi li.minimo strong { color: var(--in-linea); }
+/* Il minimo accorpato al listino (sotto il 2% di distanza): resta leggibile sotto
+   la riga, senza una seconda riga che ripete lo stesso numero. */
+.riferimenti .prezzi li .minimo-in-coda { display: block; color: var(--tenue); font-size: .82rem; }
 /* I due gruppi di direzione: chi chiede, chi paga. Titoli sobri, non allarmi.
    Anche questi sono testo da leggere in piedi sotto una luce forte: stessa soglia
    dei dati (13px), non 11,8. */

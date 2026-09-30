@@ -304,7 +304,8 @@ function renderRisultato(g, prezzo, registra) {
             <ul class="prezzi">${voci.map((r) => `
               <li${r.tipo === "minimo_negozio_oggi" ? ' class="minimo"' : ""}>
                 <span class="lato">${r.etichetta}
-                  <span class="meta">${fonteLeggibile(r.fonte)}${r.data && r.data !== comune ? " \u00b7 " + dataBreve(r.data) : ""}</span></span>
+                  <span class="meta">${fonteLeggibile(r.fonte)}${r.data && r.data !== comune ? " \u00b7 " + dataBreve(r.data) : ""}</span>
+                  ${r.minimo != null ? `<span class="minimo-in-coda">minimo ${eur(r.minimo)}${r.n ? ` su ${r.n} offerte` : ""}</span>` : ""}</span>
                 <strong>${eur(r.valore)}</strong>
               </li>`).join("")}</ul>`;
           };
@@ -613,10 +614,11 @@ async function scansionaDaImmagine() {
   risolviCodice(letto.rawValue != null ? letto.rawValue : letto.rawText, formato, prezzoCorrente());
 }
 
-/* ---------- riferimenti di prezzo: dati, non consigli ---------- */
+/* ---------- riferimenti di prezzo: dati, non indicazioni ---------- */
 /* La regola di questa sezione: ogni riga e' soggetto + valore + fonte + data.
    Nessun verbo all'imperativo, nessun aggettivo di giudizio, nessuna frase che
-   dica all'utente cosa fare. Se una riga suona come un consiglio, e' un errore. */
+   dica all'utente cosa fare. Se una riga suona come un'indicazione su cosa fare,
+   e' un errore. */
 /* === riferimentiPrezzo: inizio (testato da tests/test_riferimenti.py) === */
 /* I nomi tecnici degli script (deku_deals, cex_it, vinted_switch_deals) non si
    mostrano mai all'utente: la mappa li traduce in un'etichetta leggibile. */
@@ -692,6 +694,22 @@ function riferimentiPrezzo(g) {
   /* Marca la direzione di ogni riga: serve all'interfaccia per raggruppare, non e'
      un giudizio. I prezzi di ritiro non possono finire in cima all'ordinamento. */
   for (const r of righe) r.ritiro = TIPI_RITIRO.indexOf(r.tipo) >= 0;
+  /* Accorpa il minimo al listino quando dicono quasi la stessa cosa: sotto il 2%
+     di distanza e' la stessa informazione ripetuta (su 695 giochi su 1144 i due
+     valori sono IDENTICI), e l'utente ha chiesto di accorpare il piu' possibile
+     lasciando un modo per leggere i dettagli. Sopra il 2% la differenza e' il dato
+     interessante (1-2-Switch -24%) e resta una riga sua. Il minimo non si perde:
+     viaggia in coda alla riga del listino, dove la scheda lo mostra. */
+  const SOGLIA_ACCORPAMENTO = 0.02;
+  const rigaListino = righe.find((r) => r.tipo === "listino");
+  const rigaMinimo = righe.find((r) => r.tipo === "minimo_negozio_oggi");
+  if (rigaListino && rigaMinimo && rigaListino.valore > 0
+      && Math.abs(rigaMinimo.valore - rigaListino.valore) / rigaListino.valore < SOGLIA_ACCORPAMENTO) {
+    rigaListino.minimo = rigaMinimo.valore;
+    rigaListino.n = rigaMinimo.n || 0;
+    rigaListino.accorpato = true;
+    righe.splice(righe.indexOf(rigaMinimo), 1);
+  }
   return righe.sort((a, b) => b.valore - a.valore);
 }
 /* === riferimentiPrezzo: fine === */

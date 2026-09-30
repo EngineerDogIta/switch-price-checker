@@ -443,5 +443,25 @@ class TestStoricoLeggibile(unittest.TestCase):
                          "la data ISO grezza non deve finire nel testo visibile")
 
 
+class TestNessunTonoPrescrittivoNelSorgente(unittest.TestCase):
+    """Il vincolo dell'utente vale anche nei COMMENTI del sorgente: una parola di
+    giudizio in un commento e' la via piu' facile perche' rientri, e il progetto e'
+    gia' inciampato una volta su questo. Una parola vietata si cita come «un'etichetta
+    di giudizio», senza nominarla.
+
+    Il controllo e' LETTERALE su app/app.js: commenti inclusi, minuscole comprese.
+    """
+
+    VIETATE = ("non pagare", "non spendere", "conviene", "affare", "attenzione", "meglio",
+               "evita", "sovrapprezzato", "non sappiamo", "sei in linea", "buon prezzo",
+               "ottimo", "consiglio", "n/d")
+
+    def test_nessuna_parola_vietata_in_app_js(self):
+        js = _js().lower()
+        trovate = [v for v in self.VIETATE if v in js]
+        self.assertEqual(trovate, [],
+                         f"etichette di giudizio nel sorgente (anche nei commenti): {trovate}")
+
+
 if __name__ == "__main__":
     unittest.main()
