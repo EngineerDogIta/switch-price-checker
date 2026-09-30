@@ -1,4 +1,4 @@
-import os, sys, unittest
+import json, os, re, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 from importa import iso_data, ean13_ok, uid_da, codice_da_cart_id, chiave_da_uid
 
@@ -48,6 +48,113 @@ class TestUid(unittest.TestCase):
         self.assertEqual(chiave_da_uid("nsw1:AABQA:2020-10-02"), "codice+data")
         self.assertEqual(chiave_da_uid("nsw1:ean:0045496420352"), "ean")
         self.assertEqual(chiave_da_uid("nsw1:tmp:balatro"), "provvisoria")
+
+
+class TestImportCatalogo(unittest.TestCase):
+    """Task 2.4 — l'import del catalogo reale non deve fondere ne' perdere righe.
+
+    I numeri attesi sono MISURATI su data/catalogo.json di oggi: se cambiano il dataset,
+    il test racconta cosa e' cambiato invece di aggiustare le soglie.
+    """
+    @classmethod
+    def setUpClass(cls):
+        import sqlite3, subprocess, tempfile
+        cls.BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        cls.db = tempfile.mktemp(suffix=".sqlite")
+        env = dict(os.environ, SWITCH_DB=cls.db)
+        for cmd in (["python3", "scripts/db.py", "init"], ["python3", "scripts/importa.py"]):
+            r = subprocess.run(cmd, cwd=cls.BASE, env=env, capture_output=True, text=True)
+            assert r.returncode == 0, r.stdout + r.stderr
+        cls.c = sqlite3.connect(cls.db); cls.c.row_factory = sqlite3.Row
+        cls.cat = json.load(open(os.path.join(cls.BASE, "data", "catalogo.json"), encoding="utf-8"))["righe"]
+
+    @classmethod
+    def tearDownClass(cls):
+        for coda in ("", "-wal", "-shm"):
+            try: os.remove(cls.db + coda)
+            except FileNotFoundError: pass
+
+    def test_conteggio_giochi_e_nessuna_fusione(self):
+        """2911 righe in, 2911 giochi: la prova che il ripiego tmp:<titolo_norm> non collassa."""
+        self.assertEqual(self.c.execute("SELECT count(*) FROM gioco").fetchone()[0], 2911)
+        self.assertEqual(self.c.execute("SELECT count(*) FROM gioco").fetchone()[0], len(self.cat))
+
+    def test_distribuzione_identita(self):
+        atteso = {"codice": 2350, "provvisoria": 398, "ean": 156, "codice+data": 7}
+        reale = {r[0]: r[1] for r in self.c.execute(
+            "SELECT identita_chiave, count(*) FROM gioco GROUP BY identita_chiave")}
+        self.assertEqual(reale, atteso)
+
+    def test_conteggio_osservazioni(self):
+        """2187 listini + 3173 statistiche, tutte importate."""
+        atteso = sum(len(r.get("listini") or []) + len(r.get("statistiche") or []) for r in self.cat)
+        self.assertEqual(atteso, 5360)
+        self.assertEqual(self.c.execute("SELECT count(*) FROM osservazione").fetchone()[0], atteso)
+
+    def test_conteggio_barcode(self):
+        atteso = sum(1 for g in self.cat for e in (g.get("barcode") or [])
+                     if ean13_ok(e) and not e.startswith("978"))
+        self.assertEqual(atteso, 982)
+        self.assertEqual(self.c.execute("SELECT count(*) FROM codice_a_barre").fetchone()[0], atteso)
+
+    def test_le_45_righe_con_editore_nel_cart_id_non_perdono_il_dato(self):
+        """45 righe hanno un NOME DI EDITORE come cart_id (non un codice): il valore originale
+        va in extra_json.cart_id_grezzo. Altre 2 righe hanno DUE cart_id separati da ' / ':
+        anche il loro valore originale e' conservato (47 totali, nessun dato perso)."""
+        nomi = [r for r in self.cat
+                if (r.get("cart_id") or "").strip() and not (r.get("cart_id") or "").strip().startswith("LA-H-")]
+        multi = [r for r in self.cat if not re.fullmatch(r"(LA-H-[A-Z0-9]+)-([A-Z0-9]+)",
+                                                         (r.get("cart_id") or "").strip())
+                 and (r.get("cart_id") or "").strip().startswith("LA-H-")]
+        self.assertEqual(len(nomi), 45)
+        self.assertEqual(len(multi), 2)
+        grezzi = {json.loads(r["extra_json"])["cart_id_grezzo"]
+                  for r in self.c.execute("SELECT extra_json FROM gioco WHERE extra_json LIKE '%cart_id_grezzo%'")}
+        self.assertEqual(grezzi, {r["cart_id"] for r in nomi + multi})
+
+    def test_il_cart_id_nel_db_e_sempre_nel_dominio(self):
+        """CHECK dello schema: nessun cart_id fuori dal dominio LA-H-*-*."""
+        self.assertEqual(self.c.execute(
+            "SELECT count(*) FROM gioco WHERE cart_id IS NOT NULL AND cart_id NOT GLOB 'LA-H-*-*'"
+        ).fetchone()[0], 0)
+
+    def test_il_codice_condiviso_e_disambiguato_e_non_fuso(self):
+        """D8: 6 codici sono condivisi da 13 righe (il piano diceva 11: misurato 13). L'uid
+        distingue l'uscita: 7 righe prendono 'codice+data' — le seconde uscite con data
+        diversa, piu' AVC3B la cui seconda scatola condivide anche la data ed e' disambiguata
+        con l'hash del titolo. Nessuna delle 13 righe e' fusa con un'altra."""
+        self.assertEqual(self.c.execute("""
+            SELECT count(*) FROM (SELECT codice_nintendo FROM gioco WHERE codice_nintendo IS NOT NULL
+                                  GROUP BY piattaforma,codice_nintendo HAVING count(*)>1)""").fetchone()[0], 6)
+        self.assertEqual(self.c.execute(
+            "SELECT count(*) FROM gioco WHERE identita_chiave='codice+data'").fetchone()[0], 7)
+        # le 13 righe ci sono tutte e ogni uid e' distinto: nessuna fusione
+        self.assertEqual(self.c.execute(
+            "SELECT count(*) FROM gioco WHERE codice_nintendo IN "
+            "('A2APB','A3NXA','AF3BA','AFJWA','AQBNA','AVC3B')").fetchone()[0], 13)
+        self.assertEqual(self.c.execute(
+            "SELECT count(DISTINCT uid) FROM gioco WHERE codice_nintendo IN "
+            "('A2APB','A3NXA','AF3BA','AFJWA','AQBNA','AVC3B')").fetchone()[0], 13)
+
+    def test_le_note_morte_non_sono_importate(self):
+        self.assertEqual(self.c.execute(
+            "SELECT count(*) FROM gioco WHERE extra_json LIKE '%\"note\"%'").fetchone()[0], 0)
+
+    def test_le_costanti_sono_nel_db(self):
+        chiavi = {r[0] for r in self.c.execute("SELECT chiave FROM costante")}
+        self.assertEqual(chiavi, {"tolleranza", "soglia_eur", "soglia_dispersione",
+                                  "min_comparabili_usato", "nota_tolleranza", "nota_soglia_eur",
+                                  "nota_ancora"})
+
+    def test_le_fonti_sono_registrate(self):
+        n = self.c.execute("SELECT count(*) FROM fonte").fetchone()[0]
+        self.assertEqual(n, 5)
+
+    def test_osservazioni_senza_titolo_norm_join(self):
+        """Il campo `titolo_norm` delle statistiche e' una chiave di join estranea: non entra."""
+        colonne = [r[1] for r in self.c.execute("PRAGMA table_info(osservazione)")]
+        self.assertNotIn("titolo_norm", colonne)
+        self.assertNotIn("etichetta", colonne)
 
 
 if __name__ == "__main__":

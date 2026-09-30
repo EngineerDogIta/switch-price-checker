@@ -61,3 +61,126 @@ def chiave_da_uid(uid):
     if coda.startswith("tmp:"): return "provvisoria"
     if coda.startswith("ean:"): return "ean"
     return "codice+data" if coda.count(":") >= 1 else "codice"
+
+
+def dettagli_nscollectors(c, uid):
+    """edizione / limitata / tirature del censimento fisico, indicizzate per codice cartuccia."""
+    global _NSC
+    if "_NSC" not in globals():
+        p = os.path.join(DATI, "nscollectors.json")
+        if not os.path.exists(p):
+            _NSC = {}
+        else:
+            idx = {}
+            for r in json.load(open(p, encoding="utf-8"))["righe"]:
+                cod = (r.get("codice_gioco") or "").strip().upper()
+                if cod: idx[cod] = r
+            _NSC = idx
+    cod = None
+    if uid.startswith(tuple(f"{p}:" for p in ("nsw1", "nsw2"))) and ":ean:" not in uid and ":tmp:" not in uid:
+        cod = uid.split(":", 1)[1].split(":")[0]     # regge anche uid con la disambiguazione (codice:data)
+    r = _NSC.get(cod) if cod else None
+    if not r:
+        return None, False, []
+    return r.get("edizione") or None, bool(r.get("edizione_limitata")), (r.get("tirature") or [])
+
+
+def carica_catalogo(c):
+    righe = json.load(open(os.path.join(DATI, "catalogo.json"), encoding="utf-8"))["righe"]
+    for f in FONTI:
+        c.execute("INSERT OR IGNORE INTO fonte(fonte_id,nome,tipo,url,licenza) VALUES(?,?,?,?,?)", f)
+    c.execute("INSERT INTO import_run(iniziato_il,stato,fonte) VALUES(datetime('now'),'aperto','catalogo.json')")
+    run = c.execute("SELECT last_insert_rowid()").fetchone()[0]
+    letti = scritti = 0
+    visti, usati_uid = {}, set()   # codice -> data gia' usata; uid gia' emessi (D8)
+    for r in righe:
+        letti += 1
+        eans = [e for e in (r.get("barcode") or []) if ean13_ok(e) and not e.startswith("978")]
+        data = iso_data(r.get("data_uscita"))
+        cod = (r.get("codice_gioco") or "").strip().upper()
+        cod = cod if re.fullmatch(r"[A-Z0-9]{4,6}", cod) else None
+        # il cart_id contiene il codice: recupera dove codice_gioco e' vuoto
+        cod_cart = codice_da_cart_id(r.get("cart_id"))
+        # se il codice e' gia' usato con un'ALTRA data, questa e' un'uscita diversa (D8)
+        cod_eff = cod or cod_cart
+        dis = data if (cod_eff and visti.get(cod_eff) and visti[cod_eff] != data) else None
+        if cod_eff: visti.setdefault(cod_eff, data)
+        uid = uid_da(r["piattaforma"], [cod, cod_cart], eans, r["titolo_norm"], dis)
+        if uid in usati_uid:                      # stesso codice E stessa data: resta unico
+            uid = f"{uid}:{hashlib.sha1(r['titolo_norm'].encode()).hexdigest()[:6]}"
+        usati_uid.add(uid)
+        cart, reg = None, None
+        m = re.fullmatch(r"(LA-H-[A-Z0-9]+)-([A-Z0-9]+)", (r.get("cart_id") or "").strip())
+        # cart_id conserva la forma COMPLETA 'LA-H-<codice>-<regione>': e' il dominio che lo
+        # schema impone (CHECK cart_id GLOB 'LA-H-*-*') e che db.py health verifica. Il piano
+        # scriveva m.group(1) ('LA-H-<codice>', senza regione), che il CHECK rifiuta.
+        if m: cart, reg = m.group(0), m.group(2)
+        num = r.get("numero_catalogo")
+        if num in ("Standard", "", None): num = None
+        edizione, limitata, tir = dettagli_nscollectors(c, uid)
+        ex = {}
+        if r.get("cart_id") and not cart:
+            ex["cart_id_grezzo"] = r["cart_id"]      # 45 righe: NIENTE perdita di dati (risposta 4)
+        c.execute("""INSERT INTO gioco(uid,piattaforma,titolo,titolo_norm,editore,data_uscita,supporto,
+                     codice_nintendo,cart_id,regione_cartuccia,numero_catalogo,edizione,edizione_limitata,
+                     regione_edizione,boxart,stato_identita,identita_chiave,extra_json)
+                     VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                     ON CONFLICT(uid) DO UPDATE SET
+                       titolo=excluded.titolo, editore=COALESCE(excluded.editore,gioco.editore),
+                       data_uscita=COALESCE(excluded.data_uscita,gioco.data_uscita),
+                       cart_id=COALESCE(excluded.cart_id,gioco.cart_id),
+                       regione_cartuccia=COALESCE(excluded.regione_cartuccia,gioco.regione_cartuccia),
+                       numero_catalogo=COALESCE(excluded.numero_catalogo,gioco.numero_catalogo),
+                       edizione=COALESCE(excluded.edizione,gioco.edizione),
+                       boxart=COALESCE(excluded.boxart,gioco.boxart)""",
+                  (uid, r["piattaforma"], r["titolo"], r["titolo_norm"], r.get("publisher"),
+                   data, "cartuccia" if r.get("cartuccia") else "digitale",
+                   cod, cart, reg, num, edizione, 1 if limitata else 0, r.get("regione_edizione"),
+                   r.get("boxart"), "confermata" if (cod or eans) else "provvisoria",
+                   chiave_da_uid(uid), json.dumps(ex, ensure_ascii=False)))
+        for e in eans:
+            c.execute("INSERT OR IGNORE INTO codice_a_barre(ean13,gioco_uid,fonte,data_lettura)"
+                      " VALUES(?,?,'cataloghi',?)", (e, uid, r.get("data_lettura")))
+        for o in (r.get("listini") or []):
+            c.execute("INSERT OR IGNORE INTO osservazione(gioco_uid,tipo,valore,fonte,data_lettura,n)"
+                      " VALUES(?,?,?,?,?,NULL)",
+                      (uid, o["tipo"], o.get("valore"), o["fonte"], o.get("data_lettura")))
+        for s in (r.get("statistiche") or []):
+            c.execute("INSERT OR IGNORE INTO osservazione(gioco_uid,tipo,valore,fonte,data_lettura,n)"
+                      " VALUES(?,?,?,?,?,?)",
+                      (uid, s["tipo"], s.get("valore"), s["fonte"], s.get("data_lettura"), s.get("n")))
+        for t, q in (tir or []):
+            c.execute("INSERT OR REPLACE INTO tiratura(gioco_uid,tipo,quantita) VALUES(?,?,?)", (uid, t, q))
+        c.execute("INSERT OR IGNORE INTO titolo_alt(gioco_uid,titolo) VALUES(?,?)", (uid, r["titolo_norm"]))
+        scritti += 1
+    c.execute("UPDATE import_run SET finito_il=datetime('now'), stato='ok' WHERE run_id=?", (run,))
+    c.execute("INSERT INTO import_fase(run_id,fase,letti,scritti,scartati) VALUES(?,?,?,?,0)",
+              (run, "catalogo.json", letti, scritti))
+    return letti, scritti
+
+
+def carica_costanti(c):
+    a = json.load(open(os.path.join(DATI, "ancore.json"), encoding="utf-8"))
+    for k in ("tolleranza", "soglia_eur", "soglia_dispersione", "min_comparabili_usato"):
+        c.execute("INSERT OR REPLACE INTO costante(chiave,valore,nota) VALUES(?,?,?)",
+                  (k, json.dumps(a[k]), None))
+    for k in ("nota_tolleranza", "nota_soglia_eur", "nota_ancora"):
+        c.execute("INSERT OR REPLACE INTO costante(chiave,valore,nota) VALUES(?,?,NULL)",
+                  (k, json.dumps(a.get(k))))
+
+
+def main(percorso=DB):
+    print(f"DB: {percorso}")
+    c = apri(percorso)
+    letti, scritti = carica_catalogo(c)
+    carica_costanti(c)
+    c.commit()
+    print(f"  catalogo.json: letti {letti} · scritti {scritti}")
+    print(f"  gioco={c.execute('SELECT count(*) FROM gioco').fetchone()[0]}"
+          f" osservazione={c.execute('SELECT count(*) FROM osservazione').fetchone()[0]}"
+          f" barcode={c.execute('SELECT count(*) FROM codice_a_barre').fetchone()[0]}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
