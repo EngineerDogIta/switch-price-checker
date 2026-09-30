@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.snapshots/
+.cache/
+
+# Dati di lavoro: si rigenerano con gli script (vedi data/README.md).
+# Contengono listini e prezzi raccolti localmente: non vanno pubblicati.
+data/*.json
+
+# app/index.html NON e' ignorato: l'artefatto costruito viene pubblicato cosi' com'e'.

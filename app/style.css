@@ -1,0 +1,24 @@
+:root { --acc: var(--accent, #e60012); --sfondo: #0b1015; --testo: #eef2f6; --tenue: #9aa7b4; }
+body { margin: 0; background: var(--sfondo); color: var(--testo);
+       font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 0 14px 40px; }
+header h1 { font-size: 1.4rem; margin: 18px 0 2px; }
+.sotto, .meta, .rif, .plat, .avviso { color: var(--tenue); font-size: .85rem; margin: 2px 0; }
+.avviso { color: #f1c40f; }
+       background: #141b22; color: var(--testo); width: 100%; }
+.scheda { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 14px; margin: 10px 0;
+       border-radius: 14px; background: #141b22; border-left: 6px solid #26303a; }
+.scheda img { width: 96px; border-radius: 8px; }
+.scheda.affare { border-left-color: #2ecc71; }
+.scheda.in_linea { border-left-color: #f1c40f; }
+.scheda.sovrapprezzato { border-left-color: #e74c3c; }
+h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tenue); margin: 12px 0 2px; }
+.verdetto { font-weight: 700; font-size: 1.05rem; margin: 6px 0; }
+.prezzi { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
+.prezzi li { display: flex; gap: 8px; justify-content: space-between; padding: 3px 0; border-top: 1px solid #1e262e; }
+       background: #141b22; color: var(--testo); border: 1px solid #26303a; font-size: 1rem; }
+.plat-mini { color: var(--tenue); font-size: .75rem; float: right; }
+.vuoto, .nota { color: var(--tenue); font-size: .9rem; }
+dialog { border: 0; padding: 0; background: #000; max-width: 100vw; }
+dialog video { width: 100vw; max-height: 70vh; display: block; }
+dialog canvas { width: 100%; display: block; background: #000; }
+dialog button { width: 100%; padding: 14px; font-size: 1rem; background: #141b22; color: #fff; border: 0; }

@@ -1,0 +1,171 @@
+"""Il gate. Solo stdlib. Esce non-zero al primo problema.
+Usage: verify.py [--catalogo PATH] [--html PATH]"""
+import argparse, json, os, re, sys
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(BASE, "scripts"))
+from normalize import ean13_valido, FORMATI_CODICE, normalizza_scansione
+from prezzo import media_listini
+MIN_NSW1, MIN_NSW2 = 500, 50
+SOGLIA_INCOERENZA_ANCORA = 0.011
+def _fail(msg):
+    print("GATE FAIL: " + msg)
+    sys.exit(1)
+def verifica_catalogo(cat):
+    righe = cat.get("righe")
+    if not righe:
+        _fail("catalogo vuoto")
+    print(f"  righe: {len(righe)}")
+    per_plat, ancore_incerte = {}, 0
+    for g in righe:
+        per_plat[g["piattaforma"]] = per_plat.get(g["piattaforma"], 0) + 1
+        if g.get("ancora_tipo") != "listino_medio":
+            _fail(f"{g['id']}: ancora_tipo={g.get('ancora_tipo')!r}, atteso 'listino_medio'")
+        for vietato in ("rif", "rif_tipo", "edizione_rara"):
+            if vietato in g:
+                _fail(f"{g['id']}: campo '{vietato}' della rev.1 ancora presente (scala eliminata)")
+        if g["ancora"] is not None:
+            m = media_listini([l["valore"] for l in g.get("listini", [])])
+            if m["ancora"] is None or abs(m["ancora"] - g["ancora"]) > SOGLIA_INCOERENZA_ANCORA:
+                _fail(f"{g['id']}: ancora={g['ancora']} incoerente coi listini (media={m['ancora']})")
+            if (g.get("ancora_n_listini") or 0) != (m["n"] or 0):
+                _fail(f"{g['id']}: ancora_n_listini={g.get('ancora_n_listini')} ma i listini distinti sono {m['n']}")
+            if bool(g.get("ancora_incerta")) != bool(m["incerta"]):
+                _fail(f"{g['id']}: ancora_incerta incoerente (dispersione {m['dispersione']})")
+        elif g.get("listini"):
+            _fail(f"{g['id']}: ha {len(g['listini'])} listini ma ancora=None")
+        for l in g.get("listini", []):
+            for campo in ("tipo", "valore", "fonte", "data_lettura", "etichetta"):
+                if campo not in l:
+                    _fail(f"{g['id']}: listino senza il campo '{campo}' (P5: mai un numero senza fonte)")
+            if l["tipo"] not in ("listino_digitale", "listino_fisico"):
+                _fail(f"{g['id']}: tipo listino inatteso {l['tipo']!r}")
+        for s in g.get("statistiche", []):
+            if s["tipo"] not in ("minimo_negozio_oggi", "usato_mediano"):
+                _fail(f"{g['id']}: statistica di tipo inatteso {s['tipo']!r}")
+            if s["tipo"] == "usato_mediano" and (s.get("n") or 0) < 3:
+                _fail(f"{g['id']}: usato_mediano con n={s.get('n')} (<3 comparabili)")
+        for e in g.get("barcode", []):
+            if not ean13_valido(e):
+                _fail(f"{g['id']}: barcode non valido {e} (P6)")
+        if g["piattaforma"].startswith("non-mappato"):
+            _fail(f"{g['id']}: piattaforma non mappata {g['piattaforma']}")
+        if g.get("cartuccia") and g["piattaforma"] not in ("nsw1", "nsw2"):
+            _fail(f"{g['id']}: cartuccia su piattaforma {g['piattaforma']}")
+        if g.get("ancora_incerta"):
+            ancore_incerte += 1
+    print("  per piattaforma: " + json.dumps(per_plat))
+    con_bc = sum(1 for g in righe if g.get("barcode"))
+    con_anc = sum(1 for g in righe if g["ancora"] is not None)
+    cop_bc, cop_anc = 100.0 * con_bc / len(righe), 100.0 * con_anc / len(righe)
+    print(f"  copertura barcode: {con_bc}/{len(righe)} = {cop_bc:.1f}%")
+    print(f"  copertura ancora:  {con_anc}/{len(righe)} = {cop_anc:.1f}%")
+    print(f"  ancore incerte:    {ancore_incerte} ({100.0*ancore_incerte/len(righe):.1f}%)")
+    if cop_bc == 0.0:
+        _fail("copertura barcode 0%: il join coi barcode non ha funzionato")
+    if cop_bc >= 100.0:
+        _fail("copertura barcode 100%: sospetto, quasi certamente un join troppo aggressivo")
+    if cop_anc < 50.0:
+        _fail(f"copertura ancora {cop_anc:.1f}%: troppo bassa per un verdetto utile")
+    if per_plat.get("nsw1", 0) < MIN_NSW1:
+        _fail(f"nsw1={per_plat.get('nsw1',0)}: atteso >= {MIN_NSW1}")
+    if per_plat.get("nsw2", 0) < MIN_NSW2:
+        _fail(f"nsw2={per_plat.get('nsw2',0)}: atteso >= {MIN_NSW2}")
+    return len(righe)
+def verifica_codici():
+    """Il risolutore dei codici (punto A) deve restare coerente col decoder: un formato
+    che il decoder puo' restituire e che il risolutore non conosce e' un buco silenzioso."""
+    casi = [("045496597986", "upc_a", "0045496597986"),
+            ("0045496597986", "ean_13", "0045496597986"),
+            ("0045496597986", "qr_code", "0045496597986")]
+    for grezzo, formato, atteso in casi:
+        r = normalizza_scansione(grezzo, formato)
+        if r["ean"] != atteso:
+            _fail(f"normalizza_scansione({grezzo!r}, {formato!r}) -> {r['ean']!r}, atteso {atteso!r}")
+    for f in ("ean_13", "ean_8", "upc_a", "upc_e", "qr_code"):
+        if f not in FORMATI_CODICE:
+            _fail(f"formato {f!r} assente da FORMATI_CODICE: il risolutore non lo gestisce")
+        r = normalizza_scansione("12345670", f)
+        if not r.get("formato"):
+            _fail(f"formato {f!r}: risoluzione senza campo 'formato'")
+    print("  risolutore codici: 5 formati gestiti, nessun buco")
+def verifica_html(path, righe_attese):
+    """L'artefatto deve contenere ogni riga del payload e NON dipendere da una CDN."""
+    html = open(path, encoding="utf-8").read()
+    mm = re.search(r'<script id="dati" type="application/json">(.*?)</script>', html, re.S)
+    if not mm:
+        _fail('HTML: blocco <script id="dati"> mancante')
+    dati = json.loads(mm.group(1))
+    if len(dati["righe"]) != righe_attese:
+        _fail(f"HTML: {len(dati['righe'])} righe incorporate, attese {righe_attese}")
+    # app.js e style.css sono file ESTERNI (solo i DATI sono incorporati nell'HTML):
+    # le costanti vanno quindi cercate in app/app.js, non nell'HTML.
+    js_p = os.path.join(os.path.dirname(path), "app.js")
+    if not os.path.exists(js_p):
+        _fail("app/app.js assente: la pagina non funzionerebbe")
+    js = open(js_p, encoding="utf-8").read()
+    for cost, atteso in (("const ANCORE", 1), ("const TOLLERANZA", 1),
+                         ("TOLLERANZA", 4), ("SOGLIA_EUR", 2), ("const GIOCHI", 1)):
+        n = js.count(cost)
+        if n != atteso:
+            _fail(f"app.js: '{cost}' compare {n} volte (attese {atteso})")
+    # l'HTML deve puntare ai file esterni, e il polyfill deve venire PRIMA di app.js
+    for asset in ("app.js", "style.css", "vendor/barcode-detector-polyfill.min.js"):
+        if asset not in html:
+            _fail(f"HTML: manca il riferimento a {asset}")
+    # il commento non deve contenere 'app.js' prima del tag del polyfill (bug noto)
+    i_poly, i_app = html.find("barcode-detector-polyfill.min.js"), html.find("app.js")
+    if i_poly == -1 or i_app == -1 or i_poly > i_app:
+        _fail("HTML: il polyfill non precede app.js (il pin non sarebbe attivo)")
+    # app.js NON puo' essere un modulo ES: su file:// il CORS lo blocca e l'app resta muta
+    if re.search(r'<script[^>]+src=["\']app\.js["\'][^>]*type=["\']module', html):
+        _fail('HTML: app.js caricato come type="module" -> su file:// non esegue')
+    print(f"  HTML: {len(dati['righe'])} righe incorporate, costanti e ordine degli script ok")
+def verifica_vendor(path_app):
+    """Il punto C: il wasm deve essere LOCALE. Se il polyfill non ha il pin, in modalita'
+    aereo la prima scansione finisce sulla CDN e fallisce: guasto silenzioso, non dettaglio."""
+    js_p = os.path.join(path_app, "vendor", "barcode-detector-polyfill.min.js")
+    wasm_p = os.path.join(path_app, "vendor", "zxing_reader.wasm")
+    if not os.path.exists(js_p) or not os.path.exists(wasm_p):
+        _fail("vendor assente: esegui scripts/vendor.py")
+    js = open(js_p, encoding="utf-8").read()
+    # il pin e' la riga che vendor.py aggiunge in coda al bundle per sovrascrivere locateFile
+    if "switch-price-checker: wasm locale" not in js:
+        _fail("vendor: manca il pin del percorso locale (la scansione offline fallirebbe)")
+    if "zxing_reader.wasm" not in js:
+        _fail("vendor: il pin non nomina zxing_reader.wasm")
+    if "prepareZXingModule" not in js:
+        _fail("vendor: il pin non chiama prepareZXingModule: la CDN resterebbe attiva")
+    if "fastly.jsdelivr.net" in js:
+        print("  vendor: nota — il bundle upstream contiene fastly.jsdelivr.net, neutralizzato dal pin")
+    dim = os.path.getsize(wasm_p)
+    if dim < 1000000:
+        _fail(f"vendor: wasm di {dim} byte, atteso ~1093289 (v3.1.3). Versione sbagliata?")
+    print(f"  vendor: wasm locale {dim} byte, pin di locateFile presente")
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--catalogo", default=os.path.join(BASE, "data", "catalogo.json"))
+    ap.add_argument("--html", default=None)
+    a = ap.parse_args()
+    if not os.path.exists(a.catalogo):
+        print("GATE FAIL: %s assente." % a.catalogo)
+        print("  I dati non sono versionati: rigenerali con")
+        print("    python3 scripts/fetch_nintendo_eu.py && python3 scripts/fetch_nintendo_us.py \\")
+        print("      && python3 scripts/fetch_barcodes.py && python3 scripts/fetch_deku.py \\")
+        print("      && python3 scripts/fetch_vinted.py && python3 scripts/ingest.py")
+        sys.exit(1)
+    cat = json.load(open(a.catalogo, encoding="utf-8"))
+    n = verifica_catalogo(cat)
+    verifica_codici()
+    html = a.html or os.path.join(BASE, "app", "index.html")
+    # l'artefatto si confronta col CATALOGO DEL PROGETTO, non con quello passato con
+    # --catalogo: un catalogo di prova non deve far fallire l'app gia' costruita.
+    artefatto = os.path.join(BASE, "data", "catalogo.json")
+    if os.path.exists(html) and os.path.exists(artefatto):
+        n_artefatto = len(json.load(open(artefatto, encoding="utf-8"))["righe"])
+        verifica_html(html, n_artefatto)
+        verifica_vendor(os.path.join(BASE, "app"))
+    else:
+        print("  (app/index.html non ancora costruito: salto le asserzioni sull'artefatto)")
+    print("GATE OK")
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prezzi Switch — verifica rapida</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1015">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="testata">
+  <h1>Prezzi Switch</h1>
+  <p class="sotto" id="sottotitolo"></p>
+</header>
+<main id="vista">
+  <section id="cerca">
+    <input id="q" type="search" placeholder="Titolo…" autocomplete="off" enterkeyhint="search">
+    <input id="prezzo" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Prezzo in negozio €">
+    <div id="azioni">
+      <button id="btn-scanner" type="button">Scansiona</button>
+      <button id="btn-foto" type="button">Da una foto</button>
+    </div>
+    <input id="file-foto" type="file" accept="image/*" capture="environment" hidden>
+  </section>
+  <section id="risultato" aria-live="polite"></section>
+  <ul id="lista"></ul>
+</main>
+<dialog id="dlg-scan"><video id="video" playsinline muted></video>
+  <p class="sotto" id="stato-scan"></p>
+  <button id="btn-chiudi-scan" type="button">Chiudi</button></dialog>
+<dialog id="dlg-foto">
+  <p class="sotto">Trascina sul codice a barre, poi premi Leggi.</p>
+  <canvas id="canvas-foto"></canvas>
+  <div id="azioni-foto">
+    <button id="btn-leggi-foto" type="button">Leggi</button>
+    <button id="btn-annulla-foto" type="button">Annulla</button>
+  </div>
+</dialog>
+<script id="dati" type="application/json">__DATI__</script>
+<!-- il polyfill DEVE precedere lo script dell'app: il pin del wasm locale sta in coda a questo file -->
+<script src="vendor/barcode-detector-polyfill.min.js"></script>
+<!-- app.js NON deve avere type="module": non usa import/export e un modulo ES viene
+     bloccato dal CORS su file://, quindi l'app resterebbe muta aprendo il file con doppio clic. -->
+<script src="app.js"></script>
+</body>
+</html>

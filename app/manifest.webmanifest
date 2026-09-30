@@ -1,0 +1,15 @@
+{
+  "name": "Prezzi Switch — verifica rapida",
+  "short_name": "Prezzi Switch",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1015",
+  "theme_color": "#e60012",
+  "lang": "it",
+  "icons": [
+    { "src": "vendor/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "vendor/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

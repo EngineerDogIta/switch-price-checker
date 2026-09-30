@@ -1,0 +1,93 @@
+import hashlib, json, os, shutil, subprocess, sys, tempfile, unittest
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+class TestBuild(unittest.TestCase):
+    def test_build_idempotente(self):
+        """Due build di fila devono dare lo stesso sha256: una build che legge il proprio output diverge.
+        Usa un catalogo minimo in una cartella temporanea, cosi' il test funziona anche su un clone
+        fresco, dove data/catalogo.json non esiste (e' un dato rigenerabile, non versionato)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            cat = {"generato": "2026-09-30T00:00:00", "ancore": {"tolleranza": 0.15, "soglia_eur": 5.0},
+                   "righe": [{"id": "nsw1:prova", "titolo": "Prova", "titolo_norm": "prova",
+                              "piattaforma": "nsw1", "cartuccia": True, "barcode": [],
+                              "listini": [], "statistiche": [], "ancora": None,
+                              "ancora_tipo": "listino_medio", "ancora_n_listini": None,
+                              "ancora_fonte_unica": False, "ancora_dispersione": None,
+                              "ancora_incerta": False, "note": ""}]}
+            os.makedirs(os.path.join(tmp, "data"))
+            os.makedirs(os.path.join(tmp, "app"))
+            # build.py ricava la radice dalla propria posizione: serve la stessa struttura di cartelle
+            os.makedirs(os.path.join(tmp, "scripts"))
+            json.dump(cat, open(os.path.join(tmp, "data", "catalogo.json"), "w", encoding="utf-8"))
+            shutil.copy(os.path.join(BASE, "app", "template.html"), os.path.join(tmp, "app"))
+            shutil.copy(os.path.join(BASE, "scripts", "build.py"), os.path.join(tmp, "scripts"))
+            h = []
+            for _ in range(2):
+                r = subprocess.run([sys.executable, "scripts/build.py"],
+                                   cwd=tmp, capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                h.append(hashlib.sha256(open(os.path.join(tmp, "app", "index.html"), "rb").read()).hexdigest())
+            self.assertEqual(h[0], h[1], "build non idempotente: sta leggendo il proprio output")
+    def test_template_intatto(self):
+        t = open(os.path.join(BASE, "app", "template.html"), encoding="utf-8").read()
+        self.assertIn("__DATI__", t)
+    def test_sostituzione_fallisce_rumorosamente(self):
+        from build import sostituisci_obbligatorio
+        with self.assertRaises(SystemExit):
+            sostituisci_obbligatorio("abc", "NON_PRESENTE", "x", "segnaposto di prova")
+class TestVendorOffline(unittest.TestCase):
+    """Punto C: il decoder deve essere locale. Senza il pin, in modalita' aereo non si scansiona."""
+    def test_file_presenti_e_versione_giusta(self):
+        base = os.path.join(BASE, "app", "vendor")
+        js = open(os.path.join(base, "barcode-detector-polyfill.min.js"), encoding="utf-8").read()
+        self.assertGreater(len(js), 20000)
+        # 1.093.289 byte e' il wasm di zxing-wasm v3.1.3 (verificato 2026-09-30)
+        self.assertGreater(os.path.getsize(os.path.join(base, "zxing_reader.wasm")), 1000000)
+    def test_pin_del_percorso_locale(self):
+        js = open(os.path.join(BASE, "app", "vendor", "barcode-detector-polyfill.min.js"),
+                  encoding="utf-8").read()
+        self.assertIn("switch-price-checker: wasm locale", js,
+                      "manca il pin: il polyfill cercherebbe il wasm su una CDN (punto C)")
+        self.assertIn("locateFile", js)
+        self.assertIn("zxing_reader.wasm", js)
+    def test_il_pin_precede_qualsiasi_uso(self):
+        """Il pin deve stare in coda al bundle ma PRIMA che l'app lo usi: app.js carica dopo."""
+        tpl = open(os.path.join(BASE, "app", "template.html"), encoding="utf-8").read()
+        i_poly = tpl.index("barcode-detector-polyfill.min.js")
+        i_app = tpl.index("app.js")
+        self.assertLess(i_poly, i_app, "app.js deve caricarsi DOPO il polyfill")
+class TestApp(unittest.TestCase):
+    def test_app_js_non_usa_fetch(self):
+        js = open(os.path.join(BASE, "app", "app.js"), encoding="utf-8").read()
+        self.assertNotIn("fetch(", js)
+        self.assertNotIn("XMLHttpRequest", js)
+    def test_app_js_ha_le_viste_dichiarate(self):
+        js = open(os.path.join(BASE, "app", "app.js"), encoding="utf-8").read()
+        for nome in ("verdetto", "risolviCodice", "normalizzaScansione", "indicePerBarcode",
+                     "indicePerTitolo", "renderRisultato", "avviaScanner", "scansionaDaImmagine",
+                     "ritagliaEIngrandisci"):
+            self.assertIn(nome, js, f"app.js deve definire {nome}")
+    def test_sw_registra_solo_su_http(self):
+        js = open(os.path.join(BASE, "app", "app.js"), encoding="utf-8").read()
+        self.assertIn("serviceWorker", js)
+        self.assertIn("location.protocol.startsWith", js)
+    def test_manifest_valido(self):
+        m = json.load(open(os.path.join(BASE, "app", "manifest.webmanifest"), encoding="utf-8"))
+        for k in ("name", "short_name", "start_url", "display", "icons"):
+            self.assertIn(k, m)
+        self.assertEqual(m["display"], "standalone")
+
+
+class TestTemplateEseguibileSuFile(unittest.TestCase):
+    """Un modulo ES viene bloccato dal CORS su file://: l'app resterebbe MUTA
+    aprendo index.html con doppio clic. app.js non usa import/export, quindi
+    type=module e' inutile e dannoso."""
+
+    def test_app_js_non_e_un_modulo(self):
+        tpl = open(os.path.join(BASE, "app", "template.html"), encoding="utf-8").read()
+        self.assertNotIn('src="app.js" type="module"', tpl)
+        self.assertIn('<script src="app.js"></script>', tpl)
+
+    def test_app_js_non_usa_import(self):
+        import re as _re
+        js = open(os.path.join(BASE, "app", "app.js"), encoding="utf-8").read()
+        self.assertEqual(_re.findall(r"^\s*(?:import|export)\b", js, _re.M), [])
