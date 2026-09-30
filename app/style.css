@@ -62,7 +62,9 @@ header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin
 .eroe.in_linea { background: linear-gradient(180deg, rgba(241,196,15,.18), rgba(241,196,15,.05));
        border: 1px solid rgba(241,196,15,.5); }
 .eroe.dato_mancante { background: var(--superficie); border: 1px solid var(--bordo); }
-.etichetta { font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--tenue); }
+/* Le etichette di sezione: erano a 10,9px, misurate in negozio. Anche un'etichetta
+   si legge in piedi sotto la luce a tubi. */
+.etichetta { font-size: .82rem; text-transform: uppercase; letter-spacing: .1em; color: var(--tenue); }
 .giudizio { font-size: 2.05rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin: 8px 0 4px; }
 .eroe.sovrapprezzato .giudizio { color: var(--sovrapprezzato-testo); }
 .eroe.affare .giudizio { color: var(--affare); }
@@ -161,12 +163,14 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 /* il minimo visto in offerta e' il numero che piu' spesso sorprende: un segno
    discreto, non un allarme */
 .riferimenti .prezzi li.minimo strong { color: var(--in-linea); }
-/* I due gruppi di direzione: chi chiede, chi paga. Titoli sobri, non allarmi. */
-.riferimenti .gruppo { font-size: .78rem; font-weight: 700; letter-spacing: .06em;
+/* I due gruppi di direzione: chi chiede, chi paga. Titoli sobri, non allarmi.
+   Anche questi sono testo da leggere in piedi sotto una luce forte: stessa soglia
+   dei dati (13px), non 11,8. */
+.riferimenti .gruppo { font-size: .82rem; font-weight: 700; letter-spacing: .06em;
   text-transform: uppercase; color: var(--tenue); margin: 16px 0 2px; }
 .riferimenti .gruppo:first-of-type { margin-top: 10px; }
-/* Una data per gruppo, non ripetuta su ogni riga. */
-.riferimenti .date-gruppo { font-size: .74rem; color: var(--tenue); margin: 0 0 4px; }
+/* Una data per gruppo, non ripetuta su ogni riga: e' un DATO, quindi 13px. */
+.riferimenti .date-gruppo { font-size: .82rem; color: var(--tenue); margin: 0 0 4px; }
 /* Il caso «pari» e' il piu' frequente: non puo' essere il piu' debole. La sua
    fascia sinistra era #26303a su #141b22 = 1,29:1, invisibile. */
 .confronto-riga.pari { border-left-color: var(--tenue); }
@@ -213,8 +217,21 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
       font-size: .95rem; padding: 12px 0; min-height: 44px; cursor: pointer; }
 .scheda .torna:active { opacity: .6; }
 
-/* ---------- lo storico: si tiene il pallino, si toglie la parola ripetuta ---------- */
-.storico .destra .esito { display: none; }
+/* ---------- lo storico: forma + numero, mai il solo colore ---------- */
+/* Il cerchio/pallino colorato da solo non bastava: `display: none` sul testo
+   lasciava tre colori a 10px, indistinguibili sotto la luce di un negozio (e il
+   verde/rosso e' la coppia peggiore per la deuteranopia). Ora la forma dice la
+   stessa cosa del colore, e lo scarto percentuale e' il dato. */
+.pallino { width: 10px; height: 10px; border-radius: 50%; background: var(--tenue); }
+.storico .esito { font-size: .8rem; color: var(--tenue); font-variant-numeric: tabular-nums;
+       white-space: nowrap; text-align: center; }
+.storico .esito.sopra { color: var(--sovrapprezzato-testo); }
+.storico .esito.sotto { color: var(--affare); }
+.storico .esito.pari { color: var(--tenue); }
+.storico-testa { flex-wrap: wrap; }
+.legenda-esito { color: var(--tenue); font-size: .82rem; flex: 1; text-align: right; }
+.storico .destra .esito { text-align: right; }
+.storico .destra .esito .rispetto { color: var(--tenue); }
 
 /* ---------- lista dei risultati: evidenzia la parte che distingue ---------- */
 #lista .riga-titolo { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
@@ -223,11 +240,12 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 #lista strong { font-weight: 650; }
 
 /* ---------- la cifra di ogni riga: un numero, la sua fonte ---------- */
-/* Ordinati sul numero piu' basso: e' quello con cui si confronta in negozio. */
+/* La cifra di ogni riga: un numero, la sua fonte. La fonte e' un DATO obbligatorio:
+   stava a 10,9px, sotto la soglia di lettura in negozio. */
 #lista .cifra { flex: none; display: flex; flex-direction: column; align-items: flex-end;
        gap: 1px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap;
        font-size: .88rem; }
-#lista .cifra .fonte-mini { font-weight: 400; color: var(--tenue); font-size: .68rem;
+#lista .cifra .fonte-mini { font-weight: 400; color: var(--tenue); font-size: .82rem;
        white-space: nowrap; }
 #lista .cifra.vuota { color: var(--tenue); font-weight: 400; }
 

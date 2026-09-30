@@ -62,7 +62,7 @@ class TestApp(unittest.TestCase):
         self.assertNotIn("XMLHttpRequest", js)
     def test_app_js_ha_le_viste_dichiarate(self):
         js = open(os.path.join(BASE, "app", "app.js"), encoding="utf-8").read()
-        for nome in ("verdetto", "risolviCodice", "normalizzaScansione", "indicePerBarcode",
+        for nome in ("risolviCodice", "normalizzaScansione", "indicePerBarcode",
                      "indicePerTitolo", "renderRisultato", "avviaScanner", "scansionaDaImmagine",
                      "ritagliaEIngrandisci"):
             self.assertIn(nome, js, f"app.js deve definire {nome}")

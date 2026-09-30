@@ -165,13 +165,23 @@ class TestStorico(unittest.TestCase):
         self.assertIn('id="storico"', _tpl())
 
 
-class TestFormaDelVerdetto(unittest.TestCase):
-    """Il blocco grande mostra l'etichetta corta (SOVRA-PREZZATO), non la frase."""
+class TestNessunVerdettoPrescrittivo(unittest.TestCase):
+    """Il blocco che mostrava l'etichetta corta («SOVRA-PREZZATO», «AFFARE», «IN
+    LINEA») e' stato rimosso: quelle parole dicono all'utente cosa pensare. L'esito
+    del confronto e' un NUMERO (lo scarto percentuale firmato) piu' una forma
+    (▲ ▼ ●), non un giudizio. Questo test impedisce che le etichette rientrino."""
 
-    def test_verdetto_ha_la_forma_breve(self):
-        self.assertIn("breve:", _js())
+    def test_nessuna_etichetta_di_giudizio_in_app_js(self):
+        js = _js()
         for etichetta in ("SOVRA-PREZZATO", "AFFARE", "IN LINEA"):
-            self.assertIn(etichetta, _js())
+            self.assertNotIn(etichetta, js,
+                             f"'{etichetta}' e' tono prescrittivo: vietato in qualunque stringa")
+
+    def test_il_confronto_porta_una_forma(self):
+        """L'esito deve leggersi senza distinguere i colori: una forma per verso."""
+        js = _js()
+        for forma in ("\u25b2", "\u25bc", "\u25cf"):
+            self.assertIn(forma, js, f"manca la forma {forma!r}")
 
 
 class TestOrdineDellaScheda(unittest.TestCase):
@@ -351,6 +361,86 @@ class TestDateUniche(unittest.TestCase):
         i = self.js.index('document.getElementById("sottotitolo")')
         intorno = self.js[max(0, i - 800):i + 200]
         self.assertIn("date piu' recenti", intorno)
+
+
+class TestStoricoLeggibile(unittest.TestCase):
+    """Due difetti misurati sullo storico: 2 voci su 12 mostravano «non disponibile»
+    come prezzo (una parola lunga dove serve un numero), e il pallino
+    verde/giallo/rosso era SENZA legenda, con `display: none` sul testo dell'esito:
+    restava solo il colore, indistinguibile sotto la luce di un negozio (e verde/rosso
+    e' la coppia peggiore per la deuteranopia).
+
+    L'esito mostra lo SCARTO PERCENTUALE FIRMATO (un dato), non «sovrapprezzato» /
+    «affare» (parole prescrittive), e una FORMA (▲ ▼ ●) che non dipende dal colore."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.js = _js()
+
+    def test_lo_storico_salva_il_prezzo_digitato(self):
+        corpo = _corpo(self.js, "registraStorico")
+        self.assertIn("prezzo:", corpo,
+                      "lo storico deve salvare il prezzo digitato, non solo l'ancora")
+
+    def test_lo_storico_non_usa_piu_il_verdetto(self):
+        """`verdetto()` era l'ultima produttrice di tono prescrittivo («SOVRA-PREZZATO»,
+        «AFFARE»): senza chiamanti va ELIMINATA, non lasciata come codice morto."""
+        self.assertNotIn("function verdetto", self.js,
+                         "verdetto() e' rimasta senza chiamanti: va eliminata")
+        self.assertNotIn("ETICHETTA_ESITO", self.js,
+                         "la mappa delle etichette prescrittive non serve piu'")
+        corpo = _corpo(self.js, "registraStorico")
+        self.assertNotIn("verdetto(", corpo)
+
+    def test_lo_storico_salva_lo_scarto_percentuale_firmato(self):
+        corpo = _corpo(self.js, "registraStorico")
+        self.assertIn("scarto", corpo,
+                      "l'esito dello storico e' un dato: lo scarto percentuale, non un giudizio")
+
+    def test_nessun_testo_prescrittivo_nello_storico(self):
+        """Eliminato `verdetto()` (task B6) l'ultima produttrice di tono prescrittivo
+        non esiste piu': nessuna etichetta di giudizio nel codice, e il solo `eur(null)`
+        — che stampa una parola dove serve un numero — e' confinato fuori dallo storico.
+        Il test cerca il TESTO visibile, non una parola in un commento."""
+        for etichetta in ("SOVRA-PREZZATO", "AFFARE", "IN LINEA"):
+            self.assertNotIn(etichetta, self.js,
+                             f"'{etichetta}' e' tono prescrittivo: vietato in qualunque stringa")
+        # `eur(null)` continua a produrre l'etichetta della parola mancante (riga della
+        # definizione) e il messaggio della fotocamera la usa per il proprio caso: sono
+        # le DUE occorrenze legittime, e restano fuori dalla cella del prezzo dello
+        # storico. Se il conto cambia, qualcuno l'ha rimessa dove serve un numero.
+        corpo = _corpo(self.js, "renderStorico")
+        self.assertNotIn("non disponibile", corpo,
+                         "lo storico non deve scrivere una parola dove serve un prezzo")
+        self.assertIn('cifra == null ? "" : eur(cifra)', corpo,
+                      "senza cifra la cella del prezzo resta vuota")
+        self.assertEqual(self.js.count("non disponibile"), 2,
+                         "l'etichetta della parola mancante deve restare confinata a "
+                         "eur() e al messaggio della fotocamera")
+
+    def test_l_esito_ha_una_forma_oltre_al_colore(self):
+        corpo = _corpo(self.js, "renderStorico")
+        for forma in ("\u25b2", "\u25bc", "\u25cf"):
+            self.assertIn(forma, corpo, f"manca la forma {forma!r}: l'esito sarebbe solo colore")
+        self.assertIn('"+"', corpo, "lo scarto positivo deve portare il segno +")
+        self.assertIn('"\\u2212"', corpo, "lo scarto negativo deve portare il meno tipografico")
+        self.assertIn("pari", corpo, "lo scarto nullo e' «pari», non un colore")
+
+    def test_l_esito_mostra_il_riferimento(self):
+        """Lo scarto percentuale senza il suo metro non significa niente: la voce
+        nomina il riferimento usato (listino, o il riferimento piu' alto ripiegato)."""
+        corpo = _corpo(self.js, "renderStorico")
+        self.assertIn("rif", corpo, "l'esito deve nominare il riferimento del confronto")
+
+    def test_la_data_dello_storico_e_in_formato_italiano(self):
+        """`quando` nasce ISO (2026-09-30) perche' cosi' si ordina da solo: ma a schermo
+        quella era la terza data in un formato diverso dalle altre due. Trovato dalla
+        prova nel browser, non dai test: passa SEMPRE da dataBreve()."""
+        corpo = _corpo(self.js, "renderStorico")
+        self.assertIn("dataBreve(x.quando)", corpo,
+                      "la data della voce deve passare da dataBreve, non restare ISO")
+        self.assertNotIn("${x.quando}", corpo,
+                         "la data ISO grezza non deve finire nel testo visibile")
 
 
 if __name__ == "__main__":

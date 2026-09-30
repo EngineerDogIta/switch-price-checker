@@ -42,21 +42,57 @@ function scriviStorico(voci) {
   try { localStorage.setItem(CHIAVE_STORICO, JSON.stringify(voci)); } catch (_) { /* pieno o vietato */ }
 }
 function registraStorico(g, prezzo) {
+  /* La voce salva il prezzo DIGITATO (e l'ancora come ripiego): lo storico ricadeva
+     su `eur(null)` — l'etichetta che sostituisce un valore mancante — su 2 voci su 12
+     perche' salvava solo l'ancora, che puo' essere nulla. E salva lo scarto percentuale
+     FIRMATO rispetto al riferimento usato — un dato, mai un giudizio. */
   if (!CON_MEMORIA || !g) return leggiStorico();
-  const v = verdetto(prezzo, g.ancora, g.ancora_incerta, g.ancora_dispersione);
+  const e = esitoStorico(g, prezzo);
   const voce = {
     id: g.id,
     titolo: g.titolo,
     piattaforma: g.piattaforma,
     ancora: g.ancora,
     prezzo: prezzo == null ? null : prezzo,
-    esito: v.codice,
-    breve: v.breve || "",
+    scarto: e ? e.firmato : null,
+    riferimento: e ? e.chi : "",
     quando: new Date().toISOString().slice(0, 10),
   };
   const voci = [voce].concat(leggiStorico().filter((x) => x.id !== g.id)).slice(0, MAX_STORICO);
   scriviStorico(voci);
   return voci;
+}
+
+/* ---------- esito dello storico: un numero e una forma, nessun colore da solo ---------- */
+const ESITO_FORMA = { sopra: "\u25b2", sotto: "\u25bc", pari: "\u25cf" };
+function esitoStorico(g, prezzo) {
+  /* L'esito e' lo SCARTO PERCENTUALE FIRMATO rispetto al riferimento, piu' una
+     FORMA che non dipende dal colore: tre colori a 10px sotto la luce forte di un
+     negozio sono indistinguibili, e il verde/rosso e' la coppia peggiore per la
+     deuteranopia. Il riferimento e' il listino; se manca, il piu' alto disponibile,
+     nominato. `null` quando non c'e' nulla da confrontare: nessuna parola al posto
+     di un numero. */
+  if (!g || prezzo == null) return null;
+  let rif = g.ancora;
+  let chi = "listino";
+  if (rif == null) {
+    const r = riferimentiPrezzo(g);
+    if (!r.length) return null;
+    rif = r[0].valore;
+    chi = r[0].etichetta.toLowerCase();
+  }
+  const c = confrontoPrezzo(prezzo, rif);
+  if (!c) return null;
+  const sopra = c.scarto_percento > 0;
+  const verso = c.scarto_percento === 0 ? "pari" : (sopra ? "sopra" : "sotto");
+  return {
+    verso,
+    forma: ESITO_FORMA[verso],
+    segno: sopra ? "+" : (c.scarto_percento < 0 ? "\u2212" : ""),
+    percento: Math.abs(c.scarto_percento),
+    firmato: c.scarto_percento,
+    chi,
+  };
 }
 
 /* ---------- codici ---------- */
@@ -109,25 +145,7 @@ function normalizzaScansione(grezzo, formato) {
   return out;
 }
 
-/* ---------- verdetto ---------- */
-function verdetto(prezzo, ancora, ancoraIncerta, ancoraDispersione) {
-  if (prezzo == null || ancora == null || ancora <= 0)
-    return { codice: "dato_mancante", breve: "N/D", testo: "riferimento non disponibile", avviso: "" };
-  const r = prezzo / ancora;
-  const scarto = Math.abs(prezzo - ancora);
-  const avviso = ancoraIncerta
-    ? `i due listini divergono del ${Math.round((ancoraDispersione || 0) * 100)}%: riferimento poco affidabile`
-    : "";
-  const fuori = scarto >= SOGLIA_EUR;
-  if (fuori && r > 1 + TOLLERANZA)
-    return { codice: "sovrapprezzato", breve: "SOVRA-PREZZATO",
-             testo: `+${Math.round((r - 1) * 100)}% rispetto alla media dei listini`, avviso };
-  if (fuori && r < 1 - TOLLERANZA)
-    return { codice: "affare", breve: "AFFARE",
-             testo: `-${Math.round((1 - r) * 100)}% rispetto alla media dei listini`, avviso };
-  return { codice: "in_linea", breve: "IN LINEA", testo: "in linea con la media dei listini", avviso };
-}
-
+/* ---------- risoluzione dei codici ---------- */
 function risolviCodice(codiceGrezzo, formato, prezzo) {
   const r = normalizzaScansione(codiceGrezzo, formato);
   const box = document.getElementById("risultato");
@@ -181,8 +199,8 @@ function bloccoConfronto(g, prezzo) {
      metro non significa niente, e un campo che accetta il numero senza rispondere e'
      indistinguibile da un'app rotta. Senza alcun riferimento il blocco e' vuoto: la
      decisione D3 dice che il campo non si disegna affatto, mai un campo muto.
-     Nessun giudizio: «+25% sul listino» da' il dato, «SOVRA-PREZZATO» direbbe cosa
-     pensare. */
+     Nessun giudizio: «+25% sul listino» da' il dato, un'etichetta come quella del
+     vecchio verdetto direbbe cosa pensare. */
   if (prezzo == null) return "";
   let rif = g.ancora;
   let chi = "listino";
@@ -417,7 +435,6 @@ function prezzoCorrente() {
 }
 
 /* ---------- storico: disegno ---------- */
-const ETICHETTA_ESITO = { sovrapprezzato: "sovrapprezzato", affare: "affare", in_linea: "in linea", dato_mancante: "n/d" };
 function renderStorico(voci) {
   const box = document.getElementById("storico");
   if (!box) return;
@@ -431,16 +448,31 @@ function renderStorico(voci) {
   box.innerHTML = `
     <div class="storico-testa">
       <h3>Cartucce viste (${v.length})</h3>
+      <span class="legenda-esito">scarto % su listino \u00b7 ▲ sopra \u00b7 ▼ sotto \u00b7 ● uguale</span>
       <button class="azzera" type="button" id="btn-azzera">azzera</button>
     </div>
-    <ul>${v.map((x, i) => `
+    <ul>${v.map((x, i) => {
+      /* La cella del prezzo mostra una CIFRA o niente: la parola lunga che `eur()`
+         stampa su null e' un'etichetta dove serve un numero. Il prezzo digitato
+         vince sull'ancora; se non c'e' ne' l'uno ne' l'altra la cella resta vuota. */
+      const cifra = x.prezzo != null ? x.prezzo : (x.ancora != null ? x.ancora : null);
+      /* Lo scarto salvato e' un numero firmato: il verso si ricalcola da esso, cosi'
+         le voci vecchie (senza il campo) restano leggibili come «uguale». */
+      const sc = x.scarto;
+      const e = sc == null ? null
+        : { verso: sc === 0 ? "pari" : (sc > 0 ? "sopra" : "sotto"),
+            segno: sc > 0 ? "+" : (sc < 0 ? "\u2212" : ""),
+            percento: Math.abs(sc), chi: x.riferimento || "listino" };
+      const esitoTesto = !e ? "" : (e.verso === "pari" ? "uguale" : `${e.segno}${e.percento}%`);
+      return `
       <li><button type="button" data-i="${i}">
-        <span class="pallino ${x.esito}"></span>
+        <span class="esito ${e ? e.verso : ""}">${e ? ESITO_FORMA[e.verso] : ""}</span>
         <span class="chi"><strong>${x.titolo}</strong>
-          <span class="meta">${x.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"} · ${x.quando}</span></span>
-        <span class="destra"><span class="prezzo">${eur(x.prezzo == null ? x.ancora : x.prezzo)}</span>
-          <span class="esito ${x.esito}">${ETICHETTA_ESITO[x.esito] || x.esito}</span></span>
-      </button></li>`).join("")}</ul>`;
+          <span class="meta">${x.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"} \u00b7 ${dataBreve(x.quando)}</span></span>
+        <span class="destra"><span class="prezzo">${cifra == null ? "" : eur(cifra)}</span>
+          <span class="esito ${e ? e.verso : ""}">${esitoTesto}${e && e.verso !== "pari" ? ` <span class="rispetto">su ${e.chi}</span>` : ""}</span></span>
+      </button></li>`;
+    }).join("")}</ul>`;
   box.querySelectorAll("ul button").forEach((b) => b.addEventListener("click", () => {
     const voce = v[Number(b.dataset.i)];
     const g = GIOCHI.find((x) => x.id === voce.id);

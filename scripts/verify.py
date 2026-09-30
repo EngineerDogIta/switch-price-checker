@@ -147,16 +147,18 @@ def verifica_html(path, righe_attese):
     if not os.path.exists(js_p):
         _fail("app/app.js assente: la pagina non funzionerebbe")
     js = open(js_p, encoding="utf-8").read()
-    # SOGLIA_EUR: 2 usi = const + verdetto() (1).
-    # TOLLERANZA: 3 usi = const + verdetto() (2).
-    # I conteggi sono scesi di 1 (SOGLIA_EUR) e 1 (TOLLERANZA) quando e' stata
-    # eliminata prezzoOnesto(): era l'ultima chiamata a riceverli entrambi come
-    # argomenti, e le due costanti non avevano altri usi fuori da verdetto().
-    # Le costanti restano perche' verdetto() le usa ancora.
+    # SOGLIA_EUR e TOLLERANZA: 1 uso ciascuna = solo la `const`.
+    # I conteggi sono SCESI quando e' stata eliminata verdetto() (task B6): era l'ultima
+    # a usare entrambe le soglie (prima: 3 e 2, poi 2 e 1 dopo prezzoOnesto, ora 1 e 1).
+    # Ora l'app non emette alcun giudizio — confrontoPrezzo() restituisce solo numeri —
+    # quindi le due soglie NON hanno piu' uso: restano come costanti documentate, e il
+    # gate le esige ancora come `const …` (atteso 1) perche' fanno parte del contratto
+    # dei dati (ANCORE.tolleranza / .soglia_eur). Non vanno cancellate in silenzio: se un
+    # domani tornano utili, l'uso va ripristinato qui.
     # Se cambi questi numeri, aggiorna il commento: e' la sola difesa contro la
     # duplicazione silenziosa delle soglie.
     for cost, atteso in (("const ANCORE", 1), ("const TOLLERANZA", 1),
-                         ("TOLLERANZA", 3), ("SOGLIA_EUR", 2), ("const GIOCHI", 1)):
+                         ("TOLLERANZA", 1), ("SOGLIA_EUR", 1), ("const GIOCHI", 1)):
         n = js.count(cost)
         if n != atteso:
             _fail(f"app.js: '{cost}' compare {n} volte (attese {atteso})")

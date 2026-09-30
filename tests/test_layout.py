@@ -120,6 +120,26 @@ class TestLeggibilita(unittest.TestCase):
         # nulla e il test passerebbe a vuoto: va detto.
         self.assertGreaterEqual(trovate, 1, "nessuna regola .meta con font-size trovata")
 
+    def test_le_etichette_sono_almeno_13px(self):
+        """Anche le etichette di sezione sono testo da leggere in negozio: erano a
+        10,9px (.68rem). Stessa soglia dei dati."""
+        import re as _re
+        trovate = 0
+        for m in _re.finditer(r"\.etichetta\s*\{[^}]*font-size:\s*([\d.]+)rem", self.css):
+            trovate += 1
+            self.assertGreaterEqual(float(m.group(1)), 0.81,
+                                    "le .etichette devono stare ad almeno 13px (.81rem)")
+        self.assertGreaterEqual(trovate, 1, "nessuna regola .etichetta con font-size trovata")
+
+    def test_le_fonti_della_lista_sono_almeno_13px(self):
+        """`.fonte-mini` (la fonte accanto alla cifra nella lista) era a 10,9px:
+        e' il dato che il progetto considera obbligatorio accanto a ogni numero."""
+        import re as _re
+        m = _re.search(r"\.fonte-mini\s*\{[^}]*font-size:\s*([\d.]+)rem", self.css)
+        self.assertIsNotNone(m, "manca la regola .fonte-mini")
+        self.assertGreaterEqual(float(m.group(1)), 0.81,
+                                "la fonte accanto alla cifra deve stare ad almeno 13px")
+
     def test_il_segnaposto_ha_contrasto_almeno_45(self):
         """Il contrasto si calcola dal CSS reale, non da un valore scritto a mano:
         un colore futuro troppo scuro deve far fallire questo test."""
