@@ -483,6 +483,66 @@ function prezzoOnesto(ancora, minimo, minimoN, tolleranza, sogliaEur) {
 }
 /* === prezzoOnesto: fine === */
 
+/* ---------- riferimenti di prezzo: dati, non consigli ---------- */
+/* La regola di questa sezione: ogni riga e' soggetto + valore + fonte + data.
+   Nessun verbo all'imperativo, nessun aggettivo di giudizio, nessuna frase che
+   dica all'utente cosa fare. Se una riga suona come un consiglio, e' un errore. */
+/* === riferimentiPrezzo: inizio (testato da tests/test_riferimenti.py) === */
+const ETICHETTE_PREZZO = {
+  minimo_negozio_oggi: "Minimo in offerta",
+  usato_negozio: "Vendita usato",
+  acquisto_contanti: "Acquisto contanti",
+  permuta: "Permuta",
+  usato_mediano: "Usato mediano",
+};
+
+function dataBreve(iso) {
+  const p = String(iso || "").split("-");
+  return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : String(iso || "");
+}
+
+function riferimentiPrezzo(g) {
+  /* Restituisce le righe di riferimento di prezzo, dal valore piu' alto al piu'
+     basso. Solo giochi con almeno un riferimento producono righe: se non c'e'
+     nulla, si restituisce un elenco vuoto e la scheda lo dice in una riga. */
+  const righe = [];
+  if (g.ancora != null) {
+    const date = (g.listini || []).map((l) => l.data_lettura).filter(Boolean).sort();
+    righe.push({
+      etichetta: "Listino",
+      valore: g.ancora,
+      fonte: (g.listini || []).length === 1 ? (g.listini[0].fonte || "") : "media dei listini",
+      data: date.length ? date[date.length - 1] : "",
+      tipo: "listino",
+    });
+  }
+  for (const s of (g.statistiche || [])) {
+    if (s.valore == null || !ETICHETTE_PREZZO[s.tipo]) continue;
+    righe.push({
+      etichetta: ETICHETTE_PREZZO[s.tipo],
+      valore: s.valore,
+      fonte: s.fonte || "",
+      data: s.data_lettura || "",
+      n: s.n || 0,
+      tipo: s.tipo,
+    });
+  }
+  return righe.sort((a, b) => b.valore - a.valore);
+}
+/* === riferimentiPrezzo: fine === */
+
+/* === confrontoPrezzo: inizio === */
+function confrontoPrezzo(prezzo, riferimento) {
+  /* Il confronto fra il prezzo digitato e un riferimento. Restituisce NUMERI:
+     la formulazione sta nell'interfaccia, e resta neutra. */
+  if (prezzo == null || riferimento == null || riferimento <= 0) return null;
+  return {
+    scarto_euro: prezzo - riferimento,
+    scarto_percento: Math.round((prezzo / riferimento - 1) * 100),
+  };
+}
+/* === confrontoPrezzo: fine === */
+
 /* ---------- avvio ---------- */
 document.getElementById("btn-scanner").addEventListener("click", avviaScanner);
 document.getElementById("btn-chiudi-scan").addEventListener("click", chiudiScanner);
