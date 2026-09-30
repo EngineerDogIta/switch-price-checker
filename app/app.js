@@ -209,6 +209,11 @@ function bloccoConfronto(g, prezzo) {
      Math.abs, che cancellava il meno e faceva leggere «9,90 € sul listino» per
      20,00 € su un listino di 29,90 €. */
   const scartoEuro = c.scarto_euro < 0 ? -c.scarto_euro : c.scarto_euro;
+  /* Nel caso «pari» la riga in euro e' la terza volta lo stesso fatto: il numero
+     grande (30,00 €), il «uguale al riferimento» e «+0,00 €». Si mostra solo il
+     primo. */
+  const rigaEuro = c.scarto_percento === 0 ? "" :
+    `<span class="meta">${segno}${eur(scartoEuro)} sul ${chi} di ${eur(rif)}${fonteRif}</span>`;
   return `
     <div class="confronto-riga ${classe}">
       <span class="etichetta">Il prezzo che hai in mano</span>
@@ -216,7 +221,7 @@ function bloccoConfronto(g, prezzo) {
         <strong>${eur(prezzo)}</strong>
         <span class="delta">${delta}</span>
       </div>
-      <span class="meta">${segno}${eur(scartoEuro)} sul ${chi} di ${eur(rif)}${fonteRif}</span>
+      ${rigaEuro}
     </div>`;
 }
 

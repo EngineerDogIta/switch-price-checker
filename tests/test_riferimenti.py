@@ -234,5 +234,20 @@ class TestConfrontoSempreVivo(unittest.TestCase):
         self.assertIn('return ""', corpo)
 
 
+class TestConfrontoSenzaRipetizioni(unittest.TestCase):
+    """Con Minecraft a 30,00 € su listino 29,90 € la scheda diceva «uguale al
+    riferimento» + «+0,10 € sul listino di 29,90 €» + il numero grande: tre volte
+    lo stesso fatto. Nel caso «pari» la riga dello scarto in euro non si mostra."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.js = _js()
+
+    def test_il_caso_pari_non_ripete_lo_scarto_in_euro(self):
+        corpo = _corpo(self.js, "bloccoConfronto")
+        self.assertIn('c.scarto_percento === 0 ? "" :', corpo,
+                      "nel caso 'pari' lo scarto in euro non va ripetuto")
+
+
 if __name__ == "__main__":
     unittest.main()
