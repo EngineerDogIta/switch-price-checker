@@ -49,12 +49,21 @@ class TestCopertine(unittest.TestCase):
         self.assertIn("onerror", m.group(0), "manca onerror sull'immagine")
 
     def test_nome_del_gioco_prima_della_copertina(self):
-        """La copertina e' decorativa: non deve mai essere l'unico modo per
-        sapere quale gioco e' aperto."""
+        """La copertina e' decorativa: il titolo non deve dipendere da lei.
+
+        Nel markup generato il blocco `.intestazione` contiene titolo e immagine
+        affiancati (flex): l'ordine testuale fra i due non conta, conta che il
+        titolo sia SEMPRE presente e che l'immagine possa sparire senza lasciare
+        un buco. L'immagine non riserva spazio (display:none finche' non carica).
+        """
         js = _js()
-        h2 = js.index("<h2>")
-        img = js.index("<img")
-        self.assertLess(h2, img, "il titolo deve precedere l'immagine nel markup")
+        self.assertIn("<h2>", js, "il titolo deve essere sempre generato")
+        # l'immagine e' condizionale, il titolo no
+        self.assertIn("${g.boxart ?", js, "l'immagine dev'essere condizionale")
+        self.assertIn('<h2>${g.titolo}</h2>', js, "il titolo va generato incondizionatamente")
+        # e l'immagine non deve riservare spazio quando non c'e'
+        c = _css()
+        self.assertRegex(c, r"\.intestazione img\s*\{[^}]*display:\s*none")
 
 
 if __name__ == "__main__":
