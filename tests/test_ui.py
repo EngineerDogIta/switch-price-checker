@@ -22,6 +22,15 @@ def _tpl():
 def _js():
     return open(os.path.join(BASE, "app", "app.js"), encoding="utf-8").read()
 
+def _corpo(js, nome):
+    """Il corpo di una funzione, dalla sua riga fino alla funzione successiva.
+    Una finestra a lunghezza fissa si rompe appena il codice cresce: il test
+    fallisce perche' non trova piu' la stringa, non perche' il codice e' sbagliato."""
+    i = js.index("function " + nome)
+    m = re.search(r"\nfunction ", js[i + 1:])
+    return js[i:i + 1 + m.start()] if m else js[i:]
+
+
 
 class TestCssValido(unittest.TestCase):
     def test_nessun_blocco_orfano(self):
@@ -223,16 +232,27 @@ class TestListaConPrezzi(unittest.TestCase):
         cls.js = _js()
 
     def test_mostraLista_emette_un_prezzo(self):
-        i = self.js.index("function mostraLista")
-        corpo = self.js[i:i + 900]
+        corpo = _corpo(self.js, "mostraLista")
         self.assertIn("eur(", corpo,
                       "la lista dei risultati non mostra alcun prezzo")
 
     def test_il_prezzo_della_lista_dichiara_la_fonte(self):
-        i = self.js.index("function mostraLista")
-        corpo = self.js[i:i + 900]
+        corpo = _corpo(self.js, "mostraLista")
         self.assertIn("fonte", corpo,
                       "ogni numero mostrato deve avere la sua fonte accanto")
+
+    def test_la_cifra_della_lista_e_il_listino_non_il_ritiro(self):
+        """LA CIFRA NON E' IL MINIMO FRA I RIFERIMENTI.
+
+        Il riferimento piu' basso e' «Acquisto contanti»: quello che il negozio
+        PAGA a chi vende la cartuccia, non quello che si paga per comprarla.
+        Usarlo come cifra faceva leggere 11,00 € per Minecraft invece di 29,90 €,
+        cioe' il contrario del prezzo di negozio. La cifra e' l'ancora (il listino)."""
+        corpo = _corpo(self.js, "mostraLista")
+        self.assertIn("g.ancora", corpo,
+                      "la cifra della lista deve essere il listino (g.ancora)")
+        self.assertNotIn("r[r.length - 1]", corpo,
+                         "la cifra non deve essere l'ultimo riferimento (il piu' basso: e' un prezzo di ritiro)")
 
     def test_le_fonti_tecniche_hanno_una_etichetta_leggibile(self):
         """`deku_deals`, `cex_it`, `vinted_switch_deals` non devono mai comparire

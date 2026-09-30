@@ -317,10 +317,18 @@ function mostraLista(q) {
   if (normalizzaRicerca(q).length < 2) return;
   const res = cercaTitolo(q);
   lista.innerHTML = res.map((g, i) => {
+    /* La cifra e' il LISTINO (il prezzo che si paga per la cartuccia nuova): e' il
+       metro che l'utente ha in mente in negozio. NON il minimo fra i riferimenti:
+       il piu' basso e' "Acquisto contanti", cioe' quello che il negozio PAGA a te,
+       e mostrarlo come cifra principale faceva leggere 11,00 € per Minecraft invece
+       di 29,90 €. Se il listino manca si ripiega sul riferimento piu' alto fra
+       quelli disponibili, che e' il prezzo piu' vicino a cio' che si paga. */
     const r = riferimentiPrezzo(g);
-    const piu = r.length ? r[r.length - 1] : null;   /* ordinati: l'ultimo e' il minimo */
-    const coda = piu
-      ? `<span class="cifra">${eur(piu.valore)}<span class="fonte-mini">${fonteLeggibile(piu.fonte)}</span></span>`
+    const listino = g.ancora != null
+      ? { valore: g.ancora, fonte: fonteListino(g) }
+      : (r.length ? r[0] : null);
+    const coda = listino
+      ? `<span class="cifra">${eur(listino.valore)}<span class="fonte-mini">${fonteLeggibile(listino.fonte)}</span></span>`
       : `<span class="cifra vuota">—</span>`;
     return `<li><button type="button" data-i="${i}">
       <span class="riga-titolo">${g.titolo}</span>
@@ -531,6 +539,14 @@ const ETICHETTE_FONTE = {
 function fonteLeggibile(f) {
   /* Una fonte non mappata non deve rompere la resa: si mostra senza underscore. */
   return ETICHETTE_FONTE[f] || String(f || "").replace(/_/g, " ");
+}
+function fonteListino(g) {
+  /* La fonte del listino, per la cifra nella lista dei risultati. Preferisce il
+     listino FISICO (l'app e' solo cartucce); se manca, la prima fonte disponibile. */
+  const lista = g.listini || [];
+  const fis = lista.filter((l) => l.tipo === "listino_fisico");
+  if (fis.length) return fis[0].fonte || "";
+  return lista.length === 1 ? (lista[0].fonte || "") : "media dei listini";
 }
 
 const ETICHETTE_PREZZO = {
