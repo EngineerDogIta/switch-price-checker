@@ -71,6 +71,49 @@ class TestParsingCeX(unittest.TestCase):
             self.assertIn(campo, r, f"manca {campo}: mai un dato senza provenienza (P5)")
 
 
+class TestPrezziCeX(unittest.TestCase):
+    """CeX espone TRE prezzi per prodotto (verificato su 1065 prodotti, copertura 100%):
+    a quanto VENDE l'usato, quanto PAGA in contanti, quanto PAGA in permuta.
+    Sono i prezzi di un negozio fisico: il contesto d'uso dell'app."""
+
+    def test_estrae_i_tre_prezzi(self):
+        import fetch_cex
+        finta = {"results": [{"hits": [
+            {"boxId": "045496422004", "boxName": "Mario Tennis Aces",
+             "sellPrice": 30, "cashPriceCalculated": 15, "exchangePriceCalculated": 20,
+             "categoryFriendlyName": "Switch Software", "origin": "IT"},
+        ]}]}
+        r = fetch_cex.righe_da_risposta(finta)[0]
+        self.assertEqual(r["prezzo_vendita"], 30.0)
+        self.assertEqual(r["prezzo_contanti"], 15.0)
+        self.assertEqual(r["prezzo_permuta"], 20.0)
+
+    def test_prezzi_assenti_diventano_none(self):
+        """Un prodotto senza prezzo non deve produrre 0 (che sarebbe un prezzo)."""
+        import fetch_cex
+        finta = {"results": [{"hits": [
+            {"boxId": "045496422004", "boxName": "X", "categoryFriendlyName": "Switch Software"},
+        ]}]}
+        r = fetch_cex.righe_da_risposta(finta)[0]
+        self.assertIsNone(r["prezzo_vendita"])
+        self.assertIsNone(r["prezzo_contanti"])
+        self.assertIsNone(r["prezzo_permuta"])
+
+    def test_lo_spread_non_e_un_errore(self):
+        """CeX vende a circa il doppio di quanto paga: spread mediano 50%.
+        Non e' un dato da correggere, e' il margine del negozio."""
+        import fetch_cex
+        finta = {"results": [{"hits": [
+            {"boxId": "0045496422004", "boxName": "Mario Kart 8 Deluxe",
+             "sellPrice": 48, "cashPriceCalculated": 24, "exchangePriceCalculated": 32,
+             "categoryFriendlyName": "Switch Software"},
+        ]}]}
+        r = fetch_cex.righe_da_risposta(finta)[0]
+        self.assertLess(r["prezzo_contanti"], r["prezzo_vendita"])
+        self.assertLess(r["prezzo_contanti"], r["prezzo_permuta"])
+        self.assertLess(r["prezzo_permuta"], r["prezzo_vendita"])
+
+
 class TestSorgenteCeX(unittest.TestCase):
     def test_switch_software_e_switch2_software(self):
         import fetch_cex
