@@ -19,3 +19,60 @@ def etichetta(tipo, n, fonte):
     if tipo == "usato_mediano":
         return f"usato mediano su {n} annunci Vinted"
     return tipo.replace("_", " ")          # tipo nuovo: non rompe la resa
+
+
+def esporta(c):
+    cost = {r["chiave"]: json.loads(r["valore"]) for r in c.execute("SELECT chiave,valore FROM costante")}
+    ancore = {k: cost[k] for k in ("tolleranza","soglia_eur","soglia_dispersione","min_comparabili_usato")
+              if k in cost}
+    for k in ("nota_tolleranza","nota_soglia_eur","nota_ancora"):
+        if k in cost: ancore[k] = cost[k]
+    righe = []
+    for g in c.execute("SELECT * FROM gioco ORDER BY rowid"):
+        oss = list(c.execute("SELECT tipo,valore,fonte,data_lettura,n FROM osservazione"
+                             " WHERE gioco_uid=? ORDER BY tipo,data_lettura", (g["uid"],)))
+        listini = [{"tipo": o["tipo"], "valore": o["valore"], "fonte": o["fonte"],
+                    "data_lettura": o["data_lettura"],
+                    "etichetta": etichetta(o["tipo"], o["n"], o["fonte"])}
+                   for o in oss if o["tipo"].startswith("listino_")]
+        stat = [{"tipo": o["tipo"], "valore": o["valore"], "n": o["n"], "fonte": o["fonte"],
+                 "data_lettura": o["data_lettura"],
+                 "etichetta": etichetta(o["tipo"], o["n"], o["fonte"])}
+                for o in oss if not o["tipo"].startswith("listino_")]
+        m = media_listini_fisici(listini)          # stessa funzione che usa il gate: una sola verita'
+        righe.append({
+            "id": g["uid"], "titolo": g["titolo"], "titolo_norm": g["titolo_norm"],
+            "piattaforma": g["piattaforma"], "cartuccia": g["supporto"] == "cartuccia",
+            "publisher": g["editore"], "data_uscita": g["data_uscita"] or "",
+            "boxart": g["boxart"], "barcode": [r["ean13"] for r in c.execute(
+                "SELECT ean13 FROM codice_a_barre WHERE gioco_uid=? ORDER BY ean13", (g["uid"],))],
+            "listini": listini, "statistiche": stat,
+            "ancora": m["ancora"], "ancora_tipo": "listino_medio", "ancora_n_listini": m["n"],
+            "ancora_fonte_unica": len({l["fonte"] for l in listini if l["tipo"] == "listino_fisico"}) == 1,
+            "ancora_dispersione": m["dispersione"], "ancora_incerta": bool(m["incerta"]),
+            "note": "", "cart_id": g["cart_id"], "codice_gioco": g["codice_nintendo"],
+            "numero_catalogo": g["numero_catalogo"], "edizione": g["edizione"],
+            "edizione_limitata": bool(g["edizione_limitata"]), "regione_edizione": g["regione_edizione"],
+            "tirature": [[r["tipo"], r["quantita"]] for r in c.execute(
+                "SELECT tipo,quantita FROM tiratura WHERE gioco_uid=?", (g["uid"],))],
+        })
+    out = {"generato": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
+           "data_lettura": cost.get("data_lettura") or __import__("datetime").date.today().isoformat(),
+           "ancore": ancore, "righe": righe}
+    txt = json.dumps(out, ensure_ascii=False, indent=1)
+    if "</script>" in txt: raise SystemExit("payload con '</script>': romperebbe l'HTML")
+    open(DEST, "w", encoding="utf-8").write(txt)
+    return righe
+
+
+def main(percorso=DB):
+    print(f"DB: {percorso}")
+    c = apri(percorso)
+    righe = esporta(c)
+    print(f"  scritto {DEST}: {len(righe)} righe")
+    print(f"  ancora: {sum(1 for r in righe if r['ancora'] is not None)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
