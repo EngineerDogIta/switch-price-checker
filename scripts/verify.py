@@ -141,6 +141,14 @@ def verifica_html(path, righe_attese):
     dati = json.loads(mm.group(1))
     if len(dati["righe"]) != righe_attese:
         _fail(f"HTML: {len(dati['righe'])} righe incorporate, attese {righe_attese}")
+    # Il difetto gia' pagato: l'artefatto pubblicato portava `ancora` vecchie e il gate
+    # usciva "GATE OK". Qui si verifica il VALORE, non il numero di righe.
+    for g in dati["righe"]:
+        m = media_listini_fisici(g.get("listini", []))
+        if g.get("ancora") != m["ancora"]:
+            _fail(f"HTML: {g['id']} ancora={g.get('ancora')} ma dai listini incorporati "
+                  f"la media e' {m['ancora']}: l'artefatto e' stantio")
+    print("  HTML: ancore incorporate coerenti coi listini incorporati")
     # app.js e style.css sono file ESTERNI (solo i DATI sono incorporati nell'HTML):
     # le costanti vanno quindi cercate in app/app.js, non nell'HTML.
     js_p = os.path.join(os.path.dirname(path), "app.js")
