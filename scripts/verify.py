@@ -126,8 +126,12 @@ def verifica_html(path, righe_attese):
     if not os.path.exists(js_p):
         _fail("app/app.js assente: la pagina non funzionerebbe")
     js = open(js_p, encoding="utf-8").read()
+    # SOGLIA_EUR: 3 usi = const + verdetto() + passaggio a prezzoOnesto().
+    # TOLLERANZA: 4 usi = const + verdetto() (1) + verdetto() (1) + passaggio a prezzoOnesto().
+    # Se cambi questi numeri, aggiorna il commento: e' la sola difesa contro la
+    # duplicazione silenziosa delle soglie.
     for cost, atteso in (("const ANCORE", 1), ("const TOLLERANZA", 1),
-                         ("TOLLERANZA", 4), ("SOGLIA_EUR", 2), ("const GIOCHI", 1)):
+                         ("TOLLERANZA", 4), ("SOGLIA_EUR", 3), ("const GIOCHI", 1)):
         n = js.count(cost)
         if n != atteso:
             _fail(f"app.js: '{cost}' compare {n} volte (attese {atteso})")

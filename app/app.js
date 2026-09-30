@@ -4,6 +4,10 @@ const ANCORE = DATI.ancore || {};
 const TOLLERANZA = ANCORE.tolleranza != null ? ANCORE.tolleranza : 0.15;
 const SOGLIA_EUR = ANCORE.soglia_eur != null ? ANCORE.soglia_eur : 5.0;
 const FORMATI = ["ean_13", "ean_8", "upc_a", "upc_e", "qr_code"];
+/* il prezzo digitato sopravvive al ridisegno della scheda */
+let prezzoDigitato = null;
+/* il titolo normalizzato del gioco aperto: serve al verdetto mentre si digita */
+let titoloCorrente = null;
 const indicePerBarcode = new Map();
 for (const g of GIOCHI) for (const e of (g.barcode || [])) indicePerBarcode.set(e, g);
 const indicePerTitolo = new Map();
@@ -160,11 +164,26 @@ function bloccoStatistiche(g) {
     <span class="meta">${x.fonte} · ${x.data_lettura}</span></span><strong>${eur(x.valore)}</strong></li>`).join("");
 }
 
-function dataLetturaPiuRecente(g) {
-  const date = (g.listini || []).map((l) => l.data_lettura).filter(Boolean).sort();
-  if (!date.length) return "";
-  const p = date[date.length - 1].split("-");   // 2026-09-22 -> 22/09/2026
-  return p.length === 3 ? `letto il ${p[2]}/${p[1]}/${p[0]}` : `letto il ${date[date.length - 1]}`;
+function minimoNegozio(g) {
+  /* Il "minimo visto in negozio oggi" e' la statistica che alimenta l'offerta. */
+  const s = (g.statistiche || []).find((x) => x.tipo === "minimo_negozio_oggi" && x.valore);
+  return s ? { valore: s.valore, n: s.n || 0, fonte: s.fonte, data: s.data_lettura } : null;
+}
+
+function bloccoVerdetto(g, prezzo) {
+  /* Il confronto col prezzo che si ha in mano. Vive in #esito-prezzo e si aggiorna
+     da solo mentre si digita: la scheda NON viene ridisegnata, cosi' il campo non
+     perde il fuoco. Senza prezzo digitato non si mostra niente: niente "N/D". */
+  if (prezzo == null || !g.ancora) return "";
+  const v = verdetto(prezzo, g.ancora, g.ancora_incerta, g.ancora_dispersione);
+  const breve = v.codice === "sovrapprezzato" ? "SOVRA-<br>PREZZATO" : v.breve;
+  return `
+    <div class="eroe ${v.codice}">
+      <span class="etichetta">${g.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"} · il prezzo che hai in mano</span>
+      <div class="giudizio">${breve}</div>
+      <div class="scarto">${v.testo}</div>
+      ${v.avviso ? `<div class="avviso">⚠ ${v.avviso}</div>` : ""}
+    </div>`;
 }
 
 function renderRisultato(g, prezzo, registra) {
@@ -174,31 +193,45 @@ function renderRisultato(g, prezzo, registra) {
       o leggi il codice dal retro della scatola.</p>`;
     return;
   }
-  const v = verdetto(prezzo, g.ancora, g.ancora_incerta, g.ancora_dispersione);
+  if (prezzo !== undefined) prezzoDigitato = prezzo;
+  titoloCorrente = g.titolo_norm;
+  const p = prezzoDigitato;
+  const mn = minimoNegozio(g);
+  const po = prezzoOnesto(g.ancora, mn ? mn.valore : null, mn ? mn.n : null, TOLLERANZA, SOGLIA_EUR);
   const fonteAncora = g.ancora_n_listini === 1 ? "1 listino" : `${g.ancora_n_listini} listini`;
-  /* su due righe quando e' lungo, cosi' resta grande senza tagliare il blocco */
-  const breve = v.codice === "sovrapprezzato" ? "SOVRA-<br>PREZZATO" : v.breve;
+  const note = [];
+  if (po.debole) note.push("1 sola offerta vista: può non essere ripetibile.");
+  if (g.ancora_incerta) note.push("i listini divergono molto: riferimento poco affidabile.");
+  /* Ordine deciso nella revisione UI/UX: prima QUALE gioco e', poi il prezzo
+     onesto, poi il campo di confronto, e i dettagli restano richiudibili. */
   box.innerHTML = `
-    <article class="scheda ${v.codice}">
-      <div class="eroe ${v.codice}">
-        <span class="etichetta">${g.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"}${g.cartuccia ? " · edizione fisica" : ""}</span>
-        <div class="giudizio">${breve}</div>
-        <div class="scarto">${v.testo}</div>
-        <div class="ancora-riga">
-          <span><span class="k">ancora (media listini)</span><b>${eur(g.ancora)}</b></span>
-          <span class="media">${fonteAncora}<br>${dataLetturaPiuRecente(g)}</span>
-        </div>
-        ${v.avviso ? `<div class="avviso">⚠ ${v.avviso}</div>` : ""}
-      </div>
+    <article class="scheda">
       <div class="intestazione">
-        <div class="chi">
-          <h2>${g.titolo}</h2>
-          <p class="plat">${g.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"}${g.cartuccia ? " · cartuccia" : ""}
-            ${g.ancora_incerta ? " · riferimento incerto" : ""}</p>
-          ${prezzo == null ? "" : `<p class="rif">prezzo in negozio: <strong>${eur(prezzo)}</strong></p>`}
-        </div>
         ${g.boxart ? `<img src="${g.boxart}" alt="" loading="eager"
           onload="this.classList.add('caricata')" onerror="this.remove()">` : ""}
+        <div class="chi">
+          <h2>${g.titolo}</h2>
+          <p class="plat">${g.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"}${g.cartuccia ? " · cartuccia" : ""}</p>
+        </div>
+      </div>
+      <div id="esito-prezzo">${bloccoVerdetto(g, p)}</div>
+      <div class="eroe prezzo-onesto ${po.codice}">
+        <span class="etichetta">${po.etichetta}</span>
+        <div class="frase">${po.frase}</div>
+        <div class="tetto">${po.tetto == null ? "—" : eur(po.tetto)}</div>
+        <div class="nota-prezzo">${po.nota}${po.codice === "offerta" && dataLettura(mn)
+          ? ` ${dataLettura(mn)[0].toUpperCase() + dataLettura(mn).slice(1)}.` : ""}</div>
+        <div class="fonti">
+          ${g.ancora == null ? "nessun listino disponibile" : `listino ${eur(g.ancora)} · ${fonteAncora} · ${dataLettura(mn)}`}
+          ${mn ? ` · fonte ${mn.fonte}` : ""}
+        </div>
+        ${note.map((n) => `<div class="avviso">⚠ ${n}</div>`).join("")}
+      </div>
+      <div class="confronta">
+        <label for="prezzo">Hai un prezzo in mano? Confronta…</label>
+        <input id="prezzo" type="number" inputmode="decimal" step="0.01" min="0"
+               placeholder="€" aria-label="Prezzo in negozio"
+               value="${p == null ? "" : p}">
       </div>
       <details>
         <summary>Listini e statistiche (${(g.listini || []).length + (g.statistiche || []).length})</summary>
@@ -207,8 +240,14 @@ function renderRisultato(g, prezzo, registra) {
         ${g.note ? `<p class="nota">${g.note}</p>` : ""}
       </details>
     </article>`;
-  if (registra !== false) renderStorico(registraStorico(g, prezzo));
-  box.scrollIntoView({ block: "start", behavior: "smooth" });
+  if (registra !== false) renderStorico(registraStorico(g, p));
+}
+
+function dataLettura(s) {
+  /* 2026-09-22 -> "letto il 22/09/2026". Un solo formato di data, quello della fonte. */
+  if (!s || !s.data) return "";
+  const p = String(s.data).split("-");
+  return p.length === 3 ? `letto il ${p[2]}/${p[1]}/${p[0]}` : `letto il ${String(s.data)}`;
 }
 
 function cercaTitolo(q) {
@@ -229,8 +268,11 @@ function mostraLista(q) {
     b.addEventListener("click", () => renderRisultato(res[Number(b.dataset.i)], prezzoCorrente())));
 }
 function prezzoCorrente() {
-  const v = parseFloat(document.getElementById("prezzo").value.replace(",", "."));
-  return Number.isFinite(v) ? v : null;
+  /* Il campo #prezzo vive DENTRO la scheda e non esiste prima di aprire un gioco.
+     Leggerlo qui dal DOM darebbe un TypeError (null.value) e l'app morirebbe al
+     primo clic sulla lista o al primo codice scansionato. Lo stato sopravvive al
+     ridisegno della scheda, quindi e' l'unica cosa affidabile da leggere. */
+  return prezzoDigitato;
 }
 
 /* ---------- storico: disegno ---------- */
@@ -452,12 +494,27 @@ document.getElementById("btn-leggi-foto").addEventListener("click", scansionaDaI
 document.getElementById("btn-annulla-foto").addEventListener("click", () =>
   document.getElementById("dlg-foto").close());
 document.getElementById("q").addEventListener("input", (e) => mostraLista(e.target.value));
-document.getElementById("prezzo").addEventListener("input", () => {
-  const q = document.getElementById("q").value;
-  if (q) mostraLista(q);
+/* #prezzo vive dentro la scheda, che viene ridisegnata a ogni apertura: si usa la
+   delega su #risultato e si aggiorna SOLO il blocco del verdetto, altrimenti il
+   campo perderebbe il fuoco a ogni cifra digitata. */
+document.getElementById("risultato").addEventListener("input", (e) => {
+  if (!e.target || e.target.id !== "prezzo") return;
+  const v = parseFloat(String(e.target.value).replace(",", "."));
+  prezzoDigitato = Number.isFinite(v) ? v : null;
+  const g = GIOCHI.find((x) => x.titolo_norm === titoloCorrente);
+  const esito = document.getElementById("esito-prezzo");
+  if (g && esito) esito.innerHTML = bloccoVerdetto(g, prezzoDigitato);
 });
-document.getElementById("sottotitolo").textContent =
-  `${GIOCHI.length} giochi · ${Math.round(TOLLERANZA * 100)}% tolleranza · ${DATI.generato.slice(0, 10)}`;
+/* la data che conta e' quella dei PREZZI, non quella di generazione del file:
+   due date diverse confondono. Toglie anche l'uso della tolleranza nel
+   sottotitolo (il gate ne esige esattamente 4 usi in app.js). */
+const dataPrezzi = (() => {
+  const d = GIOCHI.flatMap((g) => (g.listini || []).map((l) => l.data_lettura)).filter(Boolean).sort();
+  if (!d.length) return DATI.generato.slice(0, 10);
+  const p = d[d.length - 1].split("-");
+  return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : d[d.length - 1];
+})();
+document.getElementById("sottotitolo").textContent = `prezzi del ${dataPrezzi}`;
 renderStorico();
 if (location.protocol.startsWith("http") && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
