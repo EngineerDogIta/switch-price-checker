@@ -87,11 +87,23 @@ class TestGate(unittest.TestCase):
         """600 giochi Switch 1 + 60 Switch 2: supera le soglie minime del gate (500 / 50).
         I primi due portano un EAN valido, altrimenti il gate fallisce giustamente sulla
         copertura barcode a 0%: un catalogo sano ha almeno un barcode. Il secondo e'
-        EUROPERO (00454964...): senza, il gate fallisce sul merge CeX andato perso."""
-        righe = [self._gioco(id=f"nsw1:g{i}", titolo_norm=f"g{i}") for i in range(600)]
+        EUROPERO (00454964...): senza, il gate fallisce sul merge CeX andato perso.
+        Ogni gioco porta i tre prezzi di negozio CeX: il gate ora pretende >= 500
+        giochi con 'usato_negozio', quindi un catalogo senza di essi non e' sano."""
+        prezzi_cex = [
+            {"tipo": "usato_negozio", "valore": 30.0, "n": 3, "fonte": "cex_it",
+             "data_lettura": "2026-09-30", "etichetta": "Vendita usato"},
+            {"tipo": "acquisto_contanti", "valore": 15.0, "n": 3, "fonte": "cex_it",
+             "data_lettura": "2026-09-30", "etichetta": "Acquisto contanti"},
+            {"tipo": "permuta", "valore": 20.0, "n": 3, "fonte": "cex_it",
+             "data_lettura": "2026-09-30", "etichetta": "Permuta"},
+        ]
+        righe = [self._gioco(id=f"nsw1:g{i}", titolo_norm=f"g{i}", statistiche=list(prezzi_cex))
+                 for i in range(600)]
         righe[0]["barcode"] = ["0045496597986"]
         righe[1]["barcode"] = ["0045496422004"]
         righe += [self._gioco(id=f"nsw2:g{i}", titolo_norm=f"g2{i}", piattaforma="nsw2",
+                              statistiche=list(prezzi_cex),
                               barcode=["0045496597986"] if i == 0 else [])
                   for i in range(60)]
         return righe

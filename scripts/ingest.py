@@ -71,6 +71,53 @@ def gioco_da_nscollectors(r):
     }
 
 
+# Etichette dei prezzi CeX. Sono DATI, non consigli: soggetto + fonte, nessun
+# imperativo e nessun aggettivo di giudizio.
+ETICHETTE_CEX = {
+    "usato_negozio": "Vendita usato",
+    "acquisto_contanti": "Acquisto contanti",
+    "permuta": "Permuta",
+}
+
+
+def statistiche_da_cex(r):
+    """I tre prezzi di CeX come voci di statistiche[], ognuna con fonte e data.
+
+    CeX vende a circa il doppio di quanto paga (spread mediano 50%): sono tre
+    informazioni diverse, non tre modi di dire la stessa cosa.
+    """
+    out = []
+    for campo, tipo in (("prezzo_vendita", "usato_negozio"),
+                        ("prezzo_contanti", "acquisto_contanti"),
+                        ("prezzo_permuta", "permuta")):
+        v = r.get(campo)
+        if v is None:
+            continue
+        out.append({
+            "tipo": tipo,
+            "valore": round(float(v), 2),
+            "n": r.get("negozi") or 0,
+            "fonte": r.get("fonte") or "cex_it",
+            "data_lettura": r.get("data_lettura") or "",
+            "etichetta": ETICHETTE_CEX[tipo],
+        })
+    return out
+
+
+def aggiungi_statistiche_cex(gioco, r):
+    """Aggiunge le statistiche di CeX senza duplicare i tipi gia' presenti.
+
+    Se un tipo c'e' gia' (da una fonte diversa), si tiene quello: i prezzi non si
+    sovrascrivono mai, come per il merge dei barcode.
+    """
+    presenti = {s["tipo"] for s in gioco.setdefault("statistiche", [])}
+    for s in statistiche_da_cex(r):
+        if s["tipo"] not in presenti:
+            gioco["statistiche"].append(s)
+            presenti.add(s["tipo"])
+    return gioco
+
+
 def aggiungi_mancanti(righe, nuovi):
     """Aggiunge i titoli assenti dal catalogo e arricchisce i presenti col Cart ID.
 
@@ -133,6 +180,22 @@ def main():
         print(f"  barcode europei da CeX: {len(per_titolo)} titoli, {n_bc_cex} aggiunti")
     else:
         print("  data/cex.json assente: esegui scripts/fetch_cex.py per gli EAN europei")
+
+    # --- prezzi di negozio fisico da CeX (fonte: fetch_cex.py) ---
+    # CeX espone tre prezzi per prodotto: a quanto vende l'usato, quanto paga in
+    # contanti, quanto paga in permuta. E' il contesto d'uso dell'app: il negozio.
+    if cex:
+        per_titolo_prezzi = {}
+        for r in cex:
+            per_titolo_prezzi.setdefault(r["titolo_norm"], r)
+        n_stat = 0
+        for g in catalogo:
+            r = per_titolo_prezzi.get(g["titolo_norm"])
+            if r:
+                prima = len(g.get("statistiche") or [])
+                aggiungi_statistiche_cex(g, r)
+                n_stat += len(g["statistiche"]) - prima
+        print(f"  prezzi di negozio da CeX: {n_stat} statistiche aggiunte")
 
     # --- titoli fisici da r/NSCollectors (fonte: leggi_nscollectors.py) ---
     nsc = carica("nscollectors.json", {"righe": []})["righe"]

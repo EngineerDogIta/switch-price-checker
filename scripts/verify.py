@@ -39,8 +39,12 @@ def verifica_catalogo(cat):
                     _fail(f"{g['id']}: listino senza il campo '{campo}' (P5: mai un numero senza fonte)")
             if l["tipo"] not in ("listino_digitale", "listino_fisico"):
                 _fail(f"{g['id']}: tipo listino inatteso {l['tipo']!r}")
+        # I tipi ammessi. Aggiungerne uno senza aggiornare questa tupla fa fallire
+        # la build: e' voluto, cosi' un tipo nuovo non entra in silenzio.
+        TIPI_STATISTICA = ("minimo_negozio_oggi", "usato_mediano",
+                           "usato_negozio", "acquisto_contanti", "permuta")
         for s in g.get("statistiche", []):
-            if s["tipo"] not in ("minimo_negozio_oggi", "usato_mediano"):
+            if s["tipo"] not in TIPI_STATISTICA:
                 _fail(f"{g['id']}: statistica di tipo inatteso {s['tipo']!r}")
             if s["tipo"] == "usato_mediano" and (s.get("n") or 0) < 3:
                 _fail(f"{g['id']}: usato_mediano con n={s.get('n')} (<3 comparabili)")
