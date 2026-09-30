@@ -259,9 +259,26 @@ class TestListaConPrezzi(unittest.TestCase):
         self.assertIn("function contaRisultati", self.js,
                       "serve il conteggio vero, senza il tetto a 60")
         i = self.js.index("function mostraLista")
-        corpo = self.js[i:i + 1200]
+        # Fino alla funzione successiva, non un numero fisso di caratteri: la
+        # guardia per la ricerca corta (task A3) ha allungato il corpo, e una
+        # finestra fissa taglierebbe la coda della funzione.
+        j = self.js.index("\nfunction ", i + 1)
+        corpo = self.js[i:j]
         self.assertIn("contaRisultati", corpo,
                       "la lista deve dichiarare quanti risultati sta troncando")
+
+
+class TestRicercaCorta(unittest.TestCase):
+    """Digitando un carattere la lista si svuotava in silenzio: mentre si digita
+    in fretta sembra un guasto. Sotto i 2 caratteri la lista resta quella di prima."""
+
+    def test_un_solo_carattere_non_svuota_la_lista(self):
+        js = _js()
+        i = js.index("function mostraLista")
+        corpo = js[i:i + 900]
+        self.assertIn("length < 2", corpo,
+                      "la lista deve restare invariata sotto i 2 caratteri, non svuotarsi")
+        self.assertIn("return", corpo)
 
 
 if __name__ == "__main__":

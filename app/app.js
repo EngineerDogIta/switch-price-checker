@@ -312,6 +312,9 @@ function mostraLista(q) {
      disponibili (il numero piu' basso e' quello che interessa in negozio), con la
      sua fonte: senza fonte il numero non si mostra, per la regola del progetto. */
   const lista = document.getElementById("lista");
+  /* Sotto i 2 caratteri non si svuota la lista: si lascia quella precedente.
+     Svuotarla sembra un guasto mentre si digita in fretta. */
+  if (normalizzaRicerca(q).length < 2) return;
   const res = cercaTitolo(q);
   lista.innerHTML = res.map((g, i) => {
     const r = riferimentiPrezzo(g);
