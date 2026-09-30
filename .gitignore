@@ -17,3 +17,10 @@ data/*.xlsx
 
 # Bozze usa-e-getta dell'interfaccia: servono a scegliere, non al repo pubblico
 sketches/
+.hermes/
+
+# File di lavoro del DB: backup e WAL non si versionano (il .sqlite SI).
+db/*.bak
+db/*.sqlite-wal
+db/*.sqlite-shm
+data/incoming/
