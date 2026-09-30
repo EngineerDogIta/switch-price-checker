@@ -1,8 +1,14 @@
-/* Interfaccia «verdetto-first»: il verdetto domina, i dettagli seguono. */
+/* Interfaccia «prezzo onesto»: il tetto di spesa domina, il verdetto lo segue. */
 :root {
   --sfondo: #0b1015; --superficie: #141b22; --bordo: #26303a; --bordo-tenue: #1e262e;
   --testo: #eef2f6; --tenue: #9aa7b4; --acc: #e60012;
-  --affare: #2ecc71; --in-linea: #f1c40f; --sovrapprezzato: #e74c3c;
+  --affare: #2ecc71; --in-linea: #f1c40f;
+  --sovrapprezzato: #e74c3c;        /* bordi e pallini */
+  --sovrapprezzato-testo: #ff6b6b;  /* TESTO: #e74c3c dava 3,98:1, sotto il minimo 4,5:1,
+                                       e il messaggio piu' importante era il meno leggibile
+                                       proprio sotto la luce forte di un negozio */
+  --ambra: #fbbf24; --ambra-bg: rgba(251,191,36,.12);
+  --verde-bg: rgba(46,204,113,.10);
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--sfondo); color: var(--testo);
@@ -53,7 +59,7 @@ header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin
 .eroe.dato_mancante { background: var(--superficie); border: 1px solid var(--bordo); }
 .etichetta { font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--tenue); }
 .giudizio { font-size: 2.05rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin: 8px 0 4px; }
-.eroe.sovrapprezzato .giudizio { color: var(--sovrapprezzato); }
+.eroe.sovrapprezzato .giudizio { color: var(--sovrapprezzato-testo); }
 .eroe.affare .giudizio { color: var(--affare); }
 .eroe.in_linea .giudizio { color: var(--in-linea); }
 .eroe .scarto { font-size: .95rem; opacity: .9; }
@@ -133,3 +139,47 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 #azioni-foto { display: flex; }
 #azioni-foto button:first-child { background: var(--acc); }
 #stato-scan { padding: 10px 14px; }
+
+/* ---------- prezzo onesto: il tetto di spesa, l'elemento principale ---------- */
+.prezzo-onesto { margin-top: 14px; border-radius: 18px; padding: 18px 18px 16px; }
+.prezzo-onesto.offerta { background: var(--ambra-bg); border: 1px solid rgba(251,191,36,.5); }
+.prezzo-onesto.listino { background: var(--verde-bg); border: 1px solid rgba(46,204,113,.35); }
+.prezzo-onesto.nessuno { background: var(--superficie); border: 1px solid var(--bordo); }
+.prezzo-onesto .frase { font-size: .95rem; font-weight: 600; margin-top: 8px; opacity: .92; }
+.prezzo-onesto .tetto { font-size: 2.6rem; font-weight: 800; letter-spacing: -.03em;
+       line-height: 1.05; margin: 2px 0 6px; font-variant-numeric: tabular-nums; }
+.prezzo-onesto.offerta .tetto { color: var(--ambra); }
+.prezzo-onesto.listino .tetto { color: var(--affare); }
+.prezzo-onesto .nota-prezzo { font-size: .85rem; opacity: .88; }
+.prezzo-onesto .fonti { margin-top: 12px; padding-top: 10px;
+       border-top: 1px solid rgba(255,255,255,.12); font-size: .72rem; color: var(--tenue); }
+
+/* ---------- campo di confronto, in fondo e discreto ---------- */
+.confronta { margin-top: 14px; }
+.confronta label { display: block; font-size: .78rem; color: var(--tenue); margin-bottom: 6px; }
+.confronta #prezzo { flex: none; width: 100%; padding: 13px 14px; border-radius: 12px;
+       border: 1px dashed var(--bordo); background: transparent; color: var(--testo);
+       font-size: 1rem; font-family: inherit; text-align: right;
+       font-variant-numeric: tabular-nums; }
+.confronta #prezzo::placeholder { color: #6d7a87; }
+.confronta #prezzo:focus { outline: 2px solid var(--acc); outline-offset: 1px; border-style: solid; }
+
+/* ---------- bersagli tattili: minimo 44x44 (linea guida Apple) ---------- */
+.storico button.azzera { padding: 12px 10px; min-height: 44px; min-width: 44px;
+       display: inline-flex; align-items: center; }
+.storico li button { padding: 14px 2px; min-height: 52px; }
+#lista button { padding: 14px 12px; min-height: 48px; }
+#azioni button { min-height: 48px; }
+
+/* ---------- il titolo non deve mangiare lo schermo ---------- */
+.intestazione h2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+       overflow: hidden; }
+
+/* ---------- lo storico: si tiene il pallino, si toglie la parola ripetuta ---------- */
+.storico .destra .esito { display: none; }
+
+/* ---------- lista dei risultati: evidenzia la parte che distingue ---------- */
+#lista .riga-titolo { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+       white-space: nowrap; }
+#lista .t-attr { color: var(--tenue); }
+#lista strong { font-weight: 650; }
