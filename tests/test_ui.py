@@ -167,7 +167,7 @@ class TestFormaDelVerdetto(unittest.TestCase):
 
 class TestOrdineDellaScheda(unittest.TestCase):
     """Ordine deciso nella revisione UI/UX: prima si sa QUALE gioco e', poi si
-    legge il verdetto. E il blocco prezzo onesto precede il campo di confronto."""
+    legge il verdetto. E i riferimenti di prezzo precedono il campo di confronto."""
 
     def test_titolo_prima_del_verdetto(self):
         js = _js()
@@ -175,11 +175,11 @@ class TestOrdineDellaScheda(unittest.TestCase):
         esito = js.index('id="esito-prezzo"')
         self.assertLess(intest, esito, "il nome del gioco deve precedere il verdetto")
 
-    def test_prezzo_onesto_prima_del_campo_confronto(self):
+    def test_riferimenti_prima_del_campo_confronto(self):
         js = _js()
-        po = js.index("eroe prezzo-onesto")
+        rif = js.index("riferimenti")
         campo = js.index('id="prezzo"')
-        self.assertLess(po, campo, "il blocco prezzo onesto precede il campo confronto")
+        self.assertLess(rif, campo, "i riferimenti di prezzo precedono il campo confronto")
 
 
 if __name__ == "__main__":

@@ -197,13 +197,11 @@ function renderRisultato(g, prezzo, registra) {
   titoloCorrente = g.titolo_norm;
   const p = prezzoDigitato;
   const mn = minimoNegozio(g);
-  const po = prezzoOnesto(g.ancora, mn ? mn.valore : null, mn ? mn.n : null, TOLLERANZA, SOGLIA_EUR);
-  const fonteAncora = g.ancora_n_listini === 1 ? "1 listino" : `${g.ancora_n_listini} listini`;
+  const righe = riferimentiPrezzo(g);
   const note = [];
-  if (po.debole) note.push("1 sola offerta vista: può non essere ripetibile.");
   if (g.ancora_incerta) note.push("i listini divergono molto: riferimento poco affidabile.");
-  /* Ordine deciso nella revisione UI/UX: prima QUALE gioco e', poi il prezzo
-     onesto, poi il campo di confronto, e i dettagli restano richiudibili. */
+  /* Ordine deciso nella revisione UI/UX: prima QUALE gioco e', poi il prezzo,
+     poi il campo di confronto, e i dettagli restano richiudibili. */
   box.innerHTML = `
     <article class="scheda">
       <div class="intestazione">
@@ -215,16 +213,15 @@ function renderRisultato(g, prezzo, registra) {
         </div>
       </div>
       <div id="esito-prezzo">${bloccoVerdetto(g, p)}</div>
-      <div class="eroe prezzo-onesto ${po.codice}">
-        <span class="etichetta">${po.etichetta}</span>
-        <div class="frase">${po.frase}</div>
-        <div class="tetto">${po.tetto == null ? "—" : eur(po.tetto)}</div>
-        <div class="nota-prezzo">${po.nota}${po.codice === "offerta" && dataLettura(mn)
-          ? ` ${dataLettura(mn)[0].toUpperCase() + dataLettura(mn).slice(1)}.` : ""}</div>
-        <div class="fonti">
-          ${g.ancora == null ? "nessun listino disponibile" : `listino ${eur(g.ancora)} · ${fonteAncora} · ${dataLettura(mn)}`}
-          ${mn ? ` · fonte ${mn.fonte}` : ""}
-        </div>
+      <div class="riferimenti">
+        <span class="etichetta">Riferimenti di prezzo</span>
+        ${righe.length ? `<ul class="prezzi">${righe.map((r) => `
+          <li${r.tipo === "minimo_negozio_oggi" ? ' class="minimo"' : ""}>
+            <span class="lato">${r.etichetta}
+              <span class="meta">${r.fonte}${r.data ? " · " + dataBreve(r.data) : ""}</span></span>
+            <strong>${eur(r.valore)}</strong>
+          </li>`).join("")}</ul>`
+          : `<p class="vuoto">Nessun prezzo di riferimento disponibile.</p>`}
         ${note.map((n) => `<div class="avviso">⚠ ${n}</div>`).join("")}
       </div>
       <div class="confronta">
@@ -439,49 +436,6 @@ async function scansionaDaImmagine() {
   const formato = letto.format || letto.formatString || "";
   risolviCodice(letto.rawValue != null ? letto.rawValue : letto.rawText, formato, prezzoCorrente());
 }
-
-/* ---------- prezzo onesto: quanto vale la pena pagare ---------- */
-/* === prezzoOnesto: inizio (testato da tests/test_prezzo_onesto.py) === */
-function prezzoOnesto(ancora, minimo, minimoN, tolleranza, sogliaEur) {
-  /* Restituisce il tetto di spesa per un gioco.
-     - offerta : il gioco e' stato visto in offerta molto sotto il listino, il tetto e' quel prezzo
-     - listino : nessuna offerta rilevante, il tetto e' il listino
-     - nessuno : non abbiamo riferimenti, l'app lo dice invece di inventare
-     Regola: perche' un'offerta conti deve essere GRANDE (>= tolleranza sotto il listino)
-     E ben sopra la soglia assoluta. Cosi' si evitano falsi allarmi su 136 giochi con
-     sconto minimo e su 639 giochi il cui minimo e' sopra il listino. */
-  const T = tolleranza != null ? tolleranza : 0.15;
-  const S = sogliaEur != null ? sogliaEur : 5.0;
-  if (minimo != null && ancora != null && minimo <= ancora * (1 - T) && (ancora - minimo) >= S) {
-    return {
-      codice: "offerta",
-      tetto: minimo,
-      etichetta: "PREZZO ONESTO · OFFERTA VISTA",
-      frase: "Non pagare più di",
-      nota: "Già vista in offerta a questo prezzo.",
-      debole: (minimoN || 0) <= 1,
-    };
-  }
-  if (ancora != null) {
-    return {
-      codice: "listino",
-      tetto: ancora,
-      etichetta: "PREZZO ONESTO · SOLO LISTINO",
-      frase: "Fino a",
-      nota: "Prezzo di listino: a questo prezzo sei in linea, non è un affare.",
-      debole: false,
-    };
-  }
-  return {
-    codice: "nessuno",
-    tetto: null,
-    etichetta: "PREZZO ONESTO",
-    frase: "Non sappiamo dirlo",
-    nota: "Di questo gioco non abbiamo né listino né offerte recenti: l'app non può aiutarti sul prezzo.",
-    debole: false,
-  };
-}
-/* === prezzoOnesto: fine === */
 
 /* ---------- riferimenti di prezzo: dati, non consigli ---------- */
 /* La regola di questa sezione: ogni riga e' soggetto + valore + fonte + data.
