@@ -21,11 +21,13 @@ header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin
 .sotto { color: var(--tenue); font-size: .72rem; margin: 0; text-align: right; }
 
 /* ---------- ingresso ---------- */
+/* #q e' figlio diretto di #cerca: il vecchio contenitore flex e' stato tolto quando
+   il campo prezzo e' sceso nella scheda. Senza width:100% il campo tornerebbe alla
+   larghezza di default del browser, ~20 caratteri, e la barra apparirebbe tagliata. */
 #cerca { display: block; }
-.ingresso { display: flex; gap: 8px; }
+#q { width: 100%; }
 #q, #prezzo { min-width: 0; padding: 12px 13px; border-radius: 12px; border: 1px solid var(--bordo);
        background: var(--superficie); color: var(--testo); font: 1rem inherit; font-family: inherit; }
-#q { flex: 1; }
 #prezzo { flex: 0 0 92px; text-align: right; font-variant-numeric: tabular-nums; }
 #q::placeholder, #prezzo::placeholder { color: #6d7a87; }
 #q:focus, #prezzo:focus { outline: 2px solid var(--acc); outline-offset: 1px; }
