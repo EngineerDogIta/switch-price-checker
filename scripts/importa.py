@@ -13,6 +13,9 @@ FONTI = [
     ("cataloghi",           "Cataloghi",      "catalogo",    None,                        None),
 ]
 
+# Campi di nintendo_eu.json non mappati su colonne: entrano in gioco.extra_json (YAGNI schema).
+EXTRA = ("fs_id", "physical_version_b", "digital_version_b", "cartuccia", "url_nintendo")
+
 
 def iso_data(v):
     """gg/mm/aaaa -> aaaa-mm-gg; ISO resta; anno nudo resta; TBD/vuoto/ignoto -> None."""
@@ -120,7 +123,9 @@ def carica_catalogo(c):
         edizione, limitata, tir = dettagli_nscollectors(c, uid)
         ex = {}
         if r.get("cart_id") and not cart:
-            ex["cart_id_grezzo"] = r["cart_id"]      # 45 righe: NIENTE perdita di dati (risposta 4)
+            # 45 righe con un NOME DI EDITORE + 2 con due cart_id separati da ' / '
+            # (47 totali): il valore originale va in extra_json, niente perdita di dati.
+            ex["cart_id_grezzo"] = r["cart_id"]
         c.execute("""INSERT INTO gioco(uid,piattaforma,titolo,titolo_norm,editore,data_uscita,supporto,
                      codice_nintendo,cart_id,regione_cartuccia,numero_catalogo,edizione,edizione_limitata,
                      regione_edizione,boxart,stato_identita,identita_chiave,extra_json)
@@ -159,6 +164,28 @@ def carica_catalogo(c):
     return letti, scritti
 
 
+def arricchisci_nintendo(c):
+    """Arricchisce i giochi con url_nintendo e i campi non mappati di nintendo_eu.json,
+    agganciando per (piattaforma, titolo_norm): il dataset Nintendo NON ha il codice."""
+    p = os.path.join(DATI, "nintendo_eu.json")
+    if not os.path.exists(p):
+        return 0
+    righe = json.load(open(p, encoding="utf-8"))["righe"]
+    n = 0
+    for r in righe:
+        if r.get("piattaforma") not in ("nsw1", "nsw2"): continue
+        row = c.execute("SELECT uid, extra_json FROM gioco WHERE piattaforma=? AND titolo_norm=?",
+                        (r["piattaforma"], r["titolo_norm"])).fetchone()
+        if not row: continue
+        ex = json.loads(row["extra_json"] or "{}")
+        for k in EXTRA:
+            if r.get(k) is not None: ex[k] = r[k]
+        c.execute("UPDATE gioco SET url_nintendo=COALESCE(url_nintendo,?), extra_json=? WHERE uid=?",
+                  (r.get("url_nintendo"), json.dumps(ex, ensure_ascii=False), row["uid"]))
+        n += 1
+    return n
+
+
 def carica_costanti(c):
     a = json.load(open(os.path.join(DATI, "ancore.json"), encoding="utf-8"))
     for k in ("tolleranza", "soglia_eur", "soglia_dispersione", "min_comparabili_usato"):
@@ -174,8 +201,10 @@ def main(percorso=DB):
     c = apri(percorso)
     letti, scritti = carica_catalogo(c)
     carica_costanti(c)
+    n = arricchisci_nintendo(c)
     c.commit()
     print(f"  catalogo.json: letti {letti} · scritti {scritti}")
+    print(f"  nintendo_eu.json: arricchiti {n}")
     print(f"  gioco={c.execute('SELECT count(*) FROM gioco').fetchone()[0]}"
           f" osservazione={c.execute('SELECT count(*) FROM osservazione').fetchone()[0]}"
           f" barcode={c.execute('SELECT count(*) FROM codice_a_barre').fetchone()[0]}")

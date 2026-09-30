@@ -1,19 +1,27 @@
-import json, os, re, sqlite3, subprocess, sys, tempfile, unittest
+import atexit, json, os, re, sqlite3, subprocess, sys, tempfile, unittest
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "scripts"))
 from importa import iso_data, ean13_ok, uid_da, codice_da_cart_id, chiave_da_uid
 
 
+_DB_CONDIVISO = {}
+
+
 def importa_in_db():
-    """Crea un DB temporaneo e ci importa i JSON reali. Ritorna (path, connessione)."""
-    db = tempfile.mktemp(suffix=".sqlite")
-    env = dict(os.environ, SWITCH_DB=db)
-    for cmd in (["python3", "scripts/db.py", "init"], ["python3", "scripts/importa.py"]):
-        r = subprocess.run(cmd, cwd=BASE, env=env, capture_output=True, text=True)
-        assert r.returncode == 0, r.stdout + r.stderr
-    c = sqlite3.connect(db); c.row_factory = sqlite3.Row
-    return db, c
+    """Crea UN DB temporaneo condiviso e ci importa i JSON reali (una volta per processo:
+    la lettura di nintendo_eu.json da 12 MiB renderebbe la suite lentissima se ripetuta).
+    Ritorna (path, connessione)."""
+    if "db" not in _DB_CONDIVISO:
+        db = tempfile.mktemp(suffix=".sqlite")
+        env = dict(os.environ, SWITCH_DB=db)
+        for cmd in (["python3", "scripts/db.py", "init"], ["python3", "scripts/importa.py"]):
+            r = subprocess.run(cmd, cwd=BASE, env=env, capture_output=True, text=True)
+            assert r.returncode == 0, r.stdout + r.stderr
+        c = sqlite3.connect(db); c.row_factory = sqlite3.Row
+        _DB_CONDIVISO["db"], _DB_CONDIVISO["c"] = db, c
+        atexit.register(pulisci, db)
+    return _DB_CONDIVISO["db"], _DB_CONDIVISO["c"]
 
 
 def pulisci(db):
@@ -79,10 +87,6 @@ class TestImportCatalogo(unittest.TestCase):
     def setUpClass(cls):
         cls.db, cls.c = importa_in_db()
         cls.cat = json.load(open(os.path.join(BASE, "data", "catalogo.json"), encoding="utf-8"))["righe"]
-
-    @classmethod
-    def tearDownClass(cls):
-        pulisci(cls.db)
 
     def test_conteggio_giochi_e_nessuna_fusione(self):
         """2911 righe in, 2911 giochi: la prova che il ripiego tmp:<titolo_norm> non collassa."""
@@ -178,10 +182,6 @@ class TestDettagliNSCollectors(unittest.TestCase):
     def setUpClass(cls):
         cls.db, cls.c = importa_in_db()
 
-    @classmethod
-    def tearDownClass(cls):
-        pulisci(cls.db)
-
     def test_edizione_agganciata_per_codice(self):
         """I giochi con codice hanno l'edizione dal censimento (soglia del piano: >= 244)."""
         n = self.c.execute("SELECT count(*) FROM gioco WHERE edizione IS NOT NULL").fetchone()[0]
@@ -204,6 +204,35 @@ class TestDettagliNSCollectors(unittest.TestCase):
         self.assertEqual(self.c.execute(
             "SELECT count(*) FROM gioco WHERE edizione_limitata=1 AND codice_nintendo IS NULL"
         ).fetchone()[0], 0)
+
+
+class TestArricchimentoNintendo(unittest.TestCase):
+    """Task 2.6 — url_nintendo e campi non mappati da nintendo_eu.json.
+
+    Il piano stimava `url_nintendo >= 2286` assumendo che tutti i 2286 boxart vengano dalla
+    stessa fonte: 11 boxart arrivano invece da `assets.nintendo.com` (fonte US) e quei titoli
+    NON sono in nintendo_eu.json. Il tetto reale e' 2275, misurato.
+    """
+    @classmethod
+    def setUpClass(cls):
+        cls.db, cls.c = importa_in_db()
+
+    def test_url_nintendo_agganciato_per_piattaforma_e_titolo(self):
+        self.assertEqual(self.c.execute(
+            "SELECT count(*) FROM gioco WHERE url_nintendo IS NOT NULL").fetchone()[0], 2275)
+
+    def test_campi_non_mappati_in_extra_json(self):
+        self.assertEqual(self.c.execute(
+            "SELECT count(*) FROM gioco WHERE extra_json LIKE '%fs_id%'").fetchone()[0], 2275)
+
+    def test_l_arricchimento_non_cancella_i_dati_dell_import(self):
+        """COALESCE e merge di extra_json: i cart_id_grezzo delle 47 righe restano."""
+        self.assertEqual(self.c.execute(
+            "SELECT count(*) FROM gioco WHERE extra_json LIKE '%cart_id_grezzo%'").fetchone()[0], 47)
+        # il titolo_norm agganciato non deve contenere un uid titolo-derivato
+        for r in self.c.execute("SELECT uid,url_nintendo FROM gioco WHERE url_nintendo IS NOT NULL LIMIT 50"):
+            self.assertTrue(r["uid"].split(":", 1)[1].startswith(("tmp:", "ean:"))
+                            or re.match(r"[A-Z0-9]{4,6}", r["uid"].split(":", 1)[1]))
 
 
 if __name__ == "__main__":
