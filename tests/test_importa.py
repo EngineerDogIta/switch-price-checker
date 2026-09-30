@@ -1,6 +1,25 @@
-import json, os, re, sys, unittest
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+import json, os, re, sqlite3, subprocess, sys, tempfile, unittest
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(BASE, "scripts"))
 from importa import iso_data, ean13_ok, uid_da, codice_da_cart_id, chiave_da_uid
+
+
+def importa_in_db():
+    """Crea un DB temporaneo e ci importa i JSON reali. Ritorna (path, connessione)."""
+    db = tempfile.mktemp(suffix=".sqlite")
+    env = dict(os.environ, SWITCH_DB=db)
+    for cmd in (["python3", "scripts/db.py", "init"], ["python3", "scripts/importa.py"]):
+        r = subprocess.run(cmd, cwd=BASE, env=env, capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+    c = sqlite3.connect(db); c.row_factory = sqlite3.Row
+    return db, c
+
+
+def pulisci(db):
+    for coda in ("", "-wal", "-shm"):
+        try: os.remove(db + coda)
+        except FileNotFoundError: pass
 
 class TestNormalizzatori(unittest.TestCase):
     def test_iso_data_da_italiano(self):
@@ -58,21 +77,12 @@ class TestImportCatalogo(unittest.TestCase):
     """
     @classmethod
     def setUpClass(cls):
-        import sqlite3, subprocess, tempfile
-        cls.BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        cls.db = tempfile.mktemp(suffix=".sqlite")
-        env = dict(os.environ, SWITCH_DB=cls.db)
-        for cmd in (["python3", "scripts/db.py", "init"], ["python3", "scripts/importa.py"]):
-            r = subprocess.run(cmd, cwd=cls.BASE, env=env, capture_output=True, text=True)
-            assert r.returncode == 0, r.stdout + r.stderr
-        cls.c = sqlite3.connect(cls.db); cls.c.row_factory = sqlite3.Row
-        cls.cat = json.load(open(os.path.join(cls.BASE, "data", "catalogo.json"), encoding="utf-8"))["righe"]
+        cls.db, cls.c = importa_in_db()
+        cls.cat = json.load(open(os.path.join(BASE, "data", "catalogo.json"), encoding="utf-8"))["righe"]
 
     @classmethod
     def tearDownClass(cls):
-        for coda in ("", "-wal", "-shm"):
-            try: os.remove(cls.db + coda)
-            except FileNotFoundError: pass
+        pulisci(cls.db)
 
     def test_conteggio_giochi_e_nessuna_fusione(self):
         """2911 righe in, 2911 giochi: la prova che il ripiego tmp:<titolo_norm> non collassa."""
@@ -155,6 +165,45 @@ class TestImportCatalogo(unittest.TestCase):
         colonne = [r[1] for r in self.c.execute("PRAGMA table_info(osservazione)")]
         self.assertNotIn("titolo_norm", colonne)
         self.assertNotIn("etichetta", colonne)
+
+
+class TestDettagliNSCollectors(unittest.TestCase):
+    """Task 2.5 — edizione/limitata/tirature dal censimento, agganciate per CODICE cartuccia.
+
+    Il piano accetta `edizione >= 244` (non 260) perche' il join per codice e' last-row-wins:
+    nscollectors ha 7 codici duplicati e 2 righe senza codice, per cui ~3 giochi che il
+    catalogo popola non vengono agganciati. Il residuo e' bounded e misurato.
+    """
+    @classmethod
+    def setUpClass(cls):
+        cls.db, cls.c = importa_in_db()
+
+    @classmethod
+    def tearDownClass(cls):
+        pulisci(cls.db)
+
+    def test_edizione_agganciata_per_codice(self):
+        """I giochi con codice hanno l'edizione dal censimento (soglia del piano: >= 244)."""
+        n = self.c.execute("SELECT count(*) FROM gioco WHERE edizione IS NOT NULL").fetchone()[0]
+        self.assertGreaterEqual(n, 244)
+
+    def test_tirature_importate(self):
+        """Il catalogo ha 328 voci tiratura su 244 giochi; il DB ne aggancia 323 (stesso
+        residuo last-row-wins del join per codice)."""
+        self.assertEqual(self.c.execute("SELECT count(*) FROM tiratura").fetchone()[0], 323)
+
+    def test_edizione_limitata_e_booleana(self):
+        self.assertEqual(self.c.execute(
+            "SELECT count(*) FROM gioco WHERE edizione_limitata=1").fetchone()[0], 84)
+
+    def test_il_join_usa_il_codice_anche_con_la_disambiguazione(self):
+        """un uid `codice:data` (o con hash) estrae comunque il codice per il join."""
+        self.assertEqual(self.c.execute(
+            "SELECT count(*) FROM gioco WHERE uid LIKE 'nsw1:AVC3B:%' AND edizione_limitata=0"
+        ).fetchone()[0], 1)  # il codice AVC3B esiste nell'indice (dettagli applicati)
+        self.assertEqual(self.c.execute(
+            "SELECT count(*) FROM gioco WHERE edizione_limitata=1 AND codice_nintendo IS NULL"
+        ).fetchone()[0], 0)
 
 
 if __name__ == "__main__":
