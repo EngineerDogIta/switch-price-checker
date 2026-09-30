@@ -143,18 +143,33 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 #stato-scan { padding: 10px 14px; }
 
 /* ---------- prezzo onesto: il tetto di spesa, l'elemento principale ---------- */
-.prezzo-onesto { margin-top: 14px; border-radius: 18px; padding: 18px 18px 16px; }
-.prezzo-onesto.offerta { background: var(--ambra-bg); border: 1px solid rgba(251,191,36,.5); }
-.prezzo-onesto.listino { background: var(--verde-bg); border: 1px solid rgba(46,204,113,.35); }
-.prezzo-onesto.nessuno { background: var(--superficie); border: 1px solid var(--bordo); }
-.prezzo-onesto .frase { font-size: .95rem; font-weight: 600; margin-top: 8px; opacity: .92; }
-.prezzo-onesto .tetto { font-size: 2.6rem; font-weight: 800; letter-spacing: -.03em;
-       line-height: 1.05; margin: 2px 0 6px; font-variant-numeric: tabular-nums; }
-.prezzo-onesto.offerta .tetto { color: var(--ambra); }
-.prezzo-onesto.listino .tetto { color: var(--affare); }
-.prezzo-onesto .nota-prezzo { font-size: .85rem; opacity: .88; }
-.prezzo-onesto .fonti { margin-top: 12px; padding-top: 10px;
-       border-top: 1px solid rgba(255,255,255,.12); font-size: .72rem; color: var(--tenue); }
+/* ---------- riferimenti di prezzo: una tabella, nessun consiglio ---------- */
+/* Ogni riga e' soggetto + valore + fonte + data. La gerarchia nasce dal valore
+   (ordinato dal piu' alto) e dal colore tenue della fonte, non da giudizi. */
+.riferimenti { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--bordo); }
+.riferimenti .etichetta { display: block; margin-bottom: 4px; }
+.riferimenti .prezzi { padding: 0; font-size: .9rem; }
+.riferimenti .prezzi li { padding: 11px 0; }
+.riferimenti .prezzi li .lato { flex: 1; min-width: 0; }
+.riferimenti .prezzi li strong { font-size: 1.05rem; }
+/* il minimo visto in offerta e' il numero che piu' spesso sorprende: un segno
+   discreto, non un allarme */
+.riferimenti .prezzi li.minimo strong { color: var(--in-linea); }
+
+/* ---------- confronto col prezzo in mano: solo numeri ---------- */
+.confronto-riga { margin-top: 16px; padding: 14px 16px; border-radius: 14px;
+       background: var(--superficie); border-left: 4px solid var(--bordo); }
+.confronto-riga.sotto { border-left-color: var(--affare); }
+.confronto-riga.sopra { border-left-color: var(--sovrapprezzato); }
+.confronto-riga .numeri { display: flex; align-items: baseline; gap: 10px; margin-top: 6px;
+       flex-wrap: wrap; }
+.confronto-riga .numeri strong { font-size: 1.5rem; font-weight: 700;
+       font-variant-numeric: tabular-nums; }
+.confronto-riga .delta { font-size: .92rem; color: var(--tenue); }
+.confronto-riga.sotto .delta { color: var(--affare); }
+.confronto-riga.sopra .delta { color: var(--sovrapprezzato-testo); }
+.confronto-riga .delta .rispetto { color: var(--tenue); }
+.confronto-riga .meta { font-size: .72rem; }
 
 /* ---------- campo di confronto, in fondo e discreto ---------- */
 .confronta { margin-top: 14px; }

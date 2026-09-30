@@ -170,19 +170,30 @@ function minimoNegozio(g) {
   return s ? { valore: s.valore, n: s.n || 0, fonte: s.fonte, data: s.data_lettura } : null;
 }
 
-function bloccoVerdetto(g, prezzo) {
-  /* Il confronto col prezzo che si ha in mano. Vive in #esito-prezzo e si aggiorna
-     da solo mentre si digita: la scheda NON viene ridisegnata, cosi' il campo non
-     perde il fuoco. Senza prezzo digitato non si mostra niente: niente "N/D". */
+function bloccoConfronto(g, prezzo) {
+  /* Il confronto col prezzo che si ha in mano: SOLO NUMERI e il nome del
+     riferimento. Vive in #esito-prezzo e si aggiorna da solo mentre si digita, cosi'
+     la scheda non viene ridisegnata e il campo non perde il fuoco.
+     Senza prezzo digitato non si mostra niente: nessun "N/D".
+     Nessun giudizio ("SOVRA-PREZZATO" dice cosa pensare; "+25% sul listino" da' il
+     dato), nessuna frase che spieghi come decidere. */
   if (prezzo == null || !g.ancora) return "";
-  const v = verdetto(prezzo, g.ancora, g.ancora_incerta, g.ancora_dispersione);
-  const breve = v.codice === "sovrapprezzato" ? "SOVRA-<br>PREZZATO" : v.breve;
+  const c = confrontoPrezzo(prezzo, g.ancora);
+  if (!c) return "";
+  const segno = c.scarto_percento > 0 ? "+" : "";
+  const classe = Math.abs(c.scarto_percento) < 1 ? "pari"
+    : c.scarto_percento > 0 ? "sopra" : "sotto";
+  const delta = c.scarto_percento === 0
+    ? "pari al listino"
+    : `${segno}${c.scarto_percento}% <span class="rispetto">sul listino</span>`;
   return `
-    <div class="eroe ${v.codice}">
-      <span class="etichetta">${g.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"} · il prezzo che hai in mano</span>
-      <div class="giudizio">${breve}</div>
-      <div class="scarto">${v.testo}</div>
-      ${v.avviso ? `<div class="avviso">⚠ ${v.avviso}</div>` : ""}
+    <div class="confronto-riga ${classe}">
+      <span class="etichetta">Il prezzo che hai in mano</span>
+      <div class="numeri">
+        <strong>${eur(prezzo)}</strong>
+        <span class="delta">${delta}</span>
+      </div>
+      <span class="meta">${segno}${eur(Math.abs(c.scarto_euro))} sul listino di ${eur(g.ancora)}</span>
     </div>`;
 }
 
@@ -212,7 +223,7 @@ function renderRisultato(g, prezzo, registra) {
           <p class="plat">${g.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"}${g.cartuccia ? " · cartuccia" : ""}</p>
         </div>
       </div>
-      <div id="esito-prezzo">${bloccoVerdetto(g, p)}</div>
+      <div id="esito-prezzo">${bloccoConfronto(g, p)}</div>
       <div class="riferimenti">
         <span class="etichetta">Riferimenti di prezzo</span>
         ${righe.length ? `<ul class="prezzi">${righe.map((r) => `
@@ -517,7 +528,7 @@ document.getElementById("risultato").addEventListener("input", (e) => {
   prezzoDigitato = Number.isFinite(v) ? v : null;
   const g = GIOCHI.find((x) => x.titolo_norm === titoloCorrente);
   const esito = document.getElementById("esito-prezzo");
-  if (g && esito) esito.innerHTML = bloccoVerdetto(g, prezzoDigitato);
+  if (g && esito) esito.innerHTML = bloccoConfronto(g, prezzoDigitato);
 });
 /* la data che conta e' quella dei PREZZI, non quella di generazione del file:
    due date diverse confondono. Toglie anche l'uso della tolleranza nel
