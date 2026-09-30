@@ -12,3 +12,20 @@ FONTI = [
     ("nscollectors",        "r/NSCollectors", "censimento",  None,                        None),
     ("cataloghi",           "Cataloghi",      "catalogo",    None,                        None),
 ]
+
+
+def iso_data(v):
+    """gg/mm/aaaa -> aaaa-mm-gg; ISO resta; anno nudo resta; TBD/vuoto/ignoto -> None."""
+    s = (v or "").strip()
+    if not s: return None
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s): return s
+    if re.fullmatch(r"\d{4}", s): return s
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", s)
+    if m:
+        g, me, a = m.groups()
+        return f"{a}-{int(me):02d}-{int(g):02d}"
+    return None
+
+
+def ean13_ok(codice):
+    return bool(re.fullmatch(r"\d{13}", codice or ""))
