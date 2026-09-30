@@ -212,5 +212,57 @@ class TestChiudiScheda(unittest.TestCase):
                         "il pulsante non ripristina la lista dei risultati")
 
 
+class TestListaConPrezzi(unittest.TestCase):
+    """La lista dei risultati deve mostrare un prezzo per riga: e' uno strumento
+    di confronto fra edizioni, non un elenco di titoli. Oggi cercando «minecraft»
+    escono 8 righe senza un euro, e per confrontare le edizioni bisogna aprirle
+    tutte."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.js = _js()
+
+    def test_mostraLista_emette_un_prezzo(self):
+        i = self.js.index("function mostraLista")
+        corpo = self.js[i:i + 900]
+        self.assertIn("eur(", corpo,
+                      "la lista dei risultati non mostra alcun prezzo")
+
+    def test_il_prezzo_della_lista_dichiara_la_fonte(self):
+        i = self.js.index("function mostraLista")
+        corpo = self.js[i:i + 900]
+        self.assertIn("fonte", corpo,
+                      "ogni numero mostrato deve avere la sua fonte accanto")
+
+    def test_le_fonti_tecniche_hanno_una_etichetta_leggibile(self):
+        """`deku_deals`, `cex_it`, `vinted_switch_deals` non devono mai comparire
+        in chiaro: la mappa li traduce."""
+        for k, v in (("deku_deals", "eShop Nintendo"), ("cex_it", "CeX Italia"),
+                     ("vinted_switch_deals", "Vinted")):
+            i = self.js.index("const ETICHETTE_FONTE")
+            corpo = self.js[i:i + 400]
+            self.assertIn(k, corpo, f"manca la fonte {k} nella mappa")
+            self.assertIn(v, corpo, f"{k} deve leggersi '{v}'")
+        self.assertIn("function fonteLeggibile", self.js)
+
+    def test_i_risultati_sono_ordinati_per_rilevanza(self):
+        """Prima chi COMINCIA con la parola cercata, poi chi la contiene: senza
+        questo, «zelda» mette «Cadence of Hyrule ... Zelda» prima di «The Legend
+        of Zelda»."""
+        i = self.js.index("function cercaTitolo")
+        corpo = self.js[i:i + 700]
+        self.assertIn("startsWith", corpo,
+                      "cercaTitolo non ordina per rilevanza (chi inizia prima)")
+
+    def test_il_troncamento_e_dichiarato(self):
+        """Il tetto di 60 resta, ma non deve essere silenzioso: si dice «60 di N»."""
+        self.assertIn("function contaRisultati", self.js,
+                      "serve il conteggio vero, senza il tetto a 60")
+        i = self.js.index("function mostraLista")
+        corpo = self.js[i:i + 1200]
+        self.assertIn("contaRisultati", corpo,
+                      "la lista deve dichiarare quanti risultati sta troncando")
+
+
 if __name__ == "__main__":
     unittest.main()

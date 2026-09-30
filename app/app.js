@@ -276,20 +276,66 @@ function dataLettura(s) {
   return p.length === 3 ? `letto il ${p[2]}/${p[1]}/${p[0]}` : `letto il ${String(s.data)}`;
 }
 
-function cercaTitolo(q) {
-  const n = q.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+function normalizzaRicerca(q) {
+  return q.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, " ").trim();
-  if (n.length < 2) return [];
-  const out = [];
-  for (const g of GIOCHI) if (g.titolo_norm.includes(n)) out.push(g);
-  return out.slice(0, 60);
 }
+
+function contaRisultati(q) {
+  /* Quanti risultati esistono davvero, senza il tetto di 60. Serve solo a dire
+     "60 di 113": il tetto resta. */
+  const n = normalizzaRicerca(q);
+  if (n.length < 2) return 0;
+  let k = 0;
+  for (const g of GIOCHI) if (g.titolo_norm.includes(n)) k++;
+  return k;
+}
+
+function cercaTitolo(q) {
+  /* Risultati ordinati per rilevanza: prima il titolo che COMINCIA con la parola
+     cercata, poi chi la contiene. Senza questo, "zelda" mette "Cadence of Hyrule
+     ... Featuring The Legend of Zelda" prima di "The Legend of Zelda: ...".
+     Ogni gruppo conserva l'ordine del catalogo. Il tetto di 60 resta: il
+     troncamento lo dichiara mostraLista. */
+  const n = normalizzaRicerca(q);
+  if (n.length < 2) return [];
+  const inizio = [], dentro = [];
+  for (const g of GIOCHI) {
+    if (g.titolo_norm.startsWith(n)) inizio.push(g);
+    else if (g.titolo_norm.includes(n)) dentro.push(g);
+  }
+  return inizio.concat(dentro).slice(0, 60);
+}
+
 function mostraLista(q) {
+  /* Un titolo, una cifra, la fonte. La cifra e' il minimo fra i riferimenti
+     disponibili (il numero piu' basso e' quello che interessa in negozio), con la
+     sua fonte: senza fonte il numero non si mostra, per la regola del progetto. */
   const lista = document.getElementById("lista");
   const res = cercaTitolo(q);
-  lista.innerHTML = res.map((g, i) =>
-    `<li><button type="button" data-i="${i}">${g.titolo}
-      <span class="plat-mini">${g.piattaforma === "nsw2" ? "S2" : "S1"}</span></button></li>`).join("");
+  lista.innerHTML = res.map((g, i) => {
+    const r = riferimentiPrezzo(g);
+    const piu = r.length ? r[r.length - 1] : null;   /* ordinati: l'ultimo e' il minimo */
+    const coda = piu
+      ? `<span class="cifra">${eur(piu.valore)}<span class="fonte-mini">${fonteLeggibile(piu.fonte)}</span></span>`
+      : `<span class="cifra vuota">—</span>`;
+    return `<li><button type="button" data-i="${i}">
+      <span class="riga-titolo">${g.titolo}</span>
+      <span class="plat-mini">${g.piattaforma === "nsw2" ? "S2" : "S1"}</span>
+      ${coda}</button></li>`;
+  }).join("");
+  /* Il troncamento non deve essere silenzioso: dire quanti se ne stanno mostrando.
+     L'avviso e' un figlio di #lista (non un <p> dentro un <ul>): si cerca dal
+     documento, o a ogni ricerca se ne creerebbe uno nuovo. */
+  const totale = contaRisultati(q);
+  let avviso = document.getElementById("conteggio");
+  if (!avviso) {
+    avviso = document.createElement("p");
+    avviso.id = "conteggio";
+    avviso.className = "conteggio";
+    lista.after(avviso);
+  }
+  avviso.textContent = totale > res.length ? `${res.length} di ${totale}` : "";
   lista.querySelectorAll("button").forEach((b) =>
     b.addEventListener("click", () => renderRisultato(res[Number(b.dataset.i)], prezzoCorrente())));
 }
@@ -471,6 +517,19 @@ async function scansionaDaImmagine() {
    Nessun verbo all'imperativo, nessun aggettivo di giudizio, nessuna frase che
    dica all'utente cosa fare. Se una riga suona come un consiglio, e' un errore. */
 /* === riferimentiPrezzo: inizio (testato da tests/test_riferimenti.py) === */
+/* I nomi tecnici degli script (deku_deals, cex_it, vinted_switch_deals) non si
+   mostrano mai all'utente: la mappa li traduce in un'etichetta leggibile. */
+const ETICHETTE_FONTE = {
+  deku_deals: "eShop Nintendo",
+  cex_it: "CeX Italia",
+  vinted_switch_deals: "Vinted",
+  "media dei listini": "media dei listini",
+};
+function fonteLeggibile(f) {
+  /* Una fonte non mappata non deve rompere la resa: si mostra senza underscore. */
+  return ETICHETTE_FONTE[f] || String(f || "").replace(/_/g, " ");
+}
+
 const ETICHETTE_PREZZO = {
   minimo_negozio_oggi: "Minimo in offerta",
   usato_negozio: "Vendita usato",

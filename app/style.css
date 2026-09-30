@@ -206,3 +206,16 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
        white-space: nowrap; }
 #lista .t-attr { color: var(--tenue); }
 #lista strong { font-weight: 650; }
+
+/* ---------- la cifra di ogni riga: un numero, la sua fonte ---------- */
+/* Ordinati sul numero piu' basso: e' quello con cui si confronta in negozio. */
+#lista .cifra { flex: none; display: flex; flex-direction: column; align-items: flex-end;
+       gap: 1px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap;
+       font-size: .88rem; }
+#lista .cifra .fonte-mini { font-weight: 400; color: var(--tenue); font-size: .68rem;
+       white-space: nowrap; }
+#lista .cifra.vuota { color: var(--tenue); font-weight: 400; }
+
+/* Il troncamento dichiarato: «60 di 113», senza tono. */
+#conteggio { color: var(--tenue); font-size: .78rem; margin: 4px 2px 0; }
+#conteggio:empty { display: none; }
