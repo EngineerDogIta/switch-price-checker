@@ -6,7 +6,7 @@ const SOGLIA_EUR = ANCORE.soglia_eur != null ? ANCORE.soglia_eur : 5.0;
 const FORMATI = ["ean_13", "ean_8", "upc_a", "upc_e", "qr_code"];
 /* il prezzo digitato sopravvive al ridisegno della scheda */
 let prezzoDigitato = null;
-/* il titolo normalizzato del gioco aperto: serve al verdetto mentre si digita */
+/* il titolo normalizzato del gioco aperto: serve al confronto mentre si digita */
 let titoloCorrente = null;
 const indicePerBarcode = new Map();
 for (const g of GIOCHI) for (const e of (g.barcode || [])) indicePerBarcode.set(e, g);
@@ -199,8 +199,8 @@ function bloccoConfronto(g, prezzo) {
      metro non significa niente, e un campo che accetta il numero senza rispondere e'
      indistinguibile da un'app rotta. Senza alcun riferimento il blocco e' vuoto: la
      decisione D3 dice che il campo non si disegna affatto, mai un campo muto.
-     Nessun giudizio: «+25% sul listino» da' il dato, un'etichetta come quella del
-     vecchio verdetto direbbe cosa pensare. */
+     Nessun giudizio: «+25% sul listino» da' il dato; un'etichetta di giudizio
+     (il vecchio blocco, rimosso) direbbe cosa pensare. */
   if (prezzo == null) return "";
   let rif = g.ancora;
   let chi = "listino";
@@ -720,7 +720,7 @@ document.getElementById("btn-annulla-foto").addEventListener("click", () =>
   document.getElementById("dlg-foto").close());
 document.getElementById("q").addEventListener("input", (e) => mostraLista(e.target.value));
 /* #prezzo vive dentro la scheda, che viene ridisegnata a ogni apertura: si usa la
-   delega su #risultato e si aggiorna SOLO il blocco del verdetto, altrimenti il
+   delega su #risultato e si aggiorna SOLO il blocco del confronto, altrimenti il
    campo perderebbe il fuoco a ogni cifra digitata. */
 document.getElementById("risultato").addEventListener("input", (e) => {
   if (!e.target || e.target.id !== "prezzo") return;
