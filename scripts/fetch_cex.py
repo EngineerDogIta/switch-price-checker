@@ -84,9 +84,24 @@ def _chiedi(categoria, filtro=None):
         return json.loads(r.read().decode())
 
 
+def _num(v):
+    """Un prezzo di CeX, o None. Zero e' 'nessun prezzo', non un prezzo."""
+    if v is None or v == "" or v == 0:
+        return None
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
 def righe_da_risposta(payload):
     """Trasforma la risposta Algolia in righe piatte. Scarta i boxId che non sono
-    EAN-13 validi: sul campione reale l'84% lo e', il resto no."""
+    EAN-13 validi (sul campione reale l'84% lo e'; CeX usa a volte la forma UPC-A
+    a 12 cifre, normalizzata da normalizza_ean).
+
+    Salva TRE prezzi, perche' CeX ne espone tre e servono a rispondere a domande
+    diverse: a quanto si compra l'usato in negozio, quanto un negozio paga in
+    contanti, quanto paga in permuta. Tutti i 1065 prodotti Switch li hanno."""
     hits = []
     for risultato in payload.get("results", []):
         hits.extend(risultato.get("hits", []))
@@ -105,7 +120,10 @@ def righe_da_risposta(payload):
             "categoria": categoria,
             "piattaforma": "nsw2" if "Switch 2" in categoria else "nsw1",
             "origine": h.get("origin") or "",
-            "prezzo_usato": h.get("sellPrice"),
+            # i tre prezzi: a quanto vende, quanto paga in contanti, quanto in permuta
+            "prezzo_vendita": _num(h.get("sellPrice")),
+            "prezzo_contanti": _num(h.get("cashPriceCalculated")),
+            "prezzo_permuta": _num(h.get("exchangePriceCalculated")),
             "negozi": len(h.get("stores") or []),
             "fonte": "cex_it",
             "data_lettura": oggi,
