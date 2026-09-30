@@ -76,6 +76,12 @@ def aggiungi_mancanti(righe, nuovi):
 
     Regola: un gioco che ha GIA' dei listini non va mai toccato nei prezzi. Al
     massimo si aggiungono le informazioni di edizione che mancavano.
+
+    IMPORTANTE: r/NSCollectors censice SOLO uscite fisiche, quindi un titolo che
+    compare li' e' fisico anche se nel catalogo era marcato come solo-digitale.
+    Senza questo, il titolo verrebbe 'arricchito' invece che aggiunto e poi
+    scartato dal filtro sul fisico: 361 titoli sparivano cosi'.
+
     Restituisce (righe_aggiornate, quanti_aggiunti).
     """
     per_norm = {g["titolo_norm"]: g for g in righe}
@@ -88,6 +94,8 @@ def aggiungi_mancanti(righe, nuovi):
             per_norm[r["titolo_norm"]] = g
             aggiunti += 1
         else:
+            # il titolo e' censito come uscita fisica: lo e' anche nel catalogo
+            g["cartuccia"] = True
             # arricchisci solo cio' che manca: mai sovrascrivere i prezzi
             for campo in ("cart_id", "codice_gioco", "regione_edizione", "tirature",
                           "numero_catalogo"):
