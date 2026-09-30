@@ -86,6 +86,16 @@ def verifica_catalogo(cat):
         print(f"  barcode Nintendo: {len(nint)} | europei: {eu} | americani: {us}")
         if eu == 0:
             _fail("nessun barcode europeo Nintendo: il merge con CeX non ha funzionato")
+    # I prezzi di negozio fisico vengono da CeX: se sparissero, l'app tornerebbe a
+    # mostrare solo listini online senza che nulla segnali il guasto.
+    n_vendita = sum(1 for g in righe
+                    if any(s["tipo"] == "usato_negozio" for s in g.get("statistiche", [])))
+    n_contanti = sum(1 for g in righe
+                     if any(s["tipo"] == "acquisto_contanti" for s in g.get("statistiche", [])))
+    print(f"  prezzi di negozio: vendita usato {n_vendita} | acquisto contanti {n_contanti}")
+    if n_vendita < 500:
+        _fail(f"prezzi 'usato_negozio' solo per {n_vendita} giochi: "
+              "il merge dei prezzi CeX non ha funzionato")
     # Ogni gioco che HA listini deve avere un'ancora: questo e' l'errore vero, ed e'
     # questo che va intercettato (prima era coperto dalla soglia sul totale).
     if con_list - con_anc > 0:
