@@ -15,11 +15,12 @@
 </header>
 <main id="vista">
   <section id="cerca">
-    <div class="ingresso">
-      <input id="q" type="search" placeholder="Titolo…" autocomplete="off" enterkeyhint="search">
-      <input id="prezzo" type="number" inputmode="decimal" step="0.01" min="0" placeholder="€"
-             aria-label="Prezzo in negozio">
-    </div>
+    <!-- Un solo campo in alto: niente tastiera che copre i pulsanti di scansione.
+         Il campo per il prezzo scende DENTRO la scheda, generata a runtime
+         dal render del risultato (non nominare qui il file: romperebbe l'ordine
+         di caricamento verificato dal gate). -->
+    <input id="q" type="search" placeholder="Titolo o codice a barre…" autocomplete="off"
+           enterkeyhint="search">
     <div id="azioni">
       <button id="btn-scanner" type="button">Scansiona</button>
       <button id="btn-foto" type="button">Da una foto</button>
