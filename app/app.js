@@ -243,7 +243,7 @@ function renderRisultato(g, prezzo, registra) {
         ${righe.length ? `<ul class="prezzi">${righe.map((r) => `
           <li${r.tipo === "minimo_negozio_oggi" ? ' class="minimo"' : ""}>
             <span class="lato">${r.etichetta}
-              <span class="meta">${r.fonte}${r.data ? " · " + dataBreve(r.data) : ""}</span></span>
+              <span class="meta">${fonteLeggibile(r.fonte)}${r.data ? " · " + dataBreve(r.data) : ""}</span></span>
             <strong>${eur(r.valore)}</strong>
           </li>`).join("")}</ul>`
           : `<p class="vuoto">Nessun prezzo di riferimento disponibile.</p>`}
