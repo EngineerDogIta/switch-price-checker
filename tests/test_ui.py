@@ -369,7 +369,7 @@ class TestDateUniche(unittest.TestCase):
         sarebbe falsa per meta' delle righe mostrate."""
         i = self.js.index('document.getElementById("sottotitolo")')
         intorno = self.js[max(0, i - 800):i + 200]
-        self.assertIn("date piu' recenti", intorno)
+        self.assertIn("date più recenti", intorno)
 
 
 class TestStoricoLeggibile(unittest.TestCase):

@@ -799,7 +799,7 @@ const dataPrezzi = (() => {
 })();
 const _dateDistinte = [...new Set(_date.map(dataBreve))];
 document.getElementById("sottotitolo").textContent = _dateDistinte.length > 1
-  ? `date piu' recenti: ${_dateDistinte.slice(-2).join(" · ")}`
+  ? `date più recenti: ${_dateDistinte.slice(-2).join(" · ")}`
   : `prezzi del ${dataPrezzi}`;
 renderStorico();
 if (location.protocol.startsWith("http") && "serviceWorker" in navigator) {
