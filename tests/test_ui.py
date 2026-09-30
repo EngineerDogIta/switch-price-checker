@@ -57,9 +57,16 @@ class TestCssValido(unittest.TestCase):
 
     def test_selettori_essenziali_presenti(self):
         """Senza questi, input e pulsanti restano senza stile: era il difetto
-        dei due blocchi orfani in cima al file."""
+        dei due blocchi orfani in cima al file.
+
+        `.eroe` e `.giudizio` sono USCITI da questo elenco nel task C1: erano le
+        regole del vecchio blocco del verdetto prescrittivo, rimosso da app.js, e
+        non avevano piu' un emettitore. Ora a stilizzare la scheda ci pensano
+        `.scheda`, `.intestazione`, `.confronto-riga` e i gruppi dei riferimenti.
+        """
         c = _css()
-        for sel in ("#q", "#prezzo", "#azioni", ".scheda", ".eroe", ".giudizio", ".storico"):
+        for sel in ("#q", "#prezzo", "#azioni", ".scheda", ".intestazione",
+                    ".confronto-riga", ".riferimenti", ".storico"):
             self.assertIn(sel, c, f"style.css deve stilizzare {sel}")
 
 

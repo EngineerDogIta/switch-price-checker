@@ -23,6 +23,10 @@ def _tpl():
     return open(os.path.join(BASE, "app", "template.html"), encoding="utf-8").read()
 
 
+def _js():
+    return open(os.path.join(BASE, "app", "app.js"), encoding="utf-8").read()
+
+
 class TestLarghezzaCampi(unittest.TestCase):
     def test_q_e_figlio_diretto_di_cerca(self):
         """Se #q fosse dentro un contenitore flex, flex:1 basterebbe. Verifichiamo
@@ -166,18 +170,74 @@ class TestLeggibilita(unittest.TestCase):
 
 class TestContrastoDelVerdetto(unittest.TestCase):
     """#e74c3c su fondo scuro dava 3,98:1, sotto il minimo 4,5:1: il messaggio
-    piu' importante era il meno leggibile sotto la luce di un negozio."""
+    piu' importante era il meno leggibile sotto la luce di un negozio.
+
+    Il regola sorvegliata era `.eroe.sovrapprezzato .giudizio`, rimossa nel task C1
+    (il blocco del verdetto prescrittivo non esiste piu' in JS: era CSS morto). Il
+    requisito non cambia: il testo ROSSO deve usare il token schiarito. Ora il testo
+    rosso vivo e' lo scarto in percentuale della riga di confronto (`.confronto-riga
+    .sopra .delta`), quindi il test sorveglia quella regola. Non e' un
+    indebolimento: e' la stessa richiesta sulla regola che e' rimasta.
+    """
 
     def test_il_testo_rosso_usa_il_token_piu_chiaro(self):
         c = _css()
-        m = re.search(r"\.eroe\.sovrapprezzato\s+\.giudizio\s*\{([^}]*)\}", c, re.S)
-        self.assertIsNotNone(m, "manca la regola del giudizio sovrapprezzato")
+        m = re.search(r"\.confronto-riga\.sopra\s+\.delta\s*\{([^}]*)\}", c, re.S)
+        self.assertIsNotNone(m, "manca la regola del testo rosso nella riga di confronto")
         self.assertIn("--sovrapprezzato-testo", m.group(1),
                       "il TESTO rosso deve usare il token schiarito, non #e74c3c")
 
     def test_il_token_schiarito_e_definito(self):
         c = _css()
         self.assertRegex(c, r"--sovrapprezzato-testo:\s*#[0-9a-fA-F]{6}")
+
+
+class TestNessunCssMorto(unittest.TestCase):
+    """Il CSS non deve contenere classi che il sorgente non emette mai.
+
+    Il blocco del vecchio verdetto prescrittivo (la fascia colorata con l'etichetta
+    corta) e' stato rimosso, ma il CSS era rimasto: `.eroe`, `.giudizio`, `.ancora-riga`
+    e il pallino colorato dello storico. Sono selettori senza emettitore — il browser
+    li ignora in silenzio e la grafica resta grezza senza che nulla se ne accorga.
+
+    Verificato con `grep -c` in app/app.js PRIMA di cancellare: 0 occorrenze di
+    `.eroe`, `.giudizio`, `.ancora-riga`, `.pallino`. `.avviso` invece E' ancora usato
+    in renderRisultato (la nota sui listini che divergono): non va toccato.
+    """
+
+    # Classi non ancora emesse per scelta consapevole: `.t-attr` e' il task C2
+    # (evidenziare la parte che distingue). Fuori da questa lista non ci sono scuse.
+    ECCEZIONI = {"t-attr"}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.css = _css()
+        cls.js = _js()
+
+    def test_nessun_residuo_del_vecchio_verdetto(self):
+        for c in (".eroe", ".giudizio", ".ancora-riga", ".pallino"):
+            self.assertNotIn(c, self.js,
+                             f"{c} e' ancora emesso dal JS: non andava rimosso dal CSS")
+            self.assertNotIn(c, self.css,
+                             f"{c} e' un residuo del blocco rimosso: va tolto dal CSS")
+
+    def test_avviso_e_ancora_usato(self):
+        """`.avviso` sembra un residuo dello stesso blocco ma NON lo e': la scheda lo
+        usa per la nota `ancora_incerta` (i listini divergono). Rimuoverlo spegnerebbe
+        una nota viva."""
+        self.assertIn('class="avviso"', self.js, "renderRisultato emette .avviso")
+        self.assertIn(".avviso", self.css, ".avviso e' ancora usato: non va rimosso")
+
+    def test_ogni_classe_del_css_ha_un_emettitore(self):
+        """La regola generale, non solo le classi note: ogni `.classe` del CSS deve
+        comparire nel sorgente che la produce (app.js o template.html). E' la difesa
+        contro il prossimo blocco rimosso a meta'."""
+        css = re.sub(r"/\*.*?\*/", "", self.css, flags=re.S)
+        sorgenti = self.js + _tpl()
+        morte = sorted({m.group(1)
+                        for m in re.finditer(r"\.([A-Za-z][\w-]*)", css)
+                        if m.group(1) not in sorgenti and m.group(1) not in self.ECCEZIONI})
+        self.assertEqual(morte, [], f"classi CSS senza emettitore (CSS morto): {morte}")
 
 
 if __name__ == "__main__":

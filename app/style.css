@@ -52,29 +52,15 @@ header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin
 #lista button:hover { border-color: #3a4653; }
 .plat-mini { color: var(--tenue); font-size: .72rem; flex: none; }
 
-/* ---------- il verdetto: il protagonista ---------- */
+/* ---------- la scheda del gioco ---------- */
+/* Il blocco del vecchio verdetto prescrittivo (fascia colorata, etichetta corta,
+   riga dell'ancora) e' stato rimosso in JS: le sue regole non avevano piu' un
+   emettitore e restavano qui come CSS morto. */
 .scheda { margin-top: 16px; }
-.eroe { border-radius: 18px; padding: 20px 18px 18px; }
-.eroe.sovrapprezzato { background: linear-gradient(180deg, rgba(231,76,60,.22), rgba(231,76,60,.05));
-       border: 1px solid rgba(231,76,60,.5); }
-.eroe.affare { background: linear-gradient(180deg, rgba(46,204,113,.20), rgba(46,204,113,.05));
-       border: 1px solid rgba(46,204,113,.5); }
-.eroe.in_linea { background: linear-gradient(180deg, rgba(241,196,15,.18), rgba(241,196,15,.05));
-       border: 1px solid rgba(241,196,15,.5); }
-.eroe.dato_mancante { background: var(--superficie); border: 1px solid var(--bordo); }
 /* Le etichette di sezione: erano a 10,9px, misurate in negozio. Anche un'etichetta
    si legge in piedi sotto la luce a tubi. */
 .etichetta { font-size: .82rem; text-transform: uppercase; letter-spacing: .1em; color: var(--tenue); }
-.giudizio { font-size: 2.05rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin: 8px 0 4px; }
-.eroe.sovrapprezzato .giudizio { color: var(--sovrapprezzato-testo); }
-.eroe.affare .giudizio { color: var(--affare); }
-.eroe.in_linea .giudizio { color: var(--in-linea); }
-.eroe .scarto { font-size: .95rem; opacity: .9; }
-.ancora-riga { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12);
-       display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
-.ancora-riga .k { display: block; font-size: .78rem; color: var(--tenue); white-space: nowrap; }
-.ancora-riga b { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.ancora-riga .media { font-size: .72rem; color: var(--tenue); text-align: right; line-height: 1.3; }
+/* La nota sui listini che divergono (ancora_incerta): viva, non un residuo. */
 .avviso { margin-top: 12px; font-size: .8rem; color: var(--in-linea); }
 
 /* ---------- intestazione del gioco ---------- */
@@ -123,10 +109,6 @@ h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: 
        align-items: center; padding: 11px 2px; background: 0; border: 0; color: var(--testo);
        font-family: inherit; text-align: left; cursor: pointer; }
 .storico li button:hover { background: var(--superficie); }
-.pallino { width: 10px; height: 10px; border-radius: 50%; background: var(--tenue); }
-.pallino.sovrapprezzato { background: var(--sovrapprezzato); }
-.pallino.affare { background: var(--affare); }
-.pallino.in_linea { background: var(--in-linea); }
 .storico .chi { min-width: 0; }
 .storico .chi strong { display: block; font-size: .88rem; font-weight: 600;
        overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -135,9 +117,6 @@ h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: 
 .storico .destra .prezzo { display: block; font-size: .88rem; font-weight: 600;
        font-variant-numeric: tabular-nums; }
 .storico .destra .esito { font-size: .72rem; color: var(--tenue); }
-.storico .destra .esito.sovrapprezzato { color: var(--sovrapprezzato); }
-.storico .destra .esito.affare { color: var(--affare); }
-.storico .destra .esito.in_linea { color: var(--in-linea); }
 .storico .vuoto { margin: 6px 0; }
 
 /* ---------- dialoghi ---------- */
@@ -221,11 +200,11 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 .scheda .torna:active { opacity: .6; }
 
 /* ---------- lo storico: forma + numero, mai il solo colore ---------- */
-/* Il cerchio/pallino colorato da solo non bastava: `display: none` sul testo
-   lasciava tre colori a 10px, indistinguibili sotto la luce di un negozio (e il
-   verde/rosso e' la coppia peggiore per la deuteranopia). Ora la forma dice la
-   stessa cosa del colore, e lo scarto percentuale e' il dato. */
-.pallino { width: 10px; height: 10px; border-radius: 50%; background: var(--tenue); }
+/* Il cerchio colorato da solo non bastava: `display: none` sul testo lasciava tre
+   colori a 10px, indistinguibili sotto la luce di un negozio (e il verde/rosso e'
+   la coppia peggiore per la deuteranopia). Ora la forma dice la stessa cosa del
+   colore, e lo scarto percentuale e' il dato. La regola del cerchio e' stata tolta
+   col blocco: nel DOM del nuovo storico non esiste piu' quell'elemento. */
 .storico .esito { font-size: .8rem; color: var(--tenue); font-variant-numeric: tabular-nums;
        white-space: nowrap; text-align: center; }
 .storico .esito.sopra { color: var(--sovrapprezzato-testo); }
