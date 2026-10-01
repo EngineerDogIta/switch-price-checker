@@ -165,7 +165,13 @@ def blocco_media(src, min_width):
     Bilancia le graffe invece di tagliare a lunghezza fissa: dentro una media query ci
     sono regole annidate, e un taglio a N caratteri si romperebbe appena si aggiunge
     una regola.
+
+    I COMMENTI vengono tolti prima di contare: una graffa in un commento (`esempio {`)
+    farebbe sfasare il conteggio e la funzione restituirebbe None — cioe' il test
+    direbbe «manca la media query» mentre la media query c'e'. MISURATO: un `{` in un
+    commento faceva fallire 3 test su un CSS corretto.
     """
+    src = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
     m = re.search(rf"@media\s*\(min-width:\s*{min_width}px\)\s*\{{", src)
     if not m:
         return None
@@ -207,3 +213,22 @@ def fuori_dai_media(src):
             j += 1
         i = j + 1
     return "".join(out)
+
+def dichiarazione_di(src, selettore_id, proprieta):
+    """Il valore di `proprieta` per `selettore_id`, cercato in QUALUNQUE selettore.
+
+    Serve a non dipendere dall'ORDINE dei selettori raggruppati: in
+    `#a, #b, #lista { grid-column: 1 }` il selettore di `#lista` e' in MEZZO alla lista,
+    e un regex del tipo `#lista\s*\{` non lo trova — il test direbbe «#lista non ha una
+    cella» mentre ce l'ha. MISURATO: riordinare i selettori dello stesso blocco (operazione
+    legittima e senza effetti) faceva fallire il test.
+
+    Cerca ogni blocco `selettore { corpo }` e, se il selettore CONTIENE `selettore_id`,
+    restituisce il valore della proprieta' richiesta. None se non c'e'.
+    """
+    for m in re.finditer(r"([^{}]+)\{([^}]*)\}", src):
+        if selettore_id in m.group(1):
+            prop = re.search(rf"{proprieta}\s*:\s*([^;]+)", m.group(2))
+            if prop:
+                return prop.group(1).strip()
+    return None

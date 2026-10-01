@@ -15,7 +15,8 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comuni import js as _js_raw, css as _css_raw, tpl as _tpl_raw, html as _html_raw, corpo as _corpo_raw
-from comuni import blocco_media as _blocco_media, fuori_dai_media as _fuori_dai_media
+from comuni import (blocco_media as _blocco_media, fuori_dai_media as _fuori_dai_media,
+                    dichiarazione_di as _dichiarazione_di)
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -338,25 +339,27 @@ class TestDesktopDueColonne(unittest.TestCase):
 
     def test_vista_diventa_griglia_a_due_colonne(self):
         d = _blocco_media(_css(), self.MIN)
-        reg = re.search(r"#vista\s*\{([^}]*)\}", d or "")
-        self.assertIsNotNone(reg, "#vista non e' dichiarato nel blocco desktop")
-        self.assertIn("display: grid", reg.group(1))
-        self.assertIn("grid-template-columns", reg.group(1))
+        self.assertEqual(_dichiarazione_di(d or "", "#vista", "display"), "grid")
+        self.assertIsNotNone(_dichiarazione_di(d or "", "#vista", "grid-template-columns"))
 
     def test_lista_a_sinistra_e_dettaglio_a_destra(self):
+        """L'ORDINE dei selettori non conta: `#lista` puo' stare in mezzo a un selettore
+        raggruppato. Il valore si cerca in qualunque selettore che lo contenga (era un
+        difetto del piano: un regex `#lista\s*\{` mordeva il riordino dei selettori,
+        operazione legittima e senza effetti)."""
         d = _blocco_media(_css(), self.MIN)
-        lista = re.search(r"#lista\s*\{([^}]*)\}", d or "")
-        dett = re.search(r"#risultato\s*\{([^}]*)\}", d or "")
+        lista = _dichiarazione_di(d or "", "#lista", "grid-column")
+        dett = _dichiarazione_di(d or "", "#risultato", "grid-column")
         self.assertIsNotNone(lista, "#lista non ha una cella nel blocco desktop")
         self.assertIsNotNone(dett, "#risultato non ha una cella nel blocco desktop")
-        self.assertIn("grid-column: 1", lista.group(1))
-        self.assertIn("grid-column: 2", dett.group(1))
+        self.assertEqual(lista, "1")
+        self.assertEqual(dett, "2")
 
     def test_il_mobile_non_cambia(self):
         """Fuori dalle media query `#vista` NON e' una griglia: il mobile resta com'e'."""
-        reg = re.search(r"#vista\s*\{([^}]*)\}", _fuori_dai_media(_css()))
-        self.assertTrue(reg is None or "display: grid" not in reg.group(1),
-                        "#vista e' una griglia ANCHE sul mobile: il layout mobile e' cambiato")
+        g = _dichiarazione_di(_fuori_dai_media(_css()), "#vista", "display")
+        self.assertNotEqual(g, "grid",
+                            "#vista e' una griglia ANCHE sul mobile: il layout mobile e' cambiato")
 
     def test_la_larghezza_si_estende_solo_da_desktop(self):
         base = re.search(r"(?<![\w-])main\s*\{([^}]*)\}", _fuori_dai_media(_css()))
