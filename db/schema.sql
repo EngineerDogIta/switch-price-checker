@@ -179,4 +179,4 @@ BEGIN
     VALUES (OLD.valuta, OLD.base, OLD.tasso, OLD.fonte, OLD.data_lettura);
 END;
 
-PRAGMA user_version = 3;
+PRAGMA user_version = 4;

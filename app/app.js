@@ -479,39 +479,33 @@ function mostraLista(q) {
   }
   const titoli = res.map((x) => x.titolo);
   lista.innerHTML = res.map((g, i) => {
-    /* La cifra e' il LISTINO (il prezzo che si paga per la cartuccia nuova): e' il
-       metro che l'utente ha in mente in negozio. NON il minimo fra i riferimenti:
-       il piu' basso e' "Acquisto contanti", cioe' quello che il negozio PAGA a te,
-       e mostrarlo come cifra principale faceva leggere 11,00 € per Minecraft invece
-       di 29,90 €. Se il listino manca si ripiega sul riferimento piu' alto fra
-       quelli disponibili, che e' il prezzo piu' vicino a cio' che si paga. */
-    /* La cifra di testa e' un LISTINO. Prima il ripiego era «il riferimento piu' alto»,
-       che per 11 giochi con un solo listino digitale e' una STATISTICA di negozio: DARQ
-       mostrava 31,90 € («Minimo in offerta» eShop) per un gioco il cui listino e' 24,99.
-       Una statistica non e' il prezzo di listino, e come cifra di testa inganna.
-       Ordine: ancora -> un listino (anche digitale, con la sua etichetta) -> il
-       riferimento piu' alto. Il digitale e' un dato, e l'etichetta lo dichiara. */
-    const r = riferimentiPrezzo(g);
-    const list = (g.listini || []);
-    let listino = g.ancora != null
-      ? { valore: g.ancora, valuta: g.ancora_valuta || "EUR", fonte: fonteListino(g) }
-      : (list.length
-          ? { valore: (list.find((l) => l.tipo === "listino_fisico") || list[0]).valore,
-              valuta: (list.find((l) => l.tipo === "listino_fisico") || list[0]).valuta || "EUR",
-              fonte: (list.find((l) => l.tipo === "listino_fisico") || list[0]).fonte || "" }
-          : (r.length ? r[0] : null));
-    /* Quando il ripiego e' una STATISTICA di negozio (non un listino) l'etichetta lo
-       dichiara. Prima la riga mostrava «12,00 € · CeX Italia» identica a un listino:
-       un numero vero, ma di natura diversa, e il lettore veloce non poteva saperlo.
-       Il titolo della riga e' l'unica parola che lo distingue, quindi c'e' sempre. */
-    if (listino && !list.length && g.ancora == null && listino.tipo
-        && listino.tipo !== "listino" && listino.etichetta) {
-      listino = { valore: listino.valore, valuta: listino.valuta || "EUR",
-                  fonte: listino.fonte, natura: listino.etichetta };
-    }
+    /* LA CIFRA DI TESTA E' SOLO UN LISTINO FISICO (decisione dell'utente).
+       La cifra e' il prezzo che si paga per la cartuccia nuova: il metro che l'utente
+       ha in mente in negozio.
+       NON il minimo fra i riferimenti: il piu' basso e' "Acquisto contanti", cioe'
+       quello che il negozio PAGA a te, e mostrarlo faceva leggere 11,00 € per Minecraft
+       invece di 29,90 €.
+       NON una statistica di negozio: una statistica non e' il prezzo di listino, e come
+       cifra di testa inganna.
+       NON un listino DIGITALE: e' un prezzo dell'eShop su un gioco di cartuccia, e in
+       testa a una lista di prodotti fisici induce a credere che il gioco sia digitale.
+       Misurato: cosi' 359 giochi mostravano in testa qualcosa che non e' il prezzo della
+       scatola (348 una statistica, 11 un solo listino digitale). Se il listino fisico
+       non c'e', la riga mostra «—»: nessun numero passa al posto sbagliato, e il dato
+       digitale resta leggibile nella scheda, con la sua etichetta.
+       Il campo che distingue e' `tipo`, non `fisico` (che e' None su tutte le righe). */
+    const fisico = (g.listini || []).find((l) => l.tipo === "listino_fisico");
+    const listino = fisico
+      ? { valore: fisico.valore, valuta: fisico.valuta || "EUR",
+          natura: "Listino cartuccia" }
+      : null;
+    /* L'etichetta porta la NATURA del numero, non il nome dello strumento che l'ha
+       raccolto (decisione dell'utente): in lista si legge «Listino cartuccia», mai
+       «eShop Nintendo» — quella parola, su un prezzo di scatola, e' cio' che ha fatto
+       credere all'utente che l'app gli mostrasse il prezzo digitale. La fonte vera
+       («Deku Deals») resta nella scheda, dove c'e' spazio e contesto. */
     const coda = listino
-      ? `<span class="cifra">${importo(listino)}<span class="fonte-mini">${
-          listino.natura ? listino.natura : fonteLeggibile(listino.fonte)}</span></span>`
+      ? `<span class="cifra">${importo(listino)}<span class="fonte-mini">${listino.natura}</span></span>`
       : `<span class="cifra vuota">—</span>`;
     /* La parte che distingue resta in coda al titolo e prende un peso diverso:
        cosi' l'occhio cade sulla parola che cambia, non sul prefisso ripetuto. */
@@ -742,9 +736,15 @@ async function scansionaDaImmagine() {
    e' un errore. */
 /* === riferimentiPrezzo: inizio (testato da tests/test_riferimenti.py) === */
 /* I nomi tecnici degli script (deku_deals, cex_it, vinted_switch_deals) non si
-   mostrano mai all'utente: la mappa li traduce in un'etichetta leggibile. */
+   mostrano mai all'utente: la mappa li traduce in un'etichetta leggibile.
+   `deku_deals` NON e' «l'eShop Nintendo»: era falso due volte, perche' e' un
+   aggregatore di prezzi (non l'eShop) e il prezzo che alimenta qui e' il LISTINO
+   CARTUCCIA, non quello digitale. L'utente leggeva «29,90 € eShop Nintendo» e
+   concludeva che l'app gli mostrasse il prezzo digitale, mentre 29,90 e' il
+   `listino_fisico` (il digitale e' 29,99). La parola «eShop» resta SOLO dove il
+   numero e' davvero digitale (`listino eShop (edizione digitale)`). */
 const ETICHETTE_FONTE = {
-  deku_deals: "eShop Nintendo",
+  deku_deals: "Deku Deals",
   cex_it: "CeX Italia",
   vinted_switch_deals: "Vinted",
   "media dei listini": "media dei listini",
@@ -752,14 +752,6 @@ const ETICHETTE_FONTE = {
 function fonteLeggibile(f) {
   /* Una fonte non mappata non deve rompere la resa: si mostra senza underscore. */
   return ETICHETTE_FONTE[f] || String(f || "").replace(/_/g, " ");
-}
-function fonteListino(g) {
-  /* La fonte del listino, per la cifra nella lista dei risultati. Preferisce il
-     listino FISICO (l'app e' solo cartucce); se manca, la prima fonte disponibile. */
-  const lista = g.listini || [];
-  const fis = lista.filter((l) => l.tipo === "listino_fisico");
-  if (fis.length) return fis[0].fonte || "";
-  return lista.length === 1 ? (lista[0].fonte || "") : "media dei listini";
 }
 
 /* Due gruppi per DIREZIONE: chi vende chiede un prezzo, il negozio che ritira
@@ -793,7 +785,12 @@ function riferimentiPrezzo(g) {
     const fisici = (g.listini || []).filter((l) => l.tipo === "listino_fisico");
     const date = (g.listini || []).map((l) => l.data_lettura).filter(Boolean).sort();
     righe.push({
-      etichetta: fisici.length ? "Listino cartuccia" : "Listino",
+      /* L'etichetta dice la NATURA del numero, mai il nome dello strumento che l'ha
+         raccolto: «Listino cartuccia» per il prezzo della scatola, «Listino digitale»
+         per quello dell'eShop. Un listino senza fisico e senza digitale e' un listino
+         generico, e si dice «Listino». */
+      etichetta: fisici.length ? "Listino cartuccia"
+        : ((g.listini || []).some((l) => l.tipo === "listino_digitale") ? "Listino digitale" : "Listino"),
       valore: fisici.length ? fisici[0].valore : g.ancora,
       valuta: fisici.length ? (fisici[0].valuta || "EUR") : (g.ancora_valuta || "EUR"),
       fonte: fisici.length ? fonteLeggibile(fisici[0].fonte)

@@ -281,23 +281,46 @@ class TestListaConPrezzi(unittest.TestCase):
         self.assertIn("fonte", corpo,
                       "ogni numero mostrato deve avere la sua fonte accanto")
 
-    def test_la_cifra_della_lista_e_il_listino_non_il_ritiro(self):
-        """LA CIFRA NON E' IL MINIMO FRA I RIFERIMENTI.
+    def test_la_cifra_della_lista_e_il_listino_FISICO(self):
+        """LA CIFRA E' SOLO UN LISTINO FISICO (decisione dell'utente).
 
-        Il riferimento piu' basso e' «Acquisto contanti»: quello che il negozio
-        PAGA a chi vende la cartuccia, non quello che si paga per comprarla.
-        Usarlo come cifra faceva leggere 11,00 € per Minecraft invece di 29,90 €,
-        cioe' il contrario del prezzo di negozio. La cifra e' l'ancora (il listino)."""
+        Tre ripieghi vietati, ognuno con la sua misura:
+        - il MINIMO fra i riferimenti: il piu' basso e' «Acquisto contanti», cioe'
+          quello che il negozio PAGA a chi vende. Faceva leggere 11,00 € per Minecraft
+          invece di 29,90 €, il contrario del prezzo di negozio;
+        - una STATISTICA di negozio: non e' il prezzo di listino, e in testa inganna
+          (DARQ mostrava 31,90 € «Minimo in offerta» per un gioco dal listino 24,99);
+        - un listino DIGITALE: e' il prezzo dell'eShop su un gioco di cartuccia, e in
+          testa a una lista di prodotti fisici fa credere che il gioco sia digitale.
+        Misurato prima della correzione: 359 giochi mostravano in testa qualcosa che
+        non e' il prezzo della scatola (348 statistiche + 11 listini digitali).
+        """
         corpo = _corpo(self.js, "mostraLista")
-        self.assertIn("g.ancora", corpo,
-                      "la cifra della lista deve essere il listino (g.ancora)")
+        self.assertIn('"listino_fisico"', corpo,
+                      "la cifra della lista deve venire dal listino FISICO")
         self.assertNotIn("r[r.length - 1]", corpo,
                          "la cifra non deve essere l'ultimo riferimento (il piu' basso: e' un prezzo di ritiro)")
+        self.assertNotIn("g.ancora", corpo,
+                         "la cifra non deve passare dall'ancora: l'ancora e' una media, "
+                         "e con essa il controllo del tipo non e' piu' locale")
+        self.assertIn("vuota", corpo, "senza listino fisico la riga deve mostrare «\u2014»")
+
+    def test_la_coda_della_lista_dice_la_NATURA_non_la_fonte(self):
+        """DEC-3. La coda della riga porta la natura del numero («Listino cartuccia»),
+        non il nome dello strumento che l'ha raccolto. Prima mostrava «eShop Nintendo»
+        su un prezzo di CARTUCCIA, e l'utente concludeva di vedere il prezzo digitale:
+        la stessa fonte alimenta anche una statistica di negozio, quindi il suo nome
+        non puo' dire cosa sia il numero."""
+        corpo = _corpo(self.js, "mostraLista")
+        self.assertIn("natura", corpo, "la coda deve portare la natura del numero")
+        self.assertNotIn("fonteLeggibile", corpo,
+                         "la coda non deve mostrare il nome della fonte: e' la parola che ha ingannato")
+
 
     def test_le_fonti_tecniche_hanno_una_etichetta_leggibile(self):
         """`deku_deals`, `cex_it`, `vinted_switch_deals` non devono mai comparire
         in chiaro: la mappa li traduce."""
-        for k, v in (("deku_deals", "eShop Nintendo"), ("cex_it", "CeX Italia"),
+        for k, v in (("deku_deals", "Deku Deals"), ("cex_it", "CeX Italia"),
                      ("vinted_switch_deals", "Vinted")):
             i = self.js.index("const ETICHETTE_FONTE")
             corpo = self.js[i:i + 400]

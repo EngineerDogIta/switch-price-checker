@@ -6,7 +6,7 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATI = os.path.join(BASE, "data")
 
 FONTI = [
-    ("deku_deals",          "eShop Nintendo", "listino",     "https://www.nintendo.it/",  None),
+    ("deku_deals",          "deku_deals",     "listino",     "https://www.nintendo.it/",  None),
     ("cex_it",              "CeX Italia",     "statistica",  "https://it.webuy.com/",     None),
     ("vinted_switch_deals", "Vinted",         "statistica",  "https://www.vinted.it/",    None),
     ("nscollectors",        "r/NSCollectors", "censimento",  None,                        None),
