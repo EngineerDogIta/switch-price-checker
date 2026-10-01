@@ -15,6 +15,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comuni import js as _js_raw, css as _css_raw, tpl as _tpl_raw, html as _html_raw, corpo as _corpo_raw
+from comuni import blocco_media as _blocco_media, fuori_dai_media as _fuori_dai_media
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -323,6 +324,17 @@ class TestGrigliaStorico(unittest.TestCase):
             f".storico li button ha {ncol} colonne ({valore!r}) ma renderStorico() "
             f"emette {nfigli} figli: una colonna orfana stringe il titolo (misurato: "
             f".chi a 10px, titolo e meta impilati parola per parola)")
+
+
+class TestDesktopDueColonne(unittest.TestCase):
+    """Il desktop usa la STESSA interfaccia del mobile: lista a sinistra, dettaglio a
+    destra. Il mobile non cambia di una virgola: tutto sta dentro la media query."""
+
+    MIN = 1000
+
+    def test_il_blocco_desktop_esiste(self):
+        d = _blocco_media(_css(), self.MIN)
+        self.assertIsNotNone(d, f"manca @media (min-width: {self.MIN}px) in app/style.css")
 
 
 if __name__ == "__main__":

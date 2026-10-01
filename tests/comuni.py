@@ -157,3 +157,53 @@ PAROLE_VIETATE_NEL_SORGENTE = (
     "evita", "sovrapprezzato", "non sappiamo", "sei in linea", "buon prezzo",
     "ottimo", "consiglio",
 )
+
+
+def blocco_media(src, min_width):
+    """Il CONTENUTO di `@media (min-width: Npx) { ... }`, o None se non c'e'.
+
+    Bilancia le graffe invece di tagliare a lunghezza fissa: dentro una media query ci
+    sono regole annidate, e un taglio a N caratteri si romperebbe appena si aggiunge
+    una regola.
+    """
+    m = re.search(rf"@media\s*\(min-width:\s*{min_width}px\)\s*\{{", src)
+    if not m:
+        return None
+    i = m.end() - 1
+    livello = 0
+    for j in range(i, len(src)):
+        if src[j] == "{":
+            livello += 1
+        elif src[j] == "}":
+            livello -= 1
+            if livello == 0:
+                return src[i + 1:j]
+    return None
+
+
+def fuori_dai_media(src):
+    """Il CSS che NON sta dentro nessuna media query.
+
+    Serve a verificare che una regola valga solo da desktop: se `#vista` diventa una
+    griglia anche fuori dalle media query, il layout mobile e' cambiato — ed e' il
+    difetto da impedire.
+    """
+    out, i = [], 0
+    while i < len(src):
+        m = re.search(r"@media[^{]*\{", src[i:])
+        if not m:
+            out.append(src[i:])
+            break
+        inizio = i + m.start()
+        out.append(src[i:inizio])
+        livello, j = 0, inizio + len(m.group(0)) - 1
+        while j < len(src):
+            if src[j] == "{":
+                livello += 1
+            elif src[j] == "}":
+                livello -= 1
+                if livello == 0:
+                    break
+            j += 1
+        i = j + 1
+    return "".join(out)
