@@ -18,6 +18,12 @@ data/*.xlsx
 data/fonti/*.xlsx
 data/incoming/
 
+# Le modifiche per-gioco NON sono dati di lavoro: sono la SORGENTE testuale delle
+# correzioni al catalogo e si versionano. La negazione difende da un futuro glob
+# piu' largo su data/.
+!data/modifiche/
+!data/modifiche/*.json
+
 # app/index.html NON e' ignorato: l'artefatto costruito viene pubblicato cosi' com'e'.
 
 # ---------- database ----------

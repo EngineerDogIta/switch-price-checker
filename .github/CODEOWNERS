@@ -1,10 +1,15 @@
 # CODEOWNERS file — database and build artifacts require review
 
-# Database and derived files — only EngineerDogIta can approve changes
+# Le correzioni per-gioco: sono il SORGENTE testuale del catalogo, quindi passano da
+# una review come i binari che generano.
+data/modifiche/         @EngineerDogIta
+
+# Database, schema e artefatto — solo EngineerDogIta puo' approvarne le modifiche.
+# (data/catalogo.json NON e' qui: e' gitignorato, non e' tracciato, non si approva.)
 db/catalogo.sqlite      @EngineerDogIta
-data/catalogo.json      @EngineerDogIta
+db/migrazioni/          @EngineerDogIta
 app/index.html          @EngineerDogIta
 
-# Workflow and automation — only EngineerDogIta can modify
+# Workflow e automazione — solo EngineerDogIta puo' modificarli.
 .github/workflows/      @EngineerDogIta
 scripts/                @EngineerDogIta

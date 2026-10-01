@@ -8,6 +8,9 @@
 -- 0001_baseline.sql  schema iniziale
 -- 0002_prezzo_corrente_e_storico.sql  prezzi correnti + storico
 -- 0003_valute_e_cambio.sql  valute estere + tassi di cambio
+-- 0004_fonte_deku_deals.sql  fonte Deku Deals
+-- 0005_uscita_regionale.sql  uscite fisiche regionali
+-- 0006_fonte_manuale.sql  fonti delle correzioni manuali (dati, non schema)
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE fonte (
@@ -199,4 +202,11 @@ CREATE TABLE uscita_regionale (
 CREATE INDEX ix_uscita_cart ON uscita_regionale(cart_id);
 CREATE INDEX ix_uscita_regione ON uscita_regionale(regione);
 
-PRAGMA user_version = 5;
+-- Le fonti delle correzioni manuali (migrazione 0006): senza queste righe un
+-- osservazione manuale violerebbe la FOREIGN KEY `osservazione.fonte -> fonte`.
+INSERT OR IGNORE INTO fonte(fonte_id, nome, tipo, url, licenza)
+  VALUES('manuale', 'Correzione manuale', 'catalogo', NULL, 'opera dell''autore');
+INSERT OR IGNORE INTO fonte(fonte_id, nome, tipo, url, licenza)
+  VALUES('manuale_prezzo', 'Prezzo segnalato a mano', 'listino', NULL, 'opera dell''autore');
+
+PRAGMA user_version = 6;

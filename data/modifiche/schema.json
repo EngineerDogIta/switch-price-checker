@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/EngineerDogIta/switch-price-checker/data/modifiche/schema.json",
+  "title": "Modifica per-gioco del catalogo Switch",
+  "description": "Sorgente testuale di una correzione. Il DB binario e' rigenerato dal bot applicando questi file DOPO l'import delle fonti. La validazione autorevole e' scripts/verifica_modifica.py; questo schema serve agli editor.",
+  "type": "object",
+  "required": ["uid", "motivo", "modifiche"],
+  "additionalProperties": false,
+  "properties": {
+    "_nota": { "type": "string" },
+    "uid": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identita' dell'uscita, invariabile. Es. nsw1:AABQA oppure nsw1:tmp:titolo."
+    },
+    "nuovo": {
+      "type": "boolean",
+      "default": false,
+      "description": "true per creare un gioco assente dal DB: richiede piattaforma e titolo in modifiche.gioco."
+    },
+    "motivo": { "type": "string", "minLength": 1 },
+    "issue": { "type": ["integer", "null"] },
+    "modifiche": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gioco": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "piattaforma": { "enum": ["nsw1", "nsw2"] },
+            "titolo": { "type": "string" },
+            "editore": { "type": ["string", "null"] },
+            "data_uscita": { "type": ["string", "null"], "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$" },
+            "supporto": { "enum": ["cartuccia", "digitale"] },
+            "codice_nintendo": { "type": ["string", "null"] },
+            "cart_id": { "type": ["string", "null"], "pattern": "^LA-H-[A-Z0-9]+-[A-Z0-9]+$" },
+            "regione_cartuccia": { "type": ["string", "null"] },
+            "numero_catalogo": { "type": ["string", "null"] },
+            "edizione": { "type": ["string", "null"] },
+            "edizione_limitata": { "type": ["boolean", "integer"], "enum": [true, false, 0, 1] },
+            "regione_edizione": { "type": ["string", "null"] },
+            "boxart": { "type": ["string", "null"] },
+            "url_nintendo": { "type": ["string", "null"] },
+            "stato_identita": { "enum": ["confermata", "provvisoria"] },
+            "identita_chiave": { "enum": ["codice", "codice+data", "ean", "provvisoria"] }
+          }
+        },
+        "osservazioni": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["tipo"],
+            "additionalProperties": false,
+            "properties": {
+              "tipo": {
+                "enum": ["listino_fisico", "listino_digitale", "minimo_negozio_oggi",
+                         "usato_negozio", "acquisto_contanti", "permuta", "usato_mediano"]
+              },
+              "valore": { "type": ["number", "null"], "minimum": 0 },
+              "valuta": { "type": "string", "default": "EUR" },
+              "fonte": { "type": "string", "default": "manuale_prezzo" },
+              "data_lettura": { "type": ["string", "null"], "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$" },
+              "n": { "type": ["integer", "null"] }
+            }
+          }
+        },
+        "barcode": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["ean13"],
+            "additionalProperties": false,
+            "properties": {
+              "ean13": { "type": "string", "pattern": "^[0-9]{13}$" },
+              "fonte": { "type": "string", "default": "manuale" },
+              "data_lettura": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "rimuovi_barcode": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[0-9]{13}$" }
+        },
+        "rimuovi": {
+          "type": "boolean",
+          "default": false,
+          "description": "true cancella il gioco (e le uscite regionali orfane). Richiede un motivo."
+        }
+      }
+    }
+  }
+}

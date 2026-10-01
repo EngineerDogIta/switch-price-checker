@@ -73,6 +73,7 @@ installare.
 fetch_*.py          raccolgono le fonti            -> data/fonti/*.json
 ingest.py           unifica e filtra i fisici        -> data/catalogo-grezzo.json
 importa.py          scrive nel database             -> db/catalogo.sqlite   (fonte di verità)
+applica_modifiche.py applica le correzioni manuali  -> db/catalogo.sqlite   (in coda a importa)
 esporta.py          deriva il payload               -> data/catalogo.json
 build.py            incorpora i dati nel template   -> app/index.html       (artefatto pubblicato)
 verify.py           il gate: esce non-zero al primo problema
@@ -112,6 +113,26 @@ Chrome del runner.
 **Il database è la fonte di verità: il JSON si rigenera, non si modifica a mano.** Le soglie del catalogo
 (tolleranza, soglia in euro) vivono nella tabella `costante` del database, fuori dal codice.
 
+### Correggere un gioco
+
+Le correzioni non si fanno sul database binario (che non è revisionabile come diff) ma su un piccolo
+file di testo per gioco, in `data/modifiche/<nome>.json`. Il database viene **rigenerato** applicando
+quei file *dopo* l'import delle fonti, così l'ultima parola spetta a chi ha corretto:
+
+```bash
+python3 scripts/genera_modifica.py --search "mario kart"   # trova l'uid
+python3 scripts/genera_modifica.py --uid nsw1:AACCA         # scheletro con i valori correnti
+# ... compila 'motivo' e almeno una voce in 'modifiche' ...
+python3 scripts/verifica_modifica.py data/modifiche/*.json  # le regole, prima del DB
+python3 scripts/applica_modifiche.py                        # applica al database
+python3 scripts/stato_db.py                                 # impronta logica del catalogo
+```
+
+Ogni modifica dichiara un `motivo`, la `fonte` e la `data_lettura`; i tipi di osservazione, il dominio
+dei `cart_id` e la cifra di controllo degli EAN sono verificati **prima** che il valore tocchi il
+database. Le fonti delle correzioni manuali (`manuale`, `manuale_prezzo`) arrivano con la migrazione
+`0006`. L'applicazione è **idempotente**: applicare due volte gli stessi file dà lo stesso catalogo.
+
 La build è **idempotente**: due esecuzioni consecutive producono lo stesso `sha256` di `app/index.html`.
 `app/sw.js` va aggiornato nel campo `CACHE` a ogni modifica di `style.css`, `app.js` o dei dati, altrimenti
 il telefono continua a servire la versione precedente dalla cache.
@@ -135,10 +156,11 @@ fotocamera servono `https://` o `localhost`.
 ├── db/
 │   ├── catalogo.sqlite   #   fonte di verità, versionata
 │   ├── schema.sql        #   DDL corrente
-│   └── migrazioni/       #   0001..0005, applicate in ordine da db.py init
+│   └── migrazioni/       #   0001..0006, applicate in ordine da db.py init
 ├── scripts/              #   pipeline dei dati (Python 3, sola libreria standard)
 ├── tests/                #   suite (427 test, di cui 25 nel browser)
 ├── data/                 #   dati di lavoro, rigenerabili e non versionati
+│   └── modifiche/        #   correzioni per-gioco (testo, VERSIONATE)
 └── .github/workflows/    #   pubblicazione su GitHub Pages
 ```
 

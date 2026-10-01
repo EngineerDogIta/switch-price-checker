@@ -323,10 +323,27 @@ def main(percorso=DB):
     n_cambi = carica_cambi(c)
     n_uscite = carica_uscite_nswitch(c)
     n = arricchisci_nintendo(c)
+    # Le CORREZIONI MANUALI si applicano in coda: l'import riscrive cio' che le fonti
+    # dicono, l'overlay decide l'ultima parola (vedi applica_modifiche.py). Applicarle
+    # prima le farebbe cancellare dall'UPSERT dell'import.
+    import applica_modifiche
+    mod = applica_modifiche.applica(c)
+    if mod["saltati"]:
+        # Un overlay invalido non si ignora in silenzio: il gate della PR avrebbe
+        # dovuto fermarlo prima, e se e' arrivato qui il catalogo NON va rigenerato.
+        c.rollback()
+        for percorso, problemi in mod["saltati"]:
+            print(f"MODIFICA RIFIUTATA {percorso}")
+            for m in problemi:
+                print(f"  - {m}")
+        print(f"{len(mod['saltati'])} overlay invalido/i: import annullato, DB invariato")
+        chiudi(c)
+        return 1
     c.commit()
     print(f"  catalogo-grezzo.json: letti {letti} · scritti {scritti}")
     print(f"  nintendo_eu.json: arricchiti {n}")
     print(f"  nswitch_uscite.json: uscite regionali {n_uscite}")
+    print(f"  modifiche applicate: {mod['file']} overlay")
     if n_cambi:
         tassi = " · ".join(f"1 {r[0]} = {r[1]} EUR ({r[2]})" for r in c.execute(
             "SELECT valuta,tasso,data_lettura FROM cambio ORDER BY valuta"))

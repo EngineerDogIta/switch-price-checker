@@ -1,0 +1,30 @@
+{
+  "_nota": "Template vuoto per la correzione di UN gioco. Copialo in data/modifiche/<nome>.json (NON modificare questo file) oppure generalo con: python3 scripts/genera_modifica.py --uid <uid>. Compila 'motivo' e almeno una voce in 'modifiche', poi apri la pull request. La CI lo valida con scripts/verifica_modifica.py; il bot rigenerera' il database solo dopo il merge.",
+  "uid": "nsw1:AABQA",
+  "nuovo": false,
+  "motivo": "spiega in una frase perche' questa correzione, con la fonte se ce n'e' una",
+  "issue": null,
+  "modifiche": {
+    "gioco": {
+      "editore": null,
+      "data_uscita": null,
+      "cart_id": null,
+      "edizione": null,
+      "numero_catalogo": null,
+      "regione_edizione": null,
+      "supporto": null
+    },
+    "osservazioni": [
+      {
+        "tipo": "listino_fisico",
+        "valore": null,
+        "fonte": "manuale_prezzo",
+        "data_lettura": "2026-10-01",
+        "n": null
+      }
+    ],
+    "barcode": [],
+    "rimuovi_barcode": [],
+    "rimuovi": false
+  }
+}
