@@ -789,3 +789,26 @@ si presentano in F4, o il campo va alleggerito. Non lasciarlo in mezzo.
 
 **Cosa resta del piano:** F5 (minimo di riferimento in lista), F7 (`--acc` → `--azione`, cosmetico).
 F8 è continuo: una build e un bump per ogni fase che cambia l'app (ora `sw.js` **v24**).
+
+### F5 — CHIUSA
+
+| | |
+|---|---|
+| **stato** | fatto, commit `6c55e86` |
+| **cosa** | seconda cifra in coda alla riga: il minimo fra i soli prezzi d'acquisto |
+| **numeri** | 1497 con un minimo · 622 con la seconda cifra · 516 accorpati · 359 testa «—» · 0 minimi sopra il listino |
+| **test** | 12 nuovi, 6 **eseguono** `minimoAcquistabile` con Node · 5 controprove, tutte catturate |
+| **misura a 320px** | voce 65 → **86px** (dopo tre misure), 9 voci per schermo, 0 sbordamenti |
+
+**La correzione che ha richiesto tre misure.** La prima versione faceva crescere la voce a **99px** (da 65),
+perché la colonna destra arrivava a **4 righe** di testo (cifra, natura, minimo, natura) e il titolo
+scendeva a 135px. Accorciare le etichette non è bastato (invariato); mettere la **natura del minimo in
+linea** con la cifra ha portato a 86px. **Verificato che il titolo a 135px NON è una regressione di F5:**
+misurato anche con F5 disattivato, era 135px. F5 aggiunge **+18px per voce** e non tocca il titolo.
+
+**Un difetto mio trovato dalla suite:** F5 ha rotto l'helper di `test_cifra_di_testa.py` (il test di DEC-2),
+che estrae una **finestra** del sorgente ed esegue con Node: la coda ha cominciato a chiamare
+`minimoAcquistabile(g)` e lo script è morto con `ReferenceError`. Corretto estraendo le **dipendenze vere**
+(`_definizioni_coda`) invece di inseguire la riga mancante.
+
+**Resta F7** (`--acc` → `--azione`, cosmetico). F8 è continuo: `sw.js` ora **v25**.
