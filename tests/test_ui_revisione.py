@@ -154,6 +154,26 @@ class TestAccessibilitaMisurata(unittest.TestCase):
         self.assertGreaterEqual(r, 4.5,
                                 f"--azione {azione} da {r}:1 col testo del pulsante, minimo 4,5")
 
+    def test_il_pulsante_primario_e_ancora_colorato_dal_token(self):
+        """D1 — la rinomina va verificata sull'USO, non solo sul valore.
+
+        Il test sopra guarda il VALORE del token e l'assenza del nome vecchio: un rename
+        «fatto a meta' che perde lo stile» gli passa sotto. MISURATO: cancellando la
+        regola `#azioni button:first-child { … var(--azione) … }` la suite restava
+        `OK`, 0 rossi — il pulsante «Scansiona» avrebbe perso il rosso senza che nulla
+        se ne accorgesse. Qui si asserisce che le due regole che dipingono l'azione
+        primaria usino il token, cosi' il legame non si puo' spezzare in silenzio.
+        """
+        css = _css()
+        for sel in ("#azioni button:first-child", "#azioni-foto button:first-child"):
+            i = css.index(sel)
+            regola = css[i:css.index("}", i)]
+            self.assertIn("var(--azione)", regola,
+                          f"{sel} non usa piu' --azione: il pulsante perde il colore")
+        # la definizione del token esiste, o `var()` risolverebbe a niente
+        self.assertRegex(css, r"--azione:\s*#[0-9a-fA-F]{6}",
+                         "il token --azione non e' definito in :root")
+
     def test_il_campo_di_ricerca_e_un_bersaglio_tattile(self):
         """Era alto 42px, sotto i 44px della linea guida Apple HIG: ed e' il controllo
         piu' usato in fiera (una mano, in piedi)."""

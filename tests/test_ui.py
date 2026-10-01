@@ -530,18 +530,25 @@ class TestStoricoLeggibile(unittest.TestCase):
         for etichetta in ("SOVRA-PREZZATO", "AFFARE", "IN LINEA"):
             self.assertNotIn(etichetta, self.js,
                              f"'{etichetta}' e' tono prescrittivo: vietato in qualunque stringa")
-        # `eur(null)` continua a produrre l'etichetta della parola mancante (riga della
-        # definizione) e il messaggio della fotocamera la usa per il proprio caso: sono
-        # le DUE occorrenze legittime, e restano fuori dalla cella del prezzo dello
-        # storico. Se il conto cambia, qualcuno l'ha rimessa dove serve un numero.
+        # `eur(null)` ora rende il SEGNO NEUTRO (il trattino lungo, come ovunque nell'app)
+        # invece della parola bandita: una parola non deve stare in una cella che contiene
+        # una cifra, nemmeno se il percorso e' raro. Resta UNA sola occorrenza nel CODICE,
+        # il messaggio della fotocamera, dove e' un fatto sull'app e non un prezzo mancante.
+        # Il conteggio si fa SENZA COMMENTI: il commento che documenta questa correzione
+        # nomina la parola, e contando sul file intero farebbe fallire il test del difetto.
         corpo = _corpo(self.js, "renderStorico")
         self.assertNotIn("non disponibile", corpo,
                          "lo storico non deve scrivere una parola dove serve un prezzo")
         self.assertIn('cifra == null ? "" : eur(cifra)', corpo,
                       "senza cifra la cella del prezzo resta vuota")
-        self.assertEqual(self.js.count("non disponibile"), 2,
-                         "l'etichetta della parola mancante deve restare confinata a "
-                         "eur() e al messaggio della fotocamera")
+        codice = _senza_commenti(self.js)
+        self.assertEqual(codice.count("non disponibile"), 1,
+                         "la parola bandita deve restare SOLO nel messaggio della fotocamera: "
+                         "in una cella di prezzo va il segno neutro, non una parola")
+        # e la definizione di eur() non deve tornare a produrre una parola
+        eur_def = self.js[self.js.index("function eur("):self.js.index("function eur(") + 140]
+        self.assertNotIn("non disponibile", eur_def,
+                         "eur(null) deve rendere il segno neutro, non una parola")
 
     def test_la_cella_prezzo_e_una_cifra_o_vuota(self):
         """Resta la regola che proteggeva la cella: una CIFRA o niente — mai una parola

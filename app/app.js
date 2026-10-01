@@ -183,7 +183,15 @@ function risolviCodice(codiceGrezzo, formato) {
 }
 
 /* ---------- rendering ---------- */
-function eur(v) { return v == null ? "non disponibile" : v.toFixed(2).replace(".", ",") + " €"; }
+/* `eur(null)` NON restituisce una parola: restituisce il segno neutro che l'app usa
+   ovunque per «nessun numero» (—). Prima diceva «non disponibile», che e' una parola
+   BANDITA dal vocabolario del progetto e finiva in una cella che deve contenere una
+   cifra: `bloccoListini` e `bloccoStatistiche` passano da `importo()`, che su un valore
+   nullo ricadeva qui. Oggi nel payload non c'e' alcun valore nullo (0 su 2919, e lo
+   schema `osservazione.valore` e' NULL-abile), quindi il percorso non era esercitato —
+   ma era raggiungibile, e una parola vietata a schermo e' un difetto anche se raro.
+   Un simbolo non e' una parola: non dice niente, che e' esattamente cio' che si sa. */
+function eur(v) { return v == null ? "\u2014" : v.toFixed(2).replace(".", ",") + " €"; }
 
 /* I tassi di cambio, con la loro data. L'app e' OFFLINE-FIRST: il tasso viaggia coi dati
    invece di essere chiesto a un servizio al momento della visualizzazione. In negozio, o
