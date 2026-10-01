@@ -33,8 +33,52 @@ def _riga_listino(indice, valore, data_lettura):
     return {"tipo": "listino_digitale" if indice == 0 else "listino_fisico",
             "valore": round(float(valore), 2), "fonte": "deku_deals",
             "data_lettura": data_lettura, "etichetta": ETICHETTE[indice]}
-def unisci(eu, us, deku, barcode, vinted, ancore=None):
+def uscita_fisica(g):
+    """L'app e' dedicata alle versioni con CARTUCCIA: la domanda non e' «cosa dice la
+    scheda», ma «esiste una scatola?». Le prove sono ordinate per FORZA, non per fonte:
+
+      1. `nintendo_eu` dichiara `gamecard`  (la scheda stessa dice che c'e' la cartuccia)
+      2. il gioco e' nel censimento r/NSCollectors  (censisce SOLO uscite fisiche)
+      3. ha un barcode  (l'EAN e' stampato sulla scatola)
+      4. ha un `listino_fisico`  (un prezzo di scatola)
+      5. ha un codice o un cart_id  (il codice esiste perche' esiste un supporto)
+
+    Restituisce (bool, prova) — la prova si riporta, cosi' il conteggio di cio' che
+    resta senza prova e' misurabile e non un'opinione.
+
+    PERCHE' NON SI USA IL VALORE DELLA FONTE. `nintendo_eu` pubblica UNA scheda per
+    titolo: se il gioco ha sia edizione digitale sia scatola, la scheda puo' essere
+    quella digitale e dice `cartuccia=False`. Misurato: 88 giochi con un barcode
+    (quindi una scatola) erano marcati `digitale`; il loro record EU ha
+    `cartuccia=False, physical_version_b=False`, e nessuna funzione alzava mai quel
+    `False`. La marcatura nasceva da UN record, non dalla fusione delle prove.
+    """
+    if g.get("_eu_gamecard"):
+        return True, "nintendo_eu:gamecard"
+    if g.get("_nel_censimento"):
+        return True, "censimento"
+    if g.get("barcode"):
+        return True, "barcode"
+    if any(l.get("tipo") == "listino_fisico" for l in (g.get("listini") or [])):
+        return True, "listino_fisico"
+    if g.get("cart_id") or g.get("codice_gioco"):
+        return True, "codice"
+    return False, "nessuna"
+
+
+def conta_per_prova(righe):
+    """Quante uscite fisiche per ciascuna prova, e quante restano senza. Diagnostica:
+    un numero che sale senza che la prova sia nominata non e' verificabile."""
+    c = collections.Counter()
+    for g in righe:
+        ok, prova = uscita_fisica(g)
+        c[prova] += 1
+    return c
+
+
+def unisci(eu, us, deku, barcode, vinted, ancore=None, censimento=()):
     per_id, per_titolo = {}, collections.defaultdict(list)
+    per_norm = collections.defaultdict(list)
     def upsert(riga):
         plat = riga["piattaforma"]
         key = f"{plat}:{riga['titolo_norm'].replace(' ', '-')}"
@@ -49,14 +93,23 @@ def unisci(eu, us, deku, barcode, vinted, ancore=None):
                  "ancora_dispersione": None, "ancora_incerta": False, "note": ""}
             per_id[key] = g
             per_titolo[riga["titolo_norm"]].append(key)
+            per_norm[riga["titolo_norm"]].append(key)
         for campo in ("boxart", "publisher", "data_uscita"):
             if not g.get(campo) and riga.get(campo):
                 g[campo] = riga[campo]
+        # prove di uscita fisica: si ACCUMULANO, non si sovrascrivono. Un `or` che parte
+        # dal valore della prima fonte resta False se quella fonte ha la scheda digitale.
+        if riga.get("cartuccia"):
+            g["_eu_gamecard"] = True
         return g
     for r in eu:
         upsert(r)
     for r in us:
         upsert(r)
+    # il censimento e' per titolo: si marca la PROVA, non il flag (vedi uscita_fisica)
+    for tn in censimento:
+        for key in per_norm.get(tn, []):
+            per_id[key]["_nel_censimento"] = True
     vinted_per_titolo = collections.defaultdict(list)
     for v in vinted:
         vinted_per_titolo[v["titolo_norm"]].append(v)

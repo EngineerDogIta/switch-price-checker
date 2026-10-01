@@ -8,7 +8,7 @@ l'import non riproducibile (provato: 45+2 righe perdevano cart_id_grezzo).
 import json, os, sys, time
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "scripts"))
-from join import unisci
+from join import unisci, uscita_fisica
 DATI = os.path.join(BASE, "data")
 # Sorgenti storici riordinati in data/fonti/ (Task 5.2). NON e' una cancellazione:
 # deku/cex/vinted/barcode/nscollectors contengono prezzi, EAN ed edizioni che il DB
@@ -175,6 +175,10 @@ def main():
     vinted = carica("vinted.json", cartella=FONTI)["righe"]
     ancore = carica("ancore.json", {"tolleranza": 0.15, "soglia_eur": 5.0}, cartella=FONTI)
     cex = carica("cex.json", {"righe": []}, cartella=FONTI)["righe"]
+    # il censimento serve DUE volte: come insieme di prove (per `uscita_fisica`) e come
+    # fonte di titoli da aggiungere. Si legge una volta sola.
+    nsc = carica("nscollectors.json", {"righe": []}, cartella=FONTI)["righe"]
+    titoli_censiti = {r["titolo_norm"] for r in nsc if r.get("titolo_norm")}
     # barcode dei cataloghi a barre, indicizzati per titolo: il merge e' per titolo
     # perche' NESSUNA fonte barcode porta il codice Nintendo (nessun LA-H-, nessun
     # nsuId): verificato su barcode.json (1598 righe) e cex.json (1063). L'unico
@@ -183,7 +187,7 @@ def main():
     for r in barcode:
         if r.get("ean") and r.get("titolo_norm"):
             barcode_per_titolo.setdefault(r["titolo_norm"], r["ean"])
-    catalogo = unisci(eu, us, deku, barcode, vinted, ancore)
+    catalogo = unisci(eu, us, deku, barcode, vinted, ancore, censimento=titoli_censiti)
     for g in catalogo:
         g["cartuccia"] = bool(g.get("cartuccia"))
 
@@ -193,7 +197,6 @@ def main():
     # i titoli del censimento ricevono anche EAN e prezzi di negozio.
     # Misurato quando stava dopo: 96 giochi senza il loro barcode, 85 senza i prezzi CeX,
     # 122 senza i listini Deku — tutti titoli presenti SOLO nel censimento.
-    nsc = carica("nscollectors.json", {"righe": []}, cartella=FONTI)["righe"]
     if nsc:
         catalogo, n_agg = aggiungi_mancanti(catalogo, nsc)
         print(f"  r/NSCollectors: {len(nsc)} titoli letti, {n_agg} aggiunti al catalogo")
@@ -241,6 +244,26 @@ def main():
                 aggiungi_statistiche_cex(g, r)
                 n_stat += len(g["statistiche"]) - prima
         print(f"  prezzi di negozio da CeX: {n_stat} statistiche aggiunte")
+
+    # --- `cartuccia` e' la CONCLUSIONE della fusione, non il valore di una fonte ---
+    # `uscita_fisica()` pesa tutte le prove, in ordine di forza. Prima di questa regola
+    # il flag nasceva dal PRIMO record (la scheda nintendo_eu, che per un gioco con
+    # entrambe le edizioni puo' essere quella digitale) e nessuno lo alzava piu':
+    # `cartuccia = cartuccia or r["cartuccia"]` puo' solo peggiorare. Misurato: 88
+    # giochi con un barcode — cioe' con una scatola — marcati `digitale`.
+    # Ora si riporta ANCHE la prova, cosi' cio' che resta senza prova e' misurabile.
+    per_prova = {}
+    for g in catalogo:
+        ok, prova = uscita_fisica(g)
+        g["cartuccia"] = bool(g.get("cartuccia")) or ok
+        g["prova_fisico"] = prova
+        per_prova[prova] = per_prova.get(prova, 0) + 1
+    print("  uscita fisica per prova: "
+          + " · ".join(f"{k} {v}" for k, v in sorted(per_prova.items(), key=lambda x: -x[1])))
+    senza_prova = per_prova.get("nessuna", 0)
+    if senza_prova:
+        print(f"    {senza_prova} giochi senza alcuna prova di uscita fisica: marchiati "
+              f"'cartuccia' e' una PRESUNZIONE, non un fatto")
 
     # DECISIONE DELL'UTENTE: solo edizione fisica con cartuccia.
     # Senza questo filtro il catalogo e' ~23600 titoli (in gran parte solo digitali) e il
