@@ -41,6 +41,12 @@ class TestIlPrezzoNonColaSulGiocoSuccessivo(unittest.TestCase):
                          "lo stato del prezzo non e' legato all'identita' dell'uscita")
         self.assertRegex(js, r"if \(!stesso\) \{ prezzoDigitato = null",
                          "manca l'azzeramento quando il gioco cambia")
+        # e il SALVATAGGIO deve usare la stessa identita': con titolo_norm il prezzo di
+        # Balatro Switch 2 finiva sulla voce di Switch 1 (60 gruppi condividono il titolo)
+        self.assertNotIn("titoloCorrente", js,
+                         "il salvataggio usa ancora titolo_norm: due edizioni si confondono")
+        self.assertRegex(js, r"GIOCHI\.find\(\(x\) => x\.id ===",
+                         "il salvataggio cerca il gioco per un criterio diverso da id")
 
     def test_il_valore_non_si_legge_da_un_globale_nudo(self):
         """Il campo `value` della scheda deve venire da uno stato legato al gioco, non
@@ -214,22 +220,43 @@ class TestCromaticita(unittest.TestCase):
 class TestGiro3(unittest.TestCase):
     """Le correzioni del giro 2, ognuna con la sua prova nella docstring."""
 
-    def test_il_suffisso_delle_edizioni_non_e_troncabile(self):
-        """PROVATO: `.t-attr` stava dentro lo stesso contenitore con `text-overflow:
-        ellipsis`, quindi era la PRIMA cosa a sparire — «Trails of Cold Steel III» e
-        «IV» rendevano lo stesso testo con prezzi diversi (59,99 contro 32,00), e su
-        «the legend of heroes» il suffisso era tagliato su 27/60 righe. Ora sono due
-        span: il prefisso si tronca, il suffisso no."""
+    def test_il_suffisso_delle_edizioni_e_visibile_e_non_sborda(self):
+        """DUE DIFETTI OPPOSTI, e la correzione deve evitarli entrambi.
+
+        1) Con `text-overflow: ellipsis` su tutto il titolo, `.t-attr` era la PRIMA
+           cosa a sparire: «Trails of Cold Steel III» e «IV» rendevano lo stesso testo
+           con prezzi diversi (59,99 contro 32,00).
+        2) Rendendolo non troncabile con `display: flex`, il suffisso SBORDAVA sopra la
+           cifra (21 righe su 60 a 320px) e allargava la PAGINA a scrollWidth 472px, e
+           con `flex` lo spazio finale del prefisso veniva scartato («TheAdventure
+           Pals»).
+
+        Ora il titolo sta su due righe con `line-clamp` e il suffisso non e' rigido:
+        nessuno sborda, la pagina non si allarga, e il suffisso si vede ogni volta che
+        c'e' spazio per leggerlo."""
         css = _css()
-        pre = re.search(r"#lista \.riga-titolo \.prefisso\s*\{([^}]*)\}", css)
+        reg = re.search(r"#lista \.riga-titolo\s*\{([^}]*)\}", css)
+        self.assertIsNotNone(reg, "#lista .riga-titolo non trovato")
+        self.assertIn("line-clamp", reg.group(1),
+                      "il titolo non ha un limite di righe: puo' allungare la riga all'infinito")
+        self.assertNotIn("white-space: nowrap", reg.group(1),
+                         "con nowrap il titolo lungo allarga la riga")
+        # il suffisso NON deve essere rigido: `flex: none` e' cio' che lo faceva sbordare
         att = re.search(r"#lista \.riga-titolo \.t-attr\s*\{([^}]*)\}", css)
-        self.assertIsNotNone(pre, "manca la regola del prefisso troncabile")
         self.assertIsNotNone(att, "manca la regola del suffisso")
-        self.assertIn("ellipsis", pre.group(1), "il prefisso non si tronca")
-        self.assertNotIn("ellipsis", att.group(1), "il suffisso si tronca ancora")
-        self.assertIn("flex: none", att.group(1), "il suffisso non e' rigido: puo' sparire")
+        self.assertNotIn("flex: none", att.group(1),
+                         "il suffisso e' rigido: sborda sopra la cifra e allarga la pagina")
         js = _js()
         self.assertIn('class="prefisso"', js, "il render non separa prefisso e suffisso")
+
+    def test_lo_spazio_fra_prefisso_e_suffisso_non_si_perde(self):
+        """PROVATO: con `display: flex` i figli diventano blocchi e lo spazio finale del
+        prefisso viene SCARTATO — «TheAdventure Pals», «TheCub». Se il contenitore
+        tornasse flex, questo test cade: il testo renderebbe parole appiccicate."""
+        css = _css()
+        reg = re.search(r"#lista \.riga-titolo\s*\{([^}]*)\}", css)
+        self.assertNotIn("display: flex", reg.group(1),
+                         "con flex lo spazio fra prefisso e suffisso viene perso")
 
     def test_lo_storico_salva_il_prezzo_digitato(self):
         """REGRESSIONE del giro 2: `registraStorico(g, p)` era chiamato solo all'apertura,

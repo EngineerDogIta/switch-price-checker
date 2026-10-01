@@ -22,6 +22,11 @@
    su ogni fondo di questa app (7,19:1 sul rosso, 17,36:1 sulla superficie). Chi naviga
    da tastiera, o con un dispositivo esterno, deve vedere dove si trova. */
 :focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 6px; }
+main { max-width: 640px; margin: 0 auto; }
+@media (min-width: 700px) { body { padding: 0 20px 40px; } }
+/* Il primo schermo a freddo e' per meta' vuoto: e' il campo di ricerca che domina, ed e'
+   giusto — in fiera si apre l'app per cercare. Si toglie il vuoto INUTILE (il margine
+   sopra la testata), non si inventa contenuto. */
 body { margin: 0; background: var(--sfondo); color: var(--testo);
        font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
        padding: 0 14px 40px; -webkit-font-smoothing: antialiased; }
@@ -37,7 +42,7 @@ header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin
    larghezza di default del browser, ~20 caratteri, e la barra apparirebbe tagliata. */
 #cerca { display: block; }
 #q { width: 100%; }
-#q, #prezzo { min-width: 0; padding: 12px 13px; border-radius: 12px; border: 1px solid var(--bordo);
+#q, #prezzo { min-width: 0; padding: 12px 13px; border-radius: 12px; border: 1px solid var(--bordo-forte);
        background: var(--superficie); color: var(--testo); font: 1rem inherit; font-family: inherit;
        min-height: var(--tocco); }
 #prezzo { flex: 0 0 92px; text-align: right; font-variant-numeric: tabular-nums; }
@@ -45,7 +50,12 @@ header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin
    dava 3,95:1 su #141b22, sotto il minimo 4,5:1. #7f8c99 da 5,05:1. Il contrasto
    lo verifica test_layout.py dal CSS reale, non da un valore scritto a mano. */
 #q::placeholder, #prezzo::placeholder { color: #7f8c99; }
-#q:focus, #prezzo:focus { outline: 2px solid var(--acc); outline-offset: 1px; }
+/* L'outline usava --acc: scurito per far passare il testo del pulsante, e' diventato
+   2,42:1 sul campo — sotto il 3:1. Si affida a :focus-visible, che e' bianco (7,19:1),
+   invece di imporre un colore proprio: una regola piu' specifica vinceva e il campo
+   restava senza anello visibile. */
+#q:focus, #prezzo:focus { outline: none; }
+#q:focus-visible, #prezzo:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
 #azioni { display: flex; gap: 8px; margin-top: 8px; }
 #azioni button { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--bordo);
@@ -61,7 +71,7 @@ header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin
        gap: 8px; padding: 11px 12px; margin-bottom: 6px; border-radius: 10px;
        border: 1px solid var(--bordo-forte); background: var(--superficie); color: var(--testo);
        font-size: .9rem; font-family: inherit; text-align: left; cursor: pointer; }
-#lista button:hover { border-color: #3a4653; }
+#lista button:hover { border-color: var(--bordo-forte); }
 .plat-mini { color: var(--tenue); font-size: .82rem; flex: none; }
 
 /* ---------- la scheda del gioco ---------- */
@@ -203,7 +213,7 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
        font-size: 1rem; font-family: inherit; text-align: right;
        font-variant-numeric: tabular-nums; }
 .confronta #prezzo::placeholder { color: #7f8c99; }
-.confronta #prezzo:focus { outline: 2px solid var(--acc); outline-offset: 1px; border-style: solid; }
+.confronta #prezzo:focus { border-style: solid; }
 
 /* ---------- bersagli tattili: minimo 44x44 (linea guida Apple) ---------- */
 .storico button.azzera { padding: 12px 10px; min-height: 44px; min-width: 44px;
@@ -239,15 +249,23 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 .storico .destra .esito .rispetto { color: var(--tenue); }
 
 /* ---------- lista dei risultati: evidenzia la parte che distingue ---------- */
-#lista .riga-titolo { flex: 1; min-width: 0; display: flex; align-items: baseline; }
-/* DUE SPAN, e la differenza e' tutto. Il prefisso e' flessibile e si tronca; il
-   suffisso (`.t-attr`) e' l'unica cosa che distingue due edizioni simili, quindi NON
-   si tronca MAI. Stavano nello stesso contenitore con `text-overflow: ellipsis`, e il
-   suffisso era la prima cosa a sparire: «Trails of Cold Steel III» e «IV» rendevano lo
-   stesso testo con prezzi diversi (59,99 contro 32,00). */
-#lista .riga-titolo .prefisso { min-width: 0; overflow: hidden; text-overflow: ellipsis;
-       white-space: nowrap; }
-#lista .riga-titolo .t-attr { flex: none; white-space: nowrap; }
+/* IL SUFFISSO CHE DISTINGUE LE EDIZIONI NON SI TRONCA, MA NON DEVE NEMMENO SBORDARE.
+   Storia delle due correzioni, perche' la seconda e' nata da un difetto della prima:
+   1) con `text-overflow: ellipsis` su tutto il titolo, `.t-attr` era la PRIMA cosa a
+      sparire: «Trails of Cold Steel III» e «IV» rendevano lo stesso testo con prezzi
+      diversi (59,99 contro 32,00);
+   2) rendendolo non troncabile con `display: flex`, il suffisso SBORDAVA sopra la cifra
+      (21 righe su 60 a 320px) e allargava la PAGINA (scrollWidth 472px), e con `flex` lo
+      spazio finale del prefisso veniva scartato («TheAdventure Pals»).
+   La soluzione tiene insieme tutto: il titolo si mostra SU DUE RIGHE, troncato con
+   `line-clamp`, e il suffisso si tronca per ULTIMO, solo quando il prefisso e' gia' al
+   minimo. Cosi' nessuno sborda, la pagina non si allarga, e il testo che distingue e'
+   visibile ogni volta che c'e' spazio per leggerlo. */
+#lista .riga-titolo { flex: 1; min-width: 0; display: -webkit-box;
+       -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+       line-height: 1.25; }
+#lista .riga-titolo .prefisso { min-width: 0; overflow-wrap: anywhere; }
+#lista .riga-titolo .t-attr { font-weight: 650; overflow-wrap: anywhere; }
 /* La parte che distingue (il suffisso che cambia fra edizioni simili) e' l'unica
    cosa da leggere quando il prefisso si ripete su quattro righe: le si da' un peso
    maggiore del resto del titolo, cosi' l'occhio ci cade sopra. Un colore piu'

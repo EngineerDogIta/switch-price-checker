@@ -9,11 +9,14 @@ const FORMATI = ["ean_13", "ean_8", "upc_a", "upc_e", "qr_code"];
    restava nel campo e veniva riportato sulla cartuccia successiva, dove l'app calcolava
    uno scarto su un prezzo che l'utente non aveva inserito li'. In fiera si confrontano
    piu' pezzi uno dopo l'altro: era il gesto piu' frequente a produrre un numero falso.
-   Ora il prezzo e' legato a `titoloCorrente`: cambiando gioco non lo segue. */
+   Ora il prezzo e' legato all'IDENTITA' del gioco (`id`): cambiando gioco non lo segue.
+   E la stessa identita' deve valere nel salvataggio dello storico, non solo
+   nell'apertura: con `titolo_norm` il prezzo di Balatro per Switch 2 finiva sulla voce
+   di Switch 1, perche' le due edizioni condividono il titolo normalizzato. */
 let prezzoDigitato = null;
 let prezzoDi = null;              /* a quale gioco appartiene prezzoDigitato */
 /* il titolo normalizzato del gioco aperto: serve al confronto mentre si digita */
-let titoloCorrente = null;
+let giocoCorrente = null;
 /* Un EAN puo' stare su piu' righe: la stessa scatola e' censita per Switch 1 e per
    Switch 2 (misurato: 50 EAN su piattaforme diverse). Con una Map vince l'ULTIMA
    assegnata, cioe' sempre la riga nsw2, e scansionando un gioco Switch 1 si apriva
@@ -281,18 +284,23 @@ function bloccoConfronto(g, prezzo) {
      leggere il numero al contrario. */
   const segno = sopra ? "+" : (c.scarto_percento < 0 ? "\u2212" : "");
   const classe = Math.abs(c.scarto_percento) < 1 ? "pari" : sopra ? "sopra" : "sotto";
+  /* Il riferimento si nomina UNA volta, nella riga dello scarto in euro, dove porta
+     anche il suo valore: prima compariva due volte («−25% su listino» e poi «sul
+     listino di 59,99 €»), cioe' tre volte lo stesso fatto contando la cifra grande. */
   const delta = c.scarto_percento === 0
     ? "uguale al riferimento"
-    : `${segno}${Math.abs(c.scarto_percento)}% <span class="rispetto">su ${chi}</span>`;
+    : `${segno}${Math.abs(c.scarto_percento)}%`;
   /* La magnitudine dello scarto in euro si ricava dal suo segno: qui NON si usa
      Math.abs, che cancellava il meno e faceva leggere «9,90 € sul listino» per
      20,00 € su un listino di 29,90 €. */
+  /* UNA SOLA VOLTA IL FATTO. Prima la stessa informazione compariva tre volte —
+     «45,00 € · −25% su listino · −14,99 € sul listino di 59,99 €» — dove il
+     riferimento (59,99) e lo scarto (−25%) erano gia' detti. Ora si mostra lo SCARTO
+     IN EURO, che e' la forma piu' concreta in negozio, e il riferimento si nomina
+     UNA volta con la sua fonte. La percentuale resta nel delta sopra. */
   const scartoEuro = c.scarto_euro < 0 ? -c.scarto_euro : c.scarto_euro;
-  /* Nel caso «pari» la riga in euro e' la terza volta lo stesso fatto: il numero
-     grande (30,00 €), il «uguale al riferimento» e «+0,00 €». Si mostra solo il
-     primo. */
   const rigaEuro = c.scarto_percento === 0 ? "" :
-    `<span class="meta">${segno}${eur(scartoEuro)} sul ${chi} di ${eur(rif)}${fonteRif}</span>`;
+    `<span class="meta">${segno}${eur(scartoEuro)} rispetto al ${chi} di ${eur(rif)}${fonteRif}</span>`;
   return `
     <div class="confronto-riga ${classe}">
       <span class="etichetta">Il prezzo che hai in mano</span>
@@ -336,7 +344,7 @@ function renderRisultato(g, prezzo, registra) {
   const stesso = (prezzoDi === g.id);
   if (!stesso) { prezzoDigitato = null; prezzoDi = g.id; }
   if (prezzo !== undefined && prezzo !== null) prezzoDigitato = prezzo;
-  titoloCorrente = g.titolo_norm;
+  giocoCorrente = g.id;
   const p = prezzoDigitato;
   const mn = minimoNegozio(g);
   const righe = riferimentiPrezzo(g);
@@ -446,13 +454,38 @@ function normalizzaRicerca(q) {
     .replace(/[^a-z0-9]+/g, " ").trim();
 }
 
+/* Un gioco e' cercabile anche per EDIZIONE e TIRATURA: chi cerca «limited edition» ha
+   in mano una Limited, e senza questo la ricerca rispondeva per solo titolo (8
+   risultati mentre 32 giochi hanno quell'edizione dichiarata).
+   Il testo cercabile si compone una volta: titolo + edizione + tirature. */
+function testoCercabile(g) {
+  if (g._cerca) return g._cerca;
+  const t = [g.titolo_norm, normalizzaRicerca(g.edizione || ""),
+             (g.tirature || []).map((x) => normalizzaRicerca(String(x[0]))).join(" ")]
+    .filter(Boolean).join(" ");
+  g._cerca = t;
+  return t;
+}
+
+/* La ricerca lavora a PAROLE, non a frase esatta: nel dato l'edizione si scrive
+   «limited (2500)», quindi «limited edition» come frase non compare mai e i 32 giochi
+   con quell'edizione restavano irraggiungibili (8 risultati, tutti per titolo).
+   Tutte le parole devono essere presenti, in qualunque ordine; se nessun gioco le ha
+   tutte, si ripiega sulla frase intera (il caso di un titolo vero). */
+function corrisponde(g, parole, frase) {
+  const t = testoCercabile(g) + " " + (g.piattaforma === "nsw2" ? "switch 2 s2" : "switch 1 s1");
+  if (frase.length > 3 && t.includes(frase)) return true;
+  return parole.every((w) => t.includes(w));
+}
+
 function contaRisultati(q) {
   /* Quanti risultati esistono davvero, senza il tetto di 60. Serve solo a dire
      "60 di 113": il tetto resta. */
   const n = normalizzaRicerca(q);
   if (n.length < 2) return 0;
+  const parole = n.split(" ").filter(Boolean);
   let k = 0;
-  for (const g of GIOCHI) if (g.titolo_norm.includes(n)) k++;
+  for (const g of GIOCHI) if (corrisponde(g, parole, n)) k++;
   return k;
 }
 
@@ -464,10 +497,11 @@ function cercaTitolo(q) {
      troncamento lo dichiara mostraLista. */
   const n = normalizzaRicerca(q);
   if (n.length < 2) return [];
+  const parole = n.split(" ").filter(Boolean);
   const inizio = [], dentro = [];
   for (const g of GIOCHI) {
     if (g.titolo_norm.startsWith(n)) inizio.push(g);
-    else if (g.titolo_norm.includes(n)) dentro.push(g);
+    else if (corrisponde(g, parole, n)) dentro.push(g);
   }
   return inizio.concat(dentro).slice(0, 60);
 }
@@ -510,7 +544,15 @@ function mostraLista(q) {
   const lista = document.getElementById("lista");
   /* Sotto i 2 caratteri non si svuota la lista: si lascia quella precedente.
      Svuotarla sembra un guasto mentre si digita in fretta. */
-  if (normalizzaRicerca(q).length < 2) return;
+  if (normalizzaRicerca(q).length < 2) {
+    /* Il contatore afferma un conteggio: se il contenuto non lo mostra piu', non puo'
+       restare. Il campo si svuota -> lista e conteggio si svuotano insieme, o
+       leggerebbe «60 di 607» sopra una lista che non c'e' piu'. */
+    lista.innerHTML = "";
+    const c1 = document.getElementById("conteggio");
+    if (c1) c1.textContent = "";
+    return;
+  }
   const res = cercaTitolo(q);
   /* Zero risultati mostravano una lista vuota: indistinguibile da un'app guasta.
      Si dice che non c'e' nulla e si offre il passo successivo. */
@@ -609,7 +651,10 @@ function renderStorico(voci) {
         : { verso: sc === 0 ? "pari" : (sc > 0 ? "sopra" : "sotto"),
             segno: sc > 0 ? "+" : (sc < 0 ? "\u2212" : ""),
             percento: Math.abs(sc), chi: x.riferimento || "listino" };
-      const esitoTesto = !e ? "" : (e.verso === "pari" ? "uguale" : `${e.segno}${e.percento}%`);
+      /* Il riferimento si NOMINA e si MOSTRA: un confronto senza il suo termine di
+         paragone non e' verificabile (nel blocco vivo il numero c'e'). */
+      const rifTxt = x.ancora != null ? ` (${eur(x.ancora)})` : "";
+      const esitoTesto = !e ? "" : (e.verso === "pari" ? "uguale" : `${e.segno}${e.percento}%${rifTxt}`);
       return `
       <li><button type="button" data-i="${i}">
         <span class="esito ${e ? e.verso : ""}">${e ? ESITO_FORMA[e.verso] : ""}</span>
@@ -908,7 +953,7 @@ document.getElementById("risultato").addEventListener("input", (e) => {
   if (!e.target || e.target.id !== "prezzo") return;
   const v = parseFloat(String(e.target.value).replace(",", "."));
   prezzoDigitato = Number.isFinite(v) ? v : null;
-  const g = GIOCHI.find((x) => x.titolo_norm === titoloCorrente);
+  const g = GIOCHI.find((x) => x.id === giocoCorrente);
   const esito = document.getElementById("esito-prezzo");
   if (g && esito) esito.innerHTML = bloccoConfronto(g, prezzoDigitato);
   /* La voce di storico va aggiornata QUI. Registrandola solo all'apertura salvava
