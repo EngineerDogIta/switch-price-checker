@@ -349,8 +349,8 @@ class TestDesktopDueColonne(unittest.TestCase):
     def test_lista_a_sinistra_e_dettaglio_a_destra(self):
         """L'ORDINE dei selettori non conta: `#lista` puo' stare in mezzo a un selettore
         raggruppato. Il valore si cerca in qualunque selettore che lo contenga (era un
-        difetto del piano: un regex `#lista\s*\{` mordeva il riordino dei selettori,
-        operazione legittima e senza effetti)."""
+        difetto del piano: un regex che cercava l'id attaccato alla graffa mordeva il
+        riordino dei selettori, operazione legittima e senza effetti sul layout)."""
         d = _blocco_media(_css(), self.MIN)
         lista = _dichiarazione_di(d or "", "#lista", "grid-column")
         dett = _dichiarazione_di(d or "", "#risultato", "grid-column")
