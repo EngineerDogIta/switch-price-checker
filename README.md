@@ -181,14 +181,23 @@ Sono **linkate** ai server di Nintendo, non copiate nel repository.
 
 ## Avvertenze
 
-I dati sono **riferimenti, non quotazioni ufficiali**: nessuna garanzia di esattezza o completezza, e l'assenza
-di un prezzo non significa che il prezzo non esista. Prezzi e disponibilità variano nel tempo e possono essere
-stati letti in un momento diverso da quello in cui li si consulta.
+Questo progetto è e **rimane un esperimento personale**: non è un servizio, non ha finalità commerciale e non
+c'è alcun impegno di supporto, aggiornamento o continuità. Può essere modificato, sospeso o rimosso in
+qualsiasi momento, senza preavviso.
 
-Nulla di quanto pubblicato costituisce consulenza finanziaria, stima di mercato o invito all'acquisto. Le
-decisioni economiche prese sulla base di questi dati restano di chi le prende.
+I dati sono **riferimenti, non quotazioni ufficiali**, forniti **così com'è** e senza garanzia di esattezza o
+completezza. L'assenza di un prezzo non significa che il prezzo non esista, e un prezzo letto in passato può
+non essere più valido: **verificarne la coerenza, l'attualità e la corrispondenza col prodotto è interamente a
+carico di chi usa il sito.**
+
+Prima di qualunque decisione economica — acquisto, vendita, permuta, ritiro — il valore va **confermato alla
+fonte indicata**, all'insegna o al venditore: la fonte resta l'unico riferimento autorevole. Nulla di quanto
+pubblicato costituisce consulenza finanziaria, stima di mercato o invito all'acquisto, e ogni decisione presa
+sulla base di ciò che il sito mostra è una decisione propria di chi la prende.
 
 Marchi, nomi commerciali e immagini appartengono ai rispettivi titolari e sono citati a scopo descrittivo.
+
+Testo esteso: [`LICENSE-DATI`](LICENSE-DATI).
 
 ## Licenza
 
