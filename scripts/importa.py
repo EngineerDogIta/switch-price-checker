@@ -89,6 +89,32 @@ def dettagli_nscollectors(c, uid):
     return r.get("edizione") or None, bool(r.get("edizione_limitata")), (r.get("tirature") or [])
 
 
+def salva_osservazione(c, uid, tipo, valore, fonte, data_lettura, n=None):
+    """Registra un'osservazione: se esiste gia' per (gioco,tipo,fonte), la SOSTITUISCE.
+
+    Perche' non `INSERT OR IGNORE`: quella non sa aggiornare. Con la chiave vecchia
+    (che conteneva `valore`) scartava in silenzio il valore nuovo se coincideva con una
+    riga esistente, e ne creava una seconda quando differiva — misurato: `1-2-Switch` con
+    49,99 E 53,32, cifra di testa 51,66 EUR, un prezzo che non esiste in nessun listino.
+
+    Il valore superato non si perde: il trigger `tr_osservazione_archivia` lo sposta in
+    `osservazione_storico`. Una lettura NUOVA senza valore non cancella un prezzo valido
+    (principio preso da pokecollector: non si sovrascrive un prezzo buono con un vuoto).
+    """
+    if valore is None:
+        c.execute("""INSERT OR IGNORE INTO osservazione(gioco_uid,tipo,valore,valuta,fonte,data_lettura,n)
+                     VALUES(?,?,NULL,'EUR',?,?,?)""",
+                  (uid, tipo, fonte, data_lettura, n))
+        return
+    c.execute("""INSERT INTO osservazione(gioco_uid,tipo,valore,valuta,fonte,data_lettura,n)
+                 VALUES(?,?,?,'EUR',?,?,?)
+                 ON CONFLICT(gioco_uid,tipo,fonte) DO UPDATE SET
+                   valore       = excluded.valore,
+                   data_lettura = excluded.data_lettura,
+                   n            = excluded.n""",
+              (uid, tipo, valore, fonte, data_lettura, n))
+
+
 def carica_catalogo(c):
     with open(os.path.join(DATI, "catalogo-grezzo.json"), encoding="utf-8") as f:
         righe = json.load(f)["righe"]
@@ -149,13 +175,13 @@ def carica_catalogo(c):
             c.execute("INSERT OR IGNORE INTO codice_a_barre(ean13,gioco_uid,fonte,data_lettura)"
                       " VALUES(?,?,'cataloghi',?)", (e, uid, r.get("data_lettura")))
         for o in (r.get("listini") or []):
-            c.execute("INSERT OR IGNORE INTO osservazione(gioco_uid,tipo,valore,fonte,data_lettura,n)"
-                      " VALUES(?,?,?,?,?,NULL)",
-                      (uid, o["tipo"], o.get("valore"), o["fonte"], o.get("data_lettura")))
+            salva_osservazione(c, uid, o["tipo"], o.get("valore"), o["fonte"], o.get("data_lettura"))
         for s in (r.get("statistiche") or []):
-            c.execute("INSERT OR IGNORE INTO osservazione(gioco_uid,tipo,valore,fonte,data_lettura,n)"
-                      " VALUES(?,?,?,?,?,?)",
-                      (uid, s["tipo"], s.get("valore"), s["fonte"], s.get("data_lettura"), s.get("n")))
+            # NIENTE filtro su `titolo_norm`: le 15 voci che lo portano sono osservazioni
+            # VERE (usato_mediano da vinted, col titolo_norm identico a quello del gioco).
+            # Scartarle perdeva 15 osservazioni su dati corretti.
+            salva_osservazione(c, uid, s["tipo"], s.get("valore"), s["fonte"],
+                               s.get("data_lettura"), s.get("n"))
         for t, q in (tir or []):
             c.execute("INSERT OR REPLACE INTO tiratura(gioco_uid,tipo,quantita) VALUES(?,?,?)", (uid, t, q))
         c.execute("INSERT OR IGNORE INTO titolo_alt(gioco_uid,titolo) VALUES(?,?)", (uid, r["titolo_norm"]))

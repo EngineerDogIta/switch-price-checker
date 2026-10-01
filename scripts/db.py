@@ -53,12 +53,21 @@ def health(path=DB):
     v = c.execute("PRAGMA user_version").fetchone()[0]
     print(f"  user_version: {v} (attesa {versione_attesa()})")
     rossi = 0
+    # Obbligatorie: senza queste il DB non e' utilizzabile.
     for t in ("gioco", "osservazione", "codice_a_barre", "fonte", "costante"):
         try:
             n = c.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
-            print(f"  {t:16} {n:6} righe")
+            print(f"  {t:20} {n:6} righe")
         except sqlite3.OperationalError as e:
-            print(f"  {t:16} MANCANTE ({e})"); rossi += 1
+            print(f"  {t:20} MANCANTE ({e})"); rossi += 1
+    # Arrivate con una migrazione: assenti su un DB piu' vecchio sono legittime, ma
+    # vanno mostrate — e' l'indicatore che dice se lo storico sta lavorando.
+    for t in ("osservazione_storico",):
+        try:
+            n = c.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
+            print(f"  {t:20} {n:6} righe")
+        except sqlite3.OperationalError:
+            print(f"  {t:20} assente (arriva con la migrazione 0002)")
     controlli = [
         ("cart_id fuori dominio",
          "SELECT count(*) FROM gioco WHERE cart_id IS NOT NULL AND cart_id NOT GLOB 'LA-H-*-*'"),

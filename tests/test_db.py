@@ -1,16 +1,36 @@
-import os, sqlite3, subprocess, sys, tempfile, unittest
+import glob, os, re, sqlite3, subprocess, sys, tempfile, unittest
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA = os.path.join(BASE, "db", "schema.sql")
+
+# Il numero di versione NON si scrive a mano qui: si deriva dalle migrazioni reali.
+# Con un numero fisso, aggiungere la 0002 ha fatto fallire 3 test che non avevano
+# nulla di sbagliato — il test controllava la cosa sbagliata (una costante invece
+# dell'allineamento fra schema, migrazioni e DB).
+MIGRAZIONI = sorted(glob.glob(os.path.join(BASE, "db", "migrazioni", "[0-9][0-9][0-9][0-9]_*.sql")))
+VERSIONE_ATTESA = len(MIGRAZIONI)
+
+
+def tabelle_attese():
+    """I nomi delle tabelle dichiarate in db/schema.sql: l'attesa viene dal file, non da un elenco."""
+    with open(SCHEMA, encoding="utf-8") as f:
+        return set(re.findall(r"CREATE\s+TABLE\s+(\w+)", f.read(), re.IGNORECASE))
+
 
 def nuovo_db():
     p = tempfile.mktemp(suffix=".sqlite")
     c = sqlite3.connect(p)
-    c.executescript(open(SCHEMA, encoding="utf-8").read())
+    with open(SCHEMA, encoding="utf-8") as f:
+        c.executescript(f.read())
     return c
 
 class TestSchema(unittest.TestCase):
-    def test_user_version_e_1(self):
-        self.assertEqual(nuovo_db().execute("PRAGMA user_version").fetchone()[0], 1)
+    def test_user_version_allineata_alle_migrazioni(self):
+        """schema.sql e' lo stato risultante della catena: la sua user_version deve
+        coincidere col numero di migrazioni applicate, o un DB nuovo e un DB migrato
+        divergono senza che nulla lo segnali."""
+        v = nuovo_db().execute("PRAGMA user_version").fetchone()[0]
+        self.assertEqual(v, VERSIONE_ATTESA,
+                         f"schema.sql dichiara user_version={v} ma le migrazioni sono {VERSIONE_ATTESA}")
 
     def test_cart_id_rifiuta_un_nome_di_editore(self):
         c = nuovo_db()
@@ -89,15 +109,18 @@ class TestRunner(unittest.TestCase):
         r = self.init()
         self.assertIn("applicata 0001_baseline.sql", r.stdout)
         c = sqlite3.connect(self.db)
-        self.assertEqual(c.execute("PRAGMA user_version").fetchone()[0], 1)
-        n = c.execute("SELECT count(*) FROM sqlite_master WHERE type='table'").fetchone()[0]
-        self.assertEqual(n, 9)
+        self.assertEqual(c.execute("PRAGMA user_version").fetchone()[0], VERSIONE_ATTESA)
+        presenti = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        mancanti = tabelle_attese() - presenti
+        self.assertEqual(mancanti, set(),
+                         f"schema.sql dichiara tabelle che il DB non ha dopo init: {mancanti}")
 
     def test_init_e_idempotente(self):
         self.init()
         r = self.init()
         self.assertNotIn("applicata", r.stdout)
-        self.assertIn("DB gia' presente, user_version=1; migrazioni da 2 a 1", r.stdout)
+        self.assertIn(f"DB gia' presente, user_version={VERSIONE_ATTESA}", r.stdout)
+        self.assertIn(f"migrazioni da {VERSIONE_ATTESA + 1} a {VERSIONE_ATTESA}", r.stdout)
 
 
 if __name__ == "__main__":

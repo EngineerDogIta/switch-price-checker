@@ -1,5 +1,12 @@
--- db/migrazioni/0001_baseline.sql
--- Schema canonico del catalogo Switch. Ogni migrazione successiva e' 0002_*.sql ecc.
+-- db/schema.sql — DDL CORRENTE del catalogo Switch.
+--
+-- ATTENZIONE: questo file e' lo stato *risultante* di db/migrazioni/*.sql applicate in
+-- ordine. La catena delle migrazioni e' la fonte di verita' per un DB esistente; questo
+-- file serve a costruirne uno da zero (test, ambienti nuovi) e deve restare allineato.
+-- Non modificare `schema.sql` per cambiare lo schema: si aggiunge una migrazione 000N.
+--
+-- 0001_baseline.sql  schema iniziale
+-- 0002_prezzo_corrente_e_storico.sql  prezzi correnti + storico
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE fonte (
@@ -68,8 +75,49 @@ CREATE TABLE osservazione (
   fonte        TEXT NOT NULL REFERENCES fonte(fonte_id),
   data_lettura TEXT,
   n            INTEGER,
-  UNIQUE (gioco_uid, tipo, fonte, data_lettura, valore)
+  -- UNA osservazione corrente per (gioco,tipo,fonte): una lettura piu' recente SOSTITUISCE
+  -- quella vecchia. `valore` NON e' nella chiave: con `valore` dentro, "stesso giorno,
+  -- valore diverso" era una riga nuova invece di un aggiornamento, e la app faceva la media
+  -- dei due mostrando un prezzo inesistente (misurato: 49,99 + 53,32 -> 51,66 EUR).
+  UNIQUE (gioco_uid, tipo, fonte)
 );
+
+-- I prezzi superati non si perdono: si spostano qui. Il valore corrente e' in `osservazione`.
+CREATE TABLE osservazione_storico (
+  gioco_uid    TEXT NOT NULL,
+  tipo         TEXT NOT NULL,
+  valore       REAL,
+  valuta       TEXT NOT NULL DEFAULT 'EUR',
+  fonte        TEXT NOT NULL,
+  data_lettura TEXT,
+  n            INTEGER,
+  archiviato_il TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (gioco_uid, tipo, fonte, data_lettura, valore)
+);
+
+-- Lo storico e' chiuso per costruzione: ci entra solo un valore DIVERSO da quello corrente.
+CREATE TRIGGER tr_osservazione_storico_diverso
+BEFORE INSERT ON osservazione_storico
+FOR EACH ROW
+WHEN EXISTS (SELECT 1 FROM osservazione o
+             WHERE o.gioco_uid = NEW.gioco_uid AND o.tipo = NEW.tipo AND o.fonte = NEW.fonte
+               AND o.valore IS NEW.valore)
+BEGIN
+  SELECT RAISE(ABORT, 'osservazione_storico: il valore coincide con quello corrente, non e'' storico');
+END;
+
+-- Ogni sostituzione archivia il valore precedente. Un UPSERT (`ON CONFLICT DO UPDATE`) FA
+-- scattare un trigger AFTER UPDATE: verificato su questa versione di SQLite, quindi la
+-- garanzia e' strutturale e non dipende dal codice dell'import.
+CREATE TRIGGER tr_osservazione_archivia
+AFTER UPDATE ON osservazione
+FOR EACH ROW
+WHEN OLD.valore IS NOT NEW.valore OR OLD.data_lettura IS NOT NEW.data_lettura
+BEGIN
+  INSERT OR IGNORE INTO osservazione_storico
+    (gioco_uid,tipo,valore,valuta,fonte,data_lettura,n)
+    VALUES (OLD.gioco_uid,OLD.tipo,OLD.valore,OLD.valuta,OLD.fonte,OLD.data_lettura,OLD.n);
+END;
 
 CREATE TABLE tiratura (
   gioco_uid TEXT NOT NULL REFERENCES gioco(uid) ON DELETE CASCADE,
@@ -102,4 +150,4 @@ CREATE TABLE import_fase (
   PRIMARY KEY (run_id, fase)
 );
 
-PRAGMA user_version = 1;
+PRAGMA user_version = 2;
