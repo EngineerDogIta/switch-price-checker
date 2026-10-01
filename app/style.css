@@ -136,7 +136,7 @@ h3 { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color:
        font-family: inherit; cursor: pointer; text-decoration: underline; padding: 4px; }
 .storico ul { list-style: none; margin: 0; padding: 0; }
 .storico li { border-bottom: 1px solid var(--bordo-tenue); }
-.storico li button { width: 100%; display: grid; grid-template-columns: 10px 1fr auto; gap: 10px;
+.storico li button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 10px;
        align-items: center; padding: 11px 2px; background: 0; border: 0; color: var(--testo);
        font-family: inherit; text-align: left; cursor: pointer; }
 .storico li button:hover { background: var(--superficie); }

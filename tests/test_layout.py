@@ -260,5 +260,61 @@ class TestNessunCssMorto(unittest.TestCase):
         self.assertEqual(morte, [], f"classi CSS senza emettitore (CSS morto): {morte}")
 
 
+class TestGrigliaStorico(unittest.TestCase):
+    """Il numero di colonne di `.storico li button` deve corrispondere al numero di
+    FIGLI che `renderStorico()` emette davvero nel suo `<button>`.
+
+    BUG STORICO (giro 7): un commit precedente (DEC-1) ha RIMOSSO il pallino
+    `.esito` (le forme ▲▼● dello storico) dal markup, ma `grid-template-columns`
+    era rimasto a TRE colonne (`10px 1fr auto`). Con DUE figli (`.chi`, `.destra`),
+    `.chi` finiva nella colonna da **10px**: il titolo e la riga «Switch 1 · data»
+    si leggevano una parola per riga. Misurato nel DOM vivo a 390px: `.chi` largo
+    **10px**, la meta su **4 righe**, voce alta **109px**; dopo la correzione `.chi`
+    **294px**, meta su **1 riga**, voce **61px**.
+
+    Il test confronta il CSS con l'EMETTITORE, quindi cade sia se qualcuno rimette
+    la colonna orfana, sia se qualcuno aggiunge/toglie un figlio dal markup senza
+    aggiornare la griglia.
+    """
+
+    def _colonne_button_storico(self):
+        c = _css()
+        m = re.search(r"\.storico li button\s*\{([^}]*)\}", c, re.S)
+        self.assertIsNotNone(m, "style.css: manca la regola .storico li button")
+        gtc = re.search(r"grid-template-columns:\s*([^;]+)", m.group(1))
+        self.assertIsNotNone(gtc, ".storico li button deve avere grid-template-columns")
+        valore = gtc.group(1).strip()
+        # conta le TRACCE: token separati da spazi, fuori dalle funzioni (es. minmax())
+        piatto = re.sub(r"\([^)]*\)", "X", valore)
+        return valore, len(piatto.split())
+
+    def _figli_button_storico(self):
+        js = _js()
+        # il button della VOCE porta `data-i`; `renderStorico` ne emette anche uno senza
+        # (btn-azzera) che non e' la griglia. Lazy: non sconfina in altre funzioni.
+        m = re.search(r"function renderStorico[\s\S]*?<button[^>]*data-i[^>]*>([\s\S]*?)</button>", js)
+        self.assertIsNotNone(m, "renderStorico non emette il <button data-i> della voce")
+        dentro = m.group(1)
+        # conta i figli DIRETTI (di primo livello), non gli span annidati (.meta, .prezzo)
+        profondita, figli = 0, 0
+        for tok in re.finditer(r"<span\b|</span>", dentro):
+            if tok.group(0).startswith("</"):
+                profondita -= 1
+            else:
+                if profondita == 0:
+                    figli += 1
+                profondita += 1
+        return figli
+
+    def test_colonne_griglia_pari_ai_figli_emessi(self):
+        valore, ncol = self._colonne_button_storico()
+        nfigli = self._figli_button_storico()
+        self.assertEqual(
+            ncol, nfigli,
+            f".storico li button ha {ncol} colonne ({valore!r}) ma renderStorico() "
+            f"emette {nfigli} figli: una colonna orfana stringe il titolo (misurato: "
+            f".chi a 10px, titolo e meta impilati parola per parola)")
+
+
 if __name__ == "__main__":
     unittest.main()
