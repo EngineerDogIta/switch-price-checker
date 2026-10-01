@@ -9,10 +9,17 @@ import json, os, sys, time
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "scripts"))
 from join import unisci
-def carica(nome, default=None):
-    p = os.path.join(BASE, "data", nome)
+DATI = os.path.join(BASE, "data")
+# Sorgenti storici riordinati in data/fonti/ (Task 5.2). NON e' una cancellazione:
+# deku/cex/vinted/barcode/nscollectors contengono prezzi, EAN ed edizioni che il DB
+# non ha, sono l'unica copia di recupero. nintendo_eu.json resta in data/ (enorme,
+# non riproducibile, e letto da importa.py).
+FONTI = os.path.join(DATI, "fonti")
+def carica(nome, default=None, cartella=None):
+    p = os.path.join(cartella or DATI, nome)
     if not os.path.exists(p):
-        print(f"  ATTENZIONE: {nome} assente, uso vuoto", file=sys.stderr)
+        print(f"  ATTENZIONE: {nome} assente in {os.path.relpath(cartella or DATI, BASE)}, uso vuoto",
+              file=sys.stderr)
         return default if default is not None else {"righe": []}
     return json.load(open(p, encoding="utf-8"))
 def ean13_valido(codice):
@@ -162,11 +169,11 @@ def aggiungi_mancanti(righe, nuovi):
 
 def main():
     eu = carica("nintendo_eu.json")["righe"]
-    us = carica("nintendo_us.json")["righe"]
-    deku = carica("deku.json")["righe"]
-    barcode = carica("barcode.json")["righe"]
-    vinted = carica("vinted.json")["righe"]
-    ancore = carica("ancore.json", {"tolleranza": 0.15, "soglia_eur": 5.0})
+    us = carica("nintendo_us.json", cartella=FONTI)["righe"]
+    deku = carica("deku.json", cartella=FONTI)["righe"]
+    barcode = carica("barcode.json", cartella=FONTI)["righe"]
+    vinted = carica("vinted.json", cartella=FONTI)["righe"]
+    ancore = carica("ancore.json", {"tolleranza": 0.15, "soglia_eur": 5.0}, cartella=FONTI)
     catalogo = unisci(eu, us, deku, barcode, vinted, ancore)
     for g in catalogo:
         g["cartuccia"] = bool(g.get("cartuccia"))
@@ -174,7 +181,7 @@ def main():
     # --- barcode EUROPEI da CeX Italia (fonte: fetch_cex.py) ---
     # I barcode di serie vengono da Rola Games, un rivenditore americano: solo 3
     # codici Nintendo su 82 erano europei. Su CeX il barcode E' l'id prodotto.
-    cex = carica("cex.json", {"righe": []})["righe"]
+    cex = carica("cex.json", {"righe": []}, cartella=FONTI)["righe"]
     if cex:
         per_titolo = {}
         for r in cex:
@@ -185,7 +192,7 @@ def main():
             n_bc_cex += agg
         print(f"  barcode europei da CeX: {len(per_titolo)} titoli, {n_bc_cex} aggiunti")
     else:
-        print("  data/cex.json assente: esegui scripts/fetch_cex.py per gli EAN europei")
+        print("  data/fonti/cex.json assente: esegui scripts/fetch_cex.py per gli EAN europei")
 
     # --- prezzi di negozio fisico da CeX (fonte: fetch_cex.py) ---
     # CeX espone tre prezzi per prodotto: a quanto vende l'usato, quanto paga in
@@ -204,13 +211,13 @@ def main():
         print(f"  prezzi di negozio da CeX: {n_stat} statistiche aggiunte")
 
     # --- titoli fisici da r/NSCollectors (fonte: leggi_nscollectors.py) ---
-    nsc = carica("nscollectors.json", {"righe": []})["righe"]
+    nsc = carica("nscollectors.json", {"righe": []}, cartella=FONTI)["righe"]
     if nsc:
         catalogo, n_agg = aggiungi_mancanti(catalogo, nsc)
         print(f"  r/NSCollectors: {len(nsc)} titoli letti, {n_agg} aggiunti al catalogo")
         print(f"    totale giochi ora: {len(catalogo)}")
     else:
-        print("  data/nscollectors.json assente: esegui scripts/leggi_nscollectors.py")
+        print("  data/fonti/nscollectors.json assente: esegui scripts/leggi_nscollectors.py")
 
     # DECISIONE DELL'UTENTE: solo edizione fisica con cartuccia.
     # Senza questo filtro il catalogo e' ~23600 titoli (in gran parte solo digitali) e il

@@ -23,7 +23,7 @@ import unicodedata
 import urllib.request
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEST = os.path.join(BASE, "data", "cex.json")
+DEST = os.path.join(BASE, "data", "fonti", "cex.json")
 
 URL = "https://search.webuy.io/1/indexes/*/queries"
 APP = "LNNFEEWZVA"

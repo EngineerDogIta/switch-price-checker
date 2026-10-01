@@ -26,7 +26,7 @@ def _prezzo_da_annuncio(a):
         if isinstance(v, (int, float)) and v > 0:
             return float(v)
     return None
-def raccogli(src=VINTED_SRC, out="data/vinted.json"):
+def raccogli(src=VINTED_SRC, out="data/fonti/vinted.json"):
     """{titolo_norm: [prezzi]} -> una statistica per titolo con >= 3 comparabili."""
     if not os.path.exists(src):
         print(f"  ATTENZIONE: {src} assente, nessuna statistica usato", file=sys.stderr)

@@ -70,7 +70,7 @@ def dettagli_nscollectors(c, uid):
     """edizione / limitata / tirature del censimento fisico, indicizzate per codice cartuccia."""
     global _NSC
     if "_NSC" not in globals():
-        p = os.path.join(DATI, "nscollectors.json")
+        p = os.path.join(DATI, "fonti", "nscollectors.json")
         if not os.path.exists(p):
             _NSC = {}
         else:
@@ -190,7 +190,7 @@ def arricchisci_nintendo(c):
 
 
 def carica_costanti(c):
-    with open(os.path.join(DATI, "ancore.json"), encoding="utf-8") as f:
+    with open(os.path.join(DATI, "fonti", "ancore.json"), encoding="utf-8") as f:
         a = json.load(f)
     for k in ("tolleranza", "soglia_eur", "soglia_dispersione", "min_comparabili_usato"):
         c.execute("INSERT OR REPLACE INTO costante(chiave,valore,nota) VALUES(?,?,?)",

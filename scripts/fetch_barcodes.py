@@ -63,7 +63,7 @@ def leggi_cex():
     Su CeX il barcode E' l'identificativo prodotto, con origin IT.
     """
     percorso = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                            "data", "cex.json")
+                            "data", "fonti", "cex.json")
     if not os.path.exists(percorso):
         return []
     out = []
@@ -72,7 +72,7 @@ def leggi_cex():
                     "piattaforma": r.get("piattaforma", "nsw1"), "fonte": "cex_it",
                     "fonte_url": "https://it.webuy.com", "data_lettura": r["data_lettura"]})
     return out
-def costruisci(out="data/barcode.json"):
+def costruisci(out="data/fonti/barcode.json"):
     righe = []
     for ean, titolo, plat in estrai_rola(_get_text(URL_ROLA)):
         righe.append({"ean": ean, "titolo": titolo, "titolo_norm": normalizza_titolo(titolo),

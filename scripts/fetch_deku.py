@@ -38,6 +38,6 @@ def leggi(db_path=DEKU_DB):
 if __name__ == "__main__":
     righe = leggi()
     json.dump({"fonte": "deku_deals", "data_lettura": time.strftime("%Y-%m-%d"), "righe": righe},
-              open("data/deku.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+              open("data/fonti/deku.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     con_due = sum(1 for r in righe if len([v for v in r["listini"] if v]) == 2)
     print(f"scritte {len(righe)} righe (cartuccia=1) — con due listini: {con_due}")

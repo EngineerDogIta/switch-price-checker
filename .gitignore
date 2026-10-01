@@ -10,8 +10,14 @@ venv/
 # Contengono listini e prezzi raccolti localmente: non vanno pubblicati.
 data/*.json
 
+# Sorgenti storici riordinati in data/fonti/ (Task 5.2): NON sono cancellati, sono
+# l'unica copia di prezzi/EAN/edizioni che il DB non ha assorbito. Fuori dal repo
+# come data/*.json: e' una copia di recupero locale.
+data/fonti/*.json
+
 # File sorgente r/NSCollectors (7 MB): si scarica dalla community, non si versiona
 data/*.xlsx
+data/fonti/*.xlsx
 
 # app/index.html NON e' ignorato: l'artefatto costruito viene pubblicato cosi' com'e'.
 

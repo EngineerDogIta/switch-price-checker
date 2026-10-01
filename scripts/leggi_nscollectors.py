@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Legge il censimento delle uscite FISICHE r/NSCollectors (Switch Physical Release
-Summary) e ne estrae il foglio EUR in data/nscollectors.json.
+Summary) e ne estrae il foglio EUR in data/fonti/nscollectors.json.
 
 Il file NON contiene codici a barre (verificato su tutti i 27 fogli): serve ad
 AGGIUNGERE GIOCHI, non codici. Per gli EAN europei si usa scripts/fetch_cex.py.
@@ -21,8 +21,8 @@ import unicodedata
 import zipfile
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SORGENTE = os.path.join(BASE, "data", "ns_collectors.xlsx")
-DEST = os.path.join(BASE, "data", "nscollectors.json")
+SORGENTE = os.path.join(BASE, "data", "fonti", "ns_collectors.xlsx")
+DEST = os.path.join(BASE, "data", "fonti", "nscollectors.json")
 
 FOGLIO = "EUR"              # si importano le uscite europee
 REGIONE = "EUR"
@@ -181,7 +181,7 @@ def main():
     if not os.path.exists(SORGENTE):
         raise SystemExit(
             f"{SORGENTE} assente.\n"
-            "  E' il file 'Switch Physical Release Summary' di r/NSCollectors: copialo in data/.\n"
+            "  E' il file 'Switch Physical Release Summary' di r/NSCollectors: copialo in data/fonti/.\n"
             "  Non e' versionato (7 MB), quindi va scaricato a parte.")
     grezze = leggi_foglio_eur(SORGENTE)
     righe = righe_da_foglio(grezze)

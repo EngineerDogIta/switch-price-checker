@@ -35,7 +35,7 @@ def _post(body, tentativi=3):
                 raise
             print(f"  retry {n+1}: {e}", file=sys.stderr)
             time.sleep(2 * (n + 1))
-def scarica_tutto(hits_per_page=250, max_pagine=15, out="data/nintendo_us.json"):
+def scarica_tutto(hits_per_page=250, max_pagine=15, out="data/fonti/nintendo_us.json"):
     """Forma SINGLE-INDEX: il corpo e' {"params": "..."} e la risposta e' l'oggetto diretto.
     Due vincoli misurati il 2026-09-30 su questo endpoint:
       - la forma multi-index {"requests":[...]} risponde 400 "Unknown parameter: requests";
