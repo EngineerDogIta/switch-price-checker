@@ -769,3 +769,23 @@ presentazione.
 **Residuo onesto dopo F3**: `uscite_regionali` viaggia nel payload (**5633 voci, ~1,5 MB su 4,9**) ma la
 scheda ne mostra **solo la propria regione**. Le varianti `-JPN`/`-USA` sono nel dato e non a schermo: o
 si presentano in F4, o il campo va alleggerito. Non lasciarlo in mezzo.
+
+### F4 — CHIUSA
+
+| | |
+|---|---|
+| **stato** | fatto, commit `15d23d5` |
+| **cosa** | `<details>` «Scheda della scatola»: una riga per **regione** con edizione, data di uscita, tiratura e stato |
+| **numeri** | 5633 uscite · 1614 non-«Standard» · 300 con tiratura · 1 annunciata · 12 giochi con rilasci multipli |
+| **test** | 16 nuovi, 3 dei quali **eseguono** `bloccoScatola` con Node · 5 controprove, tutte catturate |
+| **residuo dichiarato** | **chiuso**: `uscite_regionali` non è più «nel payload ma non a schermo» |
+
+**Tre correzioni al piano, misurate:**
+1. i numeri (1136 / 257) erano tarati sull'import **filtrato**: con la fonte intera sono **1614 / 300**;
+2. la **data di uscita** non era prevista, ed è necessaria: senza, 24 righe su 12 giochi sono identiche
+   a schermo (5533 → 5598 distinte); non erano errori, sono **rilasci diversi** dello stesso codice;
+3. `publisher` non si mostra: in 0 righe del payload è presente (dopo il filtro della fonte) e l'editore
+   è **già** in scheda — l'avrei mostrato due volte.
+
+**Cosa resta del piano:** F5 (minimo di riferimento in lista), F7 (`--acc` → `--azione`, cosmetico).
+F8 è continuo: una build e un bump per ogni fase che cambia l'app (ora `sw.js` **v24**).
