@@ -739,3 +739,33 @@ ma **non** e' cio' che impediva a una statistica di salire in testa.
 - «Deku Deals» compare in scheda accanto a «Listino cartuccia»: e' la scelta dell'utente
   (DEC-3), ma **non e' ancora stato verificato con lui** che il nome della fonte sia cio' che
   vuole vedere li' — l'alternativa sarebbe mostrare solo la natura anche in scheda.
+
+### F1a, F1b, F2, F3, F6 — CHIUSE (aggiornamento)
+
+| fase | stato | commit | esito |
+|---|---|---|---|
+| F0 congelamento | fatto | — | 343 test, gate, v3 |
+| **F1a** dato nel DB | **fatto** | `6909561` | `uscita_regionale` 9463, join 2355/2355 |
+| **F1b** export dei campi | **fatto** | `6909561` | 2356 con regione, 2356 con uscite, 563 dichiarati |
+| **F2** DEC-3 + DEC-2 | **fatto** | `14d8437`,`02b8260` | cifre non-fisiche 359→0 |
+| **F3** regione dell'etichetta | **fatto** | `6909561`,`bd0bc49` | badge condizionale + scheda «La scatola» |
+| F4 scheda della scatola (edizione/publisher/LP) | **parziale** | `bd0bc49` | la sezione «La scatola» esiste con la sola regione |
+| F5 minimo di riferimento in lista | da fare | — | — |
+| **F6** DEC-1 rimozione confronto | **fatto** | `6a3fd63` | storico v2 |
+| **giro 7** griglia dello storico | **fatto** | `70bd4b7` | regressione mia di DEC-1 |
+| F7 `--acc` → `--azione` | da fare | — | cosmetico |
+| F8 build/bump/push | continuo | — | un bump per ogni fase che cambia l'app |
+
+**Ordine cambiato rispetto al piano, e perche':** il piano dava la `0004` a F1a, ma la `0004` era gia'
+stata usata per la fonte Deku (F2). Questa e' quindi la **`0005_uscita_regionale.sql`**. E' anche la
+dimostrazione concreta del difetto di `db.py`: con un buco nella catena `init()` applica la migrazione
+**sbagliata** in silenzio.
+
+**Cosa resta del piano per F4**: il piano prevedeva edizione, publisher, `numero_lp` e le uscite correlate
+nella «scheda della scatola». F3 ne ha fatta la **regione** (la parte che l'utente ha chiesto); i campi
+`edizione`/`numero_lp` sono nel payload (`uscite_regionali[].edizione`, `.numero_lp`) e aspettano la loro
+presentazione.
+
+**Residuo onesto dopo F3**: `uscite_regionali` viaggia nel payload (**5633 voci, ~1,5 MB su 4,9**) ma la
+scheda ne mostra **solo la propria regione**. Le varianti `-JPN`/`-USA` sono nel dato e non a schermo: o
+si presentano in F4, o il campo va alleggerito. Non lasciarlo in mezzo.
