@@ -276,6 +276,27 @@ function renderRisultato(g, prezzo, registra) {
         </div>
       </div>
 
+      ${(() => {
+        /* LA REGIONE DELL'ETICHETTA, nella scheda, per intero. E' un FATTO della
+           scatola (dove e' stampata la confezione), e si dice come tale.
+           I 563 giochi senza `cart_id` non hanno il dato: si DICHIARA assente, non si
+           inventa — ed e' l'unico caso in cui la riga compare vuota di valore. */
+        const suff = g.regione_cartuccia || "";
+        const nome = regioneNome(suff);
+        const righe = [];
+        if (nome) {
+          righe.push(`<li><span class="lato">Regione dell'etichetta
+            <span class="meta">${nome} \u00b7 ${g.cart_id || ""}</span></span>
+            <strong>${suff}</strong></li>`);
+        } else {
+          righe.push(`<li><span class="lato">Regione dell'etichetta
+            <span class="meta">il codice stampato sulla confezione non è noto</span></span>
+            <strong>\u2014</strong></li>`);
+        }
+        return `<div class="riferimenti"><span class="etichetta">La scatola</span>
+          <ul class="prezzi">${righe.join("")}</ul></div>`;
+      })()}
+
       <div class="riferimenti">
         <span class="etichetta">Riferimenti di prezzo</span>
         ${righe.length ? (() => {
@@ -302,7 +323,7 @@ function renderRisultato(g, prezzo, registra) {
           return gruppo("Chiesti in negozio", chiesti) + gruppo("Ritiro dal negozio", ritiri);
         })() : `<p class="vuoto">Nessun prezzo di riferimento disponibile.${
           (g.barcode || []).length ? " Il codice a barre di questa scatola lo identifica." : ""
-        } Prova a cercare il titolo: l'edizione puo' avere un'altra riga.</p>`}
+        } Prova a cercare il titolo: l'edizione può avere un'altra riga.</p>`}
         ${note.map((n) => `<div class="avviso">⚠ ${n}</div>`).join("")}
       </div>
       ${((g.listini || []).length + (g.statistiche || []).length) ? `<details>
@@ -517,9 +538,18 @@ function mostraLista(q) {
     const testoTitolo = comune && g.titolo.length > comune.length
       ? `<span class="prefisso">${comune}</span><span class="t-attr">${g.titolo.slice(comune.length)}</span>`
       : g.titolo;
+    /* LA REGIONE IN LISTA SOLO QUANDO E' DIVERSENTE. `EUR` e' il suffisso di 2346
+       giochi su 2356 (99,6%): un badge identico su ogni riga non distingue niente, e
+       in una lista che si scorre in negozio e' rumore. Si mostra percio' solo la
+       regione che SORPRENDE — `USA` (10 giochi) e' quella che cambia l'acquisto.
+       La regione europea non resta nascosta: e' scritta in chiaro nella scheda
+       («Etichetta europea (EUR)»), dove c'e' spazio per dirla per intero. */
+    const suff = g.regione_cartuccia || "";
+    const badgeRegione = (suff && !suff.startsWith("EUR"))
+      ? `<span class="regione">${suff}</span>` : "";
     return `<li><button type="button" data-i="${i}">
       <span class="riga-titolo">${testoTitolo}</span>
-      <span class="plat-mini">${g.piattaforma === "nsw2" ? "S2" : "S1"}</span>
+      <span class="plat-mini">${g.piattaforma === "nsw2" ? "S2" : "S1"}${badgeRegione}</span>
       ${coda}</button></li>`;
   }).join("");
   /* Il troncamento non deve essere silenzioso: dire quanti se ne stanno mostrando.
@@ -767,6 +797,33 @@ const ETICHETTE_PREZZO = {
 };
 /* I tipi che sono prezzi di RITIRO: il negozio paga l'utente, non viceversa. */
 const TIPI_RITIRO = ["acquisto_contanti", "permuta"];
+
+/* La REGIONE DELL'ETICHETTA: dove e' stampata la confezione, ricavata dal suffisso
+   del `cart_id` (LA-H-<CODICE>-<REGIONE>). E' il codice che c'e' sulla scatola, in
+   lettere grandi.
+   IL SUFFISSO E' `EUR` PER L'UNIONE EUROPEA, NON PER L'ITALIA. E' il fraintendimento
+   piu' probabile — l'utente ha chiesto «di quale edizione si tratta? Italiana?
+   Spagnola?» — e va smentito con i nomi: `LA-H-XXXXX-EUR` copre l'UE **e l'Australia**
+   (misurato: le uscite AUS hanno quasi sempre lo stesso cart_id delle EU), e le
+   uscite di regione IT nella fonte sono **0**. Non esiste una scatola «italiana»
+   distinta da una «spagnola»: esiste quella europea.
+   Quindi si scrive la REGIONE, mai la nazionalita'. */
+const REGIONI = {
+  // I suffissi del `cart_id` (tre lettere: EUR / USA / JPN)
+  EUR: "Unione Europea", USA: "Stati Uniti", JPN: "Giappone",
+  // I codici di regione delle uscite (due o tre lettere: EU / US / JP / AUS / ...)
+  EU: "Unione Europea", US: "Stati Uniti", JP: "Giappone", AUS: "Australia",
+  KOR: "Corea del Sud", CHT: "Taiwan / Hong Kong", ASI: "Asia", CHN: "Cina",
+  IT: "Italia",
+};
+/* Il suffisso del `cart_id` -> il nome della regione. I suffissi numerati (`EUR1`,
+   `EUR2`, `EUR3`) sono varianti dello stesso dominio europeo — la fonte li usa per
+   distinguere le uscite quando un codice ha piu' edizioni — e si leggono come `EUR`. */
+function regioneNome(suffisso) {
+  if (!suffisso) return "";
+  const base = String(suffisso).replace(/[0-9]+$/, "");
+  return REGIONI[base] || base;
+}
 
 function dataBreve(iso) {
   const p = String(iso || "").split("-");
