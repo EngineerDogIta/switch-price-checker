@@ -108,7 +108,9 @@ jobs:
       - name: "Suite (dopo il commit: il DB su disco coincide con HEAD)"
         env:
           SE_PREZZI_NO_SANDBOX: "1"
-        run: python3 -m unittest discover -s tests -t . -v
+        run: |
+          python3 -m pip install --disable-pip-version-check -r requirements-dev.txt
+          python3 -m unittest discover -s tests -t . -v
 
       - name: Ripubblica su Pages
         if: steps.commit.outputs.fatto == 'si'

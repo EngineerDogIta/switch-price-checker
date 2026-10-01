@@ -83,6 +83,20 @@ class TestWorkflowCoerenti(unittest.TestCase):
                      encoding="utf-8").read()
         self.assertIn("modifica-gioco", testo)
 
+    def test_l_issue_form_e_l_etichetta_del_workflow_coincidono(self):
+        """Un rename dell'etichetta nella Issue Form senza aggiornare il workflow
+        spegnerebbe la generazione in silenzio: qui si verifica che combacino."""
+        p = os.path.join(BASE, ".github", "ISSUE_TEMPLATE", "correzione-gioco.yml")
+        with open(p, encoding="utf-8") as f:
+            form = yaml.safe_load(f)
+        etichette = form.get("labels") or []
+        self.assertTrue(etichette, "la Issue Form non dichiara etichette")
+        workflow = open(os.path.join(BASE, ".github", "workflows", "genera-modifica.yml"),
+                        encoding="utf-8").read()
+        for etichetta in etichette:
+            self.assertIn(etichetta, workflow,
+                          f"l'etichetta {etichetta!r} della Issue Form non compare nel workflow")
+
 
 if __name__ == "__main__":
     unittest.main()

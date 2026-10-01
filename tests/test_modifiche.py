@@ -463,19 +463,6 @@ class TestDaIssue(unittest.TestCase):
             self.assertEqual(dati["issue"], 7)
             self.assertEqual(dati["modifiche"]["osservazioni"][0]["valore"], 12.5)
 
-    def test_l_issue_form_e_l_etichetta_del_workflow_coincidono(self):
-        """Un rename dell'etichetta nella Issue Form senza aggiornare il workflow
-        spegnerebbe la generazione in silenzio: qui si verifica che combacino."""
-        import yaml
-        form = yaml.safe_load(open(os.path.join(BASE, ".github", "ISSUE_TEMPLATE",
-                                                "correzione-gioco.yml"), encoding="utf-8"))
-        etichette = form.get("labels") or []
-        workflow = open(os.path.join(BASE, ".github", "workflows", "genera-modifica.yml"),
-                        encoding="utf-8").read()
-        for etichetta in etichette:
-            self.assertIn(etichetta, workflow,
-                          f"l'etichetta {etichetta!r} della Issue Form non compare nel workflow")
-
     def _valido(self, **kw):
         o = self.overlay(**kw)
         self.assertEqual(da_issue.verifica_overlay(o), [], "overlay di prova non valido")

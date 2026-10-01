@@ -67,7 +67,17 @@ class TestDeku(unittest.TestCase):
     DEKU = os.environ.get(
         "DEKU_DB",
         os.path.expanduser("~/hermes_workspace/compravendita/dekudeals-switch/deku_switch.sqlite"))
+    def richiedi_db(self):
+        """Il DB Deku vive sul computer dell'autore, fuori dal repository: su un clone
+        fresco (o sul runner della CI) non c'e'. I test che lo aprono si SALTANO con un
+        messaggio chiaro, invece di fallire per un file che non devono creare.
+        `test_query_solo_lettura` non lo usa e resta eseguibile sempre."""
+        if not os.path.exists(self.DEKU):
+            raise unittest.SkipTest(
+                f"DB Deku assente ({self.DEKU}): imposta DEKU_DB per eseguire questi test")
+
     def test_db_read_only_e_conteggio(self):
+        self.richiedi_db()
         import hashlib
         from fetch_deku import leggi
         before = hashlib.sha256(open(self.DEKU, "rb").read()).hexdigest()
@@ -86,6 +96,7 @@ class TestDeku(unittest.TestCase):
         for vietato in ("INSERT ", "UPDATE ", "DELETE ", "DROP ", "ALTER "):
             self.assertNotIn(vietato, QUERY.upper())
     def test_copertura_listini_dichiarata(self):
+        self.richiedi_db()
         from fetch_deku import leggi
         righe = leggi(self.DEKU)
         con_due = sum(1 for r in righe if len([v for v in r["listini"] if v]) == 2)
