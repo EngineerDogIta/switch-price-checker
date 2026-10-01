@@ -68,6 +68,25 @@ CASI = [
 ]
 
 
+def _definizioni_coda(js):
+    """Le costanti e le funzioni che la CODA usa, oltre a `importo`.
+
+    L'estrazione prende una FINESTRA del sorgente (`const fisico` -> la coda). Una
+    finestra e' fragile: appena la coda chiama qualcosa definito fuori, lo script Node
+    muore con `ReferenceError`. E' successo con F5, che ha aggiunto
+    `minimoAcquistabile(g)`: il test di DEC-2 e' diventato rosso su un lavoro corretto.
+    Qui si estraggono le dipendenze vere, cosi' la finestra resta valida quando il
+    codice cresce — invece di inseguire ogni volta la riga che manca.
+    """
+    fuori = []
+    i = js.index("const TIPI_ACQUISTO")
+    fuori.append(js[i:js.index(";", i) + 1])
+    i = js.index("const ETICHETTE_MINIMO")
+    fuori.append(js[i:js.index("};", i) + 2])
+    fuori.append(_corpo(js, "minimoAcquistabile"))
+    return fuori
+
+
 def _cifre():
     """Esegue la coda della lista con Node e restituisce {titolo: testo della coda}."""
     js = _js()
@@ -76,6 +95,7 @@ def _cifre():
     # Stub minimi: si prova il RAMO che sceglie la cifra, non il formato della valuta.
     pezzi = ['function eur(v) { return (Math.round(v * 100) / 100).toFixed(2).replace(".", ",") + " \u20ac"; }',
              'function importo(x) { const v = x && x.valore != null ? x.valore : x; return eur(v); }']
+    pezzi += _definizioni_coda(js)
     i = js.index("    const fisico = ")
     j = js.index('      : `<span class="cifra vuota">', i)
     j = js.index("`;", j) + 2
@@ -171,6 +191,7 @@ class TestMutazione(unittest.TestCase):
             js = f.read()
         pezzi = ['function eur(v) { return (Math.round(v * 100) / 100).toFixed(2).replace(".", ",") + " \u20ac"; }',
                  'function importo(x) { const v = x && x.valore != null ? x.valore : x; return eur(v); }']
+        pezzi += _definizioni_coda(js)
         i = js.index("    const fisico = ")
         j = js.index("`;", js.index('      : `<span class="cifra vuota">', i)) + 2
         pezzi.append("function codaDi(g) {" + js[i:j] + " return coda; }")

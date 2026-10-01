@@ -74,6 +74,18 @@ header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin
        font-size: .9rem; font-family: inherit; text-align: left; cursor: pointer; }
 #lista button:hover { border-color: var(--bordo-forte); }
 .plat-mini { color: var(--tenue); font-size: .82rem; flex: none; }
+
+/* La SECONDA cifra della riga di lista: il minimo acquistabile, sotto il listino.
+   Su RIGA PROPRIA dentro la colonna destra (`display:block`), mai in linea: a 320px la
+   riga e' gia' piena (Titolo · S1 · 12,00 € / CeX Italia) e una terza cifra in linea
+   allargherebbe la pagina — il difetto gia' pagato tre volte sul suffisso delle
+   edizioni. Piu' piccolo e piu' tenue del listino: la cifra di testa resta una sola. */
+#lista .minimo-mini { display: block; margin-top: 2px; color: var(--tenue);
+       font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* La natura del minimo sta IN LINEA con la cifra, non sotto: la colonna destra e' 100px
+   e quattro righe di testo la facevano alta 69px, schiacciando il titolo a 135px (2
+   righe) a 320px. «54,90 € offerta» in linea sta in ~90px, quindi entra. */
+#lista .minimo-mini .natura-mini { font-weight: 400; font-size: .74rem; margin-left: 3px; }
 /* Il badge della REGIONE quando NON e' quella europea (USA, JPN, KOR...): e' l'unico
    caso in cui la regione distingue una riga dall'altra (EUR e' su 2346 giochi su
    2356). Stessa cella di S1/S2 — nella stessa colonna, cosi' non ruba larghezza alla

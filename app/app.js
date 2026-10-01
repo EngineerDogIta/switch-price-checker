@@ -576,8 +576,22 @@ function mostraLista(q) {
        «eShop Nintendo» — quella parola, su un prezzo di scatola, e' cio' che ha fatto
        credere all'utente che l'app gli mostrasse il prezzo digitale. La fonte vera
        («Deku Deals») resta nella scheda, dove c'e' spazio e contesto. */
+    /* LA SECONDA CIFRA: il minimo acquistabile, in coda alla riga.
+       L'utente ha chiesto «un prezzo di riferimento minimo a destra della scritta»:
+       e' il secondo numero, non il primo — la cifra di testa resta il listino fisico.
+       NON si mostra quando coincide col listino (sotto il 2%): ripetere la stessa
+       cifra due volte nella stessa riga non aggiunge nulla, ed e' l'accorpamento che
+       l'utente ha chiesto di applicare il piu' possibile.
+       E non si mostra quando la testa e' «—»: il minimo sarebbe un numero senza il suo
+       termine di confronto, e nella lista non c'e' spazio per nominarlo. */
+    const minAcq = minimoAcquistabile(g);
+    const mostraMin = minAcq && listino
+      && Math.abs(minAcq.valore - listino.valore) >= 0.02 * listino.valore;
+    const codaMin = mostraMin
+      ? `<span class="minimo-mini">${importo(minAcq)}<span class="natura-mini">${minAcq.etichetta}</span></span>`
+      : "";
     const coda = listino
-      ? `<span class="cifra">${importo(listino)}<span class="fonte-mini">${listino.natura}</span></span>`
+      ? `<span class="cifra">${importo(listino)}<span class="fonte-mini">${listino.natura}</span>${codaMin}</span>`
       : `<span class="cifra vuota">—</span>`;
     /* La parte che distingue resta in coda al titolo e prende un peso diverso:
        cosi' l'occhio cade sulla parola che cambia, non sul prefisso ripetuto. */
@@ -879,6 +893,34 @@ function regioneNome(suffisso) {
 function dataBreve(iso) {
   const p = String(iso || "").split("-");
   return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : String(iso || "");
+}
+
+/* I tipi di prezzo che si PAGANO per avere la cartuccia. Esclusi `permuta` e
+   `acquisto_contanti`: quelli li paga il NEGOZIO a chi vende, non chi compra.
+   Usare il minimo su TUTTE le statistiche darebbe un prezzo di RITIRO nel 50% dei
+   casi (misurato: 752 giochi su 1497) — per Minecraft 11,00 € invece di 22,00. */
+const TIPI_ACQUISTO = ["minimo_negozio_oggi", "usato_negozio", "usato_mediano"];
+/* L'etichetta dice la NATURA del numero, e non mente sulla statistica: `usato_mediano`
+   e' una MEDIANA, non un minimo, e si scrive «usato». */
+/* L'etichetta e' CORTA perche' la riga e' stretta. In lista la colonna destra e' 100px:
+   «usato in negozio» (16 caratteri) andava a capo e faceva crescere la voce da 65 a 99px
+   (misurato a 320px), dimezzando lo spazio del titolo. La distinzione fra «in negozio» e
+   «fra privati» resta nella SCHEDA, dove c'e' spazio per nominarla; in lista basta la
+   natura del numero, che e' cio' che serve per decidere se aprirlo. */
+const ETICHETTE_MINIMO = {
+  minimo_negozio_oggi: "offerta",
+  usato_negozio: "usato",
+  usato_mediano: "usato",
+};
+function minimoAcquistabile(g) {
+  /* Il minimo fra i prezzi d'ACQUISTO, con la sua natura. `null` quando non c'e':
+     la riga non mostra una seconda cifra, e il vuoto non si disegna. */
+  const cand = (g.statistiche || []).filter((s) => TIPI_ACQUISTO.indexOf(s.tipo) >= 0 && s.valore != null);
+  if (!cand.length) return null;
+  const m = cand.reduce((a, b) => (b.valore < a.valore ? b : a));
+  return { valore: m.valore, valuta: m.valuta || "EUR", tipo: m.tipo,
+           etichetta: ETICHETTE_MINIMO[m.tipo] || m.tipo, fonte: m.fonte || "",
+           data_lettura: m.data_lettura || "" };
 }
 
 function riferimentiPrezzo(g) {
