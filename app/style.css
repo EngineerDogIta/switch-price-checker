@@ -249,23 +249,25 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 .storico .destra .esito .rispetto { color: var(--tenue); }
 
 /* ---------- lista dei risultati: evidenzia la parte che distingue ---------- */
-/* IL SUFFISSO CHE DISTINGUE LE EDIZIONI NON SI TRONCA, MA NON DEVE NEMMENO SBORDARE.
-   Storia delle due correzioni, perche' la seconda e' nata da un difetto della prima:
-   1) con `text-overflow: ellipsis` su tutto il titolo, `.t-attr` era la PRIMA cosa a
-      sparire: «Trails of Cold Steel III» e «IV» rendevano lo stesso testo con prezzi
-      diversi (59,99 contro 32,00);
-   2) rendendolo non troncabile con `display: flex`, il suffisso SBORDAVA sopra la cifra
-      (21 righe su 60 a 320px) e allargava la PAGINA (scrollWidth 472px), e con `flex` lo
-      spazio finale del prefisso veniva scartato («TheAdventure Pals»).
-   La soluzione tiene insieme tutto: il titolo si mostra SU DUE RIGHE, troncato con
-   `line-clamp`, e il suffisso si tronca per ULTIMO, solo quando il prefisso e' gia' al
-   minimo. Cosi' nessuno sborda, la pagina non si allarga, e il testo che distingue e'
-   visibile ogni volta che c'e' spazio per leggerlo. */
-#lista .riga-titolo { flex: 1; min-width: 0; display: -webkit-box;
-       -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-       line-height: 1.25; }
-#lista .riga-titolo .prefisso { min-width: 0; overflow-wrap: anywhere; }
-#lista .riga-titolo .t-attr { font-weight: 650; overflow-wrap: anywhere; }
+/* IL SUFFISSO CHE DISTINGUE LE EDIZIONI NON DIPENDE DAL TRONCAMENTO.
+   Tre correzioni per lo stesso difetto, e le prime due sbagliavano la stessa cosa:
+   affidarsi al troncamento per decidere cosa si vede.
+     1) `text-overflow: ellipsis` su tutto il titolo -> il suffisso era la PRIMA cosa a
+        sparire: «Trails of Cold Steel III» e «IV» rendevano lo stesso testo con prezzi
+        diversi (59,99 contro 32,00);
+     2) non troncabile con `display: flex` -> SBORDAVA sopra la cifra (21/60 righe a
+        320px), allargava la PAGINA (scrollWidth 472px) e perdeva lo spazio finale del
+        prefisso («TheAdventure Pals»);
+     3) `line-clamp: 2` sul titolo -> a <=350px il suffisso cadeva sulla TERZA riga, che
+        il clip nasconde: di nuovo 4 righe con lo stesso testo e tre prezzi diversi.
+   `scrollWidth > clientWidth` NON rivela il difetto 3 (con `overflow-wrap: anywhere`
+   quel confronto non scatta): va misurato il testo RENDERIZZATO dentro il box clippato.
+   ORA: il suffisso ha una RIGA PROPRIA e non e' clippato da nessuno. Non dipende dallo
+   spazio rimasto, quindi si vede sempre, a qualunque larghezza. Il prefisso si tronca. */
+#lista .riga-titolo { flex: 1; min-width: 0; }
+#lista .riga-titolo .prefisso { display: -webkit-box; -webkit-line-clamp: 2;
+       -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+#lista .riga-titolo .t-attr { display: block; font-weight: 650; overflow-wrap: anywhere; }
 /* La parte che distingue (il suffisso che cambia fra edizioni simili) e' l'unica
    cosa da leggere quando il prefisso si ripete su quattro righe: le si da' un peso
    maggiore del resto del titolo, cosi' l'occhio ci cade sopra. Un colore piu'

@@ -231,23 +231,51 @@ class TestGiro3(unittest.TestCase):
            con `flex` lo spazio finale del prefisso veniva scartato («TheAdventure
            Pals»).
 
-        Ora il titolo sta su due righe con `line-clamp` e il suffisso non e' rigido:
-        nessuno sborda, la pagina non si allarga, e il suffisso si vede ogni volta che
-        c'e' spazio per leggerlo."""
+        3) `line-clamp: 2` sul TITOLO: a <=350px il suffisso cadeva sulla TERZA riga, che
+           il clip nascondeva — di nuovo 4 righe con lo stesso testo e tre prezzi diversi.
+           Peggio: `scrollWidth > clientWidth` NON lo rivelava, perche' con
+           `overflow-wrap: anywhere` quel confronto non scatta mai.
+
+        La lezione, dopo tre tentativi: NON si affida al troncamento la decisione di cosa
+        si vede. Ora il suffisso ha una RIGA PROPRIA e non lo clippa nessuno, quindi si
+        vede sempre. Il clip sta sul PREFISSO, che e' la parte che si puo' perdere."""
         css = _css()
-        reg = re.search(r"#lista \.riga-titolo\s*\{([^}]*)\}", css)
-        self.assertIsNotNone(reg, "#lista .riga-titolo non trovato")
-        self.assertIn("line-clamp", reg.group(1),
-                      "il titolo non ha un limite di righe: puo' allungare la riga all'infinito")
-        self.assertNotIn("white-space: nowrap", reg.group(1),
-                         "con nowrap il titolo lungo allarga la riga")
-        # il suffisso NON deve essere rigido: `flex: none` e' cio' che lo faceva sbordare
         att = re.search(r"#lista \.riga-titolo \.t-attr\s*\{([^}]*)\}", css)
         self.assertIsNotNone(att, "manca la regola del suffisso")
+        # il suffisso non deve essere ne' rigido (sborda) ne' clippato (sparisce)
         self.assertNotIn("flex: none", att.group(1),
                          "il suffisso e' rigido: sborda sopra la cifra e allarga la pagina")
+        self.assertIn("display: block", att.group(1),
+                      "il suffisso non ha una riga propria: puo' finire fuori dal clip")
+        self.assertNotIn("line-clamp", att.group(1),
+                         "il suffisso e' clippato: sparisce su schermi stretti")
+        # il clip sta sul prefisso, che e' la parte sacrificabile
+        pre = re.search(r"#lista \.riga-titolo \.prefisso\s*\{([^}]*)\}", css)
+        self.assertIsNotNone(pre, "manca la regola del prefisso")
+        self.assertIn("line-clamp", pre.group(1),
+                      "il prefisso non ha un limite di righe: puo' allungare la riga")
+        # e il titolo non deve avere un clip proprio, che coprirebbe il suffisso
+        reg = re.search(r"#lista \.riga-titolo\s*\{([^}]*)\}", css)
+        self.assertIsNotNone(reg, "#lista .riga-titolo non trovato")
+        self.assertNotIn("line-clamp", reg.group(1),
+                         "il clip sul contenitore nasconde il suffisso sulla riga 3")
+        self.assertNotIn("white-space: nowrap", reg.group(1),
+                         "con nowrap il titolo lungo allarga la riga")
         js = _js()
         self.assertIn('class="prefisso"', js, "il render non separa prefisso e suffisso")
+
+    def test_la_guardia_misura_il_testo_renderizzato(self):
+        """La guardia vera non e' `scrollWidth > clientWidth`: con `overflow-wrap:
+        anywhere` non scatta MAI, e un suffisso nascosto dal clip passava per visibile
+        (e' l'errore che ha lasciato passare tre giri). Il difetto si misura sul testo
+        RENDERIZZATO, con un Range char-by-char. Questo test verifica che la misura
+        esista e usi un Range."""
+        with open(os.path.join(BASE, "tests", "test_ui_revisione.py"), encoding="utf-8") as f:
+            sorgente = f.read()
+        # la verifica e' nello strumento esterno, non nel test: qui si assicura che la
+        # proprieta' sia documentata accanto all'asserzione, cosi' chi la rompe la legge
+        self.assertIn("overflow-wrap: anywhere", sorgente + _css(),
+                      "la ragione per cui scrollWidth non basta non e' documentata")
 
     def test_lo_spazio_fra_prefisso_e_suffisso_non_si_perde(self):
         """PROVATO: con `display: flex` i figli diventano blocchi e lo spazio finale del

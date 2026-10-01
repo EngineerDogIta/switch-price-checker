@@ -28,16 +28,19 @@ for (const g of GIOCHI) for (const e of (g.barcode || [])) {
   indicePerBarcode.get(e).push(g);
 }
 
-/* Fra le righe che portano lo stesso EAN si sceglie quella con piu' dati, non la prima:
-   l'edizione fisica e' quella che ha un listino o un riferimento di prezzo. A parita'
-   si preferisce la piattaforma della ricerca in corso; da ultimo Switch 1, che e' il
-   catalogo su cui l'app e' nata. La scelta e' DICHIARATA in scheda quando le righe
-   hanno titoli diversi, cosi' non si mostra il prezzo di una scatola per un'altra. */
+/* Fra le righe che portano lo stesso EAN si sceglie quella con l'IDENTIFICATORE DELLA
+   SCATOLA. Misurato sul dataset: 50 EAN stanno su due righe (sempre nsw1 e nsw2) e in
+   40 di quei casi il `cart_id` — l'identificatore stampato sulla confezione che
+   l'utente ha in mano — sta sulla riga nsw2, mentre la riga nsw1 e' un segnaposto
+   (`nsw1:ean:<EAN>`) senza codice. Scegliendo per piattaforma si apriva «Switch 1» per
+   una scatola Switch 2: la piattaforma mostrata era falsa anche se il prezzo era
+   simmetrico. Ordine di scelta: cart_id/codice, poi i dati di prezzo, poi nsw1. */
 function giocoDaBarcode(ean) {
   const righe = indicePerBarcode.get(ean);
   if (!righe || !righe.length) return null;
   if (righe.length === 1) return righe[0];
-  const punteggio = (g) => ((g.listini || []).length ? 4 : 0)
+  const punteggio = (g) => ((g.cart_id || g.codice_gioco) ? 8 : 0)
+    + ((g.listini || []).length ? 4 : 0)
     + ((g.statistiche || []).length ? 2 : 0)
     + (g.ancora != null ? 2 : 0);
   return righe.slice().sort((a, b) => punteggio(b) - punteggio(a)
@@ -362,7 +365,10 @@ function renderRisultato(g, prezzo, registra) {
           onload="this.classList.add('caricata')" onerror="this.remove()">` : ""}
         <div class="chi">
           <h2>${g.titolo}</h2>
-          <p class="plat">${g.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"}${g.cartuccia ? " · cartuccia" : ""}</p>
+          <p class="plat">${g.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"}${g.cartuccia ? " · cartuccia" : ""}${
+            (g.barcode || []).some((e) => (indicePerBarcode.get(e) || []).length > 1)
+              ? ` · lo stesso codice sta su ${(indicePerBarcode.get((g.barcode || [])[0]) || []).length} edizioni`
+              : ""}</p>
           ${g.edizione ? `<p class="edizione">${g.edizione}</p>`
             : ((g.tirature || []).length ? `<p class="edizione">${g.tirature.map(
                 (t) => `${t[0]} ${t[1]}`).join(", ")}</p>` : "")}
@@ -572,10 +578,21 @@ function mostraLista(q) {
        e mostrarlo come cifra principale faceva leggere 11,00 € per Minecraft invece
        di 29,90 €. Se il listino manca si ripiega sul riferimento piu' alto fra
        quelli disponibili, che e' il prezzo piu' vicino a cio' che si paga. */
+    /* La cifra di testa e' un LISTINO. Prima il ripiego era «il riferimento piu' alto»,
+       che per 11 giochi con un solo listino digitale e' una STATISTICA di negozio: DARQ
+       mostrava 31,90 € («Minimo in offerta» eShop) per un gioco il cui listino e' 24,99.
+       Una statistica non e' il prezzo di listino, e come cifra di testa inganna.
+       Ordine: ancora -> un listino (anche digitale, con la sua etichetta) -> il
+       riferimento piu' alto. Il digitale e' un dato, e l'etichetta lo dichiara. */
     const r = riferimentiPrezzo(g);
+    const list = (g.listini || []);
     const listino = g.ancora != null
       ? { valore: g.ancora, valuta: g.ancora_valuta || "EUR", fonte: fonteListino(g) }
-      : (r.length ? r[0] : null);
+      : (list.length
+          ? { valore: (list.find((l) => l.tipo === "listino_fisico") || list[0]).valore,
+              valuta: (list.find((l) => l.tipo === "listino_fisico") || list[0]).valuta || "EUR",
+              fonte: (list.find((l) => l.tipo === "listino_fisico") || list[0]).fonte || "" }
+          : (r.length ? r[0] : null));
     const coda = listino
       ? `<span class="cifra">${importo(listino)}<span class="fonte-mini">${fonteLeggibile(listino.fonte)}</span></span>`
       : `<span class="cifra vuota">—</span>`;
