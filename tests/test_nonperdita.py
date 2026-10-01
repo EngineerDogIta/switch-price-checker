@@ -27,9 +27,28 @@ def _ean_valido(e):
     return bool(e) and len(e) == 13 and e.isdigit() and not e.startswith("978")
 
 
+# --- guardia di riproducibilita' -----------------------------------------------------------
+# I test che seguono richiedono i DATI DI LAVORO (data/*.json, gitignorati per progetto perche'
+# contengono listini raccolti localmente). Su un clone appena fatto non ci sono, e senza questa
+# guardia la suite usciva con 10 rossi che sembrano un guasto invece di un prerequisito mancante.
+# Si SALTA con un messaggio che dice cosa eseguire: un test che pretende lo stato di lavoro
+# locale non deve travestirsi da test rosso.
+def richiedi_dati(*nomi):
+    """SkipTest se uno dei file di lavoro non c'e', con l'istruzione per produrlo."""
+    import unittest as _u
+    mancanti = [n for n in nomi
+                if not os.path.exists(os.path.join(BASE, "data", n))
+                and not os.path.exists(os.path.join(BASE, "data", "fonti", n))]
+    if mancanti:
+        raise _u.SkipTest(
+            f"dati di lavoro assenti ({', '.join(mancanti)}): esegui prima la pipeline "
+            f"(scripts/fetch_*.py -> scripts/ingest.py)")
+
+
 class TestNonPerdita(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        richiedi_dati("catalogo-grezzo.json")
         cls.db = tempfile.mktemp(suffix=".sqlite")
         atexit.register(cls._pulisci)
         env = dict(os.environ, SWITCH_DB=cls.db)

@@ -66,6 +66,18 @@ FETCHER = [f for f in sorted(os.listdir(SCRIPT))
 SORGENTI_ESTERNE = {"ancore.json", "ns_collectors.xlsx"}
 
 
+def _salta_senza_dati(*nomi):
+    """I test che verificano che i file CITATI dai lettori esistano richiedono i dati di lavoro
+    (gitignorati). Su un clone si salta: il contratto dei PERCORSI resta verificato dai test che
+    leggono il sorgente, quelli che cercano i file hanno bisogno dei dati."""
+    import unittest as _u
+    mancanti = [n for n in nomi
+                if not os.path.exists(os.path.join(BASE, "data", n))
+                and not os.path.exists(os.path.join(BASE, "data", "fonti", n))]
+    if mancanti:
+        raise _u.SkipTest(f"dati di lavoro assenti ({', '.join(mancanti)}): esegui la pipeline prima")
+
+
 class TestContrattoDiAggiornamento(unittest.TestCase):
     """Il percorso che un fetcher scrive deve essere quello che l'import legge."""
 
@@ -81,6 +93,7 @@ class TestContrattoDiAggiornamento(unittest.TestCase):
         self.assertEqual(colpevoli, [], "un fetcher scrive dove l'import non legge:\n" + "\n".join(colpevoli))
 
     def test_i_file_letti_da_ingest_esistono_dove_ingest_li_cerca(self):
+        _salta_senza_dati('catalogo-grezzo.json')
         """`ingest.py` legge `data/` e `data/fonti/`: ogni nome che cita deve esistere
         in una delle due, o la pipeline parte con una fonte vuota."""
         mancanti = []
@@ -92,6 +105,7 @@ class TestContrattoDiAggiornamento(unittest.TestCase):
                          f"ingest.py cita file che non esistono in data/ ne' in data/fonti/: {mancanti}")
 
     def test_importa_legge_le_fonti_dove_sono(self):
+        _salta_senza_dati('catalogo-grezzo.json')
         """`importa.py` legge `ancore.json` SENZA fallback: con il percorso sbagliato non
         da un dato stantio, **crascha**. Ed e' un file che il riordino ha spostato."""
         mancanti = []
@@ -102,6 +116,7 @@ class TestContrattoDiAggiornamento(unittest.TestCase):
         self.assertEqual(mancanti, [], f"importa.py legge da un percorso inesistente: {mancanti}")
 
     def test_fetch_barcodes_legge_cex_dove_cex_vive(self):
+        _salta_senza_dati('catalogo-grezzo.json')
         """La trappola dichiarata dal piano: `leggi_cex()` leggeva `data/cex.json`.
         Con il file in `data/fonti/` la lettura tornerebbe vuota **in silenzio**, e il
         fetcher perderebbe gli EAN europei che esistono proprio per questo.
@@ -139,6 +154,7 @@ class TestContrattoDiAggiornamento(unittest.TestCase):
                          f"fetcher che scrivono in data/incoming/ mentre il resto usa data/fonti/: {colpevoli}")
 
     def test_la_cartella_di_scambio_e_quella_che_import_legge(self):
+        _salta_senza_dati('catalogo-grezzo.json')
         """Il contratto in una riga: `data/fonti/` e' scritta dai fetcher e letta da ingest."""
         self.assertIn('FONTI', _testo("ingest.py"), "ingest.py non usa piu' una costante FONTI")
         costante = re.search(r"""FONTI\s*=\s*os\.path\.join\(\s*DATI\s*,\s*["']([^"']+)["']""", _testo("ingest.py"))

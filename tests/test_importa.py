@@ -29,6 +29,24 @@ def pulisci(db):
         try: os.remove(db + coda)
         except FileNotFoundError: pass
 
+# --- guardia di riproducibilita' -----------------------------------------------------------
+# I test che seguono richiedono i DATI DI LAVORO (data/*.json, gitignorati per progetto perche'
+# contengono listini raccolti localmente). Su un clone appena fatto non ci sono, e senza questa
+# guardia la suite usciva con 10 rossi che sembrano un guasto invece di un prerequisito mancante.
+# Si SALTA con un messaggio che dice cosa eseguire: un test che pretende lo stato di lavoro
+# locale non deve travestirsi da test rosso.
+def richiedi_dati(*nomi):
+    """SkipTest se uno dei file di lavoro non c'e', con l'istruzione per produrlo."""
+    import unittest as _u
+    mancanti = [n for n in nomi
+                if not os.path.exists(os.path.join(BASE, "data", n))
+                and not os.path.exists(os.path.join(BASE, "data", "fonti", n))]
+    if mancanti:
+        raise _u.SkipTest(
+            f"dati di lavoro assenti ({', '.join(mancanti)}): esegui prima la pipeline "
+            f"(scripts/fetch_*.py -> scripts/ingest.py)")
+
+
 class TestNormalizzatori(unittest.TestCase):
     def test_iso_data_da_italiano(self):
         self.assertEqual(iso_data("22/03/2025"), "2025-03-22")
@@ -89,6 +107,7 @@ class TestImportCatalogo(unittest.TestCase):
     """
     @classmethod
     def setUpClass(cls):
+        richiedi_dati("catalogo-grezzo.json")
         cls.db, cls.c = importa_in_db()
         with open(os.path.join(BASE, "data", "catalogo-grezzo.json"), encoding="utf-8") as f:
             cls.cat = json.load(f)["righe"]
@@ -205,6 +224,7 @@ class TestDettagliNSCollectors(unittest.TestCase):
     """
     @classmethod
     def setUpClass(cls):
+        richiedi_dati("catalogo-grezzo.json")
         cls.db, cls.c = importa_in_db()
 
     def test_edizione_agganciata_per_codice(self):
@@ -244,6 +264,7 @@ class TestArricchimentoNintendo(unittest.TestCase):
     """
     @classmethod
     def setUpClass(cls):
+        richiedi_dati("catalogo-grezzo.json")
         cls.db, cls.c = importa_in_db()
 
     def test_url_nintendo_agganciato_per_piattaforma_e_titolo(self):
@@ -278,6 +299,7 @@ class TestProvaDiUscitaFisica(unittest.TestCase):
     """
     @classmethod
     def setUpClass(cls):
+        richiedi_dati("catalogo-grezzo.json")
         cls.db, cls.c = importa_in_db()
 
     def test_ogni_gioco_porta_la_sua_prova(self):

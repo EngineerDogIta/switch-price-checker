@@ -1,4 +1,5 @@
 import os, sys, unittest
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 from prezzo import media_listini, verdetto
 class TestMediaListini(unittest.TestCase):
@@ -92,8 +93,11 @@ class TestAncoraNelCatalogo(unittest.TestCase):
     listini fisici."""
 
     def test_ancora_coerente_col_solo_fisico(self):
+        """Richiede data/catalogo.json (gitignorato): su un clone si salta, non fallisce."""
         import json
-        with open("data/catalogo.json", encoding="utf-8") as f:
+        if not os.path.exists(os.path.join(BASE, "data", "catalogo.json")):
+            self.skipTest("data/catalogo.json assente: esegui prima la pipeline (ingest + esporta)")
+        with open(os.path.join(BASE, "data", "catalogo.json"), encoding="utf-8") as f:
             c = json.load(f)["righe"]
         controllati = 0
         for g in c:
