@@ -154,6 +154,12 @@ def carica_catalogo(c):
             # 45 righe con un NOME DI EDITORE + 2 con due cart_id separati da ' / '
             # (47 totali): il valore originale va in extra_json, niente perdita di dati.
             ex["cart_id_grezzo"] = r["cart_id"]
+        # LA PROVA di uscita fisica. Il fatto (`supporto`) e la sua evidenza viaggiano
+        # insieme: senza la prova, `supporto='cartuccia'` e' una dichiarazione che nessuno
+        # puo' verificare. Calcolata da `uscita_fisica()` in join.py, che pesa tutte le
+        # fonti in ordine di forza (gamecard EU -> censimento -> barcode -> listino -> codice).
+        if r.get("prova_fisico"):
+            ex["prova_fisico"] = r["prova_fisico"]
         c.execute("""INSERT INTO gioco(uid,piattaforma,titolo,titolo_norm,editore,data_uscita,supporto,
                      codice_nintendo,cart_id,regione_cartuccia,numero_catalogo,edizione,edizione_limitata,
                      regione_edizione,boxart,stato_identita,identita_chiave,extra_json)

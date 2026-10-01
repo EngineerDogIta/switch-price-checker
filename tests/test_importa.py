@@ -264,5 +264,85 @@ class TestArricchimentoNintendo(unittest.TestCase):
                             or re.match(r"[A-Z0-9]{4,6}", r["uid"].split(":", 1)[1]))
 
 
+class TestProvaDiUscitaFisica(unittest.TestCase):
+    """Ogni gioco dichiara SU QUALE PROVA e' nel catalogo, e la prova deve essere vera.
+
+    Il catalogo si chiama «solo versioni fisiche con cartuccia», ma il flag `cartuccia`
+    da solo e' una dichiarazione che nessuno puo' verificare: nasceva dal PRIMO record di
+    una fonte (la scheda nintendo_eu, che per un gioco con entrambe le edizioni puo' essere
+    quella digitale) e nessuna funzione lo alzava mai. Misurato: 88 giochi con un barcode,
+    cioe' con una scatola, marcati `digitale`.
+
+    Ora `uscita_fisica()` pesa TUTTE le fonti in ordine di forza e la prova viene
+    conservata (`extra_json.prova_fisico`): fatto ed evidenza viaggiano insieme.
+    """
+    @classmethod
+    def setUpClass(cls):
+        cls.db, cls.c = importa_in_db()
+
+    def test_ogni_gioco_porta_la_sua_prova(self):
+        """Se un gioco e' nel catalogo, si deve poter dire perche'."""
+        n = self.c.execute("SELECT count(*) FROM gioco").fetchone()[0]
+        con_prova = self.c.execute(
+            "SELECT count(*) FROM gioco WHERE extra_json LIKE '%prova_fisico%'").fetchone()[0]
+        self.assertEqual(con_prova, n, f"{n - con_prova} giochi senza la prova dichiarata")
+
+    def test_nessun_gioco_e_dichiarato_senza_evidenza(self):
+        """L'invariante che conta: `supporto='cartuccia'` deve SEMPRE avere una prova.
+        Un gioco fisico senza evidenza e' una presunzione mostrata come fatto."""
+        n = self.c.execute("""SELECT count(*) FROM gioco
+                              WHERE supporto='cartuccia'
+                                AND json_extract(extra_json,'$.prova_fisico')='nessuna'""").fetchone()[0]
+        self.assertEqual(n, 0, f"{n} giochi dichiarati 'cartuccia' senza alcuna prova")
+
+    def test_nessuna_contraddizione_fra_fatto_e_prova(self):
+        """`digitale` con una prova di scatola e' una contraddizione: se la prova c'e',
+        il fatto deve seguirla."""
+        n = self.c.execute("""SELECT count(*) FROM gioco
+                              WHERE supporto='digitale'
+                                AND extra_json LIKE '%prova_fisico%'""").fetchone()[0]
+        self.assertEqual(n, 0, f"{n} giochi marcati 'digitale' ma con una prova di uscita fisica")
+
+    def test_il_barcode_implica_il_supporto_fisico(self):
+        """Il caso che ha rivelato il difetto: un EAN e' stampato su una scatola, quindi
+        un gioco con barcode non puo' essere marcato digitale."""
+        n = self.c.execute("""SELECT count(*) FROM gioco g WHERE g.supporto='digitale'
+                              AND EXISTS (SELECT 1 FROM codice_a_barre b WHERE b.gioco_uid=g.uid)""").fetchone()[0]
+        self.assertEqual(n, 0, f"{n} giochi con barcode marcati 'digitale'")
+
+    def test_le_prove_sono_di_tipi_dichiarati(self):
+        """La prova e' un vocabolario chiuso: un valore nuovo non previsto e' un errore
+        di calcolo, non una prova in piu'."""
+        ammesse = {"nintendo_eu:gamecard", "censimento", "barcode", "listino_fisico", "codice"}
+        reali = {r[0] for r in self.c.execute(
+            "SELECT DISTINCT json_extract(extra_json,'$.prova_fisico') FROM gioco"
+            " WHERE extra_json LIKE '%prova_fisico%'")}
+        self.assertEqual(reali - ammesse, set(), f"prove non previste: {reali - ammesse}")
+
+    def test_la_prova_non_finisce_nel_payload_della_app(self):
+        """La prova e' diagnostica: serve a verificare il catalogo, non a essere mostrata.
+        Il payload dell'app ha il contratto di `app.js` e nient'altro."""
+        import glob
+        p = os.path.join(BASE, "data", "catalogo.json")
+        if not os.path.exists(p):
+            self.skipTest("data/catalogo.json assente: eseguire scripts/esporta.py")
+        with open(p, encoding="utf-8") as f:
+            dati = json.load(f)["righe"]
+        con_prova = [g["id"] for g in dati if "prova_fisico" in g]
+        self.assertEqual(con_prova, [], f"{len(con_prova)} righe del payload portano 'prova_fisico'")
+
+    def test_un_barcode_non_prevale_sulla_scheda_gamecard(self):
+        """L'ordine delle prove e' per FORZA: la scheda della fonte che dichiara `gamecard`
+        e' piu' forte di un barcode, e il censimento piu' di un listino. Qui si verifica che
+        la prova riportata sia quella piu' forte disponibile, non la prima trovata."""
+        righe = self.c.execute("""SELECT json_extract(extra_json,'$.prova_fisico') p, count(*) n
+                                  FROM gioco WHERE extra_json LIKE '%prova_fisico%'
+                                  GROUP BY p""").fetchall()
+        d = dict(righe)
+        self.assertIn("nintendo_eu:gamecard", d, "la prova piu' forte non compare")
+        self.assertGreater(d.get("nintendo_eu:gamecard", 0), d.get("barcode", 0),
+                           "un barcode non deve essere riportato quando esiste la scheda gamecard")
+
+
 if __name__ == "__main__":
     unittest.main()

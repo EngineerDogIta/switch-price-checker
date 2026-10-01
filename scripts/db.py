@@ -79,12 +79,32 @@ def health(path=DB):
          "SELECT count(*) FROM gioco g WHERE NOT EXISTS (SELECT 1 FROM osservazione o WHERE o.gioco_uid=g.uid)"),
         ("orfani in osservazione",
          "SELECT count(*) FROM osservazione o LEFT JOIN gioco g ON g.uid=o.gioco_uid WHERE g.uid IS NULL"),
+        # Il catalogo si chiama «solo versioni fisiche»: ogni gioco deve portare la PROVA
+        # di esserlo. Un gioco dichiarato fisico senza evidenza e' una presunzione mostrata
+        # come fatto — e' il difetto dei 88 giochi marcati `digitale` pur avendo un barcode.
+        ("giochi fisici senza prova di uscita fisica",
+         "SELECT count(*) FROM gioco WHERE supporto='cartuccia' AND (extra_json IS NULL"
+         " OR json_extract(extra_json,'$.prova_fisico') IS NULL)"),
+        ("giochi marcati digitali CON prova di uscita fisica",
+         "SELECT count(*) FROM gioco WHERE supporto='digitale'"
+         " AND json_extract(extra_json,'$.prova_fisico') IS NOT NULL"),
     ]
     for nome, q in controlli:
         n = c.execute(q).fetchone()[0]
         print(f"  {'ROSSO' if n and nome != 'giochi senza alcuna osservazione' else 'verde'} {nome}: {n}")
         if n and nome != "giochi senza alcuna osservazione":
             rossi += 1
+    # La distribuzione delle prove e' un FATTO del catalogo, non un dettaglio: dice su cosa
+    # si fonda ogni dichiarazione di uscita fisica. Un numero che sale senza che la prova sia
+    # nominata non e' verificabile, quindi si elenca per tipo.
+    try:
+        prove = c.execute("""SELECT json_extract(extra_json,'$.prova_fisico') p, count(*) n
+                             FROM gioco WHERE p IS NOT NULL GROUP BY p ORDER BY n DESC""").fetchall()
+        if prove:
+            print("  uscita fisica per prova: "
+                  + " · ".join(f"{r[0]} {r[1]}" for r in prove))
+    except sqlite3.OperationalError:
+        pass
     return 1 if rossi else 0
 
 def main():
