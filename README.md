@@ -24,7 +24,8 @@ contro un listino e un altro contro un prezzo usato: **il metro è lo stesso per
 | Riferimento incerto | dispersione **> 20%** | quando i due listini divergono molto l'app lo dichiara, invece di fingere precisione |
 
 Le altre quantità (minimo in negozio oggi, usato mediano) vengono mostrate con la loro etichetta ma **non
-sono mai usate come riferimento**. Le soglie sono in `data/ancore.json`, fuori dal codice.
+sono mai usate come riferimento**. Le soglie vivono nella tabella `costante` di `db/catalogo.sqlite`, fuori
+dal codice.
 
 ---
 
@@ -46,15 +47,15 @@ La risoluzione **non indovina mai**: se non c'è un EAN, lo dice.
 
 ## Limiti noti
 
-1. **Il codice a barre copre il 15,6% del catalogo** (286 giochi su 1839). Non esiste, al 2026-09-30, alcun
+1. **Il codice a barre copre il 28,0% del catalogo** (814 giochi su 2911). Non esiste, al 2026-09-30, alcun
    dataset aperto che associ un barcode a un gioco: `titledb`, `NX-DB`, `nswdb`, `switchbrew` e No-Intro
    contengono title ID e seriali `LA-H-...` ma **zero EAN**. La ricerca per titolo resta quindi la
    funzione principale; la scansione è una scorciatoia.
 2. **Un codice piccolo o sfocato può non essere leggibile su iPhone.** Safari iOS non espone
    `BarcodeDetector`: si usa un decoder WebAssembly locale, con i livelli di ritaglio descritti sopra.
    È una mitigazione, non una garanzia.
-3. **Il 38% dei giochi non ha un riferimento di prezzo** (699 senza alcun listino, più chi ne ha uno solo).
-   Per quelli l'app lo dichiara e non inventa un numero.
+3. **Il 61% dei giochi non ha un riferimento di prezzo** (1771 su 2911 senza alcun listino, più chi ne ha
+   uno solo). Per quelli l'app lo dichiara e non inventa un numero.
 4. **Il listino eShop è il listino dell'edizione digitale**, non della cartuccia. La media lo combina
    con il listino cartuccia proprio per non dipendere da una sola delle due.
 5. **Nessun valore di mercato collezionistico** (PriceCharting, WATA/VGA): l'API è a pagamento.
@@ -76,7 +77,18 @@ La risoluzione **non indovina mai**: se non c'è un EAN, lo dice.
 **Consultazione.** Apri `app/index.html` con un doppio clic: funziona anche da `file://`, senza server.
 L'app pubblicata online è la stessa pagina servita via HTTPS, condizione necessaria per usare la fotocamera.
 
-**Rigenerazione dei dati.** Dalla radice del repository:
+**Rigenerazione dei dati.** La fonte di verità è il database `db/catalogo.sqlite`, versionato in git. Il
+JSON che la web app consuma è un **derivato**: si genera dal database, non si modifica a mano.
+
+```bash
+python3 scripts/db.py init        # applica le migrazioni (idempotente)
+python3 scripts/importa.py        # JSON raccolti -> database
+python3 scripts/esporta.py        # database -> data/catalogo.json
+python3 scripts/build.py          # incorpora il JSON in app/index.html
+python3 scripts/verify.py; echo "exit=$?"   # il gate: esce non-zero al primo problema
+```
+
+Se le fonti grezze vanno rilette (nuovi prezzi, nuovo censimento), l'ordine è:
 
 ```bash
 python3 scripts/fetch_nintendo_eu.py    # catalogo Nintendo Europe (Switch 1 + Switch 2)
@@ -85,12 +97,15 @@ python3 scripts/fetch_barcodes.py       # barcode -> titolo
 python3 scripts/fetch_deku.py           # listini dei giochi fisici (leggi README di data/)
 python3 scripts/fetch_vinted.py         # statistiche sull'usato
 
-python3 scripts/ingest.py               # unifica le fonti, filtra i giochi fisici, calcola i riferimenti
-python3 scripts/build.py                # incorpora i dati in app/index.html
-python3 scripts/verify.py; echo "exit=$?"   # il gate: esce non-zero al primo problema
+python3 scripts/ingest.py               # unifica le fonti e filtra i giochi fisici
+                                        #   -> data/catalogo-grezzo.json (ingresso dell'import)
 ```
 
-La build è idempotente: due esecuzioni consecutive devono produrre lo **stesso** `sha256` di
+`data/catalogo-grezzo.json` e `data/catalogo.json` **non sono lo stesso file**, ed è deliberato:
+`ingest.py` scrive l'ingresso dell'import, `esporta.py` scrive l'uscita che la web app consuma. Se
+coincidessero, il primo export renderebbe l'import non riproducibile.
+
+**La build è idempotente:** due esecuzioni consecutive devono produrre lo **stesso** `sha256` di
 `app/index.html`.
 
 ```bash
@@ -137,9 +152,17 @@ join fra le fonti, le asserzioni del gate e la struttura del template.
 │   ├── sw.js               # service worker (precache, funzionamento offline)
 │   ├── style.css
 │   └── vendor/             # decoder WebAssembly, pinnato a un percorso locale
+├── db/
+│   ├── catalogo.sqlite     # il database: fonte di verità, versionato
+│   ├── schema.sql          # DDL corrente
+│   └── migrazioni/         # 0001_baseline.sql, 0002_*.sql, ... applicate in ordine
 ├── scripts/                # pipeline dei dati (Python 3, solo stdlib)
 ├── tests/                  # suite di test
 ├── data/                   # dati di lavoro, rigenerabili (vedi data/README.md)
+│   ├── catalogo-grezzo.json   # ingresso dell'import
+│   ├── catalogo.json          # uscita per la web app
+│   ├── nintendo_eu.json       # fotografia non riproducibile: non si cancella
+│   └── fonti/                 # sorgenti storici (deku, cex, vinted, barcode, censimento)
 └── .github/workflows/      # pubblicazione su GitHub Pages
 ```
 
