@@ -33,6 +33,42 @@ def _corpo(js, nome):
     return js[i:i + 1 + m.start()] if m else js[i:]
 
 
+def _senza_commenti(js):
+    """Toglie i commenti JS rispettando le stringhe.
+
+    Un regex non basta, e sbaglia in due modi opposti: `re.sub(r"//[^\n]*", ...)` mangia
+    anche `https://` dentro una stringa, e `re.sub(r"/\*.*?\*/")` non distingue un
+    commento da un `/*` dentro una stringa. Qui si scorre il sorgente carattere per
+    carattere: dentro una stringa (', ", `) non si cerca mai l'inizio di un commento,
+    e dentro un commento non si contano le stringhe.
+    """
+    out, i, n = [], 0, len(js)
+    while i < n:
+        c = js[i]
+        if c == "/" and i + 1 < n and js[i + 1] == "*":
+            j = js.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+            continue
+        if c == "/" and i + 1 < n and js[i + 1] == "/":
+            j = js.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if c in "\"'`":
+            q = c
+            out.append(c); i += 1
+            while i < n:
+                if js[i] == "\\" and i + 1 < n:
+                    out.append(js[i]); out.append(js[i + 1]); i += 2; continue
+                out.append(js[i])
+                i += 1
+                if out[-1] == q:
+                    break
+            continue
+        out.append(c); i += 1
+    return "".join(out)
+
+
+
 
 class TestCssValido(unittest.TestCase):
     def test_nessun_blocco_orfano(self):
@@ -349,6 +385,36 @@ class TestListaConPrezzi(unittest.TestCase):
         corpo = self.js[i:j]
         self.assertIn("contaRisultati", corpo,
                       "la lista deve dichiarare quanti risultati sta troncando")
+
+    def test_eshop_nintendo_non_e_piu_una_stringa_di_codice(self):
+        """DEC-3 con la verifica che conta: «eShop Nintendo» non deve esistere come
+        STRINGA che l'app puo' mostrare.
+
+        Si guardano le stringhe, non i commenti: il commento in `ETICHETTE_FONTE`
+        DEVE poter nominare il difetto per spiegarne la causa (era falso due volte),
+        e cancellarlo renderebbe il rimedio indistinguibile da un refuso corretto.
+        Il criterio «grep -c = 0» sul file intero sarebbe quindi rosso su un lavoro
+        giusto: qui si tolgono i commenti prima di contare.
+        """
+        codice = _senza_commenti(self.js)
+        self.assertEqual(codice.count("eShop Nintendo"), 0,
+                         "«eShop Nintendo» e' tornata come stringa mostrabile")
+        # e la parola «eShop» resta SOLO dove il numero e' davvero digitale:
+        # in app.js l'etichetta del digitale e' «Listino digitale» (la riga di scheda),
+        # mentre «listino eShop (edizione digitale)» e' un'etichetta dei DATI, generata
+        # da `esporta.py`: in app.js compare solo dentro un commento, e infatti questa
+        # asserzione gira sul codice senza commenti.
+        self.assertIn("Listino digitale", codice,
+                      "l'etichetta del listino DIGITALE e' corretta e deve restare")
+
+    def test_la_coda_della_lista_non_mostra_il_nome_della_fonte(self):
+        """La stessa fonte (`deku_deals`) alimenta il listino E una statistica di
+        negozio: il suo nome non puo' dire cosa sia il numero. In lista va la natura."""
+        corpo = _senza_commenti(_corpo(self.js, "mostraLista"))
+        self.assertIn("Listino cartuccia", corpo)
+        self.assertNotIn("Deku Deals", corpo,
+                         "in lista va la natura, non il nome della fonte")
+
 
 
 class TestRicercaCorta(unittest.TestCase):
