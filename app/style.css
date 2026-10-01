@@ -94,6 +94,11 @@ h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: 
    sezione piu' importante (fonti e date, il dato obbligatorio del progetto).
    Era .73rem (~11,7px): sotto la luce a tubi, in piedi, non si legge. */
 .meta { display: block; color: var(--tenue); font-size: .82rem; }
+
+/* La nota del cambio sta ACCANTO all'equivalente in euro, non al posto suo: dice da dove
+   viene il numero. Importo estero leggibile senza conversione quando il tasso manca. */
+.cambio-importo { display: block; font-weight: 400; color: var(--tenue); font-size: .78rem;
+       font-variant-numeric: tabular-nums; }
 .nota { color: var(--tenue); font-size: .84rem; margin: 8px 14px 14px; }
 .vuoto { color: var(--tenue); font-size: .9rem; margin: 14px 0; }
 

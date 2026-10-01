@@ -27,16 +27,22 @@ def esporta(c):
               if k in cost}
     for k in ("nota_tolleranza","nota_soglia_eur","nota_ancora"):
         if k in cost: ancore[k] = cost[k]
+    # I tassi di cambio sono DATI per l'app: le permettono di convertire in euro i prezzi
+    # di fonti estere (CeX UK vende in sterline) SENZA rete, che e' il vincolo del progetto.
+    # Ogni tasso porta la sua data: un importo convertito con un cambio vecchio non e' lo
+    # stesso numero di un importo in euro, e l'app deve poterlo dire.
+    cambi = {r["valuta"]: {"tasso": r["tasso"], "data": r["data_lettura"], "fonte": r["fonte"]}
+             for r in c.execute("SELECT valuta,tasso,fonte,data_lettura FROM cambio ORDER BY valuta")}
     righe = []
     for g in c.execute("SELECT * FROM gioco ORDER BY rowid"):
-        oss = list(c.execute("SELECT tipo,valore,fonte,data_lettura,n FROM osservazione"
+        oss = list(c.execute("SELECT tipo,valore,valuta,fonte,data_lettura,n FROM osservazione"
                              " WHERE gioco_uid=? ORDER BY tipo,data_lettura", (g["uid"],)))
-        listini = [{"tipo": o["tipo"], "valore": o["valore"], "fonte": o["fonte"],
-                    "data_lettura": o["data_lettura"],
+        listini = [{"tipo": o["tipo"], "valore": o["valore"], "valuta": o["valuta"] or "EUR",
+                    "fonte": o["fonte"], "data_lettura": o["data_lettura"],
                     "etichetta": etichetta(o["tipo"], o["n"], o["fonte"])}
                    for o in oss if o["tipo"].startswith("listino_")]
-        stat = [{"tipo": o["tipo"], "valore": o["valore"], "n": o["n"], "fonte": o["fonte"],
-                 "data_lettura": o["data_lettura"],
+        stat = [{"tipo": o["tipo"], "valore": o["valore"], "valuta": o["valuta"] or "EUR",
+                 "n": o["n"], "fonte": o["fonte"], "data_lettura": o["data_lettura"],
                  "etichetta": etichetta(o["tipo"], o["n"], o["fonte"])}
                 for o in oss if not o["tipo"].startswith("listino_")]
         m = media_listini_fisici(listini)          # stessa funzione che usa il gate: una sola verita'
@@ -48,6 +54,7 @@ def esporta(c):
                 "SELECT ean13 FROM codice_a_barre WHERE gioco_uid=? ORDER BY ean13", (g["uid"],))],
             "listini": listini, "statistiche": stat,
             "ancora": m["ancora"], "ancora_tipo": "listino_medio", "ancora_n_listini": m["n"],
+            "ancora_valuta": m.get("valuta") or "EUR",
             "ancora_fonte_unica": len({l["fonte"] for l in listini if l["tipo"] == "listino_fisico"}) == 1,
             "ancora_dispersione": m["dispersione"], "ancora_incerta": bool(m["incerta"]),
             "note": "", "cart_id": g["cart_id"], "codice_gioco": g["codice_nintendo"],
@@ -58,7 +65,7 @@ def esporta(c):
         })
     out = {"generato": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
            "data_lettura": cost.get("data_lettura") or __import__("datetime").date.today().isoformat(),
-           "ancore": ancore, "righe": righe}
+           "ancore": ancore, "cambi": cambi, "righe": righe}
     txt = json.dumps(out, ensure_ascii=False, indent=1)
     if "</script>" in txt: raise SystemExit("payload con '</script>': romperebbe l'HTML")
     open(DEST, "w", encoding="utf-8").write(txt)

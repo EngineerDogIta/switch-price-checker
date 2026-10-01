@@ -6,6 +6,7 @@ giudicato con lo stesso metro."""
 TOLLERANZA = 0.15      # misurato il 2026-09-30: a 0.10, 341 giochi su 1142 (29,9%) venduti al
 SOGLIA_EUR = 5.0       # scarto minimo assoluto perche' un verdetto sia emesso
 SOGLIA_DISPERSIONE = 0.20   # oltre questa divergenza fra listini la ancora e' dichiarata incerta
+# Un solo gioco con ancore in valute diverse resta senza ancora (vedi media_listini_fisici).
 def _r2(x):
     """Arrotondamento a 2 decimali stabile (evita il 47.44499999)."""
     return float(f"{x:.2f}")
@@ -37,8 +38,23 @@ def media_listini_fisici(listini):
     in cui il filtro vive, cosi' join.py e il gate non possono divergere. Senza
     listini fisici l'ancora e' None: e' corretto, perche' per quel gioco non abbiamo
     un riferimento fisico.
+
+    VALUTE DIVERSE NON SI MEDIANO. Le fonti non sono tutte in euro (CeX UK vende in
+    sterline): la media di 40 EUR e 30 GBP non e' ne' un prezzo in euro ne' un prezzo
+    in sterline, e' un numero che non esiste, e nessuno dei due lettori lo
+    riconoscerebbe come falso. Se i listini fisici hanno valute diverse l'ancora e'
+    None: la riga di listino ripiega sul riferimento disponibile, mostrato nella sua
+    valuta con il cambio accanto.
     """
-    return media_listini([l["valore"] for l in listini if l.get("tipo") == "listino_fisico"])
+    fisici = [l for l in listini if l.get("tipo") == "listino_fisico"]
+    valute = {l.get("valuta") or "EUR" for l in fisici}
+    if len(valute) > 1:
+        return {"ancora": None, "n": 0, "fonte_unica": False, "dispersione": 0.0,
+                "incerta": False, "minimo": None, "massimo": None,
+                "valute_miste": sorted(valute)}
+    m = media_listini([l["valore"] for l in fisici])
+    m["valuta"] = (valute.pop() if valute else "EUR")
+    return m
 def verdetto(prezzo_negozio, ancora, ancora_incerta=False, ancora_dispersione=None,
              tolleranza=TOLLERANZA, soglia_eur=SOGLIA_EUR):
     """{"codice", "testo", "rapporto", "avviso"}. Il codice e' un identificatore stabile,

@@ -251,8 +251,11 @@ class TestListaConPrezzi(unittest.TestCase):
         cls.js = _js()
 
     def test_mostraLista_emette_un_prezzo(self):
+        """Ogni cifra passa da `importo()`, che rende un EUR o un importo estero con
+        l'equivalente in euro e il cambio accanto. `eur()` direbbe «40,00 €» anche per
+        una sterlina: il test guarda il punto in cui la cifra viene resa."""
         corpo = _corpo(self.js, "mostraLista")
-        self.assertIn("eur(", corpo,
+        self.assertIn("importo(", corpo,
                       "la lista dei risultati non mostra alcun prezzo")
 
     def test_il_prezzo_della_lista_dichiara_la_fonte(self):

@@ -15,7 +15,10 @@ def main():
     if not os.path.exists(TEMPLATE):
         raise SystemExit("app/template.html assente: e' il template, non si costruisce da zero")
     cat = json.load(open(PAYLOAD, encoding="utf-8"))
-    dati = json.dumps({"generato": cat["generato"], "ancore": cat["ancore"], "righe": cat["righe"]},
+    # Le chiavi del payload servito sono ESPLICITE: una chiave nuova che non si aggiunge
+    # qui viene scartata in silenzio (e' successo con `cambi`, i tassi per la conversione).
+    dati = json.dumps({"generato": cat["generato"], "ancore": cat["ancore"],
+                       "cambi": cat.get("cambi", {}), "righe": cat["righe"]},
                       ensure_ascii=False, separators=(",", ":"))
     if "</script>" in dati:
         raise SystemExit("il payload contiene '</script>': romperebbe l'HTML incorporato")

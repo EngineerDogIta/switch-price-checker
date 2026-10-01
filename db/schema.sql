@@ -7,6 +7,7 @@
 --
 -- 0001_baseline.sql  schema iniziale
 -- 0002_prezzo_corrente_e_storico.sql  prezzi correnti + storico
+-- 0003_valute_e_cambio.sql  valute estere + tassi di cambio
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE fonte (
@@ -150,4 +151,32 @@ CREATE TABLE import_fase (
   PRIMARY KEY (run_id, fase)
 );
 
-PRAGMA user_version = 2;
+CREATE TABLE cambio (
+  valuta       TEXT NOT NULL,
+  base         TEXT NOT NULL DEFAULT 'EUR',
+  tasso        REAL NOT NULL,
+  fonte        TEXT NOT NULL,
+  data_lettura TEXT NOT NULL,
+  PRIMARY KEY (valuta, base)
+);
+
+CREATE TABLE cambio_storico (
+  valuta       TEXT NOT NULL,
+  base         TEXT NOT NULL,
+  tasso        REAL NOT NULL,
+  fonte        TEXT NOT NULL,
+  data_lettura TEXT NOT NULL,
+  archiviato_il TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (valuta, base, tasso, data_lettura)
+);
+
+CREATE TRIGGER tr_cambio_aggiorna
+AFTER UPDATE ON cambio
+FOR EACH ROW
+WHEN OLD.tasso IS NOT NEW.tasso OR OLD.data_lettura IS NOT NEW.data_lettura
+BEGIN
+  INSERT OR IGNORE INTO cambio_storico(valuta, base, tasso, fonte, data_lettura)
+    VALUES (OLD.valuta, OLD.base, OLD.tasso, OLD.fonte, OLD.data_lettura);
+END;
+
+PRAGMA user_version = 3;

@@ -11,6 +11,7 @@ FONTI = [
     ("vinted_switch_deals", "Vinted",         "statistica",  "https://www.vinted.it/",    None),
     ("nscollectors",        "r/NSCollectors", "censimento",  None,                        None),
     ("cataloghi",           "Cataloghi",      "catalogo",    None,                        None),
+    ("cambi",               "Cambio BCE",     "cambio",      "https://frankfurter.app/",  None),
 ]
 
 # Campi di nintendo_eu.json non mappati su colonne: entrano in gioco.extra_json (YAGNI schema).
@@ -232,15 +233,51 @@ def carica_costanti(c):
                   (k, json.dumps(a.get(k))))
 
 
+def carica_cambi(c):
+    """I tassi di cambio nel DB, con la loro DATA e la loro FONTE.
+
+    Il tasso serve all'app per convertire in euro i prezzi di fonti estere (CeX UK vende
+    in sterline). L'app e' offline-first: non puo' chiedere il tasso al momento della
+    visualizzazione. Si scarica alla rigenerazione dei dati e si salva qui, cosi' il
+    numero convertito e' verificabile — accanto si mostra il cambio usato e il giorno.
+
+    Se `cambi.json` manca (nessuna rete durante il fetch) l'import NON fallisce: senza
+    tassi la conversione semplicemente non avviene, e il prezzo estero resta nella sua
+    valuta invece di essere convertito con un tasso inventato.
+    """
+    p = os.path.join(DATI, "fonti", "cambi.json")
+    if not os.path.exists(p):
+        print("  cambi.json assente: esegui scripts/fetch_cambi.py per la conversione in euro")
+        return 0
+    with open(p, encoding="utf-8") as f:
+        d = json.load(f)
+    n = 0
+    for valuta, x in (d.get("righe") or {}).items():
+        if not x.get("tasso") or not x.get("data"):
+            continue
+        c.execute("INSERT INTO cambio(valuta,base,tasso,fonte,data_lettura)"
+                  " VALUES(?,'EUR',?,?,?)"
+                  " ON CONFLICT(valuta,base) DO UPDATE SET"
+                  "   tasso=excluded.tasso, fonte=excluded.fonte, data_lettura=excluded.data_lettura",
+                  (valuta, float(x["tasso"]), x.get("fonte") or "cambi", x["data"]))
+        n += 1
+    return n
+
+
 def main(percorso=DB):
     print(f"DB: {percorso}")
     c = apri(percorso)
     letti, scritti = carica_catalogo(c)
     carica_costanti(c)
+    n_cambi = carica_cambi(c)
     n = arricchisci_nintendo(c)
     c.commit()
     print(f"  catalogo-grezzo.json: letti {letti} · scritti {scritti}")
     print(f"  nintendo_eu.json: arricchiti {n}")
+    if n_cambi:
+        tassi = " · ".join(f"1 {r[0]} = {r[1]} EUR ({r[2]})" for r in c.execute(
+            "SELECT valuta,tasso,data_lettura FROM cambio ORDER BY valuta"))
+        print(f"  cambi: {tassi}")
     print(f"  gioco={c.execute('SELECT count(*) FROM gioco').fetchone()[0]}"
           f" osservazione={c.execute('SELECT count(*) FROM osservazione').fetchone()[0]}"
           f" barcode={c.execute('SELECT count(*) FROM codice_a_barre').fetchone()[0]}")

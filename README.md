@@ -47,15 +47,17 @@ La risoluzione **non indovina mai**: se non c'è un EAN, lo dice.
 
 ## Limiti noti
 
-1. **Il codice a barre copre il 28,0% del catalogo** (814 giochi su 2911). Non esiste, al 2026-09-30, alcun
+1. **Il codice a barre copre il 31,5% del catalogo** (919 giochi su 2919). Non esiste, al 2026-09-30, alcun
    dataset aperto che associ un barcode a un gioco: `titledb`, `NX-DB`, `nswdb`, `switchbrew` e No-Intro
    contengono title ID e seriali `LA-H-...` ma **zero EAN**. La ricerca per titolo resta quindi la
    funzione principale; la scansione è una scorciatoia.
 2. **Un codice piccolo o sfocato può non essere leggibile su iPhone.** Safari iOS non espone
    `BarcodeDetector`: si usa un decoder WebAssembly locale, con i livelli di ritaglio descritti sopra.
    È una mitigazione, non una garanzia.
-3. **Il 61% dei giochi non ha un riferimento di prezzo** (1771 su 2911 senza alcun listino, più chi ne ha
-   uno solo). Per quelli l'app lo dichiara e non inventa un numero.
+3. **Il 49% dei giochi non ha alcun riferimento di prezzo** (1431 su 2919), e il 61% non ha un listino
+   (1779 su 2919). Per quelli l'app lo dichiara e non inventa un numero. I 213 giochi il cui listino è
+   presente in `data/fonti/deku.json` ma non entra nel catalogo sono il residuo noto della fusione
+   per titolo (vedi sotto).
 4. **Il listino eShop è il listino dell'edizione digitale**, non della cartuccia. La media lo combina
    con il listino cartuccia proprio per non dipendere da una sola delle due.
 5. **Nessun valore di mercato collezionistico** (PriceCharting, WATA/VGA): l'API è a pagamento.
@@ -181,6 +183,8 @@ resterebbe muta.
 | Rola Games | `rolagames.com/TitleListing.php` | tabella pubblica di rivenditore |
 | Open Products Facts | `world.openproductsfacts.org/api/v2` | **ODbL** — attribuzione obbligatoria |
 | Deku Deals | catalogo dei prezzi dei giochi fisici | dati raccolti dall'autore del repository |
+| CeX | indici Algolia `prod_cex_it`, `prod_cex_uk` | prezzi di rivendita del negozio; l'indice determina la valuta (EUR / GBP) |
+| Cambio | `api.frankfurter.app` | tassi di riferimento BCE, dominio pubblico |
 | barcode-detector / zxing-wasm | inclusi in `app/vendor/` | Apache-2.0 |
 
 Nintendo, Switch, Switch 2 e i nomi dei giochi sono marchi dei rispettivi proprietari. Questo progetto

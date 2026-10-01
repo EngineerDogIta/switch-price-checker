@@ -171,17 +171,41 @@ function risolviCodice(codiceGrezzo, formato, prezzo) {
 
 /* ---------- rendering ---------- */
 function eur(v) { return v == null ? "non disponibile" : v.toFixed(2).replace(".", ",") + " €"; }
+
+/* I tassi di cambio, con la loro data. L'app e' OFFLINE-FIRST: il tasso viaggia coi dati
+   invece di essere chiesto a un servizio al momento della visualizzazione. In negozio, o
+   in aereo, un fetch fallirebbe e il prezzo estero sparirebbe. */
+const CAMBI = DATI.cambi || {};
+
+/* Un importo nella sua valuta, con l'equivalente in euro quando esiste un tasso.
+   Il numero convertito NON si mostra mai identico a un prezzo in euro: accanto porta il
+   cambio usato e il giorno, perche' un importo convertito con un tasso vecchio non e' lo
+   stesso numero di uno in euro, e l'utente deve poterlo vedere.
+   Senza tasso l'importo RESTA nella sua valuta: un numero estero leggibile non inganna,
+   mentre un numero in euro inventato non e' verificabile da nessuno. */
+function importo(x) {
+  const val = x.valore;
+  if (val == null) return eur(null);
+  const v = x.valuta || "EUR";
+  if (v === "EUR") return eur(val);
+  const numerico = val.toFixed(2).replace(".", ",");
+  const c = CAMBI[v];
+  if (!c || !c.tasso) return numerico + " " + v;
+  const nota = `${numerico} ${v} · cambio ${c.tasso.toFixed(4).replace(".", ",")} del ${dataLettura({ data: c.data })}`;
+  return `${eur(val * c.tasso)} <span class="cambio-importo">${nota}</span>`;
+}
+
 function bloccoListini(g) {
   /* La data passa da dataLettura(): l'ISO grezzo `2026-09-22` nell'interfaccia
      era il secondo formato di data, accanto a `22/09/2026`. */
   return (g.listini || []).map((l) => `<li><span class="lato">${l.etichetta}
-    <span class="meta">${fonteLeggibile(l.fonte)}${dataLettura(l) ? " · " + dataLettura(l) : ""}</span></span><strong>${eur(l.valore)}</strong></li>`).join("");
+    <span class="meta">${fonteLeggibile(l.fonte)}${dataLettura(l) ? " · " + dataLettura(l) : ""}</span></span><strong>${importo(l)}</strong></li>`).join("");
 }
 function bloccoStatistiche(g) {
   const s = g.statistiche || [];
   if (!s.length) return `<li><span class="lato">nessuna statistica di distribuzione disponibile</span></li>`;
   return s.map((x) => `<li><span class="lato">${x.etichetta}
-    <span class="meta">${fonteLeggibile(x.fonte)}${dataLettura(x) ? " · " + dataLettura(x) : ""}</span></span><strong>${eur(x.valore)}</strong></li>`).join("");
+    <span class="meta">${fonteLeggibile(x.fonte)}${dataLettura(x) ? " · " + dataLettura(x) : ""}</span></span><strong>${importo(x)}</strong></li>`).join("");
 }
 
 function minimoNegozio(g) {
@@ -305,8 +329,8 @@ function renderRisultato(g, prezzo, registra) {
               <li${r.tipo === "minimo_negozio_oggi" ? ' class="minimo"' : ""}>
                 <span class="lato">${r.etichetta}
                   <span class="meta">${fonteLeggibile(r.fonte)}${r.data && r.data !== comune ? " \u00b7 " + dataBreve(r.data) : ""}</span>
-                  ${r.minimo != null ? `<span class="minimo-in-coda">minimo ${eur(r.minimo)}${r.n ? ` su ${r.n} offerte` : ""}</span>` : ""}</span>
-                <strong>${eur(r.valore)}</strong>
+                  ${r.minimo != null ? `<span class="minimo-in-coda">minimo ${importo({ valore: r.minimo, valuta: r.minimo_valuta })}${r.n ? ` su ${r.n} offerte` : ""}</span>` : ""}</span>
+                <strong>${importo(r)}</strong>
               </li>`).join("")}</ul>`;
           };
           return gruppo("Chiesti in negozio", chiesti) + gruppo("Ritiro dal negozio", ritiri);
@@ -434,10 +458,10 @@ function mostraLista(q) {
        quelli disponibili, che e' il prezzo piu' vicino a cio' che si paga. */
     const r = riferimentiPrezzo(g);
     const listino = g.ancora != null
-      ? { valore: g.ancora, fonte: fonteListino(g) }
+      ? { valore: g.ancora, valuta: g.ancora_valuta || "EUR", fonte: fonteListino(g) }
       : (r.length ? r[0] : null);
     const coda = listino
-      ? `<span class="cifra">${eur(listino.valore)}<span class="fonte-mini">${fonteLeggibile(listino.fonte)}</span></span>`
+      ? `<span class="cifra">${importo(listino)}<span class="fonte-mini">${fonteLeggibile(listino.fonte)}</span></span>`
       : `<span class="cifra vuota">—</span>`;
     /* La parte che distingue resta in coda al titolo e prende un peso diverso:
        cosi' l'occhio cade sulla parola che cambia, non sul prefisso ripetuto. */
@@ -712,6 +736,7 @@ function riferimentiPrezzo(g) {
     righe.push({
       etichetta: fisici.length ? "Listino cartuccia" : "Listino",
       valore: fisici.length ? fisici[0].valore : g.ancora,
+      valuta: fisici.length ? (fisici[0].valuta || "EUR") : (g.ancora_valuta || "EUR"),
       fonte: fisici.length ? fonteLeggibile(fisici[0].fonte)
         : ((g.listini || []).length === 1 ? fonteLeggibile(g.listini[0].fonte) : "media dei listini"),
       data: date.length ? date[date.length - 1] : "",
@@ -723,6 +748,7 @@ function riferimentiPrezzo(g) {
     righe.push({
       etichetta: ETICHETTE_PREZZO[s.tipo],
       valore: s.valore,
+      valuta: s.valuta || "EUR",
       fonte: s.fonte || "",
       data: s.data_lettura || "",
       n: s.n || 0,
@@ -744,6 +770,7 @@ function riferimentiPrezzo(g) {
   if (rigaListino && rigaMinimo && rigaListino.valore > 0
       && Math.abs(rigaMinimo.valore - rigaListino.valore) / rigaListino.valore < SOGLIA_ACCORPAMENTO) {
     rigaListino.minimo = rigaMinimo.valore;
+    rigaListino.minimo_valuta = rigaMinimo.valuta || "EUR";
     rigaListino.n = rigaMinimo.n || 0;
     rigaListino.accorpato = true;
     righe.splice(righe.indexOf(rigaMinimo), 1);

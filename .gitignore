@@ -30,3 +30,6 @@ db/*.bak
 db/*.sqlite-wal
 db/*.sqlite-shm
 data/incoming/
+
+# definizioni di agenti di altri strumenti: non appartengono a questo repository
+.opencode/
