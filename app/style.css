@@ -320,8 +320,11 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
   /* `main` si allarga solo qui: 640px e' la misura del telefono, e a 1180px la lista
      ha ~360px (come un telefono) e la scheda il resto. */
   main { max-width: 1180px; }
+  /* `position: relative` da' a #vista un contenitore di riferimento: senza, un
+     discendente in `position: absolute` si ancorerebbe al viewport e uscirebbe dal
+     layout della pagina. Serve al solo #risultato qui sotto. */
   #vista { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
-           gap: 0 28px; align-items: start; }
+           gap: 0 28px; align-items: start; position: relative; }
   /* Chi sta a sinistra: il campo di ricerca (che e' anche il fuoco della pagina), il
      conteggio e i risultati. #storico resta in fondo alla colonna come sul telefono.
      `#lista` e' l'ULTIMO selettore della lista: il test legge la sua cella cercando il
@@ -329,8 +332,15 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
   #vista > #cerca, #vista > #conteggio, #vista > #storico, #vista > #lista { grid-column: 1; }
   /* Il dettaglio prende la colonna 2 dalla PRIMA riga: si allinea in alto col campo di
      ricerca, cosi' i due pannelli si leggono come una cosa sola.
-     `grid-row: 1` e non `1 / -1`: con le righe implicite `-1` non e' affidabile, e il
-     contenuto piu' alto della riga 1 esce dal proprio riquadro senza essere tagliato —
-     che e' esattamente cio' che serve (la scheda e' alta, la lista continua sotto). */
-  #vista > #risultato { grid-column: 2; grid-row: 1; }
+     E' FUORI DAL FLUSSO, e non e' un dettaglio: `grid-row: 1` metteva la scheda (alta
+     ~900px) nella riga 1 e le righe implicite del grid si dimensionano sull'elemento
+     piu' alto. La riga 1 cresceva fino a ~870px, quindi `#conteggio`, `#lista` e
+     `#storico` — che stanno in colonna 1 senza una riga esplicita — finivano collocati
+     nella riga 2, cioe' SOTTO una colonna sinistra vuota: per vedere i risultati
+     bisognava scorrere di ~870px (misurato: lista a top 918px, scheda a top 41px).
+     Con `position: absolute` ancorato alla propria area (colonna 2, riga 1) e
+     `left/right: 0`, la scheda resta in alto a destra e NON contribuisce piu' all'altezza
+     della riga: la lista riparte subito sotto il campo di ricerca (top 151px). */
+  #vista > #risultato { grid-column: 2; grid-row: 1;
+                        position: absolute; top: 0; left: 0; right: 0; }
 }

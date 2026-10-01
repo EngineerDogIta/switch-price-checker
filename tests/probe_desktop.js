@@ -41,10 +41,15 @@ async function misura(larghezza, altezza) {
   await sleep(250);
   await esprimi(`document.querySelector("#lista button").click();`);
   await sleep(250);
+  // NON si puo' restituire direttamente il DOMRect: le sue proprieta' stanno sul
+  // prototipo e CDP con returnByValue le serializza come {}. Si copiano su un oggetto
+  // letterale, che attraversa il confine come numeri veri.
+  // La lista deve restare SOTTO IL CAMPO, non sotto la scheda: se la scheda (alta
+  // ~900px) gonfia la riga 1 della griglia, la colonna sinistra finisce nella riga 2
+  // e per vedere i risultati bisogna scorrere di ~870px. `lista.top < dett.bottom`
+  // significa che la lista COMINCIA mentre la scheda e' ancora a schermo, cioe' le due
+  // colonne stanno davvero una accanto all'altra.
   const out = await esprimi(`(() => {
-    // NON si puo' restituire direttamente il DOMRect: le sue proprieta' stanno sul
-    // prototipo e CDP con returnByValue le serializza come {}. Si copiano su un oggetto
-    // letterale, che attraversa il confine come numeri veri.
     const r = (s) => { const b = document.querySelector(s).getBoundingClientRect();
                        return { left: b.left, right: b.right, top: b.top, bottom: b.bottom }; };
     return { lista: r("#lista"), dett: r("#risultato"), cerca: r("#cerca"),
@@ -64,6 +69,13 @@ async function misura(larghezza, altezza) {
     "1200: dettaglio allineato in alto": Math.abs(d.dett.top - d.cerca.top) < 24,
     "1200: una sola riga marcata": d.marcatii === 1,
     "1200: la lista ha righe": d.n > 0,
+    // Il difetto della colonna sinistra vuota: la scheda alta gonfiava la riga 1 della
+    // griglia e la lista finiva SOTTO la scheda (misurato: lista.top 918px contro
+    // scheda.top 41px). La lista deve partire accanto al campo, non oltre la scheda.
+    "1200: la lista parte sotto il campo, non sotto la scheda":
+      d.lista.top <= d.cerca.bottom + 120,
+    "1200: la lista comincia mentre la scheda e' a schermo":
+      d.lista.top < d.dett.bottom,
     "390: impilati (dettaglio sopra la lista)": m.dett.bottom <= m.lista.top + 1,
   };
   let ko = 0;

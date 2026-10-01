@@ -396,6 +396,34 @@ class TestDesktopDueColonne(unittest.TestCase):
         self.assertIn("vuoto", _css(), "`.vuoto` deve restare stilizzata")
 
 
+class TestDesktopNelBrowser(unittest.TestCase):
+    """Le regole CSS del desktop si possono ispezionare, ma il LAYOUT vero lo decide il
+    browser: il probe `tests/probe_desktop.js` apre la pagina a 1200px e a 390px e legge
+    i rettangoli calcolati.
+
+    BUG STORICO: la scheda (alta ~900px) stava in `grid-row: 1` e le righe implicite
+    della griglia si dimensionano sull'elemento piu' alto. La riga 1 cresceva fino a
+    ~870px e `#conteggio`/`#lista`/`#storico`, in colonna 1 senza riga esplicita,
+    finivano collocati nella riga 2: la colonna sinistra restava VUOTA e per vedere i
+    risultati bisognava scorrere di ~870px (misurato: lista.top 918px, scheda.top 41px).
+    Il CSS era «corretto» per i test statici: solo il DOM vivo se ne accorge.
+    """
+
+    BRAVE = "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"
+
+    @unittest.skipUnless(os.path.exists(BRAVE) and shutil.which("node"),
+                         "serve node e Brave per il probe nel browser")
+    def test_il_probe_desktop_passa(self):
+        r = subprocess.run(["node", "tests/probe_desktop.js"],
+                           cwd=BASE, capture_output=True, text=True, timeout=180)
+        self.assertEqual(r.returncode, 0,
+                         "il probe e' uscito non-zero:\n" + r.stdout + r.stderr[-800:])
+        self.assertIn("PROBE OK", r.stdout,
+                      "il layout desktop non rispetta le attese:\n" + r.stdout)
+        self.assertNotIn("NO  ", r.stdout,
+                         "almeno un controllo del layout fallisce:\n" + r.stdout)
+
+
 class TestDisallineamentoSchedaListaStorico(unittest.TestCase):
     """Il gioco aperto nella scheda, la riga marcata nella lista e la voce dello
     storico devono raccontare la STESSA cosa.
