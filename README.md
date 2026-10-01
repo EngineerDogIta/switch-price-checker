@@ -1,7 +1,7 @@
 # Prezzi Switch
 
 [![Pages](https://img.shields.io/github/actions/workflow/status/EngineerDogIta/switch-price-checker/pages.yml?label=pages&logo=github)](https://github.com/EngineerDogIta/switch-price-checker/actions/workflows/pages.yml)
-[![Test](https://img.shields.io/badge/tests-400%20passing-brightgreen)](tests/)
+[![Test](https://img.shields.io/badge/tests-427%20passing-brightgreen)](tests/)
 [![Dipendenze](https://img.shields.io/badge/dipendenze-nessuna-blue)](scripts/)
 [![Offline](https://img.shields.io/badge/offline-first-important)](#)
 [![Nintendo Switch](https://img.shields.io/badge/Nintendo-Switch%201%20%2F%202-e60012)](#)
@@ -94,6 +94,21 @@ python3 scripts/verify.py; echo "exit=$?"
 python3 -m unittest discover -s tests -t .
 ```
 
+**I test nel browser** (`tests/test_selenium.py`) guidano l'app vera — aprono `index.html`, digitano,
+cliccano e leggono il DOM calcolato — e coprono i percorsi d'uso e la resa a 1200px e a 390px. Sono
+**opzionali**: senza Selenium o senza un browser si saltano, e la suite normale resta verde. Per eseguirli
+serve un ambiente a parte (Brave o Chrome già installati):
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m unittest tests.test_selenium -v
+```
+
+`selenium` è una dipendenza **solo di sviluppo** (`requirements-dev.txt`): non entra in nessun artefatto
+e la pipeline resta a sola libreria standard. Un job in `.github/workflows/test.yml` li esegue con il
+Chrome del runner.
+
 **Il database è la fonte di verità: il JSON si rigenera, non si modifica a mano.** Le soglie del catalogo
 (tolleranza, soglia in euro) vivono nella tabella `costante` del database, fuori dal codice.
 
@@ -122,7 +137,7 @@ fotocamera servono `https://` o `localhost`.
 │   ├── schema.sql        #   DDL corrente
 │   └── migrazioni/       #   0001..0005, applicate in ordine da db.py init
 ├── scripts/              #   pipeline dei dati (Python 3, sola libreria standard)
-├── tests/                #   suite (400 test)
+├── tests/                #   suite (427 test, di cui 25 nel browser)
 ├── data/                 #   dati di lavoro, rigenerabili e non versionati
 └── .github/workflows/    #   pubblicazione su GitHub Pages
 ```
