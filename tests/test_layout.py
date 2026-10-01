@@ -336,6 +336,38 @@ class TestDesktopDueColonne(unittest.TestCase):
         d = _blocco_media(_css(), self.MIN)
         self.assertIsNotNone(d, f"manca @media (min-width: {self.MIN}px) in app/style.css")
 
+    def test_vista_diventa_griglia_a_due_colonne(self):
+        d = _blocco_media(_css(), self.MIN)
+        reg = re.search(r"#vista\s*\{([^}]*)\}", d or "")
+        self.assertIsNotNone(reg, "#vista non e' dichiarato nel blocco desktop")
+        self.assertIn("display: grid", reg.group(1))
+        self.assertIn("grid-template-columns", reg.group(1))
+
+    def test_lista_a_sinistra_e_dettaglio_a_destra(self):
+        d = _blocco_media(_css(), self.MIN)
+        lista = re.search(r"#lista\s*\{([^}]*)\}", d or "")
+        dett = re.search(r"#risultato\s*\{([^}]*)\}", d or "")
+        self.assertIsNotNone(lista, "#lista non ha una cella nel blocco desktop")
+        self.assertIsNotNone(dett, "#risultato non ha una cella nel blocco desktop")
+        self.assertIn("grid-column: 1", lista.group(1))
+        self.assertIn("grid-column: 2", dett.group(1))
+
+    def test_il_mobile_non_cambia(self):
+        """Fuori dalle media query `#vista` NON e' una griglia: il mobile resta com'e'."""
+        reg = re.search(r"#vista\s*\{([^}]*)\}", _fuori_dai_media(_css()))
+        self.assertTrue(reg is None or "display: grid" not in reg.group(1),
+                        "#vista e' una griglia ANCHE sul mobile: il layout mobile e' cambiato")
+
+    def test_la_larghezza_si_estende_solo_da_desktop(self):
+        base = re.search(r"(?<![\w-])main\s*\{([^}]*)\}", _fuori_dai_media(_css()))
+        self.assertIsNotNone(base, "manca la regola `main` di base")
+        self.assertIn("max-width: 640px", base.group(1),
+                      "la larghezza del mobile non deve cambiare")
+        d = _blocco_media(_css(), self.MIN)
+        largo = re.search(r"main\s*\{([^}]*)\}", d or "")
+        self.assertIsNotNone(largo, "il blocco desktop non allarga `main`")
+        self.assertIn("max-width: 1180px", largo.group(1))
+
 
 if __name__ == "__main__":
     unittest.main()
