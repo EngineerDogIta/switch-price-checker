@@ -4,19 +4,10 @@ const ANCORE = DATI.ancore || {};
 const TOLLERANZA = ANCORE.tolleranza != null ? ANCORE.tolleranza : 0.15;
 const SOGLIA_EUR = ANCORE.soglia_eur != null ? ANCORE.soglia_eur : 5.0;
 const FORMATI = ["ean_13", "ean_8", "upc_a", "upc_e", "qr_code"];
-/* Il prezzo digitato APPARTIENE a un gioco, non alla sessione.
-   Era globale e non si azzerava: confrontato un prezzo su una cartuccia, quel numero
-   restava nel campo e veniva riportato sulla cartuccia successiva, dove l'app calcolava
-   uno scarto su un prezzo che l'utente non aveva inserito li'. In fiera si confrontano
-   piu' pezzi uno dopo l'altro: era il gesto piu' frequente a produrre un numero falso.
-   Ora il prezzo e' legato all'IDENTITA' del gioco (`id`): cambiando gioco non lo segue.
-   E la stessa identita' deve valere nel salvataggio dello storico, non solo
-   nell'apertura: con `titolo_norm` il prezzo di Balatro per Switch 2 finiva sulla voce
-   di Switch 1, perche' le due edizioni condividono il titolo normalizzato. */
-let prezzoDigitato = null;
-let prezzoDi = null;              /* a quale gioco appartiene prezzoDigitato */
-/* il titolo normalizzato del gioco aperto: serve al confronto mentre si digita */
-let giocoCorrente = null;
+/* Il confronto col prezzo che si ha in mano e' stato RIMOSSO — campo, blocco dello
+   scarto e salvataggio nello storico. Tornera' in una forma DIVERSa: un prezzo
+   associato a una NOTA (lo stand di una fiera, il nome di un negozio), perche' l'app
+   deve valere per i NEGOZI FISICI come per le fiere, non solo per le fiere. */
 /* Un EAN puo' stare su piu' righe: la stessa scatola e' censita per Switch 1 e per
    Switch 2 (misurato: 50 EAN su piattaforme diverse). Con una Map vince l'ULTIMA
    assegnata, cioe' sempre la riga nsw2, e scansionando un gioco Switch 1 si apriva
@@ -53,7 +44,12 @@ for (const g of GIOCHI) {
 }
 
 /* ---------- storico delle cartucce viste: solo sul telefono, mai in rete ---------- */
-const CHIAVE_STORICO = "switch-prezzi:storico:v1";
+const CHIAVE_STORICO = "switch-prezzi:storico:v2";
+/* La v1 e' quella scritta fino a oggi: le sue voci portano `prezzo` e `scarto`, campi
+   che con la rimozione del confronto non esistono piu'. Si legge UNA volta, si tiene
+   solo cio' che la v2 usa, si riscrive in v2 — e la v1 NON si cancella: e' il punto di
+   recupero se un domani si volesse ricostruire il prezzo digitato. */
+const CHIAVE_STORICO_V1 = "switch-prezzi:storico:v1";
 const MAX_STORICO = 40;
 function memoriaDisponibile() {
   /* Safari vieta localStorage su file:// e in navigazione privata: senza questa
@@ -69,66 +65,44 @@ const CON_MEMORIA = memoriaDisponibile();
 function leggiStorico() {
   if (!CON_MEMORIA) return [];
   try {
-    const v = JSON.parse(localStorage.getItem(CHIAVE_STORICO) || "[]");
-    return Array.isArray(v) ? v : [];
+    const v2 = localStorage.getItem(CHIAVE_STORICO);
+    if (v2 != null) {
+      const v = JSON.parse(v2);
+      return Array.isArray(v) ? v : [];
+    }
+    /* Prima apertura dopo il cambio di chiave: si migra la v1 IN SOLA LETTURA. Le
+       voci vecchie si riducono ai campi che la v2 usa; `prezzo` e `scarto` cadono. */
+    const vecchie = JSON.parse(localStorage.getItem(CHIAVE_STORICO_V1) || "[]");
+    if (!Array.isArray(vecchie) || !vecchie.length) return [];
+    const nuove = vecchie
+      .filter((x) => x && x.id != null)
+      .map((x) => ({
+        id: x.id, titolo: x.titolo, piattaforma: x.piattaforma,
+        ancora: x.ancora == null ? null : x.ancora, quando: x.quando,
+      }));
+    scriviStorico(nuove);
+    return nuove;
   } catch (_) { return []; }
 }
 function scriviStorico(voci) {
   if (!CON_MEMORIA) return;
   try { localStorage.setItem(CHIAVE_STORICO, JSON.stringify(voci)); } catch (_) { /* pieno o vietato */ }
 }
-function registraStorico(g, prezzo) {
-  /* La voce salva il prezzo DIGITATO (e l'ancora come ripiego): lo storico ricadeva
-     su `eur(null)` — l'etichetta che sostituisce un valore mancante — su 2 voci su 12
-     perche' salvava solo l'ancora, che puo' essere nulla. E salva lo scarto percentuale
-     FIRMATO rispetto al riferimento usato — un dato, mai un giudizio. */
+function registraStorico(g) {
+  /* La voce e' la CARTUCCIA VISTA: identita', titolo, piattaforma, cifra di
+     riferimento (il listino della cartuccia, un dato del catalogo) e la data. Il
+     prezzo digitato e lo scarto non esistono piu': il confronto e' stato rimosso. */
   if (!CON_MEMORIA || !g) return leggiStorico();
-  const e = esitoStorico(g, prezzo);
   const voce = {
     id: g.id,
     titolo: g.titolo,
     piattaforma: g.piattaforma,
     ancora: g.ancora,
-    prezzo: prezzo == null ? null : prezzo,
-    scarto: e ? e.firmato : null,
-    riferimento: e ? e.chi : "",
     quando: new Date().toISOString().slice(0, 10),
   };
   const voci = [voce].concat(leggiStorico().filter((x) => x.id !== g.id)).slice(0, MAX_STORICO);
   scriviStorico(voci);
   return voci;
-}
-
-/* ---------- esito dello storico: un numero e una forma, nessun colore da solo ---------- */
-const ESITO_FORMA = { sopra: "\u25b2", sotto: "\u25bc", pari: "\u25cf" };
-function esitoStorico(g, prezzo) {
-  /* L'esito e' lo SCARTO PERCENTUALE FIRMATO rispetto al riferimento, piu' una
-     FORMA che non dipende dal colore: tre colori a 10px sotto la luce forte di un
-     negozio sono indistinguibili, e il verde/rosso e' la coppia peggiore per la
-     deuteranopia. Il riferimento e' il listino; se manca, il piu' alto disponibile,
-     nominato. `null` quando non c'e' nulla da confrontare: nessuna parola al posto
-     di un numero. */
-  if (!g || prezzo == null) return null;
-  let rif = g.ancora;
-  let chi = "listino";
-  if (rif == null) {
-    const r = riferimentiPrezzo(g);
-    if (!r.length) return null;
-    rif = r[0].valore;
-    chi = r[0].etichetta.toLowerCase();
-  }
-  const c = confrontoPrezzo(prezzo, rif);
-  if (!c) return null;
-  const sopra = c.scarto_percento > 0;
-  const verso = c.scarto_percento === 0 ? "pari" : (sopra ? "sopra" : "sotto");
-  return {
-    verso,
-    forma: ESITO_FORMA[verso],
-    segno: sopra ? "+" : (c.scarto_percento < 0 ? "\u2212" : ""),
-    percento: Math.abs(c.scarto_percento),
-    firmato: c.scarto_percento,
-    chi,
-  };
 }
 
 /* ---------- codici ---------- */
@@ -182,13 +156,11 @@ function normalizzaScansione(grezzo, formato) {
 }
 
 /* ---------- risoluzione dei codici ---------- */
-function risolviCodice(codiceGrezzo, formato, prezzo) {
+function risolviCodice(codiceGrezzo, formato) {
   const r = normalizzaScansione(codiceGrezzo, formato);
   const box = document.getElementById("risultato");
   if (r.ean) {
     const g = giocoDaBarcode(r.ean);
-    /* `prezzo` appartiene al gioco aperto PRIMA della scansione: passarlo al gioco
-       trovato era un'altra via del difetto A1 (colava sulla cartuccia scansionata). */
     if (g) { renderRisultato(g); return { esito: "trovato", ean: r.ean, gioco: g }; }
     /* La copertura si conta sul DATASET, non si scrive a mano: una cifra fissa
        invecchia e diventa falsa (diceva ~470 su ~2000, misurato 919 su 2919). */
@@ -255,66 +227,6 @@ function minimoNegozio(g) {
   return s ? { valore: s.valore, n: s.n || 0, fonte: s.fonte, data: s.data_lettura } : null;
 }
 
-function bloccoConfronto(g, prezzo) {
-  /* Il confronto col prezzo che si ha in mano: SOLO NUMERI e il nome del
-     riferimento. Vive in #esito-prezzo e si aggiorna da solo mentre si digita, cosi'
-     la scheda non viene ridisegnata e il campo non perde il fuoco.
-     Il riferimento e' il listino; se manca (1771 giochi su 2911 non ce l'hanno) si
-     usa il riferimento piu' alto disponibile e lo si NOMINA: un numero senza il suo
-     metro non significa niente, e un campo che accetta il numero senza rispondere e'
-     indistinguibile da un'app rotta. Senza alcun riferimento il blocco e' vuoto: la
-     decisione D3 dice che il campo non si disegna affatto, mai un campo muto.
-     Nessun giudizio: «+25% sul listino» da' il dato; un'etichetta di giudizio
-     (il vecchio blocco, rimosso) direbbe cosa pensare. */
-  if (prezzo == null) return "";
-  let rif = g.ancora;
-  let chi = "listino";
-  let fonteRif = "";
-  if (rif == null) {
-    const r = riferimentiPrezzo(g);
-    if (!r.length) return "";               /* niente da confrontare: il campo non si mostra */
-    rif = r[0].valore;                      /* ordinati a ritroso: il piu' alto */
-    chi = r[0].etichetta.toLowerCase();
-    /* Il numero del riferimento va nominato CON la sua fonte (regola P5: mai un
-       numero senza provenienza), e senza underscore. */
-    fonteRif = r[0].fonte ? ` \u00b7 ${fonteLeggibile(r[0].fonte)}` : "";
-  }
-  const c = confrontoPrezzo(prezzo, rif);
-  if (!c) return "";
-  const sopra = c.scarto_percento > 0;
-  /* Il meno tipografico (U+2212), calcolato UNA volta: percentuale ed euro devono
-     portare lo stesso segno, o due convenzioni opposte nella stessa riga fanno
-     leggere il numero al contrario. */
-  const segno = sopra ? "+" : (c.scarto_percento < 0 ? "\u2212" : "");
-  const classe = Math.abs(c.scarto_percento) < 1 ? "pari" : sopra ? "sopra" : "sotto";
-  /* Il riferimento si nomina UNA volta, nella riga dello scarto in euro, dove porta
-     anche il suo valore: prima compariva due volte («−25% su listino» e poi «sul
-     listino di 59,99 €»), cioe' tre volte lo stesso fatto contando la cifra grande. */
-  const delta = c.scarto_percento === 0
-    ? "uguale al riferimento"
-    : `${segno}${Math.abs(c.scarto_percento)}%`;
-  /* La magnitudine dello scarto in euro si ricava dal suo segno: qui NON si usa
-     Math.abs, che cancellava il meno e faceva leggere «9,90 € sul listino» per
-     20,00 € su un listino di 29,90 €. */
-  /* UNA SOLA VOLTA IL FATTO. Prima la stessa informazione compariva tre volte —
-     «45,00 € · −25% su listino · −14,99 € sul listino di 59,99 €» — dove il
-     riferimento (59,99) e lo scarto (−25%) erano gia' detti. Ora si mostra lo SCARTO
-     IN EURO, che e' la forma piu' concreta in negozio, e il riferimento si nomina
-     UNA volta con la sua fonte. La percentuale resta nel delta sopra. */
-  const scartoEuro = c.scarto_euro < 0 ? -c.scarto_euro : c.scarto_euro;
-  const rigaEuro = c.scarto_percento === 0 ? "" :
-    `<span class="meta">${segno}${eur(scartoEuro)} rispetto al ${chi} di ${eur(rif)}${fonteRif}</span>`;
-  return `
-    <div class="confronto-riga ${classe}">
-      <span class="etichetta">Il prezzo che hai in mano</span>
-      <div class="numeri">
-        <strong>${eur(prezzo)}</strong>
-        <span class="delta">${delta}</span>
-      </div>
-      ${rigaEuro}
-    </div>`;
-}
-
 function chiudiScheda() {
   /* Svuota la scheda e rimette la lista dei risultati, con la query che e' ancora
      nel campo di ricerca. Nessuno stato salvato: il campo e' gia' la fonte.
@@ -333,23 +245,6 @@ function renderRisultato(g, prezzo, registra) {
       o leggi il codice dal retro della scatola.</p>`;
     return;
   }
-  /* L'IDENTITA' E' `id`, NON `titolo_norm`. Con titolo_norm la guardia non chiudeva il
-     difetto: due EDIZIONI dello stesso gioco (Balatro per Switch 1 e per Switch 2)
-     condividono il titolo normalizzato — 60 gruppi nel catalogo — e il prezzo di una
-     colava sull'altra, che lo presentava come un confronto valido.
-     E le PROVENIENZE vanno distinte, perche' i gesti sono due e opposti:
-       - `prezzo === undefined`  -> l'utente ha APERTO una riga. Se e' lo STESSO gioco
-         (riaperto dallo storico) il prezzo e' un dato di quel gioco e si conserva;
-         se e' un gioco diverso, si azzera: e' il difetto A1.
-       - `prezzo === null`       -> l'utente ha SVUOTATO il campo: azzeramento voluto.
-       - altrimenti              -> un prezzo passato dal chiamante per QUEL gioco.
-     Prima si azzera, poi si adotta: adottare prima aggira la guardia (verificato). */
-  const stesso = (prezzoDi === g.id);
-  if (!stesso) { prezzoDigitato = null; prezzoDi = g.id; }
-  if (prezzo !== undefined && prezzo !== null) prezzoDigitato = prezzo;
-  giocoCorrente = g.id;
-  const p = prezzoDigitato;
-  const mn = minimoNegozio(g);
   const righe = riferimentiPrezzo(g);
   const note = [];
   if (g.ancora_incerta) note.push("i listini divergono molto: riferimento poco affidabile.");
@@ -380,14 +275,6 @@ function renderRisultato(g, prezzo, registra) {
                 (t) => `${t[0]} ${t[1]}`).join(", ")}</p>` : "")}
         </div>
       </div>
-      <div id="esito-prezzo">${bloccoConfronto(g, p)}</div>
-      ${(g.ancora != null || righe.length) ? `
-      <div class="confronta">
-        <label for="prezzo">Hai un prezzo in mano? Confronta…</label>
-        <input id="prezzo" type="number" inputmode="decimal" step="0.01" min="0"
-               placeholder="€" aria-label="Prezzo in negozio"
-               value="${p == null ? "" : p}">
-      </div>` : ""}
 
       <div class="riferimenti">
         <span class="etichetta">Riferimenti di prezzo</span>
@@ -439,7 +326,7 @@ function renderRisultato(g, prezzo, registra) {
   if (r0.top >= window.innerHeight || r0.bottom <= 0) {
     box.scrollIntoView({ block: "start", behavior: "instant" });
   }
-  if (registra !== false) renderStorico(registraStorico(g, p));
+  if (registra !== false) renderStorico(registraStorico(g));
 }
 
 function dataLettura(s) {
@@ -657,8 +544,6 @@ function mostraLista(q) {
   avviso.textContent = totale > res.length ? `${res.length} di ${totale}` : "";
   lista.before(avviso);
   lista.querySelectorAll("button").forEach((b) =>
-    /* Nessun prezzo passato: `renderRisultato` tiene lo stato SOLO se e' lo stesso
-       gioco, altrimenti azzera. Passare `prezzoCorrente()` era la via del difetto A1. */
     b.addEventListener("click", () => renderRisultato(res[Number(b.dataset.i)])));
   /* Il troncamento del prefisso va DICHIARATO, non subito: «The Legend of Heroes: Trails
      of Cold Steel III» rendeva «The Legend of Heroes: Trails of III» — 9 caratteri
@@ -670,14 +555,6 @@ function mostraLista(q) {
     if (pre.scrollHeight > pre.clientHeight + 2) rt.classList.add("troncato");
   });
 }
-function prezzoCorrente() {
-  /* Il campo #prezzo vive DENTRO la scheda e non esiste prima di aprire un gioco.
-     Leggerlo qui dal DOM darebbe un TypeError (null.value) e l'app morirebbe al
-     primo clic sulla lista o al primo codice scansionato. Lo stato sopravvive al
-     ridisegno della scheda, quindi e' l'unica cosa affidabile da leggere. */
-  return prezzoDigitato;
-}
-
 /* ---------- storico: disegno ---------- */
 function renderStorico(voci) {
   const box = document.getElementById("storico");
@@ -692,43 +569,25 @@ function renderStorico(voci) {
   box.innerHTML = `
     <div class="storico-testa">
       <h3>Cartucce viste (${v.length})</h3>
-      <span class="legenda-esito">scarto % su listino \u00b7 ▲ sopra \u00b7 ▼ sotto \u00b7 ● uguale</span>
       <button class="azzera" type="button" id="btn-azzera">azzera</button>
     </div>
     <ul>${v.map((x, i) => {
-      /* La cella del prezzo mostra una CIFRA o niente: la parola lunga che `eur()`
-         stampa su null e' un'etichetta dove serve un numero. Il prezzo digitato
-         vince sull'ancora; se non c'e' ne' l'uno ne' l'altra la cella resta vuota. */
-      const cifra = x.prezzo != null ? x.prezzo : (x.ancora != null ? x.ancora : null);
-      /* Lo scarto salvato e' un numero firmato: il verso si ricalcola da esso, cosi'
-         le voci vecchie (senza il campo) restano leggibili come «uguale». */
-      const sc = x.scarto;
-      const e = sc == null ? null
-        : { verso: sc === 0 ? "pari" : (sc > 0 ? "sopra" : "sotto"),
-            segno: sc > 0 ? "+" : (sc < 0 ? "\u2212" : ""),
-            percento: Math.abs(sc), chi: x.riferimento || "listino" };
-      /* Il riferimento si NOMINA e si MOSTRA: un confronto senza il suo termine di
-         paragone non e' verificabile (nel blocco vivo il numero c'e'). */
-      const rifTxt = x.ancora != null ? ` (${eur(x.ancora)})` : "";
-      const esitoTesto = !e ? "" : (e.verso === "pari" ? "uguale" : `${e.segno}${e.percento}%${rifTxt}`);
+      /* La cella mostra la cifra di RIFERIMENTO (il listino della cartuccia) o niente:
+         il prezzo digitato non esiste piu'. Una cifra o un vuoto, mai una parola al
+         posto di un numero. */
+      const cifra = x.ancora == null ? null : x.ancora;
       return `
       <li><button type="button" data-i="${i}">
-        <span class="esito ${e ? e.verso : ""}">${e ? ESITO_FORMA[e.verso] : ""}</span>
         <span class="chi"><strong>${x.titolo}</strong>
           <span class="meta">${x.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"} \u00b7 ${dataBreve(x.quando)}</span></span>
-        <span class="destra"><span class="prezzo">${cifra == null ? "" : eur(cifra)}</span>
-          <span class="esito ${e ? e.verso : ""}">${esitoTesto}${e && e.verso !== "pari" ? ` <span class="rispetto">su ${e.chi}</span>` : ""}</span></span>
+        <span class="destra"><span class="prezzo">${cifra == null ? "" : eur(cifra)}</span></span>
       </button></li>`;
     }).join("")}</ul>`;
   box.querySelectorAll("ul button").forEach((b) => b.addEventListener("click", () => {
     const voce = v[Number(b.dataset.i)];
     const g = GIOCHI.find((x) => x.id === voce.id);
     /* registra=false: riaprire una voce non deve riscriverla e riordinarle tutte */
-    /* `voce.prezzo` appartiene a QUELLA voce di storico: e' un dato, non uno stato.
-       `prezzoCorrente()` invece appartiene al gioco aperto e passarlo a un altro gioco
-       e' la stessa eredita' che causava il difetto. Se la voce non ha un prezzo, non
-       se ne passa nessuno: il campo nasce vuoto. */
-    if (g) renderRisultato(g, voce.prezzo != null ? voce.prezzo : undefined, false);
+    if (g) renderRisultato(g, false);
   }));
   const azz = document.getElementById("btn-azzera");
   if (azz) azz.addEventListener("click", () => {
@@ -803,7 +662,7 @@ async function loop() {
   if (letto) {
     const formato = letto.format || letto.formatString || "";
     chiudiScanner();
-    risolviCodice(letto.rawValue != null ? letto.rawValue : letto.rawText, formato, prezzoCorrente());
+    risolviCodice(letto.rawValue != null ? letto.rawValue : letto.rawText, formato);
     return;
   }
   stato.textContent = "Cerco il codice… se è piccolo, usa «Da una foto» e ritaglia.";
@@ -873,7 +732,7 @@ async function scansionaDaImmagine() {
     return;
   }
   const formato = letto.format || letto.formatString || "";
-  risolviCodice(letto.rawValue != null ? letto.rawValue : letto.rawText, formato, prezzoCorrente());
+  risolviCodice(letto.rawValue != null ? letto.rawValue : letto.rawText, formato);
 }
 
 /* ---------- riferimenti di prezzo: dati, non indicazioni ---------- */
@@ -979,18 +838,6 @@ function riferimentiPrezzo(g) {
 }
 /* === riferimentiPrezzo: fine === */
 
-/* === confrontoPrezzo: inizio === */
-function confrontoPrezzo(prezzo, riferimento) {
-  /* Il confronto fra il prezzo digitato e un riferimento. Restituisce NUMERI:
-     la formulazione sta nell'interfaccia, e resta neutra. */
-  if (prezzo == null || riferimento == null || riferimento <= 0) return null;
-  return {
-    scarto_euro: prezzo - riferimento,
-    scarto_percento: Math.round((prezzo / riferimento - 1) * 100),
-  };
-}
-/* === confrontoPrezzo: fine === */
-
 /* ---------- avvio ---------- */
 document.getElementById("btn-scanner").addEventListener("click", avviaScanner);
 document.getElementById("btn-chiudi-scan").addEventListener("click", chiudiScanner);
@@ -1002,21 +849,6 @@ document.getElementById("btn-leggi-foto").addEventListener("click", scansionaDaI
 document.getElementById("btn-annulla-foto").addEventListener("click", () =>
   document.getElementById("dlg-foto").close());
 document.getElementById("q").addEventListener("input", (e) => mostraLista(e.target.value));
-/* #prezzo vive dentro la scheda, che viene ridisegnata a ogni apertura: si usa la
-   delega su #risultato e si aggiorna SOLO il blocco del confronto, altrimenti il
-   campo perderebbe il fuoco a ogni cifra digitata. */
-document.getElementById("risultato").addEventListener("input", (e) => {
-  if (!e.target || e.target.id !== "prezzo") return;
-  const v = parseFloat(String(e.target.value).replace(",", "."));
-  prezzoDigitato = Number.isFinite(v) ? v : null;
-  const g = GIOCHI.find((x) => x.id === giocoCorrente);
-  const esito = document.getElementById("esito-prezzo");
-  if (g && esito) esito.innerHTML = bloccoConfronto(g, prezzoDigitato);
-  /* La voce di storico va aggiornata QUI. Registrandola solo all'apertura salvava
-     prezzo:null (il campo e' vuoto quando la scheda nasce): lo storico mostrava
-     l'ancora al posto del prezzo digitato e lo scarto firmato non veniva mai scritto. */
-  if (g) renderStorico(registraStorico(g, prezzoDigitato));
-});
 /* la data che conta e' quella dei PREZZI, non quella di generazione del file:
    due date diverse confondono. E non basta la data dei listini: le righe di
    statistiche (CeX) sono piu' recenti, quindi la data massima va presa su TUTTE

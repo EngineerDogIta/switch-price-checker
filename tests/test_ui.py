@@ -61,14 +61,14 @@ class TestCssValido(unittest.TestCase):
         """Senza questi, input e pulsanti restano senza stile: era il difetto
         dei due blocchi orfani in cima al file.
 
-        `.eroe` e `.giudizio` sono USCITI da questo elenco nel task C1: erano le
-        regole del vecchio blocco del verdetto prescrittivo, rimosso da app.js, e
-        non avevano piu' un emettitore. Ora a stilizzare la scheda ci pensano
-        `.scheda`, `.intestazione`, `.confronto-riga` e i gruppi dei riferimenti.
+        `.eroe` e `.giudizio` sono USCITI nel task C1 (verdetto prescrittivo rimosso).
+        `#prezzo` e `.confronto-riga` sono USCITI con DEC-1 della revisione manuale:
+        il confronto col prezzo in mano e' stato rimosso per decisione dell'utente.
+        Restano a stilizzare la scheda `.scheda`, `.intestazione` e i riferimenti.
         """
         c = _css()
-        for sel in ("#q", "#prezzo", "#azioni", ".scheda", ".intestazione",
-                    ".confronto-riga", ".riferimenti", ".storico"):
+        for sel in ("#q", "#azioni", ".scheda", ".intestazione",
+                    ".riferimenti", ".storico"):
             self.assertIn(sel, c, f"style.css deve stilizzare {sel}")
 
 
@@ -82,7 +82,8 @@ class TestContrattoDom(unittest.TestCase):
                    "stato-scan", "btn-chiudi-scan", "dlg-foto", "canvas-foto",
                    "btn-leggi-foto", "btn-annulla-foto", "dati"]
 
-    ID_GENERATI = ["prezzo", "esito-prezzo"]
+    # Nessun id generato: `prezzo` e `esito-prezzo` sono scomparsi con il confronto.
+    ID_GENERATI = []
 
     def test_id_nel_template(self):
         t = _tpl()
@@ -93,37 +94,35 @@ class TestContrattoDom(unittest.TestCase):
         js = _js()
         for i in self.ID_GENERATI:
             self.assertIn(f'id="{i}"', js, f"app.js: manca id={i} nel markup della scheda")
+        # e gli id del confronto rimosso NON devono ricomparire
+        for i in ("prezzo", "esito-prezzo"):
+            self.assertNotIn(f'id="{i}"', js, f"il confronto e' stato rimosso: id={i} e' ricomparso")
 
     def test_prezzo_non_piu_nel_template(self):
-        """Il campo prezzo sta dentro la scheda, non in cima: cosi' la tastiera
-        non copre i pulsanti di scansione."""
+        """Il campo prezzo non esiste piu' da nessuna parte (rimosso con DEC-1):
+        era nella scheda per non far coprire i pulsanti dalla tastiera."""
         self.assertNotIn('id="prezzo"', _tpl())
+        self.assertNotIn('id="prezzo"', _js())
 
     def test_nessun_accesso_diretto_al_campo_prezzo(self):
-        """#prezzo e' generato a ogni render della scheda: cercarlo con
-        getElementById all'avvio darebbe un TypeError (null.value) al primo clic
-        sulla lista o al primo codice scansionato, e l'app morirebbe. L'unico
-        accesso legittimo e' la delega di evento su #risultato."""
+        """Il campo prezzo non esiste piu': nessun accesso, ne' con getElementById
+        ne' con la delega di evento che lo aggiornava mentre si digitava."""
         js = _js()
         self.assertNotIn('getElementById("prezzo")', js)
-        self.assertIn('e.target.id !== "prezzo"', js)
+        self.assertNotIn('e.target.id !== "prezzo"', js)
 
-    def test_prezzo_corrente_legge_lo_stato_non_il_dom(self):
-        """Lo stato del prezzo sopravvive al ridisegno: il DOM no.
+    def test_lo_stato_del_prezzo_digitato_non_esiste(self):
+        """`prezzoDigitato`, `prezzoDi` e `prezzoCorrente()` sono scomparsi con DEC-1.
 
-        Questo test asseriva il MECCANISMO del difetto: `let prezzoDigitato` come
-        variabile soltanto globale. Era vero e produceva un numero falso — il prezzo
-        digitato per una cartuccia veniva riportato sulla successiva (misurato:
-        45 su Minecraft, poi «-66% su listino 131,67 €» su Super Mario 3D All-Stars).
-        Lo stato sopravvive al ridisegno, ma e' LEGATO al gioco a cui appartiene."""
+        Erano lo stato legato al gioco che impediva al prezzo di una cartuccia di
+        colare sulla successiva (misurato: 45 su Minecraft, poi «-66% su listino
+        131,67 €» su Super Mario 3D All-Stars). Senza il confronto quel meccanismo
+        non serve; se il confronto torna con la NOTA, va reintrodotto con l'identita' `id`,
+        non con `titolo_norm` (due edizioni dello stesso gioco lo condividono)."""
         js = _js()
-        self.assertIn("let prezzoDigitato", js)
-        self.assertIn("prezzoDi", js,
-                      "il prezzo non e' legato a un gioco: cola sulla cartuccia successiva")
-        self.assertRegex(js, r"function prezzoCorrente\(\)\s*\{[^}]*return prezzoDigitato;")
-        # e la scheda deve azzerarlo quando il gioco cambia
-        # l'identita' e' `id`: `titolo_norm` non distingue due edizioni dello stesso gioco
-        self.assertRegex(js, r"prezzoDi === g\.id")
+        for frammento in ("let prezzoDigitato", "let prezzoDi", "function prezzoCorrente"):
+            self.assertNotIn(frammento, js, f"{frammento!r} doveva sparire con il confronto")
+        self.assertIn("NOTA", js, "il commento deve dichiarare che il confronto tornera' con la nota")
 
 
 class TestNessunaRisorsaEsterna(unittest.TestCase):
@@ -198,27 +197,30 @@ class TestNessunVerdettoPrescrittivo(unittest.TestCase):
                              f"'{etichetta}' e' tono prescrittivo: vietato in qualunque stringa")
 
     def test_il_confronto_porta_una_forma(self):
-        """L'esito deve leggersi senza distinguere i colori: una forma per verso."""
+        """PERDITA DICHIARATA (DEC-1): le forme ▲ ▼ ● appartenevano al confronto
+        rimosso e non esistono piu'. Il test le VETA, cosi' non rientrano da sole."""
         js = _js()
         for forma in ("\u25b2", "\u25bc", "\u25cf"):
-            self.assertIn(forma, js, f"manca la forma {forma!r}")
+            self.assertNotIn(forma, js, f"la forma {forma!r} apparteneva al confronto rimosso")
 
 
 class TestOrdineDellaScheda(unittest.TestCase):
-    """Ordine deciso nella revisione UI/UX: prima si sa QUALE gioco e', poi si
-    legge il verdetto. E i riferimenti di prezzo precedono il campo di confronto."""
+    """Ordine deciso nella revisione UI/UX: prima si sa QUALE gioco e', poi si legge
+    il prezzo. Il confronto e' stato rimosso (DEC-1), quindi l'ordine da difendere
+    resta uno: l'intestazione con il titolo precede i riferimenti di prezzo."""
 
-    def test_titolo_prima_del_verdetto(self):
+    def test_titolo_prima_dei_riferimenti(self):
         js = _js()
         intest = js.index('class="intestazione')
-        esito = js.index('id="esito-prezzo"')
-        self.assertLess(intest, esito, "il nome del gioco deve precedere il verdetto")
+        rif = js.index('class="riferimenti"')
+        self.assertLess(intest, rif, "il nome del gioco deve precedere i riferimenti di prezzo")
 
-    def test_riferimenti_prima_del_campo_confronto(self):
+    def test_il_confronto_non_ha_piu_un_posto_nella_scheda(self):
+        """Il campo stava FRA l'intestazione e i riferimenti. Ora quel posto non esiste:
+        se qualcuno lo reinserisse senza la nota, questo test cade."""
         js = _js()
-        rif = js.index("riferimenti")
-        campo = js.index('id="prezzo"')
-        self.assertLess(rif, campo, "i riferimenti di prezzo precedono il campo confronto")
+        for frammento in ('class="confronta"', 'id="esito-prezzo"', 'id="prezzo"'):
+            self.assertNotIn(frammento, js, f"il campo del confronto e' stato rimosso: {frammento!r}")
 
 
 class TestChiudiScheda(unittest.TestCase):
@@ -405,10 +407,15 @@ class TestStoricoLeggibile(unittest.TestCase):
     def setUpClass(cls):
         cls.js = _js()
 
-    def test_lo_storico_salva_il_prezzo_digitato(self):
+    def test_lo_storico_non_salva_piu_il_prezzo_digitato(self):
+        """PERDITA DICHIARATA (DEC-1): la voce non porta piu' `prezzo` ne' `scarto`.
+        Misurato prima della rimozione: su 12 voci simulate il prezzo digitato
+        passava da 12 a 0 e lo scarto da 10 a 0. La voce resta un elenco di cartucce
+        viste con la cifra di riferimento."""
         corpo = _corpo(self.js, "registraStorico")
-        self.assertIn("prezzo:", corpo,
-                      "lo storico deve salvare il prezzo digitato, non solo l'ancora")
+        self.assertNotIn("prezzo:", corpo, "il prezzo digitato e' stato rimosso")
+        self.assertNotIn("scarto:", corpo, "il campo scarto e' stato rimosso")
+        self.assertIn("ancora:", corpo, "la cifra di riferimento resta nella voce")
 
     def test_lo_storico_non_usa_piu_il_verdetto(self):
         """`verdetto()` era l'ultima produttrice di tono prescrittivo («SOVRA-PREZZATO»,
@@ -420,10 +427,11 @@ class TestStoricoLeggibile(unittest.TestCase):
         corpo = _corpo(self.js, "registraStorico")
         self.assertNotIn("verdetto(", corpo)
 
-    def test_lo_storico_salva_lo_scarto_percentuale_firmato(self):
-        corpo = _corpo(self.js, "registraStorico")
-        self.assertIn("scarto", corpo,
-                      "l'esito dello storico e' un dato: lo scarto percentuale, non un giudizio")
+    def test_lo_storico_non_ha_piu_un_esito(self):
+        """La funzione `esitoStorico()` e la mappa `ESITO_FORMA` sono scomparse: la
+        voce non calcola alcun verso. Se rientrano senza il confronto, il test cade."""
+        self.assertNotIn("function esitoStorico", self.js)
+        self.assertNotIn("ESITO_FORMA", self.js)
 
     def test_nessun_testo_prescrittivo_nello_storico(self):
         """Eliminato `verdetto()` (task B6) l'ultima produttrice di tono prescrittivo
@@ -446,19 +454,22 @@ class TestStoricoLeggibile(unittest.TestCase):
                          "l'etichetta della parola mancante deve restare confinata a "
                          "eur() e al messaggio della fotocamera")
 
-    def test_l_esito_ha_una_forma_oltre_al_colore(self):
+    def test_la_cella_prezzo_e_una_cifra_o_vuota(self):
+        """Resta la regola che proteggeva la cella: una CIFRA o niente — mai una parola
+        dove serve un numero. La cifra e' ora solo la di riferimento (l'ancora)."""
         corpo = _corpo(self.js, "renderStorico")
-        for forma in ("\u25b2", "\u25bc", "\u25cf"):
-            self.assertIn(forma, corpo, f"manca la forma {forma!r}: l'esito sarebbe solo colore")
-        self.assertIn('"+"', corpo, "lo scarto positivo deve portare il segno +")
-        self.assertIn('"\\u2212"', corpo, "lo scarto negativo deve portare il meno tipografico")
-        self.assertIn("pari", corpo, "lo scarto nullo e' «pari», non un colore")
+        self.assertNotIn("non disponibile", corpo,
+                         "lo storico non deve scrivere una parola dove serve un prezzo")
+        self.assertIn('cifra == null ? "" : eur(cifra)', corpo,
+                      "senza cifra la cella del prezzo resta vuota")
 
-    def test_l_esito_mostra_il_riferimento(self):
-        """Lo scarto percentuale senza il suo metro non significa niente: la voce
-        nomina il riferimento usato (listino, o il riferimento piu' alto ripiegato)."""
+    def test_lo_storico_non_mostra_piu_uno_scarto(self):
+        """La legenda «scarto % su listino · ▲ sopra · ▼ sotto · ● uguale» e la colonna
+        dell'esito sono scomparse con il confronto."""
         corpo = _corpo(self.js, "renderStorico")
-        self.assertIn("rif", corpo, "l'esito deve nominare il riferimento del confronto")
+        self.assertNotIn("legenda-esito", corpo)
+        self.assertNotIn("rispetto", corpo)
+        self.assertNotIn("scarto", corpo)
 
     def test_la_data_dello_storico_e_in_formato_italiano(self):
         """`quando` nasce ISO (2026-09-30) perche' cosi' si ordina da solo: ma a schermo

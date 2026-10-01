@@ -154,103 +154,55 @@ class TestControlloDelTono(unittest.TestCase):
             self.assertTrue(e[0].isupper(), f"etichetta non capitalizzata: {e!r}")
 
 
-class TestVerdettoNeutro(unittest.TestCase):
-    """Il verdetto sul prezzo digitato resta, perche' e' il confronto che l'utente
-    chiede, ma diventa un NUMERO con il suo riferimento, non un giudizio."""
+class TestConfrontoRimosso(unittest.TestCase):
+    """Il confronto col prezzo che si ha in mano e' stato RIMOSSO per decisione
+    dell'utente (DEC-1 della revisione manuale). Questi test DICHIARANO LA PERDITA
+    invece di mascherarla: se qualcuno reintroducesse il campo senza la nota, il test
+    lo intercetta.
 
-    def setUp(self):
-        js = open(os.path.join(BASE, "app", "app.js"), encoding="utf-8").read()
-        self.js = js
+    La perdita, misurata prima della rimozione: senza il campo, su 12 voci di storico
+    simulate il prezzo digitato passava da 12 a 0, lo scarto da 10 a 0, la forma ▲▼●
+    era persa su 12/12 e `bloccoConfronto` restituiva 0 caratteri invece di 297.
 
-    def test_confronto_restituisce_solo_numeri(self):
-        fn = re.search(r"/\* === confrontoPrezzo: inizio ===.*?/\* === confrontoPrezzo: fine === \*/",
-                       self.js, re.S)
-        self.assertIsNotNone(fn, "manca confrontoPrezzo fra i marcatori")
-        script = fn.group(0) + """
-console.log(JSON.stringify([
-  confrontoPrezzo(40, 59.99), confrontoPrezzo(75, 59.99), confrontoPrezzo(60, 59.99)
-]));
-"""
-        dati = json.loads(_node(script))
-        for d in dati:
-            self.assertIn("scarto_percento", d)
-            self.assertIn("scarto_euro", d)
-            # nessuna parola di giudizio
-            testo = json.dumps(d).lower()
-            for v in ("affare", "sovrapprezzato", "in linea", "ottimo", "evita"):
-                self.assertNotIn(v, testo)
+    Tornera' in una forma DIVERSA: un prezzo associato a una NOTA (lo stand di una
+    fiera, il nome di un negozio), perche' l'app deve valere per i NEGOZI FISICI come
+    per le fiere — non solo per le fiere.
 
-
-class TestConfrontoSempreVivo(unittest.TestCase):
-    """Il confronto deve usare l'ancora o, se manca, il miglior riferimento
-    disponibile; e non deve mai cancellare il segno dello scarto.
-
-    Il difetto misurato: su 1771 giochi su 2911 (61%) il campo accetta il numero e
-    non succede nulla — indistinguibile da un'app rotta. E con 20,00 € su listino
-    29,90 € si legge «9,95 € sul listino» invece di «−9,95 €»."""
+    Cio' che questi test PROTEGGONO ora: il campo non torna per sbaglio, e il
+    vocabolario neutro resta tale anche in sua assenza."""
 
     @classmethod
     def setUpClass(cls):
         cls.js = _js()
 
-    def test_non_usa_piu_math_abs_sullo_scarto(self):
-        corpo = _corpo(self.js, "bloccoConfronto")
-        self.assertNotIn("Math.abs(c.scarto_euro)", corpo,
-                         "il segno meno dello scarto in euro viene cancellato")
+    def test_il_campo_del_confronto_non_esiste(self):
+        for frammento in ('id="prezzo"', "Hai un prezzo in mano", "esito-prezzo"):
+            self.assertNotIn(frammento, self.js,
+                             f"il campo del confronto e' stato rimosso: {frammento!r} e' ricomparso")
 
-    def test_ripiega_su_un_riferimento_quando_manca_il_listino(self):
-        corpo = _corpo(self.js, "bloccoConfronto")
-        self.assertIn("riferimentiPrezzo", corpo,
-                      "senza listino il confronto deve usare un altro riferimento")
+    def test_le_funzioni_del_confronto_non_esistono(self):
+        for fn in ("function bloccoConfronto", "function confrontoPrezzo",
+                   "function esitoStorico", "function prezzoCorrente",
+                   "const ESITO_FORMA", "let prezzoDigitato", "let prezzoDi",
+                   "let giocoCorrente"):
+            self.assertNotIn(fn, self.js, f"{fn!r} doveva sparire con il confronto")
 
-    def test_nomina_il_riferimento_usato(self):
-        corpo = _corpo(self.js, "bloccoConfronto")
-        self.assertIn("fonteLeggibile", corpo,
-                      "il confronto deve dire CONTRO COSA sta confrontando")
+    def test_il_css_del_confronto_non_esiste(self):
+        css = open(os.path.join(BASE, "app", "style.css"), encoding="utf-8").read()
+        for sel in ("#prezzo", ".confronta", ".confronto-riga", ".legenda-esito"):
+            self.assertNotIn(sel, css, f"il CSS del confronto rimosso: {sel!r} e' ricomparso")
 
-    def test_lo_scarto_percento_ha_il_segno_meno_unicode(self):
-        """Il meno tipografico e' U+2212: un trattino ASCII, in una riga di soli
-        numeri, si legge come un separatore."""
-        corpo = _corpo(self.js, "bloccoConfronto")
-        self.assertIn('"\\u2212"', corpo,
-                      "il segno negativo deve essere il meno tipografico, non assente")
+    def test_nessun_giudizio_nel_sorgente(self):
+        """Il vocabolario di giudizio non deve entrare dalla porta che si e' aperta."""
+        basso = self.js.lower()
+        for v in ("affare", "sovrapprezzato", "ottimo", "evita", "consiglio"):
+            self.assertNotIn(v, basso, f"vocabolario di giudizio in app.js: {v!r}")
 
-    def test_lo_scarto_in_euro_ha_lo_stesso_segno_della_percentuale(self):
-        """Due convenzioni opposte nella stessa riga farebbero leggere il numero
-        al contrario: il segno si calcola UNA volta sola e la magnitudine in euro
-        si ricava dallo stesso valore firmato.
-
-        Nota: il piano indicava il frammento `${segno}${eur(Math.abs(c.scarto_euro))}`,
-        che contraddice il test sopra (vieta proprio `Math.abs(c.scarto_euro)`).
-        Il requisito vero e' che la magnitudine venga dal valore FIRMATO."""
-        corpo = _corpo(self.js, "bloccoConfronto")
-        self.assertIn("const scartoEuro = ", corpo,
-                      "la magnitudine in euro deve derivare dallo scarto firmato")
-        self.assertIn("c.scarto_euro < 0 ? -c.scarto_euro : c.scarto_euro", corpo,
-                      "il segno in euro e quello in percentuale devono venire dallo stesso dato")
-        self.assertIn("${segno}${eur(scartoEuro)}", corpo,
-                      "il segno precede la cifra in euro, come per la percentuale")
-
-    def test_un_riferimento_inutile_non_disegna_nulla(self):
-        """Senza alcun riferimento il blocco e' vuoto: e' la decisione D3, e il
-        campo non viene disegnato da renderRisultato. Mai un «N/D»."""
-        corpo = _corpo(self.js, "bloccoConfronto")
-        self.assertIn('return ""', corpo)
-
-
-class TestConfrontoSenzaRipetizioni(unittest.TestCase):
-    """Con Minecraft a 30,00 € su listino 29,90 € la scheda diceva «uguale al
-    riferimento» + «+0,10 € sul listino di 29,90 €» + il numero grande: tre volte
-    lo stesso fatto. Nel caso «pari» la riga dello scarto in euro non si mostra."""
-
-    @classmethod
-    def setUpClass(cls):
-        cls.js = _js()
-
-    def test_il_caso_pari_non_ripete_lo_scarto_in_euro(self):
-        corpo = _corpo(self.js, "bloccoConfronto")
-        self.assertIn('c.scarto_percento === 0 ? "" :', corpo,
-                      "nel caso 'pari' lo scarto in euro non va ripetuto")
+    def test_lo_storico_dichiara_la_perdita_nel_sorgente(self):
+        """Il commento che spiega la rimozione e' parte del lavoro: senza, fra sei mesi
+        il campo sembra perso per errore e qualcuno lo reintroduce come era."""
+        self.assertIn("RIMOSSO", self.js, "manca la dichiarazione della rimozione")
+        self.assertIn("NOTA", self.js, "manca la nota sul ritorno del confronto")
 
 
 class TestDirezioneDelPrezzo(unittest.TestCase):

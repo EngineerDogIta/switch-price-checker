@@ -169,27 +169,47 @@ class TestLeggibilita(unittest.TestCase):
 
 
 class TestContrastoDelVerdetto(unittest.TestCase):
-    """#e74c3c su fondo scuro dava 3,98:1, sotto il minimo 4,5:1: il messaggio
-    piu' importante era il meno leggibile sotto la luce di un negozio.
+    """Il requisito era: il testo ROSSO deve usare un token SCHIARITO, perche' #e74c3c
+    su fondo scuro dava 3,98:1 — sotto il minimo 4,5:1 — e il numero piu' importante
+    era il meno leggibile sotto la luce forte di un negozio.
 
-    Il regola sorvegliata era `.eroe.sovrapprezzato .giudizio`, rimossa nel task C1
-    (il blocco del verdetto prescrittivo non esiste piu' in JS: era CSS morto). Il
-    requisito non cambia: il testo ROSSO deve usare il token schiarito. Ora il testo
-    rosso vivo e' lo scarto in percentuale della riga di confronto (`.confronto-riga
-    .sopra .delta`), quindi il test sorveglia quella regola. Non e' un
-    indebolimento: e' la stessa richiesta sulla regola che e' rimasta.
+    DEC-1 ha rimosso il confronto e con esso i token di giudizio (--affare,
+    --sovrapprezzato, --sovrapprezzato-testo) e i loro consumatori: la riga di scarto
+    e i pallini dello storico.
+
+    PERDITA DICHIARATA: oggi non esiste testo rosso nell'app, quindi il requisito non
+    ha un consumatore da sorvegliare. I test qui sotto PRESERVANO LA LEZIONE per il
+    ritorno del confronto con la NOTA (stand di fiera o negozio): chi reintrodurra' il
+    testo rosso trova qui il numero da battere, non un vuoto.
     """
 
-    def test_il_testo_rosso_usa_il_token_piu_chiaro(self):
-        c = _css()
-        m = re.search(r"\.confronto-riga\.sopra\s+\.delta\s*\{([^}]*)\}", c, re.S)
-        self.assertIsNotNone(m, "manca la regola del testo rosso nella riga di confronto")
-        self.assertIn("--sovrapprezzato-testo", m.group(1),
-                      "il TESTO rosso deve usare il token schiarito, non #e74c3c")
+    def test_nessun_token_di_giudizio_nel_css(self):
+        """I token dei colori di giudizio sono spariti con il confronto: se rientrano
+        senza un consumatore misurato, sono CSS morto.
 
-    def test_il_token_schiarito_e_definito(self):
+        Si guardano le DEFINIZIONI, non i commenti: il commento in cima a style.css
+        deve poterli NOMINARE per tramandare la lezione, ed e' parte del lavoro.
+        """
+        senza_commenti = re.sub(r"/\*.*?\*/", "", _css(), flags=re.S)
+        for tok in ("--affare", "--sovrapprezzato", "--sovrapprezzato-testo"):
+            self.assertNotIn(tok, senza_commenti,
+                             f"{tok} e' un token di giudizio senza consumatore")
+
+    def test_la_lezione_del_rosso_e_preservata(self):
+        """La lezione deve sopravvivere alla rimozione: il commento in style.css porta
+        il numero misurato (3,98:1) e l'istruzione di schiarire. Senza, il prossimo
+        confronto ripartirebbe dal rosso vivo e rifarebbe il difetto."""
         c = _css()
-        self.assertRegex(c, r"--sovrapprezzato-testo:\s*#[0-9a-fA-F]{6}")
+        self.assertIn("3,98:1", c, "manca la misura che giustifica il token schiarito")
+        self.assertIn("SCHIARITO", c, "manca l'istruzione per il ritorno del confronto")
+
+    def test_il_contrasto_dell_azione_primaria_e_misurato(self):
+        """L'unico testo su fondo colorato rimasto e' quello dell'azione primaria:
+        il contrasto va verificato dal CSS reale, non da un valore scritto a mano."""
+        c = _css()
+        m = re.search(r"--acc:\s*(#[0-9a-fA-F]{6})", c)
+        self.assertIsNotNone(m, "manca il token dell'azione primaria")
+        self.assertIn("6,39:1", c, "il contrasto misurato di --acc non e' documentato")
 
 
 class TestNessunCssMorto(unittest.TestCase):

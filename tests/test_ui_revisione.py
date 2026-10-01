@@ -25,35 +25,36 @@ def _html():
 
 
 class TestIlPrezzoNonColaSulGiocoSuccessivo(unittest.TestCase):
-    """PROVATO: digitato 45 su Minecraft, poi aperto Super Mario 3D All-Stars, l'app
-    mostrava ancora 45 nel campo e scriveva «−66% su listino 131,67 €» — uno scarto
-    calcolato su un prezzo che l'utente non aveva inserito li'. In fiera si confrontano
-    piu' pezzi di fila: era il gesto piu' frequente a produrre un numero falso."""
+    """STORICO di un difetto chiuso, ora senza oggetto.
 
-    def test_lo_stato_del_prezzo_e_legato_al_gioco(self):
-        """L'identita' deve essere `id`, non `titolo_norm`: due EDIZIONI dello stesso
-        gioco (Balatro per Switch 1 e per Switch 2) condividono il titolo normalizzato
-        — 60 gruppi nel catalogo — e con `titolo_norm` il prezzo di una colava
-        sull'altra, presentandolo come un confronto valido (misurato)."""
-        js = _js()
-        self.assertIn("prezzoDi", js)
-        self.assertRegex(js, r"prezzoDi === g\.id",
-                         "lo stato del prezzo non e' legato all'identita' dell'uscita")
-        self.assertRegex(js, r"if \(!stesso\) \{ prezzoDigitato = null",
-                         "manca l'azzeramento quando il gioco cambia")
-        # e il SALVATAGGIO deve usare la stessa identita': con titolo_norm il prezzo di
-        # Balatro Switch 2 finiva sulla voce di Switch 1 (60 gruppi condividono il titolo)
-        self.assertNotIn("titoloCorrente", js,
-                         "il salvataggio usa ancora titolo_norm: due edizioni si confondono")
-        self.assertRegex(js, r"GIOCHI\.find\(\(x\) => x\.id ===",
-                         "il salvataggio cerca il gioco per un criterio diverso da id")
+    PROVATO (prima di DEC-1): digitato 45 su Minecraft, poi aperto Super Mario 3D
+    All-Stars, l'app mostrava ancora 45 e scriveva «−66% su listino 131,67 €» — uno
+    scarto calcolato su un prezzo che l'utente non aveva inserito li'. In negozio si
+    confrontano piu' pezzi di fila: era il gesto piu' frequente a produrre un numero
+    falso. La correzione legava lo stato all'identita' `id` dell'uscita (con
+    `titolo_norm` due edizioni dello stesso gioco si confondevano: Balatro per Switch 1
+    e per Switch 2 condividono il titolo normalizzato — 60 gruppi nel catalogo).
 
-    def test_il_valore_non_si_legge_da_un_globale_nudo(self):
-        """Il campo `value` della scheda deve venire da uno stato legato al gioco, non
-        da un `prezzoDigitato` che vale per tutta la sessione."""
+    DEC-1 ha rimosso il campo del prezzo, quindi il difetto non ha piu' una via: lo
+    stato `prezzoDigitato`/`prezzoDi` e la funzione `prezzoCorrente()` non esistono.
+
+    La lezione da NON perdere, per quando il confronto torna con la NOTA: il prezzo
+    digitato e' legato alla singola VISITA (gioco + nota), non alla sessione, e
+    l'identita' e' `id`, mai `titolo_norm`.
+    """
+
+    def test_lo_stato_del_prezzo_digitato_non_esiste_piu(self):
         js = _js()
-        # il render usa `p`, che nasce dopo il controllo di appartenenza
-        self.assertRegex(js, r"const p = prezzoDigitato;")
+        for frammento in ("prezzoDigitato", "prezzoDi", "prezzoCorrente", "giocoCorrente"):
+            self.assertNotIn(frammento, js, f"{frammento!r} doveva sparire con DEC-1")
+
+    def test_identita_per_id_non_titolo_norm(self):
+        """La regola che il difetto ha insegnato resta verificabile dove serve ancora:
+        l'indice per barcode e la scheda usano `id`, e `titolo_norm` non e' mai usato
+        come identita' di un'uscita."""
+        js = _js()
+        self.assertNotIn("titoloCorrente", js)
+        self.assertRegex(js, r"GIOCHI\.find\(\(x\) => x\.id ===")
 
 
 class TestBarcodeNonApreLaPiattaformaSbagliata(unittest.TestCase):
@@ -286,17 +287,18 @@ class TestGiro3(unittest.TestCase):
         self.assertNotIn("display: flex", reg.group(1),
                          "con flex lo spazio fra prefisso e suffisso viene perso")
 
-    def test_lo_storico_salva_il_prezzo_digitato(self):
-        """REGRESSIONE del giro 2: `registraStorico(g, p)` era chiamato solo all'apertura,
-        quando p e' null per costruzione, quindi la voce salvava `prezzo: null` e il
-        prezzo digitato non veniva mai scritto. Lo scarto firmato e la forma ▲▼●
-        restavano morti per ogni voce dell'utente."""
+    def test_lo_storico_non_ha_piu_il_prezzo_digitato(self):
+        """REGRESSIONE del giro 2 (chiusa, ora senza oggetto): `registraStorico(g, p)`
+        era chiamato solo all'apertura, quando p e' null per costruzione, quindi la voce
+        salvava `prezzo: null` e il prezzo digitato non veniva mai scritto — lo scarto
+        firmato e la forma ▲▼● restavano morti per ogni voce.
+
+        DEC-1 ha rimosso il campo e lo scarto: la funzione prende solo il gioco. Il
+        test ora difende il CONTRATTO NUOVO, e la nota sul ritorno resta in app.js."""
         js = _js()
-        # ci si ancora al gestore del campo #prezzo, non al primo `addEventListener`
-        i = js.index('e.target.id !== "prezzo"')
-        corpo = js[i:i + 1500]
-        self.assertRegex(corpo, r"registraStorico\(g, prezzoDigitato\)",
-                         "il prezzo digitato non viene registrato nello storico")
+        self.assertRegex(js, r"function registraStorico\(g\)",
+                         "registraStorico deve prendere solo il gioco")
+        self.assertNotIn('e.target.id !== "prezzo"', js)
 
     def test_lo_scroll_non_salta_se_la_scheda_e_visibile(self):
         """PROVATO: aprire un risultato con la scheda gia' visibile portava la pagina a

@@ -1,15 +1,17 @@
-/* Interfaccia «prezzo onesto»: il tetto di spesa domina, il verdetto lo segue. */
+/* Prezzi Switch: riferimenti di prezzo neutri, nessun giudizio.
+   I token dei colori di GIUDIZIO (--affare, --sovrapprezzato, --sovrapprezzato-testo)
+   sono stati rimossi con il confronto (DEC-1): i loro consumatori erano la riga di
+   scarto e i pallini dello storico, e non esistevano piu'. Quando il confronto
+   tornera' con la NOTA (stand di fiera o negozio), il token del testo rosso va
+   REINTRODOTTO SCHIARITO: #e74c3c dava 3,98:1, sotto il minimo 4,5:1, e il numero
+   piu' importante era il meno leggibile proprio sotto la luce forte di un negozio. */
 :root {
   --sfondo: #0b1015; --superficie: #141b22; --bordo: #26303a; --bordo-tenue: #1e262e;
   /* --acc e' l'azione primaria (Scansiona): il testo #eef2f6 su #e60012 dava 4,27:1,
      sotto il minimo 4,5:1 per un testo di 15px. #b3000d da 6,39:1.
      Il rosso Nintendo resta leggibile: e' piu' profondo, non piu' spento. */
   --testo: #eef2f6; --tenue: #9aa7b4; --acc: #b3000d;
-  --affare: #2ecc71; --in-linea: #f1c40f;
-  --sovrapprezzato: #e74c3c;        /* bordi e pallini */
-  --sovrapprezzato-testo: #ff6b6b;  /* TESTO: #e74c3c dava 3,98:1, sotto il minimo 4,5:1,
-                                       e il messaggio piu' importante era il meno leggibile
-                                       proprio sotto la luce forte di un negozio */
+  --in-linea: #f1c40f;              /* resta: .avviso e il minimo dei riferimenti */
   /* Confine di un componente che deve VEDERSI (bordo di un campo): serve il 3:1 di
      WCAG 1.4.11. #26303a dava 1,29:1 e #3a4653 1,80:1: entrambi insufficienti, e il
      commento precedente dichiarava il 3:1 senza raggiungerlo. #647485 = 3,62:1. */
@@ -42,20 +44,19 @@ header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin
    larghezza di default del browser, ~20 caratteri, e la barra apparirebbe tagliata. */
 #cerca { display: block; }
 #q { width: 100%; }
-#q, #prezzo { min-width: 0; padding: 12px 13px; border-radius: 12px; border: 1px solid var(--bordo-forte);
+#q { min-width: 0; padding: 12px 13px; border-radius: 12px; border: 1px solid var(--bordo-forte);
        background: var(--superficie); color: var(--testo); font: 1rem inherit; font-family: inherit;
        min-height: var(--tocco); }
-#prezzo { flex: 0 0 92px; text-align: right; font-variant-numeric: tabular-nums; }
 /* Leggibilita' sotto la luce di un negozio: il vecchio colore del segnaposto
    dava 3,95:1 su #141b22, sotto il minimo 4,5:1. #7f8c99 da 5,05:1. Il contrasto
    lo verifica test_layout.py dal CSS reale, non da un valore scritto a mano. */
-#q::placeholder, #prezzo::placeholder { color: #7f8c99; }
+#q::placeholder { color: #7f8c99; }
 /* L'outline usava --acc: scurito per far passare il testo del pulsante, e' diventato
    2,42:1 sul campo — sotto il 3:1. Si affida a :focus-visible, che e' bianco (7,19:1),
    invece di imporre un colore proprio: una regola piu' specifica vinceva e il campo
    restava senza anello visibile. */
-#q:focus, #prezzo:focus { outline: none; }
-#q:focus-visible, #prezzo:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#q:focus { outline: none; }
+#q:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
 #azioni { display: flex; gap: 8px; margin-top: 8px; }
 #azioni button { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--bordo);
@@ -146,7 +147,6 @@ h3 { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color:
 .storico .destra { text-align: right; white-space: nowrap; }
 .storico .destra .prezzo { display: block; font-size: .88rem; font-weight: 600;
        font-variant-numeric: tabular-nums; }
-.storico .destra .esito { font-size: .82rem; color: var(--tenue); }
 .storico .vuoto { margin: 6px 0; }
 
 /* ---------- dialoghi ---------- */
@@ -185,35 +185,13 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 .riferimenti .date-gruppo { font-size: .82rem; color: var(--tenue); margin: 0 0 4px; }
 /* Il caso «pari» e' il piu' frequente: non puo' essere il piu' debole. La sua
    fascia sinistra era #26303a su #141b22 = 1,29:1, invisibile. */
-.confronto-riga.pari { border-left-color: var(--tenue); }
 
 /* ---------- confronto col prezzo in mano: solo numeri ---------- */
-.confronto-riga { margin-top: 16px; padding: 14px 16px; border-radius: 14px;
-       background: var(--superficie); border-left: 4px solid var(--bordo); }
-.confronto-riga.sotto { border-left-color: var(--affare); }
-.confronto-riga.sopra { border-left-color: var(--sovrapprezzato); }
-.confronto-riga .numeri { display: flex; align-items: baseline; gap: 10px; margin-top: 6px;
-       flex-wrap: wrap; }
-.confronto-riga .numeri strong { font-size: 1.5rem; font-weight: 700;
-       font-variant-numeric: tabular-nums; }
-.confronto-riga .delta { font-size: .92rem; color: var(--tenue); }
-.confronto-riga.sotto .delta { color: var(--affare); }
-.confronto-riga.sopra .delta { color: var(--sovrapprezzato-testo); }
-.confronto-riga .delta .rispetto { color: var(--tenue); }
-.confronto-riga .meta { font-size: .82rem; }
 
 /* ---------- campo di confronto, in fondo e discreto ---------- */
 /* Il campo sta SOPRA l'elenco dei riferimenti: e' il gesto della fiera e il suo esito
    e' in cima alla scheda. Sotto l'elenco finiva a 713px su 844 con la tastiera che lo
    copre: si digita e non si vede l'effetto (misurato: 0/40 casi visibili insieme). */
-.confronta { margin-top: 10px; }
-.confronta label { display: block; font-size: .78rem; color: var(--tenue); margin-bottom: 6px; }
-.confronta #prezzo { flex: none; width: 100%; padding: 13px 14px; border-radius: 12px;
-       border: 1px dashed var(--bordo); background: transparent; color: var(--testo);
-       font-size: 1rem; font-family: inherit; text-align: right;
-       font-variant-numeric: tabular-nums; }
-.confronta #prezzo::placeholder { color: #7f8c99; }
-.confronta #prezzo:focus { border-style: solid; }
 
 /* ---------- bersagli tattili: minimo 44x44 (linea guida Apple) ---------- */
 .storico button.azzera { padding: 12px 10px; min-height: 44px; min-width: 44px;
@@ -238,15 +216,7 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
    la coppia peggiore per la deuteranopia). Ora la forma dice la stessa cosa del
    colore, e lo scarto percentuale e' il dato. La regola del cerchio e' stata tolta
    col blocco: nel DOM del nuovo storico non esiste piu' quell'elemento. */
-.storico .esito { font-size: .8rem; color: var(--tenue); font-variant-numeric: tabular-nums;
-       white-space: nowrap; text-align: center; }
-.storico .esito.sopra { color: var(--sovrapprezzato-testo); }
-.storico .esito.sotto { color: var(--affare); }
-.storico .esito.pari { color: var(--tenue); }
 .storico-testa { flex-wrap: wrap; }
-.legenda-esito { color: var(--tenue); font-size: .82rem; flex: 1; text-align: right; }
-.storico .destra .esito { text-align: right; }
-.storico .destra .esito .rispetto { color: var(--tenue); }
 
 /* ---------- lista dei risultati: evidenzia la parte che distingue ---------- */
 /* IL SUFFISSO CHE DISTINGUE LE EDIZIONI NON DIPENDE DAL TRONCAMENTO.
