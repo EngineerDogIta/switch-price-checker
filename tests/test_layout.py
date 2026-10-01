@@ -35,6 +35,10 @@ def _tpl():
     return _tpl_raw()
 
 
+def _corpo(src, nome):
+    return _corpo_raw(src, nome)
+
+
 class TestLarghezzaCampi(unittest.TestCase):
     def test_q_e_figlio_diretto_di_cerca(self):
         """Se #q fosse dentro un contenitore flex, flex:1 basterebbe. Verifichiamo
@@ -370,6 +374,15 @@ class TestDesktopDueColonne(unittest.TestCase):
         largo = re.search(r"main\s*\{([^}]*)\}", d or "")
         self.assertIsNotNone(largo, "il blocco desktop non allarga `main`")
         self.assertIn("max-width: 1180px", largo.group(1))
+
+    def test_la_riga_scelta_si_riconosce(self):
+        """Sul desktop la lista sta ACCANTO al dettaglio: senza un segno non si sa piu'
+        quale gioco sta a destra. Il test e' strutturale — il comportamento lo misura il
+        probe nel browser (Task 6), che pretende UNA sola riga marcata."""
+        self.assertIn("aria-current", _corpo(_js(), "mostraLista"),
+                      "la riga scelta non viene marcata in mostraLista")
+        self.assertIn('button[aria-current="true"]', _css(),
+                      "il CSS non dipinge la riga scelta: il segno non si vedrebbe")
 
 
 if __name__ == "__main__":

@@ -640,8 +640,19 @@ function mostraLista(q) {
      chi cerca una parola comune poteva credere che il gioco mancasse. Ora sta in cima. */
   avviso.textContent = totale > res.length ? `${res.length} di ${totale}` : "";
   lista.before(avviso);
+  /* La riga scelta si VEDE. Sul desktop la lista resta accanto al dettaglio, e senza un
+     segno non si sa piu' quale gioco sta a destra: si tocca la seconda riga e la lista
+     sembra identica. `aria-current` e' il modo corretto (lo legge anche il lettore di
+     schermo) e non e' una classe CSS nuova, che il test del CSS morto vieterebbe. */
+  const segna = (b) => {
+    lista.querySelectorAll("button[aria-current]").forEach((x) => x.removeAttribute("aria-current"));
+    if (b) b.setAttribute("aria-current", "true");
+  };
   lista.querySelectorAll("button").forEach((b) =>
-    b.addEventListener("click", () => renderRisultato(res[Number(b.dataset.i)])));
+    b.addEventListener("click", () => {
+      segna(b);
+      renderRisultato(res[Number(b.dataset.i)]);
+    }));
   /* Il troncamento del prefisso va DICHIARATO, non subito: «The Legend of Heroes: Trails
      of Cold Steel III» rendeva «The Legend of Heroes: Trails of III» — 9 caratteri
      persi senza un segno, e sembrava un titolo sbagliato. Si misura dopo il render

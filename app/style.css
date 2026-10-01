@@ -73,6 +73,10 @@ header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin
        border: 1px solid var(--bordo-forte); background: var(--superficie); color: var(--testo);
        font-size: .9rem; font-family: inherit; text-align: left; cursor: pointer; }
 #lista button:hover { border-color: var(--bordo-forte); }
+/* La riga scelta dal tocco: sul desktop il dettaglio sta a destra e la lista a sinistra,
+   e senza un segno non si sa piu' quale gioco si sta guardando. Bordo, non riempimento:
+   un riempimento a quest'altezza si legge come un pulsante premuto. */
+#lista button[aria-current="true"] { border-color: var(--azione); }
 .plat-mini { color: var(--tenue); font-size: .82rem; flex: none; }
 
 /* La SECONDA cifra della riga di lista: il minimo acquistabile, sotto il listino.
