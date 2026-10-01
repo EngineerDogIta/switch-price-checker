@@ -812,3 +812,42 @@ che estrae una **finestra** del sorgente ed esegue con Node: la coda ha comincia
 (`_definizioni_coda`) invece di inseguire la riga mancante.
 
 **Resta F7** (`--acc` → `--azione`, cosmetico). F8 è continuo: `sw.js` ora **v25**.
+
+### F7 — CHIUSA. Il piano e' FINITO.
+
+| | |
+|---|---|
+| **stato** | fatto, commit `a5a196d` |
+| **cosa** | `--acc` → `--azione`: cambio di NOME, non di colore (`#b3000d` invariato, 6,39:1) |
+| **punti toccati** | 7 in `style.css` (definizione + 2 regole + 3 commenti) + **2** test |
+| **test** | 3 nuovi di difesa · 2 controprove catturate (rinomina a metà, colore riportato) |
+
+**Due correzioni al piano:** citava **un** test da aggiornare e sono **due**
+(`test_ui_revisione.py:150` **e** `test_layout.py:210`); e diceva «l'ultimo lotto prima
+della pubblicazione» — premessa **decaduta**, le fasi sostanziali erano già live.
+
+**Il bump serviva**, anche se `--acc` non compare in `index.html`: `style.css` è nella lista
+`ASSET` di `sw.js`. Verificato, non dedotto.
+
+---
+
+## 11 · Riassunto: tutte le fasi chiuse
+
+| fase | commit | esito |
+|---|---|---|
+| F0 congelamento | — | baseline |
+| F1a/F1b dato regionale | `6909561` | `uscita_regionale` 9463 · 2356 con regione |
+| F2 DEC-3 + DEC-2 | `14d8437`,`02b8260` | cifre di testa non-fisiche 359 → **0** |
+| F3 regione dell'etichetta | `bd0bc49` | badge condizionale + sezione «La scatola» |
+| F4 scheda della scatola | `15d23d5` | per regione, con la data che distingue i rilasci |
+| F5 minimo in lista | `6c55e86` | 622 righe con la seconda cifra, 0 sopra il listino |
+| F6 DEC-1 rimozione confronto | `6a3fd63` | storico v2, perdita dichiarata nei test |
+| **giro 7** griglia storico | `70bd4b7` | regressione mia di DEC-1 |
+| F7 `--acc` → `--azione` | `a5a196d` | ultima abbreviazione opaca rimossa |
+
+**Totale: 392 test, GATE OK, `sw.js` v26, DB `user_version` 5.**
+
+**Aperto, dichiarato, non dimenticato:** i **5003 cart_id** che l'Excel ha e il catalogo no
+(varianti USA/JPN/KOR/ASI/CHT/AUS per il 95,6%), con la separazione del foglio **CIAB**
+(453 righe di scatole senza cartuccia) da gestire prima di qualunque import; e i **1781
+giochi** con cifra di testa «—», che è un fatto di copertura dei dati.
