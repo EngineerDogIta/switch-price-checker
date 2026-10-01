@@ -12,6 +12,31 @@ def apri(path=DB):
     c.execute("PRAGMA busy_timeout = 5000")
     return c
 
+def chiudi(c):
+    """Chiude la connessione CONSOLIDANDO il WAL nel file principale.
+
+    PERCHE' NON BASTA `c.close()`: in modalita' WAL i dati scritti vivono nel file
+    `-wal` finche' non avviene un checkpoint, e `-wal`/`-shm` sono in `.gitignore`
+    (giustamente: sono file di lavoro). Quindi il DB TRACCIATO puo' restare indietro
+    rispetto a quello su disco **senza che `git status` lo segnali** — misurato: il
+    .sqlite committato aveva 5609 osservazioni e la pipeline ne aveva scritte 5633,
+    ma git vedeva il file come non modificato.
+
+    La conseguenza e' grave proprio perche' e' silenziosa: chi clona il repository
+    riceve un catalogo piu' vecchio di quello su cui i test sono passati, e qualunque
+    verifica fatta sul DB su disco conferma il lavoro.
+
+    `wal_checkpoint(TRUNCATE)` scrive il WAL nel DB e lo azzera. Se un'altra
+    connessione lo tiene occupato il checkpoint non avviene (la tupla torna
+    (1, ...)): in quel caso i dati sono al sicuro nel WAL, ma il file tracciato NON
+    e' aggiornato, e va ripetuto a connessioni chiuse.
+    """
+    try:
+        c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    finally:
+        c.close()
+
+
 def migrazioni_disponibili():
     return sorted(glob.glob(os.path.join(MIGRAZIONI, "[0-9][0-9][0-9][0-9]_*.sql")))
 

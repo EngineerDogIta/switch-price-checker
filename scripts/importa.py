@@ -1,7 +1,7 @@
 """Importa i JSON raccolti nel DB. Ogni fase e' tracciata in import_fase e ripartibile."""
 import hashlib, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from db import apri, DB
+from db import apri, chiudi, DB
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATI = os.path.join(BASE, "data")
 
@@ -281,6 +281,10 @@ def main(percorso=DB):
     print(f"  gioco={c.execute('SELECT count(*) FROM gioco').fetchone()[0]}"
           f" osservazione={c.execute('SELECT count(*) FROM osservazione').fetchone()[0]}"
           f" barcode={c.execute('SELECT count(*) FROM codice_a_barre').fetchone()[0]}")
+    # chiudi() e non c.close(): consolida il WAL nel file del DB, che e' quello TRACCIATO.
+    # Senza, i dati scritti restano in un file che git non versiona e il DB del repository
+    # resta indietro in silenzio (misurato: 5609 committate contro 5633 scritte).
+    chiudi(c)
     return 0
 
 

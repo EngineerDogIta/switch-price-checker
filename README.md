@@ -54,10 +54,10 @@ La risoluzione **non indovina mai**: se non c'è un EAN, lo dice.
 2. **Un codice piccolo o sfocato può non essere leggibile su iPhone.** Safari iOS non espone
    `BarcodeDetector`: si usa un decoder WebAssembly locale, con i livelli di ritaglio descritti sopra.
    È una mitigazione, non una garanzia.
-3. **Il 49% dei giochi non ha alcun riferimento di prezzo** (1431 su 2919), e il 61% non ha un listino
-   (1779 su 2919). Per quelli l'app lo dichiara e non inventa un numero. I 213 giochi il cui listino è
-   presente in `data/fonti/deku.json` ma non entra nel catalogo sono il residuo noto della fusione
-   per titolo (vedi sotto).
+3. **Il 49% dei giochi non ha alcun riferimento di prezzo** (1422 su 2919), e il 61% non ha un listino
+   (1770 su 2919). Per quelli l'app lo dichiara e non inventa un numero. Dei 211 giochi il cui listino è
+   presente in `data/fonti/deku.json` senza entrare nel catalogo, **202 sono assenti dal catalogo**: la fonte
+   copre edizioni che non abbiamo, non giochi che abbiamo perso. I 9 rimanenti sono chiusi (vedi sotto).
 4. **Il listino eShop è il listino dell'edizione digitale**, non della cartuccia. La media lo combina
    con il listino cartuccia proprio per non dipendere da una sola delle due.
 5. **Nessun valore di mercato collezionistico** (PriceCharting, WATA/VGA): l'API è a pagamento.

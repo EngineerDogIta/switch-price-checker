@@ -2,7 +2,7 @@
 Nessun derivato e' salvato: ancora* si ricalcola qui, in un solo punto."""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from db import apri, DB
+from db import apri, chiudi, DB
 from prezzo import media_listini_fisici
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = os.path.join(BASE, "data", "catalogo.json")
@@ -76,6 +76,9 @@ def main(percorso=DB):
     print(f"DB: {percorso}")
     c = apri(percorso)
     righe = esporta(c)
+    # chiudi() consolida il WAL: l'esportatore e' l'ultimo che tocca il DB nella pipeline,
+    # ed e' il punto in cui il file tracciato deve coincidere con quello su disco.
+    chiudi(c)
     print(f"  scritto {DEST}: {len(righe)} righe")
     print(f"  ancora: {sum(1 for r in righe if r['ancora'] is not None)}")
     return 0

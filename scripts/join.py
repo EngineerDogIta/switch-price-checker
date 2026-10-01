@@ -2,10 +2,120 @@
 ancora = media dei listini FISICI (via prezzo.py): l'app e' dedicata alle versioni con
 cartuccia, quindi il listino digitale non entra nel metro. Le distribuzioni vanno in
 `statistiche` e non diventano mai la ancora."""
-import collections, os, sys
+import collections, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from prezzo import media_listini_fisici
 ETICHETTE = {0: "listino eShop (edizione digitale)", 1: "listino cartuccia"}
+
+# Rumore di PIATTAFORMA nei titoli: le fonti lo scrivono, il catalogo no.
+# Non e' un'edizione — e' la stessa scatola descritta in due modi.
+_RUMORE_PIATTAFORMA = [
+    r"\bfor\s+nintendo\s+switch\s*2\b", r"\bfor\s+nintendo\s+switch\b",
+    r"\bnintendo\s+switch\s*2\s+edition\b", r"\bnintendo\s+switch\s+edition\b",
+    r"\bswitch\s*2\s+edition\b", r"\bswitch\s+edition\b",
+    r"\bnintendo\s+switch\s*2\b", r"\bnintendo\s+switch\b",
+    r"\bswitch\s*2\b", r"\bswitch\b",
+]
+
+
+def chiave_piattaforma(titolo_norm):
+    """La chiave che lega un titolo di fonte al titolo del catalogo quando l'unica
+    differenza e' come si scrive la PIATTAFORMA.
+
+    PERCHE' NON UN NORMAIZZATORE PIU' AGGRESSIVO. Misurato sui 211 orfani di Deku:
+    togliere le parole di EDIZIONE (Limited, Collector's, Deluxe, Complete...) farebbe
+    combaciare 42 casi in cui il catalogo ha GIA' un prezzo su un'altra riga — cioe' due
+    PRODOTTI distinti con prezzi distinti (`9 R.I.P. Limited Edition` contro `9 R.I.P.`),
+    ed e' la fusione sbagliata che questo repo ha gia' pagato due volte. Una parola di
+    edizione NON si toglie mai: e' un prodotto diverso.
+
+    Restano 9 casi in cui la sola differenza e' il suffisso di piattaforma, e li' la
+    fusione e' sicura perche' il gioco e' lo stesso. Il resto (202) non e' un problema di
+    stringhe: sono giochi che il catalogo non ha.
+    """
+    n = re.sub(r"\b(tm|r)\b", " ", titolo_norm)
+    for p in _RUMORE_PIATTAFORMA:
+        n = re.sub(p, " ", n)
+    # La punteggiatura residua va tolta come fa normalizza_titolo: togliendo «nintendo
+    # switch» da «dungeons 4 - nintendo switch» resta il separatore «-», e la chiave
+    # «dungeons 4 -» non combacerebbe con «dungeons 4». Il titolo del gioco non si tocca:
+    # qui si normalizza la punteggiatura, non si cancellano parole.
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", n).split())
+
+def ricalcola_ancora(g):
+    """L'ancora di un gioco dai suoi listini FISICI. UN SOLO punto: `unisci()` e
+    `aggancia_listini_deku()` devono calcolare la stessa cosa, o i giochi agganciati dopo
+    l'unione avrebbero un'ancora vecchia (o assente) mentre gli altri l'avrebbero nuova."""
+    m = media_listini_fisici(g["listini"])
+    g["ancora"] = m["ancora"]
+    g["ancora_n_listini"] = m["n"] or None
+    g["ancora_fonte_unica"] = m["fonte_unica"]
+    g["ancora_dispersione"] = m["dispersione"] or None
+    g["ancora_valuta"] = m.get("valuta") or "EUR"
+    g["ancora_incerta"] = m["incerta"]
+    if m["incerta"]:
+        g["note"] = ("i due listini divergono del %d%%: la media e' un riferimento poco affidabile"
+                     % round(m["dispersione"] * 100))
+    return g
+
+
+def aggancia_listini_deku(catalogo, deku):
+    """I listini Deku ai giochi nati DOPO l'unione. Restituisce quanti ne ha agganciati.
+
+    IL DIFETTO, ed e' di ORDINE (il terzo di questo repo). Il join di Deku vive dentro
+    `unisci()` e unisce per titolo esatto. Ma i titoli del censimento r/NSCollectors entrano
+    in `aggiungi_mancanti()`, che gira **dopo**: un gioco nato li' non puo' ricevere il suo
+    listino Deku, qualunque sia la somiglianza dei titoli, perche' al momento dell'unione
+    **non esiste ancora**. Misurato: `Dungeons 4 - Nintendo Switch Edition` (dal censimento)
+    e `Dungeons 4` (in Deku) non si incontrano mai. La correzione dell'ordine fatta a
+    settembre copri' barcode e CeX; Deku da' il LISTINO, cioe' la cifra di testa, e li' era
+    rimasto fuori.
+
+    TRE CONDIZIONI, perche' unire titoli e' la mossa che questo repo ha gia' sbagliato due
+    volte (17 coppie corto/lungo, 45 righe con l'editore nel cart_id):
+      1. la chiave toglie SOLO il rumore di piattaforma — mai le parole di edizione;
+      2. UN SOLO candidato: con due righe il prezzo andrebbe a una edizione a caso
+         (`30-in-1 Game Collection` -> Vol.1 e Vol.2);
+      3. il candidato NON ha gia' un listino: se ne ha uno, i due titoli sono due PRODOTTI
+         con prezzi distinti (`9 R.I.P. Limited Edition` contro `9 R.I.P.` gia' prezzato).
+    """
+    orfani = collections.defaultdict(list)
+    for g in catalogo:
+        if not g["listini"]:
+            orfani[chiave_piattaforma(g["titolo_norm"])].append(g)
+    n = 0
+    for r in deku:
+        if not any(v for v in (r["listini"] or [])):
+            continue
+        if per_titolo_esatto(catalogo, r["titolo_norm"]):
+            continue                     # gia' agganciato da unisci(): non si duplica
+        cand = orfani.get(chiave_piattaforma(r["titolo_norm"]), [])
+        if len(cand) != 1:
+            continue
+        g = cand[0]
+        for i, val in enumerate(r["listini"]):
+            if val and val > 0:
+                g["listini"].append(_riga_listino(i, val, r["data_lettura"]))
+        if r.get("minimo_negozio_oggi") and not any(
+                s["tipo"] == "minimo_negozio_oggi" for s in g["statistiche"]):
+            g["statistiche"].append({
+                "tipo": "minimo_negozio_oggi", "valore": round(float(r["minimo_negozio_oggi"]), 2),
+                "n": r.get("n_offerte") or 0, "fonte": "deku_deals",
+                "data_lettura": r["data_lettura"],
+                "etichetta": "minimo in negozio oggi (%d offerte)" % (r.get("n_offerte") or 0)})
+        g["listini"] = sorted(g["listini"], key=lambda x: x["tipo"])
+        g["statistiche"] = sorted(g["statistiche"], key=lambda x: x["tipo"])
+        ricalcola_ancora(g)
+        orfani.pop(chiave_piattaforma(g["titolo_norm"]), None)
+        n += 1
+    return n
+
+
+def per_titolo_esatto(catalogo, titolo_norm):
+    """Gli uid che il join per titolo esatto ha gia' servito, per non contarli due volte."""
+    return [g["id"] for g in catalogo if g["titolo_norm"] == titolo_norm]
+
+
 def aggancia_barcode(giochi, barcode):
     """1) chiave (titolo_norm, piattaforma); 2) piattaforma ignota risolta a favore del gioco.
     Mai fra console diverse (P3). Mai un orfano scartato in silenzio: resta con esito='orfano'."""
@@ -145,14 +255,6 @@ def unisci(eu, us, deku, barcode, vinted, ancore=None, censimento=()):
         g["listini"] = sorted(unici, key=lambda x: x["tipo"])
         # Solo listini FISICI: l'app e' dedicata alle versioni con cartuccia, quindi
         # il prezzo digitale non entra nel metro di confronto.
-        m = media_listini_fisici(g["listini"])
-        g["ancora"] = m["ancora"]
-        g["ancora_n_listini"] = m["n"] or None
-        g["ancora_fonte_unica"] = m["fonte_unica"]
-        g["ancora_dispersione"] = m["dispersione"] or None
-        g["ancora_incerta"] = m["incerta"]
-        if m["incerta"]:
-            g["note"] = ("i due listini divergono del %d%%: la media e' un riferimento poco affidabile"
-                         % round(m["dispersione"] * 100))
+        ricalcola_ancora(g)
         g["statistiche"] = sorted(g["statistiche"], key=lambda x: x["tipo"])
     return sorted(per_id.values(), key=lambda x: (x["piattaforma"], x["titolo_norm"]))

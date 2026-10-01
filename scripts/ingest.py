@@ -8,7 +8,7 @@ l'import non riproducibile (provato: 45+2 righe perdevano cart_id_grezzo).
 import json, os, sys, time
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "scripts"))
-from join import unisci, uscita_fisica
+from join import unisci, uscita_fisica, chiave_piattaforma, aggancia_listini_deku
 DATI = os.path.join(BASE, "data")
 # Sorgenti storici riordinati in data/fonti/ (Task 5.2). NON e' una cancellazione:
 # deku/cex/vinted/barcode/nscollectors contengono prezzi, EAN ed edizioni che il DB
@@ -275,6 +275,20 @@ def main():
 
     totale = len(catalogo)
     catalogo = [g for g in catalogo if fisico(g)]
+
+    # I listini Deku ai giochi nati DOPO l'unione. Il join di unisci() gira per titolo
+    # esatto e i titoli del censimento entrano QUI, quindi fino a ieri un gioco nato dal
+    # censimento non poteva ricevere il suo listino: «Dungeons 4 - Nintendo Switch Edition»
+    # e «Dungeons 4» non si incontravano mai. Il difetto vero non era il 213 (le stringhe),
+    # era l'ORDINE — ed era invisibile perche' `con ancora` restava identico.
+    n_dek = aggancia_listini_deku(catalogo, deku)
+    print(f"  listini Deku agganciati dopo il censimento (rumore di piattaforma): {n_dek}")
+    rimasti = sum(1 for r in deku if any(v for v in (r["listini"] or []))
+                  and not any(g["titolo_norm"] == r["titolo_norm"] or
+                              chiave_piattaforma(g["titolo_norm"]) == chiave_piattaforma(r["titolo_norm"])
+                              for g in catalogo))
+    print(f"  righe Deku con listino ancora fuori dal catalogo: {rimasti} "
+          f"su {sum(1 for r in deku if any(v for v in (r['listini'] or [])))}")
 
     out = os.path.join(BASE, "data", "catalogo-grezzo.json")
     json.dump({"generato": time.strftime("%Y-%m-%dT%H:%M:%S"),
