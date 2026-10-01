@@ -1,0 +1,10 @@
+# CODEOWNERS file — database and build artifacts require review
+
+# Database and derived files — only EngineerDogIta can approve changes
+db/catalogo.sqlite      @EngineerDogIta
+data/catalogo.json      @EngineerDogIta
+app/index.html          @EngineerDogIta
+
+# Workflow and automation — only EngineerDogIta can modify
+.github/workflows/      @EngineerDogIta
+scripts/                @EngineerDogIta
