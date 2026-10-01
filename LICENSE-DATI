@@ -1,0 +1,116 @@
+LICENZE E PROVENIENZA DEI DATI
+==============================
+
+Questo repository è composto da due cose diverse, con condizioni diverse:
+
+  · il CODICE e la pagina (app/, scripts/, tests/, db/schema.sql, db/migrazioni/)
+    → GNU GPL v3 o successiva, vedi LICENSE.
+
+  · i DATI (db/catalogo.sqlite, app/index.html costruito, data/)
+    → NON sono opera dell'autore di questo repository e NON sono rilasciati
+      sotto GPL. Restano dei rispettivi proprietari, come dettagliato sotto.
+
+Le due cose sono tenute separate perché la GPL copre il software, non i dati di
+terzi che il software si limita a raccogliere. Le sezioni seguenti dicono, fonte
+per fonte, di chi è il dato e a quali condizioni viene ripubblicato.
+
+Nessuna delle fonti elencate è stata consultata con accordi di licenza: i dati
+sono raccolti da pagine pubbliche e riprodotti in questo repository come registro
+personale, senza ri-licenziarli. Chi clona questo repository eredita le condizioni
+delle fonti, non una licenza sui dati.
+
+
+PREZZI E LISTINI
+----------------
+
+Deku Deals (dekudeals.com)
+    3355 osservazioni: listino della cartuccia, listino digitale, minimo in negozio.
+    I dati appartengono a Deku Deals. Nessuna licenza di ridistribuzione concessa:
+    pubblicati qui come registro personale.
+
+CeX (it.webuy.com)
+    2263 osservazioni: prezzo di rivendita, permuta, acquisto in contanti.
+    Marchio e dati appartengono a CeX (Complete Entertainment Exchange).
+    I prezzi sono raccolti dall'API pubblica dell'indice Algolia del sito italiano.
+
+Vinted (vinted.it)
+    15 osservazioni: mediana dell'usato fra privati, pubblicata solo con almeno
+    3 annunci comparabili.
+    I dati appartengono a Vinted e agli annuncianti. I prezzi degli annunci sono
+    opera dei singoli venditori.
+
+api.frankfurter.app
+    2 tassi di riferimento BCE (USD→EUR, GBP→EUR).
+    Il servizio è di dominio pubblico; i tassi sono pubblicati dalla Banca
+    Centrale Europea, che ne detiene la titolarità.
+
+I tassi sono memorizzati nel database con la data di lettura: l'app converte gli
+importi in valuta estera senza contattare la rete.
+
+
+CENSIMENTO DELLE USCITE FISICHE
+------------------------------
+
+r/NSCollectors (foglio di calcolo della community)
+    2919 giochi, 323 tirature numerate, e i codici `cart_id` che identificano le
+    uscite fisiche.
+    È opera della community di r/NSCollectors, non dell'autore di questo
+    repository. Il foglio non dichiara una licenza: viene riprodotto come
+    registro delle uscite fisiche dell'utente, senza ri-licenziarlo. In caso di
+    richiesta da parte degli autori, i dati verranno rimossi.
+
+nswitch-db (dati curati localmente)
+    9463 uscite regionali (7366 `cart_id` distinti): varianti di regione,
+    edizione, tiratura, data di uscita, publisher.
+    Derivati dal censimento della community, riorganizzati dall'autore di questo
+    repository.
+
+
+CODICI A BARRE
+--------------
+
+I 1116 codici in catalogo derivano da tre fonti:
+
+CeX (it.webuy.com) — 1061 codici
+    Codici europei associati ai prodotti in vendita sul sito italiano.
+
+Rola Games (rolagames.com) — 488 codici
+    Scansione del listino pubblico del negozio. Il negozio non concede una
+    licenza di ridistribuzione dei propri dati di catalogo.
+
+Open Products Facts (world.openproductsfacts.org) — 49 codici
+    Licenza ODbL (Open Database License, opendatacommons.org/licenses/odbl/1-0/).
+    È l'UNICA fonte di codici a barre con una licenza dichiarata, e per questo
+    richiede attribuzione esplicita. La attribuiamo qui: i 49 codici provenienti
+    da Open Products Facts sono © Open Products Facts contributors, distribuiti
+    sotto ODbL v1.0.
+
+Le tre fonti non coprono lo stesso insieme: di 1598 codici raccolti, 1116 hanno
+trovato corrispondenza con un titolo in catalogo. I rimanenti sono scartati,
+perché un codice a barre senza un gioco associato non serve a nulla.
+
+
+IMMAGINI
+--------
+
+Le copertine mostrate nell'app NON sono copiate in questo repository: sono
+linkate direttamente ai server di Nintendo (`www.nintendo.com/media/...`), che
+restano l'unica origine. Le immagini e i marchi sono © Nintendo e dei rispettivi
+aventi diritto, tutti i diritti riservati, e NON sono dell'autore di questo
+repository né concessi in uso.
+
+Nintendo Switch, Nintendo Switch 2 e i nomi dei giochi sono marchi registrati di
+Nintendo o dei rispettivi proprietari. Questo progetto non è affiliato né
+approvato da Nintendo.
+
+
+IN SINTESI
+----------
+
+  codice e pagina .........  GPL v3 o successiva (© l'autore del repository)
+  dati raccolti ...........  dei rispettivi proprietari, nessuna licenza concessa
+  codici a barre OPF ......  ODbL v1.0, attribuzione obbligatoria
+  tassi BCE ...............  dominio pubblico
+  immagini Nintendo .......  tutti i diritti riservati, non dell'autore
+
+Per correzioni o rimozioni, contattare l'autore del repository.

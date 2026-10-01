@@ -5,6 +5,7 @@
 [![Dipendenze](https://img.shields.io/badge/dipendenze-nessuna-blue)](scripts/)
 [![Offline](https://img.shields.io/badge/offline-first-important)](#)
 [![Nintendo Switch](https://img.shields.io/badge/Nintendo-Switch%201%20%2F%202-e60012)](#)
+[![Licenza](https://img.shields.io/badge/licenza-GPL%20v3-blue)](LICENSE)
 [![Demo](https://img.shields.io/website?url=https%3A%2F%2FEngineerDogIta.github.io%2Fswitch-price-checker%2F&label=demo)](https://EngineerDogIta.github.io/switch-price-checker/)
 
 **Riferimenti di prezzo per i giochi Nintendo Switch e Switch 2 in edizione fisica.**
@@ -130,21 +131,53 @@ fotocamera servono `https://` o `localhost`.
 
 ## Fonti dei dati
 
-| Fonte | Cosa fornisce | Note |
-|---|---|---|
-| Nintendo Europe / US | catalogo, date di uscita, box art | endpoint pubblici |
-| Deku Deals | listino della cartuccia e digitale, minimo in negozio | raccolti dall'autore del repository |
-| CeX (`prod_cex_it`, `prod_cex_uk`) | prezzi di rivendita, permuta, contanti | l'indice determina la valuta (EUR / GBP) |
-| Vinted | statistiche sull'usato fra privati | pubblicate da almeno 3 annunci comparabili |
-| r/NSCollectors | censimento delle uscite fisiche, `cart_id`, tirature | foglio curato dalla community |
-| Open Products Facts | codici a barre | **ODbL — attribuzione obbligatoria** |
-| `api.frankfurter.app` | tassi di riferimento BCE per gli importi in valuta estera | dominio pubblico |
+Il repository **non genera nessun prezzo**: raccoglie quello che altri pubblicano. Ogni cifra mostrata porta
+con sé la propria fonte e il giorno in cui è stata letta.
 
-Nintendo, Switch, Switch 2 e i nomi dei giochi sono marchi dei rispettivi proprietari. Questo progetto non è
-affiliato né approvato da Nintendo.
+### Riferimenti di prezzo
+
+| Fonte | Cosa fornisce | Righe |
+|---|---|---|
+| Deku Deals | listino della cartuccia, listino digitale, minimo in negozio | 3355 (1138 + 1064 + 1153) |
+| CeX Italia | prezzo di rivendita, permuta, acquisto in contanti | 2263 |
+| Vinted | mediana dell'usato fra privati (minimo 3 annunci comparabili) | 15 |
+| `api.frankfurter.app` | tassi di riferimento BCE, memorizzati nel database | 2 (USD, GBP) |
+
+### Catalogo e uscite fisiche
+
+| Fonte | Cosa fornisce | Righe |
+|---|---|---|
+| r/NSCollectors | censimento delle uscite fisiche: titoli, `cart_id`, tirature | 2919 giochi, 323 tirature |
+| nswitch-db | varianti regionali: regione, edizione, data di uscita, publisher | 9463 uscite (7366 `cart_id`) |
+
+### Codici a barre
+
+1116 codici in catalogo, raccolti da tre fonti diverse: **CeX 1061**, **Rola Games 488**, **Open Products
+Facts 49** (1598 raccolti, 1116 associati a un titolo).
+
+### Copertine
+
+Sono **linkate** ai server di Nintendo, non copiate nel repository.
 
 ## Licenza
 
-Progetto personale, senza licenza esplicita: il codice è consultabile, ma non è concesso in uso.
-Le condizioni dei **dati** seguono quelle delle fonti elencate sopra — in particolare Open Products Facts
-(ODbL) richiede l'attribuzione.
+**Codice e pagina** — GNU GPL v3 o successiva (vedi [`LICENSE`](LICENSE)). Chi riusa questo software deve
+pubblicare le proprie modifiche.
+
+**Dati** — non sono opera dell'autore e **non** sono rilasciati sotto GPL: restano dei rispettivi
+proprietari, riprodotti come registro personale senza ri-licenziarli. Fanno eccezione i pochi con una
+licenza dichiarata.
+
+| | |
+|---|---|
+| Codice, pagina, script | GPL v3 o successiva |
+| Prezzi (Deku Deals, CeX, Vinted) | dei rispettivi proprietari |
+| Censimento (r/NSCollectors, nswitch-db) | opera della community |
+| Codici a barre Open Products Facts (49) | **ODbL v1.0 — attribuzione obbligatoria** |
+| Tassi BCE (`frankfurter.app`) | dominio pubblico |
+| Copertine e marchi Nintendo | © Nintendo, tutti i diritti riservati |
+
+Dettaglio fonte per fonte, con le condizioni di ciascuna: [`LICENSE-DATI`](LICENSE-DATI).
+
+Nintendo Switch, Nintendo Switch 2 e i nomi dei giochi sono marchi dei rispettivi proprietari. Questo
+progetto non è affiliato né approvato da Nintendo.
