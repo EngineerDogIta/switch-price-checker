@@ -698,3 +698,44 @@ digitale resta «Listino digitale», le statistiche «Usato in negozio» / «Usa
 6. Regione dell'etichetta presente per i **2356** giochi con `cart_id`; i **563** senza la dichiarano assente (mai inventata)
 7. Offline: nessuna risorsa esterna nuova; l'app serve da `file://` e da cache
 8. Idempotenza: doppio build → **stesso sha256**; un **solo** bump di `app/sw.js`
+
+---
+
+## 10 · STATO DELLE FASI (aggiornato a ogni chiusura)
+
+| fase | stato | commit | esito misurato |
+|---|---|---|---|
+| **F0** congelamento | **fatto** | — | 343 test, gate OK, user_version 3 |
+| F1a dato nel DB (`nswitch-db`) | da fare | — | — |
+| F1b export dei campi regione | da fare | — | — |
+| **F2** DEC-3 etichetta + DEC-2 cifra | **fatto** | `14d8437`, `02b8260` | 353 test · cifre di testa non-fisiche **359 → 0** · «eShop Nintendo» **0** stringhe mostrabili · «Deku Deals» in scheda |
+| F3 regione dell'etichetta | da fare | — | — |
+| F4 scheda della scatola | da fare | — | — |
+| F5 minimo di riferimento in lista | da fare | — | — |
+| **F6** DEC-1 rimozione confronto | **fatto** | `6a3fd63` | 341 test · campo/confronto/scarto rimossi · storico v2 · cache v20 |
+| F7 `--acc` → `--azione` | da fare | — | — |
+| F8 build + bump + push | parziale | — | fatto per F2 e F6 (una build e un bump ciascuna) |
+
+### Due scoperte durante F2, da non perdere
+
+**1. `db.py` non verifica che la catena delle migrazioni sia continua.** `versione_attesa()` e'
+`len(migrazioni_disponibili())` e `init()` indicizza la lista con `v`: con un buco
+(`0001,0002,0003,0005`) il DB a `user_version=3` riceve `migrazioni[3]`, cioe' la **0005** — la
+migrazione **sbagliata** — e `user_version` avanza di 1 lo stesso. Silenzioso. La mia `0005`
+saltava la `0004` ed e' stata rinumerata a `0004_fonte_deku_deals.sql`. Il test
+`test_la_catena_non_ha_buchi` e' la difesa, ma **non copre** il caso `0001..0004` + `0006`
+(l'attesa e' `len()`, uguale in entrambi i casi): da irrobustire.
+
+**2. «359 cifre di testa non-fisiche» e' chiuso in F2, non in F5.** DEC-2 ha reso la cifra di testa
+un `listino_fisico` o `—`, quindi i 348 giochi con sola statistica e gli 11 con solo listino
+digitale mostrano ora `—` (1781 in totale). F5 (il minimo di riferimento in coda) resta da fare,
+ma **non** e' cio' che impediva a una statistica di salire in testa.
+
+### Cosa resta aperto dopo F2 (onesto)
+
+- Le cifre di testa non-fisiche sono a 0, ma i **1781 giochi con `—`** sono quasi due terzi del
+  catalogo: chi cerca uno di quelli non ha alcuna cifra. E' il residuo piu' grande e riguarda la
+  **copertura dei dati** (F1 non lo risolve: la regione non e' un prezzo).
+- «Deku Deals» compare in scheda accanto a «Listino cartuccia»: e' la scelta dell'utente
+  (DEC-3), ma **non e' ancora stato verificato con lui** che il nome della fonte sia cio' che
+  vuole vedere li' — l'alternativa sarebbe mostrare solo la natura anche in scheda.
