@@ -145,12 +145,14 @@ class TestAccessibilitaMisurata(unittest.TestCase):
         return round((max(la, lb) + 0.05) / (min(la, lb) + 0.05), 2)
 
     def test_il_pulsante_primario_passa_il_minimo(self):
-        """Era 4,27:1 con --acc #e60012: sotto il 4,5:1 per un testo di 15px."""
+        """Era 4,27:1 con #e60012: sotto il 4,5:1 per un testo di 15px.
+        Il token si chiama `--azione` (rinominato da `--acc`, che era l'unica abbreviazione
+        opaca del design-system): il VALORE non e' cambiato, quindi il requisito e' lo stesso."""
         css = _css()
-        acc = re.search(r"--acc:\s*(#[0-9a-fA-F]{6})", css).group(1)
-        r = self._contrasto("#eef2f6", acc)
+        azione = re.search(r"--azione:\s*(#[0-9a-fA-F]{6})", css).group(1)
+        r = self._contrasto("#eef2f6", azione)
         self.assertGreaterEqual(r, 4.5,
-                                f"--acc {acc} da {r}:1 col testo del pulsante, minimo 4,5")
+                                f"--azione {azione} da {r}:1 col testo del pulsante, minimo 4,5")
 
     def test_il_campo_di_ricerca_e_un_bersaglio_tattile(self):
         """Era alto 42px, sotto i 44px della linea guida Apple HIG: ed e' il controllo

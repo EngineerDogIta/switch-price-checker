@@ -7,10 +7,10 @@
    piu' importante era il meno leggibile proprio sotto la luce forte di un negozio. */
 :root {
   --sfondo: #0b1015; --superficie: #141b22; --bordo: #26303a; --bordo-tenue: #1e262e;
-  /* --acc e' l'azione primaria (Scansiona): il testo #eef2f6 su #e60012 dava 4,27:1,
+  /* --azione e' l'azione primaria (Scansiona): il testo #eef2f6 su #e60012 dava 4,27:1,
      sotto il minimo 4,5:1 per un testo di 15px. #b3000d da 6,39:1.
      Il rosso Nintendo resta leggibile: e' piu' profondo, non piu' spento. */
-  --testo: #eef2f6; --tenue: #9aa7b4; --acc: #b3000d;
+  --testo: #eef2f6; --tenue: #9aa7b4; --azione: #b3000d;
   --in-linea: #f1c40f;              /* resta: .avviso e il minimo dei riferimenti */
   /* Confine di un componente che deve VEDERSI (bordo di un campo): serve il 3:1 di
      WCAG 1.4.11. #26303a dava 1,29:1 e #3a4653 1,80:1: entrambi insufficienti, e il
@@ -20,7 +20,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 /* L'anello di focus dell'UA era invisibile: #005fcc su #b3000d da 1,20:1, e su #q
-   l'outline usava --acc, cioe' lo stesso rosso del pulsante. Un anello bianco si vede
+   l'outline usava --azione, cioe' lo stesso rosso del pulsante. Un anello bianco si vede
    su ogni fondo di questa app (7,19:1 sul rosso, 17,36:1 sulla superficie). Chi naviga
    da tastiera, o con un dispositivo esterno, deve vedere dove si trova. */
 :focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 6px; }
@@ -51,7 +51,7 @@ header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin
    dava 3,95:1 su #141b22, sotto il minimo 4,5:1. #7f8c99 da 5,05:1. Il contrasto
    lo verifica test_layout.py dal CSS reale, non da un valore scritto a mano. */
 #q::placeholder { color: #7f8c99; }
-/* L'outline usava --acc: scurito per far passare il testo del pulsante, e' diventato
+/* L'outline usava --azione: scurito per far passare il testo del pulsante, e' diventato
    2,42:1 sul campo — sotto il 3:1. Si affida a :focus-visible, che e' bianco (7,19:1),
    invece di imporre un colore proprio: una regola piu' specifica vinceva e il campo
    restava senza anello visibile. */
@@ -62,7 +62,7 @@ header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin
 #azioni button { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--bordo);
        background: var(--superficie); color: var(--testo); font-size: .95rem; font-weight: 600;
        font-family: inherit; cursor: pointer; }
-#azioni button:first-child { background: var(--acc); border-color: var(--acc); }
+#azioni button:first-child { background: var(--azione); border-color: var(--azione); }
 #azioni button:active { filter: brightness(1.3); }
 
 /* ---------- lista dei risultati ---------- */
@@ -177,7 +177,7 @@ dialog canvas { width: 100%; display: block; background: #000; }
 dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--superficie);
        color: #fff; border: 0; font-family: inherit; cursor: pointer; }
 #azioni-foto { display: flex; }
-#azioni-foto button:first-child { background: var(--acc); }
+#azioni-foto button:first-child { background: var(--azione); }
 #stato-scan { padding: 10px 14px; }
 
 /* ---------- prezzo onesto: il tetto di spesa, l'elemento principale ---------- */

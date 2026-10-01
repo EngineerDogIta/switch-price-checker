@@ -207,9 +207,12 @@ class TestContrastoDelVerdetto(unittest.TestCase):
         """L'unico testo su fondo colorato rimasto e' quello dell'azione primaria:
         il contrasto va verificato dal CSS reale, non da un valore scritto a mano."""
         c = _css()
-        m = re.search(r"--acc:\s*(#[0-9a-fA-F]{6})", c)
+        m = re.search(r"--azione:\s*(#[0-9a-fA-F]{6})", c)
         self.assertIsNotNone(m, "manca il token dell'azione primaria")
-        self.assertIn("6,39:1", c, "il contrasto misurato di --acc non e' documentato")
+        self.assertIn("6,39:1", c, "il contrasto misurato di --azione non e' documentato")
+        # il vecchio nome non deve sopravvivere da nessuna parte: un token rinominato a
+        # meta' e' peggio di uno con un nome brutto (due sistemi in parallelo).
+        self.assertNotIn("--acc", c, "--acc e' stato rinominato in --azione: non deve restare")
 
 
 class TestNessunCssMorto(unittest.TestCase):
