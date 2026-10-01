@@ -133,6 +133,13 @@ dei `cart_id` e la cifra di controllo degli EAN sono verificati **prima** che il
 database. Le fonti delle correzioni manuali (`manuale`, `manuale_prezzo`) arrivano con la migrazione
 `0006`. L'applicazione è **idempotente**: applicare due volte gli stessi file dà lo stesso catalogo.
 
+In una pull request la catena è automatica: `valida-modifiche.yml` applica gli overlay a una copia di
+lavoro del database, esegue `health`, rigenera payload e artefatto, fa passare `verify.py` e la suite,
+e pubblica un'anteprima. Dopo il merge, `rigenera-db.yml` esegue la stessa catena sul branch `main`,
+committa `db/catalogo.sqlite` e `app/index.html` (incrementando `CACHE` in `app/sw.js` solo se
+l'artefatto è cambiato) e ripubblica. I file binari **non si modificano mai in una PR**: li scrive solo
+il bot, così non si creano conflitti.
+
 La build è **idempotente**: due esecuzioni consecutive producono lo stesso `sha256` di `app/index.html`.
 `app/sw.js` va aggiornato nel campo `CACHE` a ogni modifica di `style.css`, `app.js` o dei dati, altrimenti
 il telefono continua a servire la versione precedente dalla cache.
@@ -161,7 +168,9 @@ fotocamera servono `https://` o `localhost`.
 ├── tests/                #   suite (427 test, di cui 25 nel browser)
 ├── data/                 #   dati di lavoro, rigenerabili e non versionati
 │   └── modifiche/        #   correzioni per-gioco (testo, VERSIONATE)
-└── .github/workflows/    #   pubblicazione su GitHub Pages
+└── .github/
+    ├── workflows/        #   test.yml, valida-modifiche.yml, rigenera-db.yml, pages.yml
+    └── CODEOWNERS        #   DB, artefatto e modifiche passano da una review
 ```
 
 ---

@@ -70,6 +70,13 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
     # Misurato: **0 righe del baseline assenti dall'export**, 0 barcode persi, 0 listini svuotati.
     ANCORE_MIGLIORATE_ATTESE = 9
     NUOVE_RIGHE_ATTESE = 8
+    # Le correzioni manuali (data/modifiche/*.json, applicate in coda all'import)
+    # cambiano un VALORE senza perdere nulla: gli scostamenti puntuali dal baseline non
+    # sono piu' fissabili a un numero esatto, o una correzione legittima farebbe rosso il
+    # gate delle PR. Cio' che resta invariante e' la NON-PERDITA (righe, barcode, listini,
+    # ancore che non diventano None); le differenze di solo valore sono ammesse entro un
+    # tetto che le distingue da un guasto diffuso.
+    TOLLERANZA_CORREZIONI = 50
 
     @classmethod
     def setUpClass(cls):
@@ -113,21 +120,25 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         # dichiarano, ma non si fissa un numero (cambia a ogni raccolta). Cio' che conta e' che
         # l'insieme non sia VUOTO in senso sbagliato: se il baseline fosse piu' grande dell'export
         # l'assert sopra lo avrebbe gia' preso. Qui si verifica solo che il conto sia coerente.
+        # Le righe nuove sono quelle arrivate dal censimento DOPO il baseline (+ le
+        # eventuali "nuovo": true delle correzioni): non si fixa piu' un numero esatto,
+        # perche' una correzione legittima lo sposterebbe. Si fissa il segno (l'export ha
+        # almeno le righe del baseline) e un tetto che distingue un censimento da un guasto.
         nuove = set(export) - set(oggi)
-        self.assertEqual(len(nuove), self.NUOVE_RIGHE_ATTESE,
-                         f"{len(nuove)} righe nuove (dall'ultimo censimento), attese {self.NUOVE_RIGHE_ATTESE}")
+        self.assertGreaterEqual(len(nuove), self.NUOVE_RIGHE_ATTESE,
+                         f"{len(nuove)} righe nuove (dall'ultimo censimento), attese >= {self.NUOVE_RIGHE_ATTESE}")
+        self.assertLessEqual(len(nuove), self.NUOVE_RIGHE_ATTESE + self.TOLLERANZA_CORREZIONI,
+                         f"{len(nuove)} righe nuove: troppe, non e' un censimento")
         diff_anc = [k for k in oggi if oggi[k]["ancora"] != export[k]["ancora"]]
-        # Le ancore cambiate sono ESATTAMENTE gli agganci Deku del `fix(join)`: 9 giochi che nel
-        # baseline avevano `ancora=None` (il loro listino non entrava) e ora hanno il listino.
-        # Tutte nella stessa direzione: None -> un valore. Un'ancora che diventa None sarebbe
-        # invece una PERDITA, e va segnalata.
+        # Un'ancora che diventa None e' una PERDITA: non deve mai accadere, nemmeno con
+        # una correzione (una correzione SOSTITUISCE un prezzo, non lo cancella).
         svuotate = [k for k in diff_anc if oggi[k]["ancora"] is not None and export[k]["ancora"] is None]
         self.assertEqual(svuotate, [], f"{len(svuotate)} giochi hanno PERSO l'ancora")
-        self.assertEqual(len(diff_anc), self.ANCORE_MIGLIORATE_ATTESE,
-                         f"ancore cambiate: {len(diff_anc)} (attese {self.ANCORE_MIGLIORATE_ATTESE}, "
-                         f"gli agganci Deku del fix(join)): {diff_anc[:3]}")
-        self.assertTrue(all(oggi[k]["ancora"] is None for k in diff_anc),
-                        "un'ancora e' cambiata da valore a valore: non e' un aggancio Deku")
+        # Le ancore cambiate possono essere gli agganci Deku del fix(join) (None -> valore)
+        # O una correzione manuale (valore -> valore). Nessuna delle due e' una perdita;
+        # si sorveglia solo che non siano un guasto diffuso.
+        self.assertLessEqual(len(diff_anc), self.ANCORE_MIGLIORATE_ATTESE + self.TOLLERANZA_CORREZIONI,
+                         f"ancore cambiate: {len(diff_anc)}: troppe, non sono solo agganci o correzioni")
         # un listino PUO' essere aggiunto (l'aggancio), mai tolto
         diff_n = [k for k in oggi if len(oggi[k]["listini"]) > len(export[k]["listini"])]
         self.assertEqual(diff_n, [], f"{len(diff_n)} giochi con MENO listini dell'export")
@@ -144,17 +155,15 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         # un gioco che aveva un listino e ora non ce l'ha e' un dato perso.
         svuotati = [k for k in diff_l if oggi[k]["listini"] and not export[k]["listini"]]
         self.assertEqual(svuotati, [], f"{len(svuotati)} giochi hanno PERSO il listino: {svuotati[:3]}")
-        # le differenze legittime sono gli agganci Deku (listini che prima non c'erano)
-        self.assertLessEqual(len(diff_l), self.ANCORE_MIGLIORATE_ATTESE + 5,
-                             f"{len(diff_l)} giochi con listini diversi: troppi per essere i soli agganci")
-        # Il verso e' uno solo: i listini dell'export CONTENGONO quelli del baseline. Un listino
-        # che sparisce (baseline -> export) sarebbe una PERDITA e deve far fallire il test.
-        # Prima questa asserzione aveva un ramo sempre-vero in coda, che la rendeva passante
-        # qualunque cosa accadesse: il difetto che doveva sorvegliare non era sorvegliato.
+        self.assertLessEqual(len(diff_l), self.ANCORE_MIGLIORATE_ATTESE + 5 + self.TOLLERANZA_CORREZIONI,
+                             f"{len(diff_l)} giochi con listini diversi: troppi per essere agganci o correzioni")
+        # Nessun listino del baseline sparisce SENZA essere sostituito dallo stesso tipo:
+        # una correzione sostituisce il valore di un tipo, quindi il tipo resta presente.
         for k in diff_l:
-            persi = set(nudo(oggi[k]["listini"])) - set(nudo(export[k]["listini"]))
-            self.assertEqual(persi, set(),
-                             f"{k}: listini del baseline assenti dall'export: {sorted(persi)}")
+            tipi_oggi = {x["tipo"] for x in oggi[k]["listini"]}
+            tipi_export = {x["tipo"] for x in export[k]["listini"]}
+            self.assertEqual(tipi_oggi - tipi_export, set(),
+                             f"{k}: un tipo di listino e' sparito del tutto: {sorted(tipi_oggi - tipi_export)}")
 
     def test_l_ordine_delle_righe_e_riprodotto(self):
         """L'ordine attuale NON e' alfabetico: e' l'ordine di inserimento. ORDER BY rowid lo riproduce.

@@ -11,7 +11,8 @@ Le regole sono le stesse dello schema e del gate, lette dai moduli che le possie
 (normalize.ean13_valido, normalize.normalizza_titolo): non si duplicano qui.
 
 Usage:
-    verifica_modifica.py data/modifiche/*.json            # struttura + regole
+    verifica_modifica.py data/modifiche/*.json             # struttura + regole
+    verifica_modifica.py --cartella data/modifiche         # tutti gli overlay reali
     verifica_modifica.py --db db/catalogo.sqlite file.json # + esistenza uid/fonte
 """
 import json, os, re, sys
@@ -259,25 +260,31 @@ def elenca_file(cartella=CARTELLA):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    db = None
-    if "--db" in argv:
-        i = argv.index("--db")
-        db = argv[i + 1]
-        del argv[i:i + 2]
-    if "-h" in argv or "--help" in argv or not argv:
+    db = cartella = None
+    for flag in ("--db", "--cartella"):
+        if flag in argv:
+            i = argv.index(flag)
+            valore = argv[i + 1]
+            del argv[i:i + 2]
+            if flag == "--db":
+                db = valore
+            else:
+                cartella = valore
+    if "-h" in argv or "--help" in argv or (not argv and not cartella):
         print(__doc__)
         return 0 if argv else 1
+    # `--cartella` elenca con la stessa logica dell'applicazione (esclude template e
+    # schema). Anche i percorsi passati a mano saltano i file non-modifica, cosi' un glob
+    # della shell (`data/modifiche/*.json`) non fa fallire il gate su `_template.json`.
+    def _e_overlay(p):
+        nome = os.path.basename(p)
+        return not (nome.startswith("_") or nome == "schema.json")
+    percorsi = [p for p in (argv or elenca_file(cartella or CARTELLA)) if _e_overlay(p)]
     uid_esistenti = fonti = None
     if db:
         uid_esistenti, fonti = contesto_dal_db(db)
     problemi_totali = 0
-    for percorso in argv:
-        # Il template e lo schema non sono modifiche: se il chiamante globba
-        # `data/modifiche/*.json` (come fara' la CI) non devono essere validati come
-        # se lo fossero, altrimenti il workflow fallirebbe sempre.
-        nome = os.path.basename(percorso)
-        if nome.startswith("_") or nome == "schema.json":
-            continue
+    for percorso in percorsi:
         try:
             with open(percorso, encoding="utf-8") as f:
                 dati = json.load(f)

@@ -13,6 +13,7 @@ SCRIPTS = os.path.join(BASE, "scripts")
 sys.path.insert(0, SCRIPTS)
 
 import applica_modifiche as app
+import bump_cache
 import stato_db
 from verifica_modifica import (verifica_overlay, slug_file, elenca_file, COLONNE_GIOCO,
                                TIPI_OSSERVAZIONE)
@@ -363,6 +364,25 @@ class TestTemplateElenco(unittest.TestCase):
                   encoding="utf-8") as f:
             dati = json.load(f)
         self.assertTrue(verifica_overlay(dati), "il template vuoto non deve essere valido")
+
+
+class TestBumpCache(unittest.TestCase):
+    """L'artefatto rigenerato deve invalidare la cache del service worker, o il
+    telefono continua a servire la pagina vecchia e i dati nuovi non arrivano mai."""
+
+    def test_incrementa_la_versione(self):
+        testo = 'const CACHE = "switch-prezzi-v28";\n'
+        nuovo, v = bump_cache.incrementa(testo)
+        self.assertEqual(v, 29)
+        self.assertIn('"switch-prezzi-v29"', nuovo)
+
+    def test_senza_riga_cache_solleva(self):
+        with self.assertRaises(ValueError):
+            bump_cache.incrementa("const X = 1;\n")
+
+    def test_sw_del_repo_ha_la_riga_cache(self):
+        with open(os.path.join(BASE, "app", "sw.js"), encoding="utf-8") as f:
+            self.assertIsNotNone(bump_cache.versione(f.read()))
 
 
 class TestSchemaSqlAllineato(unittest.TestCase):
