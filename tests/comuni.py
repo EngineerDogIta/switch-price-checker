@@ -219,9 +219,9 @@ def dichiarazione_di(src, selettore_id, proprieta):
 
     Serve a non dipendere dall'ORDINE dei selettori raggruppati: in
     `#a, #b, #lista { grid-column: 1 }` il selettore di `#lista` e' in MEZZO alla lista,
-    e un regex del tipo `#lista\s*\{` non lo trova — il test direbbe «#lista non ha una
-    cella» mentre ce l'ha. MISURATO: riordinare i selettori dello stesso blocco (operazione
-    legittima e senza effetti) faceva fallire il test.
+    e un regex che cerca l'id attaccato alla graffa non lo trova — il test direbbe «#lista
+    non ha una cella» mentre ce l'ha. MISURATO: riordinare i selettori dello stesso blocco
+    (operazione legittima e senza effetti sul layout) faceva fallire il test.
 
     Cerca ogni blocco `selettore { corpo }` e, se il selettore CONTIENE `selettore_id`,
     restituisce il valore della proprieta' richiesta. None se non c'e'.
