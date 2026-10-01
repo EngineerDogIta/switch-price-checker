@@ -11,3 +11,8 @@
 # Selenium porta con se' il driver: Selenium Manager scarica chromedriver alla prima
 # esecuzione. Il browser (Brave o Chrome) deve essere gia' installato.
 selenium>=4.21,<5
+
+# Verifica la sintassi dei workflow e delle Issue Form (tests/test_ci.py). GitHub li
+# valida solo al push: qui l'errore si vede prima, con un errore locale. Non entra in
+# nessun artefatto: la pipeline resta a sola libreria standard.
+pyyaml>=6,<7

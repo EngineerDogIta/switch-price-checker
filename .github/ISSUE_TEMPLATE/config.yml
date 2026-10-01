@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Cercare un gioco e il suo UID
-    url: https://EngineerDogIta.github.io/switch-price-checker/
-    about: Apri l'app, cerca il titolo e leggi l'UID dalla scheda: serve per il campo "UID del gioco".
+  - name: "Cercare un gioco e il suo UID"
+    url: "https://EngineerDogIta.github.io/switch-price-checker/"
+    about: "Apri l'app, cerca il titolo e leggi l'UID dalla scheda — serve per il campo «UID del gioco»."
