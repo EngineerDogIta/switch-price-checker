@@ -133,6 +133,10 @@ dei `cart_id` e la cifra di controllo degli EAN sono verificati **prima** che il
 database. Le fonti delle correzioni manuali (`manuale`, `manuale_prezzo`) arrivano con la migrazione
 `0006`. L'applicazione è **idempotente**: applicare due volte gli stessi file dà lo stesso catalogo.
 
+Chi non usa git può compilare la scheda **«Correggi un gioco»** (una Issue Form): aprendo la
+issue, `genera-modifica.yml` trasforma le risposte in un overlay e propone da sé la pull request, che
+tocca **solo** `data/modifiche/`. Non serve conoscere il JSON.
+
 In una pull request la catena è automatica: `valida-modifiche.yml` applica gli overlay a una copia di
 lavoro del database, esegue `health`, rigenera payload e artefatto, fa passare `verify.py` e la suite,
 e pubblica un'anteprima. Dopo il merge, `rigenera-db.yml` esegue la stessa catena sul branch `main`,
@@ -169,7 +173,10 @@ fotocamera servono `https://` o `localhost`.
 ├── data/                 #   dati di lavoro, rigenerabili e non versionati
 │   └── modifiche/        #   correzioni per-gioco (testo, VERSIONATE)
 └── .github/
-    ├── workflows/        #   test.yml, valida-modifiche.yml, rigenera-db.yml, pages.yml
+    ├── workflows/        #   test.yml, valida-modifiche.yml, rigenera-db.yml,
+    │                     #   genera-modifica.yml, pages.yml
+    ├── ISSUE_TEMPLATE/   #   "Correggi un gioco": la scheda per-elemento
+    ├── pull_request_template.md
     └── CODEOWNERS        #   DB, artefatto e modifiche passano da una review
 ```
 

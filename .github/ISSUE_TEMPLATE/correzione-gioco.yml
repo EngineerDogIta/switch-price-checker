@@ -1,0 +1,109 @@
+name: Correggi un gioco
+description: Segnala una correzione ai dati di UN gioco (prezzo, editore, data, edizione, codice a barre).
+title: "[Gioco] "
+labels: ["modifica-gioco"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Compila questa scheda per **un solo gioco**. Compilando e inviando, un programma
+        trasforma le risposte in un file di correzione e lo propone come pull request: non
+        serve conoscere git, il JSON o il database.
+
+        L'**UID** si legge nella scheda del gioco nell'app (es. `nsw1:AACCA`). Senza quello
+        la correzione non si aggancia a nulla.
+  - type: input
+    id: uid
+    attributes:
+      label: UID del gioco
+      description: L'identificatore mostrato nella scheda dell'app (es. nsw1:AACCA oppure nsw1:tmp:titolo).
+      placeholder: "nsw1:AACCA"
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo di correzione
+      description: Cosa stai correggendo?
+      options:
+        - dati di catalogo
+        - listino_fisico
+        - listino_digitale
+        - minimo_negozio_oggi
+        - usato_negozio
+        - acquisto_contanti
+        - permuta
+        - usato_mediano
+        - codice a barre
+        - rimuovi gioco
+    validations:
+      required: true
+  - type: input
+    id: valore
+    attributes:
+      label: Valore
+      description: Per i prezzi, il numero in euro (es. 29,99). Lascia vuoto per i dati di catalogo.
+      placeholder: "29,99"
+  - type: input
+    id: comparabili
+    attributes:
+      label: Comparabili (solo per usato mediano)
+      description: Quanti annunci comparabili sostengono la mediana. Ne servono almeno 3.
+      placeholder: "5"
+  - type: input
+    id: editore
+    attributes:
+      label: Editore
+      description: Solo se stai correggendo l'editore.
+      placeholder: "Nintendo"
+  - type: input
+    id: data_uscita
+    attributes:
+      label: Data di uscita (AAAA-MM-GG)
+      description: Solo se stai correggendo la data. Formato AAAA-MM-GG o AAAA-MM.
+      placeholder: "2017-03-03"
+  - type: input
+    id: cart_id
+    attributes:
+      label: Cart ID (LA-H-...)
+      description: Il codice stampato sulla cartuccia, nella forma LA-H-AACCA-EUR.
+      placeholder: "LA-H-AACCA-EUR"
+  - type: input
+    id: edizione
+    attributes:
+      label: Edizione
+      description: Standard, Deluxe, Limited, ...
+      placeholder: "Standard"
+  - type: input
+    id: ean13
+    attributes:
+      label: Codice a barre (EAN-13)
+      description: Le 13 cifre dal retro della scatola. La cifra di controllo viene verificata.
+      placeholder: "0045496420352"
+  - type: input
+    id: origine
+    attributes:
+      label: Origine del dato
+      description: Da dove viene il dato (es. il negozio, il volantino, il tuo acquisto).
+      placeholder: "Cartello in negozio, CeX Milano"
+  - type: input
+    id: data_lettura
+    attributes:
+      label: Data della lettura (AAAA-MM-GG)
+      description: Il giorno in cui hai letto il dato. Vuoto = oggi.
+      placeholder: "2026-10-01"
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Motivo
+      description: Spiega in una frase perché questa correzione, con la fonte se ce n'è una.
+      placeholder: "Il listino fisico segnalato è 29,99, non 39,99."
+    validations:
+      required: true
+  - type: checkboxes
+    id: conferma
+    attributes:
+      label: Conferma
+      options:
+        - label: Ho verificato il dato alla fonte e so che è un riferimento, non una quotazione ufficiale.
+          required: true

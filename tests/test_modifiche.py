@@ -14,6 +14,7 @@ sys.path.insert(0, SCRIPTS)
 
 import applica_modifiche as app
 import bump_cache
+import da_issue
 import stato_db
 from verifica_modifica import (verifica_overlay, slug_file, elenca_file, COLONNE_GIOCO,
                                TIPI_OSSERVAZIONE)
@@ -364,6 +365,121 @@ class TestTemplateElenco(unittest.TestCase):
                   encoding="utf-8") as f:
             dati = json.load(f)
         self.assertTrue(verifica_overlay(dati), "il template vuoto non deve essere valido")
+
+
+def _form(**kw):
+    """Simula il corpo di una Issue Form compilata (markdown con `### <etichetta>`)."""
+    campi = {"UID del gioco": "nsw1:AACCA", "Tipo di correzione": "listino_fisico",
+             "Valore": "", "Comparabili (solo per usato mediano)": "",
+             "Editore": "", "Data di uscita (AAAA-MM-GG)": "",
+             "Cart ID (LA-H-...)": "", "Edizione": "",
+             "Codice a barre (EAN-13)": "", "Origine del dato": "",
+             "Data della lettura (AAAA-MM-GG)": "", "Motivo": "motivo di prova",
+             "Conferma": "- [X] verificato"}
+    campi.update(kw)
+    return "\n".join(f"### {k}\n\n{v or '_No response_'}\n" for k, v in campi.items())
+
+
+class TestDaIssue(unittest.TestCase):
+    """La porta d'ingresso: una Issue Form compilata -> overlay valido.
+    Protegge il primo anello del flusso, quello che l'utente vede."""
+
+    def overlay(self, **kw):
+        return da_issue.overlay_da(da_issue.risposte_logiche(_form(**kw)), issue=42)
+
+    def test_parse_body_e_placeholder(self):
+        r = da_issue.parse_body(_form(**{"Valore": "_No response_"}))
+        self.assertEqual(r["UID del gioco"], "nsw1:AACCA")
+        self.assertEqual(r["Valore"], "", "il placeholder di GitHub va trattato come vuoto")
+
+    def test_prezzo_con_virgola(self):
+        o = self._valido(Valore="29,99")
+        self.assertEqual(o["modifiche"]["osservazioni"][0]["valore"], 29.99)
+        self.assertEqual(o["modifiche"]["osservazioni"][0]["fonte"], "manuale_prezzo")
+        self.assertEqual(o["issue"], 42)
+
+    def test_origine_va_nel_motivo_non_nel_campo_fonte(self):
+        o = self._valido(Valore="29,99", **{"Origine del dato": "Cartello CeX"})
+        self.assertIn("Cartello CeX", o["motivo"])
+        self.assertEqual(o["modifiche"]["osservazioni"][0]["fonte"], "manuale_prezzo")
+
+    def test_dati_di_catalogo(self):
+        o = self.overlay(**{"Tipo di correzione": "dati di catalogo", "Editore": "Nintendo",
+                            "Data di uscita (AAAA-MM-GG)": "2017-03-03",
+                            "Cart ID (LA-H-...)": "LA-H-AACCA-EUR"})
+        self.assertEqual(o["modifiche"]["gioco"],
+                         {"editore": "Nintendo", "data_uscita": "2017-03-03",
+                          "cart_id": "LA-H-AACCA-EUR"})
+        self.assertEqual(da_issue.verifica_overlay(o), [])
+
+    def test_barcode(self):
+        o = self.overlay(**{"Tipo di correzione": "codice a barre",
+                            "Codice a barre (EAN-13)": "0045496420352"})
+        self.assertEqual(o["modifiche"]["barcode"],
+                         [{"ean13": "0045496420352", "fonte": "manuale"}])
+        self.assertEqual(da_issue.verifica_overlay(o), [])
+
+    def test_usato_mediano_con_comparabili(self):
+        o = self.overlay(**{"Tipo di correzione": "usato_mediano", "Valore": "19,50",
+                            "Comparabili (solo per usato mediano)": "5"})
+        oss = o["modifiche"]["osservazioni"][0]
+        self.assertEqual((oss["tipo"], oss["valore"], oss["n"]), ("usato_mediano", 19.5, 5))
+        self.assertEqual(da_issue.verifica_overlay(o), [])
+
+    def test_usato_mediano_sotto_3_e_invalido(self):
+        o = self.overlay(**{"Tipo di correzione": "usato_mediano", "Valore": "19,50",
+                            "Comparabili (solo per usato mediano)": "2"})
+        self.assertTrue(da_issue.verifica_overlay(o))
+
+    def test_rimuovi_gioco(self):
+        o = self.overlay(**{"Tipo di correzione": "rimuovi gioco"})
+        self.assertTrue(o["modifiche"]["rimuovi"])
+        self.assertEqual(da_issue.verifica_overlay(o), [])
+
+    def test_issue_vuota_non_produce_modifica(self):
+        o = self.overlay(**{"Tipo di correzione": "dati di catalogo"})
+        problemi = da_issue.verifica_overlay(o)
+        self.assertTrue(any("nessuna modifica concreta" in m for m in problemi), problemi)
+
+    def test_ean_non_valido_rifiutato(self):
+        o = self.overlay(**{"Tipo di correzione": "codice a barre",
+                            "Codice a barre (EAN-13)": "123"})
+        self.assertTrue(da_issue.verifica_overlay(o))
+
+    def test_uid_mancante_rifiutato(self):
+        o = self.overlay(**{"UID del gioco": ""})
+        self.assertTrue(any("uid" in m for m in da_issue.verifica_overlay(o)))
+
+    def test_cli_da_body_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = os.path.join(tmp, "issue.md")
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(_form(Valore="12,50"))
+            r = subprocess.run([sys.executable, os.path.join(SCRIPTS, "da_issue.py"),
+                                "--body-file", p, "--issue", "7"], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            dati = json.loads(r.stdout)
+            self.assertEqual(dati["uid"], "nsw1:AACCA")
+            self.assertEqual(dati["issue"], 7)
+            self.assertEqual(dati["modifiche"]["osservazioni"][0]["valore"], 12.5)
+
+    def test_l_issue_form_e_l_etichetta_del_workflow_coincidono(self):
+        """Un rename dell'etichetta nella Issue Form senza aggiornare il workflow
+        spegnerebbe la generazione in silenzio: qui si verifica che combacino."""
+        import yaml
+        form = yaml.safe_load(open(os.path.join(BASE, ".github", "ISSUE_TEMPLATE",
+                                                "correzione-gioco.yml"), encoding="utf-8"))
+        etichette = form.get("labels") or []
+        workflow = open(os.path.join(BASE, ".github", "workflows", "genera-modifica.yml"),
+                        encoding="utf-8").read()
+        for etichetta in etichette:
+            self.assertIn(etichetta, workflow,
+                          f"l'etichetta {etichetta!r} della Issue Form non compare nel workflow")
+
+    def _valido(self, **kw):
+        o = self.overlay(**kw)
+        self.assertEqual(da_issue.verifica_overlay(o), [], "overlay di prova non valido")
+        return o
 
 
 class TestBumpCache(unittest.TestCase):
