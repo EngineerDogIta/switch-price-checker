@@ -20,7 +20,8 @@
          dal render del risultato (non nominare qui il file: romperebbe l'ordine
          di caricamento verificato dal gate). -->
     <input id="q" type="search" placeholder="Titolo o codice a barre…" autocomplete="off"
-           enterkeyhint="search">
+           enterkeyhint="search" aria-label="Cerca un gioco per titolo o codice a barre"
+           role="searchbox">
     <div id="azioni">
       <button id="btn-scanner" type="button">Scansiona</button>
       <button id="btn-foto" type="button">Da una foto</button>
@@ -28,7 +29,10 @@
     <input id="file-foto" type="file" accept="image/*" capture="environment" hidden>
   </section>
   <section id="risultato" aria-live="polite"></section>
-  <ul id="lista"></ul>
+  <!-- role="status" + aria-live: senza, un lettore di schermo non annuncia i risultati
+       che compaiono (verificato: #lista e #conteggio non avevano live region). -->
+  <p id="conteggio" role="status" aria-live="polite"></p>
+  <ul id="lista" aria-live="polite" aria-label="Risultati della ricerca"></ul>
   <section id="storico" class="storico" aria-live="polite"></section>
 </main>
 <dialog id="dlg-scan"><video id="video" playsinline muted></video>

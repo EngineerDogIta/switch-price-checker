@@ -109,10 +109,20 @@ class TestContrattoDom(unittest.TestCase):
         self.assertIn('e.target.id !== "prezzo"', js)
 
     def test_prezzo_corrente_legge_lo_stato_non_il_dom(self):
-        """Lo stato del prezzo sopravvive al ridisegno: il DOM no."""
+        """Lo stato del prezzo sopravvive al ridisegno: il DOM no.
+
+        Questo test asseriva il MECCANISMO del difetto: `let prezzoDigitato` come
+        variabile soltanto globale. Era vero e produceva un numero falso — il prezzo
+        digitato per una cartuccia veniva riportato sulla successiva (misurato:
+        45 su Minecraft, poi «-66% su listino 131,67 €» su Super Mario 3D All-Stars).
+        Lo stato sopravvive al ridisegno, ma e' LEGATO al gioco a cui appartiene."""
         js = _js()
         self.assertIn("let prezzoDigitato", js)
+        self.assertIn("prezzoDi", js,
+                      "il prezzo non e' legato a un gioco: cola sulla cartuccia successiva")
         self.assertRegex(js, r"function prezzoCorrente\(\)\s*\{[^}]*return prezzoDigitato;")
+        # e la scheda deve azzerarlo quando il gioco cambia
+        self.assertRegex(js, r"prezzoDi !== g\.titolo_norm")
 
 
 class TestNessunaRisorsaEsterna(unittest.TestCase):

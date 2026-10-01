@@ -1,14 +1,19 @@
 /* Interfaccia «prezzo onesto»: il tetto di spesa domina, il verdetto lo segue. */
 :root {
   --sfondo: #0b1015; --superficie: #141b22; --bordo: #26303a; --bordo-tenue: #1e262e;
-  --testo: #eef2f6; --tenue: #9aa7b4; --acc: #e60012;
+  /* --acc e' l'azione primaria (Scansiona): il testo #eef2f6 su #e60012 dava 4,27:1,
+     sotto il minimo 4,5:1 per un testo di 15px. #b3000d da 6,39:1.
+     Il rosso Nintendo resta leggibile: e' piu' profondo, non piu' spento. */
+  --testo: #eef2f6; --tenue: #9aa7b4; --acc: #b3000d;
   --affare: #2ecc71; --in-linea: #f1c40f;
   --sovrapprezzato: #e74c3c;        /* bordi e pallini */
   --sovrapprezzato-testo: #ff6b6b;  /* TESTO: #e74c3c dava 3,98:1, sotto il minimo 4,5:1,
                                        e il messaggio piu' importante era il meno leggibile
                                        proprio sotto la luce forte di un negozio */
-  --ambra: #fbbf24; --ambra-bg: rgba(251,191,36,.12);
-  --verde-bg: rgba(46,204,113,.10);
+  /* Colore di un confine che deve vedersi (bordo di un campo): #26303a dava 1,29:1
+     contro la superficie, sotto il 3:1 richiesto per un componente. #3a4653 sale. */
+  --bordo-forte: #3a4653;
+  --tocco: 44px;                    /* bersaglio tattile minimo (linea guida Apple HIG) */
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--sfondo); color: var(--testo);
@@ -18,7 +23,7 @@ body { margin: 0; background: var(--sfondo); color: var(--testo);
 /* ---------- testata ---------- */
 #testata { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 20px 0 12px; }
 header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin: 0; }
-.sotto { color: var(--tenue); font-size: .72rem; margin: 0; text-align: right; }
+.sotto { color: var(--tenue); font-size: .82rem; margin: 0; text-align: right; }
 
 /* ---------- ingresso ---------- */
 /* #q e' figlio diretto di #cerca: il vecchio contenitore flex e' stato tolto quando
@@ -27,7 +32,8 @@ header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin
 #cerca { display: block; }
 #q { width: 100%; }
 #q, #prezzo { min-width: 0; padding: 12px 13px; border-radius: 12px; border: 1px solid var(--bordo);
-       background: var(--superficie); color: var(--testo); font: 1rem inherit; font-family: inherit; }
+       background: var(--superficie); color: var(--testo); font: 1rem inherit; font-family: inherit;
+       min-height: var(--tocco); }
 #prezzo { flex: 0 0 92px; text-align: right; font-variant-numeric: tabular-nums; }
 /* Leggibilita' sotto la luce di un negozio: il vecchio colore del segnaposto
    dava 3,95:1 su #141b22, sotto il minimo 4,5:1. #7f8c99 da 5,05:1. Il contrasto
@@ -47,10 +53,10 @@ header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin
 #lista:empty { margin: 0; }
 #lista button { width: 100%; display: flex; justify-content: space-between; align-items: center;
        gap: 8px; padding: 11px 12px; margin-bottom: 6px; border-radius: 10px;
-       border: 1px solid var(--bordo); background: var(--superficie); color: var(--testo);
+       border: 1px solid var(--bordo-forte); background: var(--superficie); color: var(--testo);
        font-size: .9rem; font-family: inherit; text-align: left; cursor: pointer; }
 #lista button:hover { border-color: #3a4653; }
-.plat-mini { color: var(--tenue); font-size: .72rem; flex: none; }
+.plat-mini { color: var(--tenue); font-size: .82rem; flex: none; }
 
 /* ---------- la scheda del gioco ---------- */
 /* Il blocco del vecchio verdetto prescrittivo (fascia colorata, etichetta corta,
@@ -72,7 +78,10 @@ header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin
 .intestazione img { display: none; flex: none; width: 96px; border-radius: 8px; }
 .intestazione img.caricata { display: block; }
 .intestazione h2 { font-size: 1.12rem; font-weight: 700; letter-spacing: -.01em; margin: 0; }
-.plat { color: var(--tenue); font-size: .79rem; margin: 2px 0 0; }
+.plat { color: var(--tenue); font-size: .82rem; margin: 2px 0 0; }
+/* L'edizione e' il dato che distingue due scatole con lo stesso titolo: stava nel
+   catalogo (257 giochi con un'edizione, 241 con tirature) e non si mostrava mai. */
+.edizione { color: var(--tenue); font-size: .82rem; margin: 2px 0 0; }
 .rif { color: var(--tenue); font-size: .8rem; margin: 4px 0 0; }
 .rif strong { color: var(--testo); }
 
@@ -106,7 +115,7 @@ h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: 
 .storico { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--bordo); }
 .storico-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; }
 .storico-testa h3 { margin: 0; padding: 0; }
-.storico button.azzera { background: 0; border: 0; color: var(--tenue); font-size: .76rem;
+.storico button.azzera { background: 0; border: 0; color: var(--tenue); font-size: .82rem;
        font-family: inherit; cursor: pointer; text-decoration: underline; padding: 4px; }
 .storico ul { list-style: none; margin: 0; padding: 0; }
 .storico li { border-bottom: 1px solid var(--bordo-tenue); }
@@ -121,7 +130,7 @@ h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: 
 .storico .destra { text-align: right; white-space: nowrap; }
 .storico .destra .prezzo { display: block; font-size: .88rem; font-weight: 600;
        font-variant-numeric: tabular-nums; }
-.storico .destra .esito { font-size: .72rem; color: var(--tenue); }
+.storico .destra .esito { font-size: .82rem; color: var(--tenue); }
 .storico .vuoto { margin: 6px 0; }
 
 /* ---------- dialoghi ---------- */
@@ -200,7 +209,7 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 
 /* ---------- il ritorno ai risultati: bersaglio tattile >=44px, in testa alla scheda ---------- */
 .scheda .torna { display: block; width: 100%; text-align: left; background: none;
-      border: 0; color: var(--sovrapprezzato-testo, #ff6b6b); font: inherit; font-weight: 600;
+      border: 0; color: var(--tenue); font: inherit; font-weight: 600;
       font-size: .95rem; padding: 12px 0; min-height: 44px; cursor: pointer; }
 .scheda .torna:active { opacity: .6; }
 
@@ -227,7 +236,7 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
    cosa da leggere quando il prefisso si ripete su quattro righe: le si da' un peso
    maggiore del resto del titolo, cosi' l'occhio ci cade sopra. Un colore piu'
    tenue la affosserebbe, e sarebbe il contrario di quello che serve. */
-#lista .t-attr { color: var(--testo); font-weight: 700; }
+#lista .t-attr { color: var(--testo); font-weight: 650; }
 #lista strong { font-weight: 650; }
 
 /* ---------- la cifra di ogni riga: un numero, la sua fonte ---------- */
@@ -235,11 +244,12 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
    stava a 10,9px, sotto la soglia di lettura in negozio. */
 #lista .cifra { flex: none; display: flex; flex-direction: column; align-items: flex-end;
        gap: 1px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap;
-       font-size: .88rem; }
+       font-size: 1.08rem; }
 #lista .cifra .fonte-mini { font-weight: 400; color: var(--tenue); font-size: .82rem;
        white-space: nowrap; }
 #lista .cifra.vuota { color: var(--tenue); font-weight: 400; }
 
 /* Il troncamento dichiarato: «60 di 113», senza tono. */
-#conteggio { color: var(--tenue); font-size: .78rem; margin: 4px 2px 0; }
+#conteggio { color: var(--tenue); font-size: .82rem; margin: 4px 2px 0; }
 #conteggio:empty { display: none; }
+.nessun-risultato { list-style: none; color: var(--tenue); font-size: .9rem; margin: 14px 0; }

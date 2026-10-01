@@ -4,12 +4,42 @@ const ANCORE = DATI.ancore || {};
 const TOLLERANZA = ANCORE.tolleranza != null ? ANCORE.tolleranza : 0.15;
 const SOGLIA_EUR = ANCORE.soglia_eur != null ? ANCORE.soglia_eur : 5.0;
 const FORMATI = ["ean_13", "ean_8", "upc_a", "upc_e", "qr_code"];
-/* il prezzo digitato sopravvive al ridisegno della scheda */
+/* Il prezzo digitato APPARTIENE a un gioco, non alla sessione.
+   Era globale e non si azzerava: confrontato un prezzo su una cartuccia, quel numero
+   restava nel campo e veniva riportato sulla cartuccia successiva, dove l'app calcolava
+   uno scarto su un prezzo che l'utente non aveva inserito li'. In fiera si confrontano
+   piu' pezzi uno dopo l'altro: era il gesto piu' frequente a produrre un numero falso.
+   Ora il prezzo e' legato a `titoloCorrente`: cambiando gioco non lo segue. */
 let prezzoDigitato = null;
+let prezzoDi = null;              /* a quale gioco appartiene prezzoDigitato */
 /* il titolo normalizzato del gioco aperto: serve al confronto mentre si digita */
 let titoloCorrente = null;
+/* Un EAN puo' stare su piu' righe: la stessa scatola e' censita per Switch 1 e per
+   Switch 2 (misurato: 50 EAN su piattaforme diverse). Con una Map vince l'ULTIMA
+   assegnata, cioe' sempre la riga nsw2, e scansionando un gioco Switch 1 si apriva
+   l'edizione Switch 2 — la riga nsw1 era irraggiungibile per scansione.
+   Le righe si conservano TUTTE e la scelta si fa con la prova disponibile. */
 const indicePerBarcode = new Map();
-for (const g of GIOCHI) for (const e of (g.barcode || [])) indicePerBarcode.set(e, g);
+for (const g of GIOCHI) for (const e of (g.barcode || [])) {
+  if (!indicePerBarcode.has(e)) indicePerBarcode.set(e, []);
+  indicePerBarcode.get(e).push(g);
+}
+
+/* Fra le righe che portano lo stesso EAN si sceglie quella con piu' dati, non la prima:
+   l'edizione fisica e' quella che ha un listino o un riferimento di prezzo. A parita'
+   si preferisce la piattaforma della ricerca in corso; da ultimo Switch 1, che e' il
+   catalogo su cui l'app e' nata. La scelta e' DICHIARATA in scheda quando le righe
+   hanno titoli diversi, cosi' non si mostra il prezzo di una scatola per un'altra. */
+function giocoDaBarcode(ean) {
+  const righe = indicePerBarcode.get(ean);
+  if (!righe || !righe.length) return null;
+  if (righe.length === 1) return righe[0];
+  const punteggio = (g) => ((g.listini || []).length ? 4 : 0)
+    + ((g.statistiche || []).length ? 2 : 0)
+    + (g.ancora != null ? 2 : 0);
+  return righe.slice().sort((a, b) => punteggio(b) - punteggio(a)
+    || (a.piattaforma === "nsw1" ? -1 : 1) - (b.piattaforma === "nsw1" ? -1 : 1))[0];
+}
 const indicePerTitolo = new Map();
 for (const g of GIOCHI) {
   if (!indicePerTitolo.has(g.titolo_norm)) indicePerTitolo.set(g.titolo_norm, []);
@@ -150,10 +180,13 @@ function risolviCodice(codiceGrezzo, formato, prezzo) {
   const r = normalizzaScansione(codiceGrezzo, formato);
   const box = document.getElementById("risultato");
   if (r.ean) {
-    const g = indicePerBarcode.get(r.ean);
+    const g = giocoDaBarcode(r.ean);
     if (g) { renderRisultato(g, prezzo); return { esito: "trovato", ean: r.ean, gioco: g }; }
+    /* La copertura si conta sul DATASET, non si scrive a mano: una cifra fissa
+       invecchia e diventa falsa (diceva ~470 su ~2000, misurato 919 su 2919). */
+    const giochiConEan = GIOCHI.filter((x) => (x.barcode || []).length).length;
     box.innerHTML = `<p class="vuoto">EAN <strong>${r.ean}</strong> non è nel database.
-      I barcode coprono ~470 titoli su ~2000: scrivi il titolo nella ricerca.</p>`;
+      I barcode coprono ${giochiConEan} titoli su ${GIOCHI.length}: scrivi il titolo nella ricerca.</p>`;
     document.getElementById("q").value = "";
     mostraLista("");
     return { esito: "ean_ignoto", ean: r.ean };
@@ -287,7 +320,13 @@ function renderRisultato(g, prezzo, registra) {
       o leggi il codice dal retro della scatola.</p>`;
     return;
   }
-  if (prezzo !== undefined) prezzoDigitato = prezzo;
+  /* L'ORDINE CONTA. La lista passa `prezzoCorrente()`, cioe' il prezzo del gioco
+     PRECEDENTE: adottandolo prima del controllo, la guardia veniva aggirata e il
+     numero tornava a colare sulla cartuccia nuova (verificato). Prima si azzera se
+     il gioco e' cambiato, POI si adotta un prezzo solo se e' pertinente. */
+  const prezzoEreditato = (prezzo !== undefined) && (prezzoDi === g.titolo_norm);
+  if (prezzoDi !== g.titolo_norm) { prezzoDigitato = null; prezzoDi = g.titolo_norm; }
+  if (prezzoEreditato) prezzoDigitato = prezzo;
   titoloCorrente = g.titolo_norm;
   const p = prezzoDigitato;
   const mn = minimoNegozio(g);
@@ -307,6 +346,10 @@ function renderRisultato(g, prezzo, registra) {
         <div class="chi">
           <h2>${g.titolo}</h2>
           <p class="plat">${g.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"}${g.cartuccia ? " · cartuccia" : ""}</p>
+          ${(g.edizione || (g.tirature || []).length) ? `<p class="edizione">${
+            g.edizione ? g.edizione : "tiratura"
+          }${(g.tirature || []).length ? " · " + g.tirature.map(
+            (t) => `${t[0]} ${t[1]}`).join(", ") : ""}</p>` : ""}
         </div>
       </div>
       <div id="esito-prezzo">${bloccoConfronto(g, p)}</div>
@@ -355,6 +398,11 @@ function renderRisultato(g, prezzo, registra) {
      non esiste un contenitore comune fra la lista e la scheda. */
   const bchiudi = box.querySelector("#chiudi-scheda");
   if (bchiudi) bchiudi.addEventListener("click", chiudiScheda);
+  /* Aprire una riga in fondo a una lista scorsa lasciava la scheda fuori schermo:
+     misurato con la lista scorsa a 1200px, il titolo finiva a -1479px. L'utente
+     toccava e non vedeva nulla, cioe' sembrava che il tocco non avesse funzionato.
+     Si porta la cima della scheda in vista (block: "start" rispetta l'header sticky). */
+  box.scrollIntoView({ block: "start", behavior: "instant" });
   if (registra !== false) renderStorico(registraStorico(g, p));
 }
 
@@ -448,6 +496,16 @@ function mostraLista(q) {
      Svuotarla sembra un guasto mentre si digita in fretta. */
   if (normalizzaRicerca(q).length < 2) return;
   const res = cercaTitolo(q);
+  /* Zero risultati mostravano una lista vuota: indistinguibile da un'app guasta.
+     Si dice che non c'e' nulla e si offre il passo successivo. */
+  if (!res.length) {
+    lista.innerHTML = `<li class="nessun-risultato">Nessun gioco trovato per «${
+      String(q).trim().slice(0, 40)}». Prova con una parte del titolo o leggi il codice
+      dal retro della scatola.</li>`;
+    const c0 = document.getElementById("conteggio");
+    if (c0) c0.textContent = "";
+    return;
+  }
   const titoli = res.map((x) => x.titolo);
   lista.innerHTML = res.map((g, i) => {
     /* La cifra e' il LISTINO (il prezzo che si paga per la cartuccia nuova): e' il
@@ -485,7 +543,10 @@ function mostraLista(q) {
     avviso.className = "conteggio";
     lista.after(avviso);
   }
+  /* «60 di 607» stava a fondo lista (misurato: top 4076px su un documento alto 4755):
+     chi cerca una parola comune poteva credere che il gioco mancasse. Ora sta in cima. */
   avviso.textContent = totale > res.length ? `${res.length} di ${totale}` : "";
+  lista.before(avviso);
   lista.querySelectorAll("button").forEach((b) =>
     b.addEventListener("click", () => renderRisultato(res[Number(b.dataset.i)], prezzoCorrente())));
 }
@@ -540,7 +601,11 @@ function renderStorico(voci) {
     const voce = v[Number(b.dataset.i)];
     const g = GIOCHI.find((x) => x.id === voce.id);
     /* registra=false: riaprire una voce non deve riscriverla e riordinarle tutte */
-    if (g) renderRisultato(g, voce.prezzo != null ? voce.prezzo : prezzoCorrente(), false);
+    /* `voce.prezzo` appartiene a QUELLA voce di storico: e' un dato, non uno stato.
+       `prezzoCorrente()` invece appartiene al gioco aperto e passarlo a un altro gioco
+       e' la stessa eredita' che causava il difetto. Se la voce non ha un prezzo, non
+       se ne passa nessuno: il campo nasce vuoto. */
+    if (g) renderRisultato(g, voce.prezzo != null ? voce.prezzo : undefined, false);
   }));
   const azz = document.getElementById("btn-azzera");
   if (azz) azz.addEventListener("click", () => {
@@ -626,6 +691,18 @@ function chiudiScanner() {
   if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
   const dlg = document.getElementById("dlg-scan");
   if (dlg.open) dlg.close();
+}
+/* Il dialog si chiude anche con Escape e col gesto di sistema: senza questo, solo il
+   pulsante fermava la fotocamera. Escape lasciava lo stream acceso e il loop riarmato
+   a vuoto (~36 iterazioni/s), con «Cerco il codice…» ancora a schermo e la batteria
+   che scende: in una giornata di fiera e' esattamente cio' che non deve succedere.
+   L'evento `close` copre Escape, il gesto e qualunque altra via di chiusura. */
+{
+  const dlg = document.getElementById("dlg-scan");
+  if (dlg) dlg.addEventListener("close", () => {
+    if (loopAttivo) { loopAttivo = false;
+      if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; } }
+  });
 }
 
 /* ---------- da una foto ---------- */
