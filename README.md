@@ -131,8 +131,11 @@ fotocamera servono `https://` o `localhost`.
 
 ## Fonti dei dati
 
-Il repository **non genera nessun prezzo**: raccoglie quello che altri pubblicano. Ogni cifra mostrata porta
-con sé la propria fonte e il giorno in cui è stata letta.
+Il repository **non genera nessun prezzo**: raccoglie informazioni **pubblicamente visibili** da altre fonti.
+Ogni cifra mostrata porta con sé la propria fonte e il giorno in cui è stata letta.
+
+I numeri indicano quante righe la fonte fornisce al catalogo, e servono a mostrare quanto pesa ciascuna —
+comprese quelle che pesano poco.
 
 ### Riferimenti di prezzo
 
@@ -169,12 +172,23 @@ Sotto i 3 comparabili il numero **non si pubblica**: due annunci non fanno un me
 
 ### Codici a barre
 
-1116 codici in catalogo, raccolti da tre fonti diverse: **CeX 1061**, **Rola Games 488**, **Open Products
-Facts 49** (1598 raccolti, 1116 associati a un titolo).
+1116 codici in catalogo da tre fonti diverse: **CeX 1061**, **Rola Games 488**, **Open Products Facts 49**
+(1598 raccolti, 1116 associati a un titolo).
 
 ### Copertine
 
 Sono **linkate** ai server di Nintendo, non copiate nel repository.
+
+## Avvertenze
+
+I dati sono **riferimenti, non quotazioni ufficiali**: nessuna garanzia di esattezza o completezza, e l'assenza
+di un prezzo non significa che il prezzo non esista. Prezzi e disponibilità variano nel tempo e possono essere
+stati letti in un momento diverso da quello in cui li si consulta.
+
+Nulla di quanto pubblicato costituisce consulenza finanziaria, stima di mercato o invito all'acquisto. Le
+decisioni economiche prese sulla base di questi dati restano di chi le prende.
+
+Marchi, nomi commerciali e immagini appartengono ai rispettivi titolari e sono citati a scopo descrittivo.
 
 ## Licenza
 

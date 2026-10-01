@@ -7,113 +7,132 @@ Questo repository è composto da due cose diverse, con condizioni diverse:
     → GNU GPL v3 o successiva, vedi LICENSE.
 
   · i DATI (db/catalogo.sqlite, app/index.html costruito, data/)
-    → NON sono opera dell'autore di questo repository e NON sono rilasciati
-      sotto GPL. Restano dei rispettivi proprietari, come dettagliato sotto.
+    → NON sono opera dell'autore di questo repository, NON sono rilasciati sotto
+      GPL, e NON sono coperti da alcuna garanzia (vedi «Limitazione di
+      responsabilità»). Restano dei rispettivi proprietari.
 
 Le due cose sono tenute separate perché la GPL copre il software, non i dati di
 terzi che il software si limita a raccogliere. Le sezioni seguenti dicono, fonte
-per fonte, di chi è il dato e a quali condizioni viene ripubblicato.
+per fonte, di chi è ciascun dato e a quali condizioni è riprodotto.
 
-Nessuna delle fonti elencate è stata consultata con accordi di licenza: i dati
-sono raccolti da pagine pubbliche e riprodotti in questo repository come registro
-personale, senza ri-licenziarli. Chi clona questo repository eredita le condizioni
-delle fonti, non una licenza sui dati.
 
+LIMITAZIONE DI RESPONSABILITÀ
+-----------------------------
+
+I dati contenuti in questo repository sono una RACCOLTA DI INFORMAZIONI
+PUBBLICAMENTE VISIBILI, effettuata a fini di documentazione e di consultazione
+personale. Le informazioni sono state osservate da pagine web accessibili a
+chiunque, senza superare alcuna protezione di accesso e senza alterare i sistemi
+che le ospitano.
+
+L'autore NON fornisce alcuna garanzia, espressa o implicita, su:
+
+  · l'ESATTEZZA dei valori: i prezzi variano nel tempo e possono essere stati
+    letti in un momento diverso da quello in cui li si consulta;
+  · la COMPLETEZZA della raccolta: per la maggior parte dei giochi il catalogo
+    non ha alcun prezzo, e l'assenza di un dato NON significa che il prezzo non
+    esista;
+  · l'IDONEITÀ a uno scopo particolare: i valori sono riferimenti, NON sono
+    quotazioni ufficiali, NON sono offerte di vendita e NON vincolano nessuno.
+
+Nulla di quanto pubblicato qui costituisce consulenza finanziaria, valutazione
+peritale, stima di mercato o invito all'acquisto o alla vendita.
+
+L'autore NON è responsabile di scelte economiche, trattative, transazioni o
+decisioni prese sulla base di questi dati. Chi li usa si assume ogni rischio.
+Chi ha bisogno di un valore ufficiale si rivolga alla fonte, all'insegna o al
+venditore.
+
+I marchi, i nomi commerciali e le immagini appartengono ai rispettivi titolari e
+sono citati a solo scopo descrittivo e identificativo. Nessuna affiliazione,
+sponsorizzazione o approvazione è implicata né sottintesa.
+
+In caso di richiesta motivata da parte di un titolare dei diritti, i contenuti
+segnalati vengono rimossi.
+
+
+PROVENIENZA DEI DATI
+--------------------
 
 PREZZI E LISTINI
-----------------
 
-Deku Deals (dekudeals.com)
-    3355 osservazioni: listino della cartuccia, listino digitale, minimo in negozio.
-    I dati appartengono a Deku Deals. Nessuna licenza di ridistribuzione concessa:
-    pubblicati qui come registro personale.
+  Deku Deals (dekudeals.com)
+      Listino della cartuccia, listino digitale, minimo in negozio.
+      I dati appartengono a Deku Deals. Nessuna licenza di ridistribuzione
+      concessa: riprodotti come registro personale.
 
-CeX (it.webuy.com)
-    2263 osservazioni: prezzo di rivendita, permuta, acquisto in contanti.
-    Marchio e dati appartengono a CeX (Complete Entertainment Exchange).
-    I prezzi sono raccolti dall'API pubblica dell'indice Algolia del sito italiano.
+  CeX (it.webuy.com)
+      Prezzo di rivendita, permuta, acquisto in contanti.
+      Marchio e dati appartengono a CeX (Complete Entertainment Exchange).
 
-Vinted (vinted.it)
-    15 osservazioni su 2919 giochi: mediana dell'usato fra privati, pubblicata solo
-    con almeno 3 annunci comparabili.
-    Un TENTATIVO dichiarato, non una fonte consolidata: su 171 annunci raccolti solo
-    24 titoli raggiungono la soglia dei 3 comparabili, e 15 trovano corrispondenza in
-    catalogo. Gli annunci sono scritti a mano dai venditori e spesso non si agganciano.
-    I dati appartengono a Vinted e agli annuncianti. I prezzi degli annunci sono
-    opera dei singoli venditori.
+  Vinted (vinted.it)
+      Mediana dell'usato fra privati, pubblicata solo con almeno 3 annunci
+      comparabili: sotto quella soglia il numero non si pubblica, perché due
+      annunci non fanno un mercato.
+      I dati appartengono a Vinted e agli annuncianti. I prezzi degli annunci
+      sono opera dei singoli venditori.
 
-api.frankfurter.app
-    2 tassi di riferimento BCE (USD→EUR, GBP→EUR).
-    Il servizio è di dominio pubblico; i tassi sono pubblicati dalla Banca
-    Centrale Europea, che ne detiene la titolarità.
-
-I tassi sono memorizzati nel database con la data di lettura: l'app converte gli
-importi in valuta estera senza contattare la rete.
-
+  api.frankfurter.app
+      Tassi di riferimento BCE (USD→EUR, GBP→EUR).
+      Il servizio è di dominio pubblico; i tassi sono pubblicati dalla Banca
+      Centrale Europea, che ne detiene la titolarità.
+      I tassi sono memorizzati nel database con la data di lettura: l'app
+      converte gli importi in valuta estera senza contattare la rete.
 
 CENSIMENTO DELLE USCITE FISICHE
-------------------------------
 
-r/NSCollectors (foglio di calcolo della community)
-    2919 giochi, 323 tirature numerate, e i codici `cart_id` che identificano le
-    uscite fisiche.
-    È opera della community di r/NSCollectors, non dell'autore di questo
-    repository. Il foglio non dichiara una licenza: viene riprodotto come
-    registro delle uscite fisiche dell'utente, senza ri-licenziarlo. In caso di
-    richiesta da parte degli autori, i dati verranno rimossi.
+  r/NSCollectors (foglio di calcolo della community)
+      Titoli, tirature numerate e i codici `cart_id` che identificano le uscite
+      fisiche.
+      È opera della community di r/NSCollectors, non dell'autore di questo
+      repository. Il foglio non dichiara una licenza: viene riprodotto come
+      registro delle uscite fisiche, senza ri-licenziarlo.
 
-nswitch-db (dati curati localmente)
-    9463 uscite regionali (7366 `cart_id` distinti): varianti di regione,
-    edizione, tiratura, data di uscita, publisher.
-    Derivati dal censimento della community, riorganizzati dall'autore di questo
-    repository.
-
+  nswitch-db (dati curati localmente)
+      Varianti regionali: regione, edizione, tiratura, data di uscita,
+      publisher.
+      Derivati dal censimento della community, riorganizzati dall'autore di
+      questo repository.
 
 CODICI A BARRE
---------------
 
-I 1116 codici in catalogo derivano da tre fonti:
+  CeX (it.webuy.com)
+      Codici europei associati ai prodotti in vendita sul sito italiano.
 
-CeX (it.webuy.com) — 1061 codici
-    Codici europei associati ai prodotti in vendita sul sito italiano.
+  Rola Games (rolagames.com)
+      Codici tratti dal catalogo pubblico del negozio. Il negozio non concede
+      una licenza di ridistribuzione dei propri dati di catalogo.
 
-Rola Games (rolagames.com) — 488 codici
-    Scansione del listino pubblico del negozio. Il negozio non concede una
-    licenza di ridistribuzione dei propri dati di catalogo.
-
-Open Products Facts (world.openproductsfacts.org) — 49 codici
-    Licenza ODbL (Open Database License, opendatacommons.org/licenses/odbl/1-0/).
-    È l'UNICA fonte di codici a barre con una licenza dichiarata, e per questo
-    richiede attribuzione esplicita. La attribuiamo qui: i 49 codici provenienti
-    da Open Products Facts sono © Open Products Facts contributors, distribuiti
-    sotto ODbL v1.0.
-
-Le tre fonti non coprono lo stesso insieme: di 1598 codici raccolti, 1116 hanno
-trovato corrispondenza con un titolo in catalogo. I rimanenti sono scartati,
-perché un codice a barre senza un gioco associato non serve a nulla.
-
+  Open Products Facts (world.openproductsfacts.org)
+      Licenza ODbL (Open Database License,
+      opendatacommons.org/licenses/odbl/1-0/).
+      È l'UNICA fonte di codici a barre con una licenza dichiarata, e per questo
+      richiede attribuzione esplicita, che diamo qui: i codici provenienti da
+      Open Products Facts sono © Open Products Facts contributors, distribuiti
+      sotto ODbL v1.0.
 
 IMMAGINI
---------
 
-Le copertine mostrate nell'app NON sono copiate in questo repository: sono
-linkate direttamente ai server di Nintendo (`www.nintendo.com/media/...`), che
-restano l'unica origine. Le immagini e i marchi sono © Nintendo e dei rispettivi
-aventi diritto, tutti i diritti riservati, e NON sono dell'autore di questo
-repository né concessi in uso.
+  Le copertine mostrate nell'app NON sono copiate in questo repository: sono
+  linkate direttamente ai server di Nintendo (`www.nintendo.com/media/...`), che
+  restano l'unica origine. Le immagini e i marchi sono © Nintendo e dei
+  rispettivi aventi diritto, tutti i diritti riservati, e NON sono dell'autore di
+  questo repository né concessi in uso.
 
-Nintendo Switch, Nintendo Switch 2 e i nomi dei giochi sono marchi registrati di
-Nintendo o dei rispettivi proprietari. Questo progetto non è affiliato né
-approvato da Nintendo.
+  Nintendo Switch, Nintendo Switch 2 e i nomi dei giochi sono marchi registrati
+  di Nintendo o dei rispettivi proprietari. Questo progetto non è affiliato né
+  approvato da Nintendo.
 
 
 IN SINTESI
 ----------
 
   codice e pagina .........  GPL v3 o successiva (© l'autore del repository)
-  dati raccolti ...........  dei rispettivi proprietari, nessuna licenza concessa
+  dati raccolti ...........  dei rispettivi proprietari, nessun diritto di
+                             ridistribuzione concesso
   codici a barre OPF ......  ODbL v1.0, attribuzione obbligatoria
   tassi BCE ...............  dominio pubblico
   immagini Nintendo .......  tutti i diritti riservati, non dell'autore
+  garanzie sui dati .......  nessuna: riferimenti, non quotazioni ufficiali
 
 Per correzioni o rimozioni, contattare l'autore del repository.
