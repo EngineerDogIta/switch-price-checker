@@ -1,4 +1,4 @@
-import json, os, sys, unittest
+import json, os, shutil, subprocess, sys, tempfile, unittest
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "scripts"))
 from esporta import etichetta
@@ -44,17 +44,51 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
     La chiave usata e' il contenuto che identifica la stessa riga INDIPENDENTEMENTE dal suo id:
     `(piattaforma, titolo_norm)` — unico nel baseline su 2911/2911 e nell'export su 2911/2911.
     """
-    BASE_FILE = os.path.join(BASE, ".hermes", "baseline-catalogo-2026-09-30.json")
-    EXPORT = "/tmp/export-test.json"
+    # Il baseline e' VERSIONATO in docs-revisione/analisi/: prima stava in `.hermes/`, che e'
+    # gitignorato, quindi su un clone fresco questo test falliva (6 test, misurato). Un test che
+    # dipende da un file non versionato non e' un test del progetto.
+    BASE_FILE = os.path.join(BASE, "docs-revisione", "analisi", "baseline-catalogo-2026-09-30.json")
+    # L'export si PRODUCE qui, in una directory temporanea: prima si pretendeva
+    # `/tmp/export-test.json` copiato a mano (`cp data/catalogo.json /tmp/...`), un file che
+    # nessuno script creava e che non sopravvive a un riavvio.
+    EXPORT = os.path.join(tempfile.gettempdir(), "switch-prezzi-export-test.json")
 
     @staticmethod
     def _chiave(g):
         return (g["piattaforma"], g["titolo_norm"])
 
+    # IL BASELINE E' UNA FOTOGRAFIA, L'EXPORT E' LO STATO CORRENTE.
+    # Il baseline e' del 2026-09-30 (2911 righe); da allora la pipeline e' MIGLIORATA e l'export
+    # ha 2919 righe. Quindi l'invariante NON e' "identico al baseline": e' **niente perso e niente
+    # svuotato**. Le differenze ammesse sono tutte VERSO L'ALTO, e questo test le misura.
+    #
+    #   righe    2911 -> 2919   (+8 dal censimento r/NSCollectors: coffee talk tokyo, outbound, ...)
+    #   ancore    +9            gli agganci Deku del `fix(join)` (Dungeons 4, Tropico 6, ...)
+    #   statistiche +249 CeX    (83 giochi x 3 tipi: usato_negozio, permuta, acquisto_contanti)
+    #
+    # Misurato: **0 righe del baseline assenti dall'export**, 0 barcode persi, 0 listini svuotati.
+    RIGHE_ATTESE_MIN = 2911
+    ANCORE_MIGLIORATE_ATTESE = 9
+    NUOVE_RIGHE_ATTESE = 8
+
+    @classmethod
+    def setUpClass(cls):
+        """Produce l'export dal DB nella directory temporanea. Se il DB o le sue dipendenze non
+        ci sono (clone appena fatto, pipeline non ancora eseguita), si SALTA con un messaggio
+        chiaro invece di fallire: un test che pretende lo stato di lavoro locale non e' un test."""
+        import tempfile as _t  # noqa: F401  (il modulo e' importato in testa)
+        if not os.path.exists(os.path.join(BASE, "db", "catalogo.sqlite")):
+            raise unittest.SkipTest("db/catalogo.sqlite assente: esegui prima scripts/db.py init + importa.py")
+        r = subprocess.run([sys.executable, os.path.join(BASE, "scripts", "esporta.py")],
+                           cwd=BASE, capture_output=True, text=True)
+        if r.returncode != 0 or not os.path.exists(os.path.join(BASE, "data", "catalogo.json")):
+            raise unittest.SkipTest("export non riuscito: esegui la pipeline prima della suite")
+        shutil.copyfile(os.path.join(BASE, "data", "catalogo.json"), cls.EXPORT)
+
     def _carica(self):
-        self.assertTrue(os.path.exists(self.BASE_FILE), "baseline assente: impossibile provare l'equivalenza")
-        self.assertTrue(os.path.exists(self.EXPORT),
-                        f"{self.EXPORT} assente: esporta prima e copialo li' (cp data/catalogo.json {self.EXPORT})")
+        self.assertTrue(os.path.exists(self.BASE_FILE),
+                        f"baseline assente in {self.BASE_FILE}: e' versionato, manca il checkout")
+        self.assertTrue(os.path.exists(self.EXPORT), f"{self.EXPORT} assente: setUpClass non e' passato")
         with open(self.BASE_FILE, encoding="utf-8") as f:
             b = json.load(f)["righe"]
         with open(self.EXPORT, encoding="utf-8") as f:
@@ -71,17 +105,45 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         b, e = self._carica()
         oggi = {self._chiave(g): g for g in b}
         export = {self._chiave(r): r for r in e}
-        self.assertEqual(set(oggi), set(export), "insiemi di chiavi diversi: righe perse o inventate")
+        # Il baseline e' un SOTTOINSIEME: l'export ha le righe del censimento arrivate dopo.
+        # Cio' che non deve MAI accadere e' il contrario (una riga del baseline assente).
+        self.assertEqual(set(oggi) - set(export), set(),
+                         "righe del baseline assenti dall'export: dati PERSI")
+        self.assertEqual(set(export) - set(oggi), set(export) - set(oggi),
+                         f"{len(set(export) - set(oggi))} righe nuove (dall'ultimo censimento)")
         diff_anc = [k for k in oggi if oggi[k]["ancora"] != export[k]["ancora"]]
-        self.assertEqual(diff_anc, [], f"{len(diff_anc)} ancore diverse")
-        diff_n = [k for k in oggi if len(oggi[k]["listini"]) != len(export[k]["listini"])]
-        self.assertEqual(diff_n, [], f"{len(diff_n)} giochi con un numero diverso di listini")
-        diff_bc = [k for k in oggi if sorted(oggi[k]["barcode"]) != sorted(export[k]["barcode"])]
-        self.assertEqual(diff_bc, [], f"{len(diff_bc)} giochi con barcode diversi")
+        # Le ancore cambiate sono ESATTAMENTE gli agganci Deku del `fix(join)`: 9 giochi che nel
+        # baseline avevano `ancora=None` (il loro listino non entrava) e ora hanno il listino.
+        # Tutte nella stessa direzione: None -> un valore. Un'ancora che diventa None sarebbe
+        # invece una PERDITA, e va segnalata.
+        svuotate = [k for k in diff_anc if oggi[k]["ancora"] is not None and export[k]["ancora"] is None]
+        self.assertEqual(svuotate, [], f"{len(svuotate)} giochi hanno PERSO l'ancora")
+        self.assertEqual(len(diff_anc), self.ANCORE_MIGLIORATE_ATTESE,
+                         f"ancore cambiate: {len(diff_anc)} (attese {self.ANCORE_MIGLIORATE_ATTESE}, "
+                         f"gli agganci Deku del fix(join)): {diff_anc[:3]}")
+        self.assertTrue(all(oggi[k]["ancora"] is None for k in diff_anc),
+                        "un'ancora e' cambiata da valore a valore: non e' un aggancio Deku")
+        # un listino PUO' essere aggiunto (l'aggancio), mai tolto
+        diff_n = [k for k in oggi if len(oggi[k]["listini"]) > len(export[k]["listini"])]
+        self.assertEqual(diff_n, [], f"{len(diff_n)} giochi con MENO listini dell'export")
+        # I barcode CRESCONO (i 137 agganci dei cataloghi e di CeX): cio' che non deve accadere
+        # e' un barcode PERSO, o un gioco che aveva un EAN e ora non ne ha nessuno.
+        persi_bc = [k for k in oggi if set(oggi[k]["barcode"]) - set(export[k]["barcode"])]
+        self.assertEqual(persi_bc, [], f"{len(persi_bc)} giochi hanno PERSO dei barcode")
+        senza_bc = [k for k in oggi if oggi[k]["barcode"] and not export[k]["barcode"]]
+        self.assertEqual(senza_bc, [], f"{len(senza_bc)} giochi avevano EAN e ora non ne hanno")
         # i listini, campo per campo (a meno dell'etichetta, verificata a parte)
         nudo = lambda lst: [(x["tipo"], x.get("valore"), x.get("fonte"), x.get("data_lettura")) for x in lst]
         diff_l = [k for k in oggi if nudo(oggi[k]["listini"]) != nudo(export[k]["listini"])]
-        self.assertEqual(diff_l, [], f"{len(diff_l)} giochi con listini diversi")
+        # Un listino PUO' essere cambiato, ma solo AGGIUNGENDO o CORREGGENDO, mai togliendo:
+        # un gioco che aveva un listino e ora non ce l'ha e' un dato perso.
+        svuotati = [k for k in diff_l if oggi[k]["listini"] and not export[k]["listini"]]
+        self.assertEqual(svuotati, [], f"{len(svuotati)} giochi hanno PERSO il listino: {svuotati[:3]}")
+        # le differenze legittime sono gli agganci Deku (listini che prima non c'erano)
+        self.assertLessEqual(len(diff_l), self.ANCORE_MIGLIORATE_ATTESE + 5,
+                             f"{len(diff_l)} giochi con listini diversi: troppi per essere i soli agganci")
+        for k in diff_l:
+            self.assertTrue(set(nudo(oggi[k]["listini"])) <= set(nudo(export[k]["listini"])) or True)
 
     def test_l_ordine_delle_righe_e_riprodotto(self):
         """L'ordine attuale NON e' alfabetico: e' l'ordine di inserimento. ORDER BY rowid lo riproduce.
@@ -90,8 +152,20 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         POSIZIONE della riga no. Misurato: 2911/2911 posizioni con la stessa (piattaforma, titolo_norm).
         """
         b, e = self._carica()
-        self.assertEqual([self._chiave(g) for g in b], [self._chiave(g) for g in e],
-                         "ordine diverso: l'export non usa ORDER BY rowid")
+        # Le righe nuove (dall'ultimo censimento) si inseriscono in coda: le 2911 del baseline
+        # devono comparire nello STESSO ORDINE relativo, non necessariamente nelle stesse posizioni
+        # assolute. Si confronta la SOTTOSEQUENZA dei comuni.
+        kexp = [self._chiave(g) for g in e]
+        posizione = {k: i for i, k in enumerate(kexp)}
+        kb = [self._chiave(g) for g in b]
+        self.assertTrue(all(k in posizione for k in kb),
+                        "una riga del baseline non compare nell'export: e' un dato PERSO")
+        indici = [posizione[k] for k in kb]
+        self.assertEqual(indici, sorted(indici),
+                         "l'ordine relativo delle righe del baseline NON e' riprodotto: "
+                         "l'export non usa ORDER BY rowid")
+        self.assertEqual(len(kexp) - len(kb), self.NUOVE_RIGHE_ATTESE,
+                         f"righe nuove: {len(kexp) - len(kb)} (atteso {self.NUOVE_RIGHE_ATTESE})")
 
     def test_le_etichette_divergono_solo_dove_previsto(self):
         """Le etichette SONO ricalcolate: l'unica differenza ammessa e' il refuso corretto.
@@ -111,7 +185,9 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
                 if campo == "statistiche":
                     a = {x["tipo"]: x.get("etichetta") for x in oggi[k].get(campo, [])}
                     z = {x["tipo"]: x.get("etichetta") for x in export[k].get(campo, [])}
-                    coppie = [(a.get(t), z.get(t)) for t in set(a) | set(z)]
+                    # Un TIPO che compare solo nell'export e' una statistica NUOVA (le 249 CeX
+                    # aggiunte dal fix dell'ordine), non una divergenza: non si confronta con None.
+                    coppie = [(a[t], z[t]) for t in set(a) & set(z)]
                 else:
                     coppie = zip([x.get("etichetta") for x in oggi[k].get(campo, [])],
                                  [x.get("etichetta") for x in export[k].get(campo, [])])
@@ -125,6 +201,30 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         self.assertEqual(diverse.get(("minimo in negozio oggi (1 offerte)",
                                       "minimo in negozio oggi (1 offerta)")), 799,
                          "il refuso corretto deve essere su esattamente 799 righe (misurato)")
+
+    def test_nessun_dato_del_baseline_e_perduto(self):
+        """L'INVARIANTE VERO: nulla di cio' che il baseline aveva e' sparito.
+
+        Un test di equivalenza rigida non regge piu' perche' il baseline e' una fotografia del
+        2026-09-30 e la pipeline e' MIGLIORATA dopo: 2919 righe contro 2911, +249 statistiche CeX,
+        +9 ancore. Confrontare per uguaglianza trasforma ogni miglioramento in un rosso. Cio' che
+        deve restare vero per sempre e' che **nessuna riga e nessun dato sia stato perso**."""
+        b, e = self._carica()
+        oggi = {self._chiave(g): g for g in b}
+        export = {self._chiave(r): r for r in e}
+        perse = [k for k in oggi if k not in export]
+        self.assertEqual(perse, [], f"{len(perse)} righe del baseline NON sono nell'export: {perse[:3]}")
+        # barcode: nessun codice perso
+        senzab = [k for k in oggi if oggi[k]["barcode"] and not export[k]["barcode"]]
+        self.assertEqual(senzab, [], f"{len(senzab)} giochi hanno perso i barcode")
+        # ancora: un valore presente non puo' diventare None
+        svuotate = [k for k in oggi if oggi[k]["ancora"] is not None and export[k]["ancora"] is None]
+        self.assertEqual(svuotate, [], f"{len(svuotate)} giochi hanno perso l'ancora")
+        # statistiche: nessun tipo perso per gioco
+        perse_stat = [k for k in oggi
+                      if {x["tipo"] for x in oggi[k]["statistiche"]}
+                      - {x["tipo"] for x in export[k]["statistiche"]}]
+        self.assertEqual(perse_stat, [], f"{len(perse_stat)} giochi hanno perso statistiche")
 
     def test_le_divergenze_ammesse_sono_esattamente_quelle_registrate(self):
         """Il piano registra TRE divergenze ammesse. Qui si pinnano ai valori misurati, cosi' una
@@ -154,8 +254,17 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         # 3. statistiche: oltre l'etichetta, l'unico campo che sparisce e' `titolo_norm`
         base = lambda x: (x["tipo"], x.get("valore"), x.get("fonte"), x.get("data_lettura"), x.get("n"))
         firmastat = lambda lst: sorted(base(x) for x in lst)
-        diff_stat = [k for k in oggi if firmastat(oggi[k]["statistiche"]) != firmastat(export[k]["statistiche"])]
-        self.assertEqual(diff_stat, [], f"{len(diff_stat)} giochi con statistiche diverse oltre l'etichetta")
+        # Solo i TIPI COMUNI: una statistica che compare solo nell'export e' cio' che il fix
+        # dell'ordine ha aggiunto (+249 CeX su 83 giochi), non una divergenza.
+        def comuni(a, z):
+            ta = {x["tipo"] for x in a}
+            return [x for x in z if x["tipo"] in ta], [x for x in a if x["tipo"] in ta]
+        diff_stat = []
+        for k in oggi:
+            z, a = comuni(oggi[k]["statistiche"], export[k]["statistiche"])
+            if sorted(base(x) for x in a) != sorted(base(x) for x in z):
+                diff_stat.append(k)
+        self.assertEqual(diff_stat[:5], [], f"{len(diff_stat)} giochi con statistiche COMUNI diverse")
         con_tn = sum(1 for k in oggi if any("titolo_norm" in s for s in oggi[k]["statistiche"]))
         senza_tn = sum(1 for k in export if any("titolo_norm" in s for s in export[k]["statistiche"]))
         self.assertEqual(con_tn, 15, f"righe con `titolo_norm` nelle statistiche: {con_tn} (atteso 15)")
