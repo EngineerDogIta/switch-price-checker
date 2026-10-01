@@ -44,10 +44,11 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
     La chiave usata e' il contenuto che identifica la stessa riga INDIPENDENTEMENTE dal suo id:
     `(piattaforma, titolo_norm)` — unico nel baseline su 2911/2911 e nell'export su 2911/2911.
     """
-    # Il baseline e' VERSIONATO in docs-revisione/analisi/: prima stava in `.hermes/`, che e'
-    # gitignorato, quindi su un clone fresco questo test falliva (6 test, misurato). Un test che
-    # dipende da un file non versionato non e' un test del progetto.
-    BASE_FILE = os.path.join(BASE, "docs-revisione", "analisi", "baseline-catalogo-2026-09-30.json")
+    # Il baseline e' la FOTOGRAFIA del catalogo al 2026-09-30, ed e' una FIXTURE di test: la
+    # sua unica ragione di esistere e' servire questa suite, quindi vive in `tests/fixtures/`.
+    # (Prima stava in `.hermes/`, gitignorato: 6 test fallivano su un clone fresco. Un test che
+    # dipende da un file non versionato non e' un test del progetto.)
+    BASE_FILE = os.path.join(BASE, "tests", "fixtures", "baseline-catalogo-2026-09-30.json")
     # L'export si PRODUCE qui, in una directory temporanea: prima si pretendeva
     # `/tmp/export-test.json` copiato a mano (`cp data/catalogo.json /tmp/...`), un file che
     # nessuno script creava e che non sopravvive a un riavvio.

@@ -1,197 +1,150 @@
-# switch-price-checker
+# Prezzi Switch
 
-Web app offline per verificare se il prezzo di un gioco **Nintendo Switch / Switch 2 fisico** è gonfiato.
+[![Pages](https://img.shields.io/github/actions/workflow/status/EngineerDogIta/switch-price-checker/pages.yml?label=pages&logo=github)](https://github.com/EngineerDogIta/switch-price-checker/actions/workflows/pages.yml)
+[![Test](https://img.shields.io/badge/tests-393%20passing-brightgreen)](tests/)
+[![Dipendenze](https://img.shields.io/badge/dipendenze-nessuna-blue)](scripts/)
+[![Offline](https://img.shields.io/badge/offline-first-important)](#)
+[![Nintendo Switch](https://img.shields.io/badge/Nintendo-Switch%201%20%2F%202-e60012)](#)
+[![Demo](https://img.shields.io/website?url=https%3A%2F%2FEngineerDogIta.github.io%2Fswitch-price-checker%2F&label=demo)](https://EngineerDogIta.github.io/switch-price-checker/)
 
-Si legge il codice a barre dal retro della scatola con la fotocamera del telefono — o si cerca il titolo —
-e l'app risponde subito con *sovrapprezzato*, *in linea* o *affare* rispetto al prezzo di riferimento del
-gioco, mostrando accanto a ogni numero la sua fonte e la sua data.
+**Riferimenti di prezzo per i giochi Nintendo Switch e Switch 2 in edizione fisica.**
+Da usare in negozio, in fiera o davanti a un annuncio dell'usato: si cerca un gioco e si leggono i numeri
+con la loro fonte e la loro data.
 
-L'app è una singola pagina statica, non richiede server né connessione: dopo la prima apertura funziona
-completamente offline.
-
----
-
-## Come funziona il verdetto
-
-Il confronto avviene con **una sola** grandezza: la **media dei listini** disponibili per quel gioco
-(listino eShop digitale e listino cartuccia). Non esiste una scala di priorità che giudichi un gioco
-contro un listino e un altro contro un prezzo usato: **il metro è lo stesso per tutti i giochi**.
-
-| Soglia | Valore | Motivazione |
-|---|---|---|
-| Tolleranza | **±15%** | a ±10%, 341 giochi su 1142 (29,9%) venduti *al prezzo di listino della cartuccia* verrebbero letti "sovrapprezzato"; a ±15% sono 295 (25,8%) |
-| Scarto minimo | **5 €** | +15% su un gioco da 20 € sono 3 € di rumore, non un segnale |
-| Riferimento incerto | dispersione **> 20%** | quando i due listini divergono molto l'app lo dichiara, invece di fingere precisione |
-
-Le altre quantità (minimo in negozio oggi, usato mediano) vengono mostrate con la loro etichetta ma **non
-sono mai usate come riferimento**. Le soglie vivono nella tabella `costante` di `db/catalogo.sqlite`, fuori
-dal codice.
+Non esprime giudizi e non dà consigli: mostra **quanto costa** e **quanto è stato pagato**, niente altro.
 
 ---
 
-## Lettura dei codici
+## Cosa fa il sito
 
-| Codice | Comportamento |
-|---|---|
-| **EAN-13** | è il formato del retro della scatola: cerca il gioco; se non è presente lo dichiara |
-| **UPC-A** | è un EAN-13 con lo `0` davanti: viene normalizzato prima della ricerca |
-| **QR code** | non è un codice prodotto: se contiene un EAN lo usa, altrimenti mostra il testo e passa alla ricerca per titolo |
-| **EAN-8 / UPC-E** | non sono codici di prodotto: l'app lo dichiara invece di indovinare |
-| altri formati | dichiarati come non gestiti |
+Cercando un titolo — o leggendo il codice a barre dal retro della scatola con la fotocamera — l'app mostra:
 
-La lettura procede per livelli, dal più economico: indice esatto → frame intero → ritaglio centrale
-ingrandito → ricerca per titolo → **foto con ritaglio ×3**. La foto è l'ultima risorsa, non la prima.
-La risoluzione **non indovina mai**: se non c'è un EAN, lo dice.
+- la **cifra di testa**: il listino della cartuccia, cioè il prezzo nuovo dell'edizione fisica;
+- il **minimo per averla**: il prezzo d'acquisto più basso fra quelli raccolti (in offerta, usato);
+- i **prezzi di ritiro**: quello che un negozio paga a chi vende (permuta, contanti);
+- la **regione dell'etichetta** stampata sulla confezione (`EUR`, `USA`, `JPN`…), con le varianti regionali
+  dello stesso gioco;
+- i **dettagli della scatola**: edizione (Standard, Deluxe, Limited…), data di uscita, tiratura numerata.
 
----
+Ogni numero porta con sé **la fonte e il giorno in cui è stato letto**. Quando un dato manca lo dichiara con
+un trattino lungo — `—` — invece di inventare una cifra.
 
-## Limiti noti
+## Come si usa
 
-1. **Il codice a barre copre il 31,5% del catalogo** (919 giochi su 2919). Non esiste, al 2026-09-30, alcun
-   dataset aperto che associ un barcode a un gioco: `titledb`, `NX-DB`, `nswdb`, `switchbrew` e No-Intro
-   contengono title ID e seriali `LA-H-...` ma **zero EAN**. La ricerca per titolo resta quindi la
-   funzione principale; la scansione è una scorciatoia.
-2. **Un codice piccolo o sfocato può non essere leggibile su iPhone.** Safari iOS non espone
-   `BarcodeDetector`: si usa un decoder WebAssembly locale, con i livelli di ritaglio descritti sopra.
-   È una mitigazione, non una garanzia.
-3. **Il 49% dei giochi non ha alcun riferimento di prezzo** (1422 su 2919), e il 61% non ha un listino
-   (1770 su 2919). Per quelli l'app lo dichiara e non inventa un numero. Dei 211 giochi il cui listino è
-   presente in `data/fonti/deku.json` senza entrare nel catalogo, **202 sono assenti dal catalogo**: la fonte
-   copre edizioni che non abbiamo, non giochi che abbiamo perso. I 9 rimanenti sono chiusi (vedi sotto).
-4. **Il listino eShop è il listino dell'edizione digitale**, non della cartuccia. La media lo combina
-   con il listino cartuccia proprio per non dipendere da una sola delle due.
-5. **Nessun valore di mercato collezionistico** (PriceCharting, WATA/VGA): l'API è a pagamento.
-6. **I dati non sono live**: ogni prezzo riporta la propria `data_lettura`.
-7. **`usato_mediano` è pubblicato solo con almeno 3 comparabili**: sotto quella soglia non sarebbe un dato.
+1. **Apri l'app**: <https://EngineerDogIta.github.io/switch-price-checker/>
+   Dopo la prima apertura funziona in modalità aereo. Si può aggiungere alla schermata Home (Safari:
+   *Condividi → Aggiungi a Home*) e si comporta come un'app a sé.
+2. **Cerca un gioco** scrivendo una parte del titolo nel campo in alto: la lista si aggiorna mentre digiti e
+   ogni riga mostra già due cifre, il listino e il minimo.
+3. **Oppure scansiona**: *Scansiona* apre la fotocamera e legge l'EAN dal retro della scatola. Se il codice
+   non è nel catalogo l'app lo dice e propone la ricerca per titolo. *Da una foto* fa lo stesso su una foto
+   già scattata — utile quando la lettura dal vivo non aggancia.
+4. **Apri una riga** per la scheda completa: i riferimenti divisi fra *chiesti in negozio* e *ritiro dal
+   negozio*, la regione dell'etichetta, e — richiudibile — la scheda della scatola con le varianti regionali.
+5. **Le cartucce viste** restano in fondo alla pagina, sul telefono e senza rete: sono l'elenco di ciò che hai
+   cercato o scansionato, con la cifra di riferimento.
 
 ---
 
-## Requisiti
+## Limiti dichiarati
 
-- **Python 3.9** o superiore, **solo libreria standard** (nessuna dipendenza da installare)
-- Un browser moderno; per la lettura dei codici serve HTTPS (o `localhost`), perché la fotocamera e i
-  service worker non sono disponibili su altre origini
+- **Il codice a barre copre il 31,5% del catalogo** (919 giochi su 2919). Nessun dataset aperto associa un
+  EAN a un gioco Nintendo: la ricerca per titolo resta la via principale, la scansione è una scorciatoia.
+- **1138 giochi su 2919 hanno un listino fisico**; per gli altri la cifra di testa è `—` e restano leggibili
+  le statistiche raccolte. È un fatto di copertura dei dati, non un difetto dell'interfaccia.
+- **I dati non sono live**: ogni prezzo riporta la propria `data_lettura`.
+- **Su iPhone** Safari non espone `BarcodeDetector`: la lettura usa un decoder WebAssembly incluso
+  nell'app. Un codice piccolo o sfocato può non essere leggibile.
 
 ---
 
-## Uso
+## Stack
 
-**Consultazione.** Apri `app/index.html` con un doppio clic: funziona anche da `file://`, senza server.
-L'app pubblicata online è la stessa pagina servita via HTTPS, condizione necessaria per usare la fotocamera.
+Una pagina statica — **HTML, CSS e JavaScript senza framework** — servita da GitHub Pages.
+`app/app.js` è un file esterno e **non** è un modulo ES: `type="module"` verrebbe bloccato dal CORS su
+`file://` e l'app resterebbe muta.
 
-**Rigenerazione dei dati.** La fonte di verità è il database `db/catalogo.sqlite`, versionato in git. Il
-JSON che la web app consuma è un **derivato**: si genera dal database, non si modifica a mano.
+I dati vivono in **SQLite** (`db/catalogo.sqlite`, versionato): il JSON che il sito consuma è un derivato,
+rigenerato dagli script. La pipeline è in **Python 3 con la sola libreria standard**, nessuna dipendenza da
+installare.
+
+```
+fetch_*.py          raccolgono le fonti            -> data/fonti/*.json
+ingest.py           unifica e filtra i fisici        -> data/catalogo-grezzo.json
+importa.py          scrive nel database             -> db/catalogo.sqlite   (fonte di verità)
+esporta.py          deriva il payload               -> data/catalogo.json
+build.py            incorpora i dati nel template   -> app/index.html       (artefatto pubblicato)
+verify.py           il gate: esce non-zero al primo problema
+```
+
+---
+
+## Sviluppo
 
 ```bash
+git clone https://github.com/EngineerDogIta/switch-price-checker.git
+cd switch-price-checker
+
 python3 scripts/db.py init        # applica le migrazioni (idempotente)
-python3 scripts/importa.py        # JSON raccolti -> database
 python3 scripts/esporta.py        # database -> data/catalogo.json
-python3 scripts/build.py          # incorpora il JSON in app/index.html
-python3 scripts/verify.py; echo "exit=$?"   # il gate: esce non-zero al primo problema
+python3 scripts/build.py          # data/catalogo.json -> app/index.html
+python3 scripts/verify.py; echo "exit=$?"
+
+python3 -m unittest discover -s tests -t .
 ```
 
-Se le fonti grezze vanno rilette (nuovi prezzi, nuovo censimento), l'ordine è:
+**Il database è la fonte di verità: il JSON si rigenera, non si modifica a mano.** Le soglie del catalogo
+(tolleranza, soglia in euro) vivono nella tabella `costante` del database, fuori dal codice.
 
-```bash
-python3 scripts/fetch_nintendo_eu.py    # catalogo Nintendo Europe (Switch 1 + Switch 2)
-python3 scripts/fetch_nintendo_us.py    # catalogo Nintendo US, box art
-python3 scripts/fetch_barcodes.py       # barcode -> titolo
-python3 scripts/fetch_deku.py           # listini dei giochi fisici (leggi README di data/)
-python3 scripts/fetch_vinted.py         # statistiche sull'usato
+La build è **idempotente**: due esecuzioni consecutive producono lo stesso `sha256` di `app/index.html`.
+`app/sw.js` va aggiornato nel campo `CACHE` a ogni modifica di `style.css`, `app.js` o dei dati, altrimenti
+il telefono continua a servire la versione precedente dalla cache.
 
-python3 scripts/ingest.py               # unifica le fonti e filtra i giochi fisici
-                                        #   -> data/catalogo-grezzo.json (ingresso dell'import)
-```
-
-`data/catalogo-grezzo.json` e `data/catalogo.json` **non sono lo stesso file**, ed è deliberato:
-`ingest.py` scrive l'ingresso dell'import, `esporta.py` scrive l'uscita che la web app consuma. Se
-coincidessero, il primo export renderebbe l'import non riproducibile.
-
-**La build è idempotente:** due esecuzioni consecutive devono produrre lo **stesso** `sha256` di
-`app/index.html`.
-
-```bash
-python3 scripts/build.py && sha256sum app/index.html
-python3 scripts/build.py && sha256sum app/index.html
-```
+**Consultazione locale.** `app/index.html` si apre con un doppio clic e funziona anche da `file://`; per la
+fotocamera servono `https://` o `localhost`.
 
 ---
 
-## Note sul servizio statico
-
-L'artefatto pubblicato è la cartella `app/`, servita come sito statico. Due dettagli sono necessari e
-verificati:
-
-- **`.nojekyll`** nella radice dell'artefatto. GitHub Pages usa Jekyll per default quando la sorgente è un
-  branch, e Jekyll ignora i file che iniziano con `_`.
-- **`vendor/zxing_reader.wasm`** deve essere servito con `Content-Type: application/wasm`, altrimenti la
-  lettura dei codici non parte. I MIME types di GitHub Pages derivano dal progetto `mime-db`, dove `.wasm`
-  è registrato; il tipo non è configurabile per singolo file, quindi va verificato a posteriori con
-  `scripts/verifica_pages.sh`, che controlla anche il peso dei file e la presenza dell'entry point.
-
----
-
-## Test
-
-```bash
-python3 -m unittest discover -s tests -t . -v
-```
-
-La suite copre la normalizzazione dei titoli e delle piattaforme, la validazione EAN-13, il risolutore
-dei codici (tutti i formati che il decoder può restituire), il calcolo del riferimento e del verdetto, il
-join fra le fonti, le asserzioni del gate e la struttura del template.
-
----
-
-## Struttura del repository
+## Struttura
 
 ```
 .
-├── app/
-│   ├── index.html          # artefatto costruito, con i dati incorporati
-│   ├── app.js              # ricerca in memoria, verdetto, lettura dei codici
-│   ├── template.html       # sorgente del template: si modifica questo, non index.html
-│   ├── sw.js               # service worker (precache, funzionamento offline)
+├── app/                  # la pagina pubblicata (artefatto)
+│   ├── index.html        #   costruita: contiene i dati incorporati
+│   ├── template.html     #   sorgente del template: si modifica questo
+│   ├── app.js            #   ricerca, riferimenti di prezzo, lettura dei codici
 │   ├── style.css
-│   └── vendor/             # decoder WebAssembly, pinnato a un percorso locale
+│   ├── sw.js             #   service worker: precache e funzionamento offline
+│   └── vendor/           #   decoder barcode (WebAssembly, pinnato in locale)
 ├── db/
-│   ├── catalogo.sqlite     # il database: fonte di verità, versionato
-│   ├── schema.sql          # DDL corrente
-│   └── migrazioni/         # 0001_baseline.sql, 0002_*.sql, ... applicate in ordine
-├── scripts/                # pipeline dei dati (Python 3, solo stdlib)
-├── tests/                  # suite di test
-├── data/                   # dati di lavoro, rigenerabili (vedi data/README.md)
-│   ├── catalogo-grezzo.json   # ingresso dell'import
-│   ├── catalogo.json          # uscita per la web app
-│   ├── nintendo_eu.json       # fotografia non riproducibile: non si cancella
-│   └── fonti/                 # sorgenti storici (deku, cex, vinted, barcode, censimento)
-└── .github/workflows/      # pubblicazione su GitHub Pages
+│   ├── catalogo.sqlite   #   fonte di verità, versionata
+│   ├── schema.sql        #   DDL corrente
+│   └── migrazioni/       #   0001..0005, applicate in ordine da db.py init
+├── scripts/              #   pipeline dei dati (Python 3, sola libreria standard)
+├── tests/                #   suite (393 test)
+├── data/                 #   dati di lavoro, rigenerabili e non versionati
+└── .github/workflows/    #   pubblicazione su GitHub Pages
 ```
-
-Solo i **dati** sono incorporati nell'HTML: `app.js` e `style.css` restano file esterni, e `app.js`
-**non** è un modulo ES, perché `type="module"` verrebbe bloccato dal CORS su `file://` e l'app
-resterebbe muta.
 
 ---
 
-## Fonti e licenze dei dati
+## Fonti dei dati
 
-| Fonte | Endpoint / riferimento | Licenza e note |
+| Fonte | Cosa fornisce | Note |
 |---|---|---|
-| Nintendo Europe | `searching.nintendo-europe.com/en/select` | endpoint pubblico, uso personale |
-| Nintendo US | indice Algolia `ncom_game_en_us` | chiave pubblica servita dalle pagine ufficiali |
-| Rola Games | `rolagames.com/TitleListing.php` | tabella pubblica di rivenditore |
-| Open Products Facts | `world.openproductsfacts.org/api/v2` | **ODbL** — attribuzione obbligatoria |
-| Deku Deals | catalogo dei prezzi dei giochi fisici | dati raccolti dall'autore del repository |
-| CeX | indici Algolia `prod_cex_it`, `prod_cex_uk` | prezzi di rivendita del negozio; l'indice determina la valuta (EUR / GBP) |
-| Cambio | `api.frankfurter.app` | tassi di riferimento BCE, dominio pubblico |
-| barcode-detector / zxing-wasm | inclusi in `app/vendor/` | Apache-2.0 |
+| Nintendo Europe / US | catalogo, date di uscita, box art | endpoint pubblici |
+| Deku Deals | listino della cartuccia e digitale, minimo in negozio | raccolti dall'autore del repository |
+| CeX (`prod_cex_it`, `prod_cex_uk`) | prezzi di rivendita, permuta, contanti | l'indice determina la valuta (EUR / GBP) |
+| Vinted | statistiche sull'usato fra privati | pubblicate da almeno 3 annunci comparabili |
+| r/NSCollectors | censimento delle uscite fisiche, `cart_id`, tirature | foglio curato dalla community |
+| Open Products Facts | codici a barre | **ODbL — attribuzione obbligatoria** |
+| `api.frankfurter.app` | tassi di riferimento BCE per gli importi in valuta estera | dominio pubblico |
 
-Nintendo, Switch, Switch 2 e i nomi dei giochi sono marchi dei rispettivi proprietari. Questo progetto
-non è affiliato né approvato da Nintendo.
+Nintendo, Switch, Switch 2 e i nomi dei giochi sono marchi dei rispettivi proprietari. Questo progetto non è
+affiliato né approvato da Nintendo.
 
 ## Licenza
 
-Progetto personale, senza licenza esplicita: il codice è consultabile, ma non è concesso in uso. Le
-condizioni dei dati seguono quelle delle fonti elencate sopra (in particolare Open Products Facts, ODbL,
-richiede l'attribuzione).
+Progetto personale, senza licenza esplicita: il codice è consultabile, ma non è concesso in uso.
+Le condizioni dei **dati** seguono quelle delle fonti elencate sopra — in particolare Open Products Facts
+(ODbL) richiede l'attribuzione.

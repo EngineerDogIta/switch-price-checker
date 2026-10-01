@@ -1,35 +1,34 @@
+# ---------- sistema ----------
 __pycache__/
-.DS_Store
 *.pyc
+.DS_Store
+
+# ---------- ambienti virtuali ----------
 .venv/
 venv/
-.snapshots/
-.cache/
 
-# Dati di lavoro: si rigenerano con gli script (vedi data/README.md).
-# Contengono listini e prezzi raccolti localmente: non vanno pubblicati.
+# ---------- dati di lavoro ----------
+# Si rigenerano con la pipeline (vedi "Sviluppo" nel README). Contengono listini e
+# prezzi raccolti localmente: non si pubblicano.
 data/*.json
-
-# Sorgenti storici riordinati in data/fonti/ (Task 5.2): NON sono cancellati, sono
-# l'unica copia di prezzi/EAN/edizioni che il DB non ha assorbito. Fuori dal repo
-# come data/*.json: e' una copia di recupero locale.
 data/fonti/*.json
 
-# File sorgente r/NSCollectors (7 MB): si scarica dalla community, non si versiona
+# Il foglio r/NSCollectors (7 MB) si scarica dalla community: non si versiona.
 data/*.xlsx
 data/fonti/*.xlsx
+data/incoming/
 
 # app/index.html NON e' ignorato: l'artefatto costruito viene pubblicato cosi' com'e'.
 
-# Bozze usa-e-getta dell'interfaccia: servono a scegliere, non al repo pubblico
-sketches/
-.hermes/
-
-# File di lavoro del DB: backup e WAL non si versionano (il .sqlite SI).
+# ---------- database ----------
+# File di lavoro di SQLite: backup e WAL non si versionano (il .sqlite SI).
 db/*.bak
 db/*.sqlite-wal
 db/*.sqlite-shm
-data/incoming/
 
-# definizioni di agenti di altri strumenti: non appartengono a questo repository
+# ---------- strumenti locali ----------
+# File di lavoro dell'agente (analisi temporanee, cache): non appartengono al repo.
+.hermes/
+.cache/
+# Definizioni di agenti di altri strumenti.
 .opencode/
