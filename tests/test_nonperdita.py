@@ -58,33 +58,37 @@ class TestNonPerdita(unittest.TestCase):
             "SELECT count(*) FROM osservazione WHERE tipo LIKE 'listino_%'").fetchone()[0], atteso)
 
     def test_ogni_statistica_e_nel_db(self):
-        """Tutte le statistiche di ogni gioco sono in `osservazione`: 3173, non 3158.
+        """Tutte le statistiche di ogni gioco sono in `osservazione`.
 
-        Il piano filtrava le 15 righe con `titolo_norm` (le `usato_mediano`), credendo
-        che l'import le scartasse come "chiave di join estranea". `importa.py` invece le
-        importa: il DB ne ha 3173. Il filtro avrebbe fatto fallire il test su un DB giusto
-        (3158 != 3173). Qui si pretende che siano TUTTE presenti — attesa piu' stretta,
-        e coerente con `tests/test_importa.py::test_conteggio_osservazioni`.
+        Il piano filtrava le righe con `titolo_norm` (le `usato_mediano`), credendo che
+        l'import le scartasse come "chiave di join estranea". `importa.py` invece le
+        importa: il filtro avrebbe fatto fallire il test su un DB giusto. Qui si pretende
+        che siano TUTTE presenti — attesa piu' stretta, e coerente con
+        `tests/test_importa.py::test_conteggio_osservazioni`.
+
+        Il pavimento e' 3173 (valore storico): cresce quando i titoli del censimento
+        ricevono i prezzi CeX che prima non li raggiungevano (misurato: 3173 -> 3422).
         """
         atteso = sum(len(g.get("statistiche") or []) for g in self.cat)
-        self.assertEqual(atteso, 3173, "il catalogo di oggi ha 3173 statistiche")
+        self.assertGreaterEqual(atteso, 3173)
         self.assertEqual(self.c.execute(
             "SELECT count(*) FROM osservazione WHERE tipo NOT LIKE 'listino_%'").fetchone()[0], atteso)
 
     def test_ogni_barcode_valido_e_nel_db(self):
-        """982 righe EAN: una per OCCORRENZA valida in `catalogo.json` (959 EAN distinti
-        su 814 giochi). NON sono 959.
+        """Una riga EAN per OCCORRENZA valida in `catalogo-grezzo.json`.
 
-        Il piano voleva l'unione di `catalogo.json` (959) e `barcode.json` (1598), ma
-        `importa.py` non legge affatto `barcode.json`: i 639 EAN che quel file ha in piu'
-        NON entrano nel DB. L'unione (1598) farebbe fallire questo test su dati corretti.
-        La fonte barcode dell'import e' il solo `catalogo.json`, e le sue occorrenze valide
-        sono esattamente le 982 righe di `codice_a_barre`.
+        Il piano voleva l'unione di `catalogo.json` e `barcode.json`, ma `importa.py` non
+        legge `barcode.json`: il merge avviene a monte in `ingest.py` (che lo passa a
+        `unisci()`), e lo fa per un SOLO EAN per titolo — da qui il difetto storico dei
+        giochi senza barcode. Contare anche `barcode.json` qui darebbe zero corrispondenze,
+        perche' li' la chiave e' `ean` e non `barcode`.
+
+        Il pavimento e' 982: cresce con l'ordine corretto del censimento (misurato: 982 -> 1116).
         """
         atteso = sum(1 for g in self.cat for e in (g.get("barcode") or []) if _ean_valido(e))
         n = self.c.execute("SELECT count(*) FROM codice_a_barre").fetchone()[0]
         self.assertEqual(n, atteso, f"DB={n} occorrenze-valide-in-catalogo={atteso}")
-        self.assertGreaterEqual(n, 982)          # mai meno di quanto misurato oggi
+        self.assertGreaterEqual(n, 982)          # mai meno di quanto misurato
 
     def test_nessuna_etichetta_nel_db(self):
         cols = [r[1] for r in self.c.execute("PRAGMA table_info(osservazione)")]

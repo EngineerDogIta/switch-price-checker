@@ -174,14 +174,46 @@ def main():
     barcode = carica("barcode.json", cartella=FONTI)["righe"]
     vinted = carica("vinted.json", cartella=FONTI)["righe"]
     ancore = carica("ancore.json", {"tolleranza": 0.15, "soglia_eur": 5.0}, cartella=FONTI)
+    cex = carica("cex.json", {"righe": []}, cartella=FONTI)["righe"]
+    # barcode dei cataloghi a barre, indicizzati per titolo: il merge e' per titolo
+    # perche' NESSUNA fonte barcode porta il codice Nintendo (nessun LA-H-, nessun
+    # nsuId): verificato su barcode.json (1598 righe) e cex.json (1063). L'unico
+    # identificatore esterno e' l'EAN, e serve a TROVARE il gioco, non a nominarlo.
+    barcode_per_titolo = {}
+    for r in barcode:
+        if r.get("ean") and r.get("titolo_norm"):
+            barcode_per_titolo.setdefault(r["titolo_norm"], r["ean"])
     catalogo = unisci(eu, us, deku, barcode, vinted, ancore)
     for g in catalogo:
         g["cartuccia"] = bool(g.get("cartuccia"))
 
+    # --- titoli fisici da r/NSCollectors (fonte: leggi_nscollectors.py) ---
+    # PRIMA dell'arricchimento, di proposito: `aggiungi_mancanti()` INSERISCE giochi
+    # nuovi, e un gioco inserito dopo l'arricchimento non lo riceve mai. Tenuto qui,
+    # i titoli del censimento ricevono anche EAN e prezzi di negozio.
+    # Misurato quando stava dopo: 96 giochi senza il loro barcode, 85 senza i prezzi CeX,
+    # 122 senza i listini Deku — tutti titoli presenti SOLO nel censimento.
+    nsc = carica("nscollectors.json", {"righe": []}, cartella=FONTI)["righe"]
+    if nsc:
+        catalogo, n_agg = aggiungi_mancanti(catalogo, nsc)
+        print(f"  r/NSCollectors: {len(nsc)} titoli letti, {n_agg} aggiunti al catalogo")
+        print(f"    totale giochi ora: {len(catalogo)}")
+    else:
+        print("  data/fonti/nscollectors.json assente: esegui scripts/leggi_nscollectors.py")
+
+    # --- barcode dai cataloghi a barre (fonte: fetch_barcodes.py) ---
+    # Va dopo `aggiungi_mancanti`: `unisci_barcode()` aggiunge UN solo EAN per titolo, e
+    # un gioco creato dopo di lui non riceve mai il suo codice a barre.
+    if barcode_per_titolo:
+        n_bc = 0
+        for g in catalogo:
+            g["barcode"], agg = unisci_barcode(g, barcode_per_titolo)
+            n_bc += agg
+        print(f"  barcode dai cataloghi: {len(barcode_per_titolo)} titoli, {n_bc} aggiunti")
+
     # --- barcode EUROPEI da CeX Italia (fonte: fetch_cex.py) ---
     # I barcode di serie vengono da Rola Games, un rivenditore americano: solo 3
     # codici Nintendo su 82 erano europei. Su CeX il barcode E' l'id prodotto.
-    cex = carica("cex.json", {"righe": []}, cartella=FONTI)["righe"]
     if cex:
         per_titolo = {}
         for r in cex:
@@ -209,15 +241,6 @@ def main():
                 aggiungi_statistiche_cex(g, r)
                 n_stat += len(g["statistiche"]) - prima
         print(f"  prezzi di negozio da CeX: {n_stat} statistiche aggiunte")
-
-    # --- titoli fisici da r/NSCollectors (fonte: leggi_nscollectors.py) ---
-    nsc = carica("nscollectors.json", {"righe": []}, cartella=FONTI)["righe"]
-    if nsc:
-        catalogo, n_agg = aggiungi_mancanti(catalogo, nsc)
-        print(f"  r/NSCollectors: {len(nsc)} titoli letti, {n_agg} aggiunti al catalogo")
-        print(f"    totale giochi ora: {len(catalogo)}")
-    else:
-        print("  data/fonti/nscollectors.json assente: esegui scripts/leggi_nscollectors.py")
 
     # DECISIONE DELL'UTENTE: solo edizione fisica con cartuccia.
     # Senza questo filtro il catalogo e' ~23600 titoli (in gran parte solo digitali) e il
