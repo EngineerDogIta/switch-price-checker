@@ -140,7 +140,7 @@ con sé la propria fonte e il giorno in cui è stata letta.
 |---|---|---|
 | Deku Deals | listino della cartuccia, listino digitale, minimo in negozio | 3355 (1138 + 1064 + 1153) |
 | CeX Italia | prezzo di rivendita, permuta, acquisto in contanti | 2263 |
-| Vinted | mediana dell'usato fra privati (minimo 3 annunci comparabili) | 15 |
+| Vinted | mediana dell'usato fra privati: **un tentativo**, vedi sotto | 15 |
 | `api.frankfurter.app` | tassi di riferimento BCE, memorizzati nel database | 2 (USD, GBP) |
 
 ### Catalogo e uscite fisiche
@@ -149,6 +149,23 @@ con sé la propria fonte e il giorno in cui è stata letta.
 |---|---|---|
 | r/NSCollectors | censimento delle uscite fisiche: titoli, `cart_id`, tirature | 2919 giochi, 323 tirature |
 | nswitch-db | varianti regionali: regione, edizione, data di uscita, publisher | 9463 uscite (7366 `cart_id`) |
+
+### Vinted: un tentativo dichiarato
+
+Vinted contribuisce **15 giochi su 2919** (0,5%), e li teniamo come **tentativo documentato**, non come fonte
+consolidata. La mediana dell'usato fra privati richiede almeno **3 annunci comparabili**.
+
+Il conto, per intero: da **171 annunci** raccolti, **24 titoli** raggiungono la soglia dei 3 comparabili. Di
+questi **18 si agganciano** a un titolo di catalogo e **15 arrivano nel database**. Le due cause del divario
+sono diverse:
+
+- **6 titoli non si agganciano affatto**: gli annunci sono scritti a mano dai venditori e arrivano con la coda
+  (`Splatoon 2 multi lingua`, `Rayman Legends Definitive` → `Rayman Legends Definitive Edition`);
+- **3 si aggancerebbero ma vengono scartati**: l'aggancio delle statistiche Vinted è annidato nel ciclo dei
+  titoli Deku, quindi un titolo **senza riga Deku** non viene mai attraversato. È un difetto noto del join,
+  non ancora corretto — vale 3 giochi.
+
+Sotto i 3 comparabili il numero **non si pubblica**: due annunci non fanno un mercato.
 
 ### Codici a barre
 

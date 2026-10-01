@@ -34,8 +34,11 @@ CeX (it.webuy.com)
     I prezzi sono raccolti dall'API pubblica dell'indice Algolia del sito italiano.
 
 Vinted (vinted.it)
-    15 osservazioni: mediana dell'usato fra privati, pubblicata solo con almeno
-    3 annunci comparabili.
+    15 osservazioni su 2919 giochi: mediana dell'usato fra privati, pubblicata solo
+    con almeno 3 annunci comparabili.
+    Un TENTATIVO dichiarato, non una fonte consolidata: su 171 annunci raccolti solo
+    24 titoli raggiungono la soglia dei 3 comparabili, e 15 trovano corrispondenza in
+    catalogo. Gli annunci sono scritti a mano dai venditori e spesso non si agganciano.
     I dati appartengono a Vinted e agli annuncianti. I prezzi degli annunci sono
     opera dei singoli venditori.
 
