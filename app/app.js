@@ -227,6 +227,56 @@ function minimoNegozio(g) {
   return s ? { valore: s.valore, n: s.n || 0, fonte: s.fonte, data: s.data_lettura } : null;
 }
 
+function bloccoScatola(g) {
+  /* LA «SCHEDA DELLA SCATOLA»: cosa c'e' dentro la confezione, per REGIONE.
+     Sta in un <details> perche' e' un DETTAGLIO: l'utente ha chiesto di accorpare
+     cio' che non serve a prima vista e di lasciare un modo per leggerlo.
+
+     PERCHE' PER REGIONE E NON UNA RIGA PER GIOCO. L'`edizione` della fonte e' una
+     LISTA separata da virgole («Standard, Collectors, Limited») e descrive le varianti
+     dello STESSO codice — che sono regionali. Su una riga sola sarebbe una stringa
+     lunga (94 casi oltre 40 caratteri) senza dire a quale scatola appartiene; per
+     regione dice subito quale confezione ha cosa, che e' la domanda dell'utente.
+
+     E NON DUPLICA `g.edizione`. Il catalogo ha gia' un campo `edizione` (257 giochi) e
+     in 264 casi coincide con quello della fonte: mostrare le stesse parole due volte
+     nella stessa scheda non aggiunge nulla. Questo blocco parla delle USCITE, non del
+     gioco, e ogni riga porta la sua regione — quindi il lettore sa che sono cose diverse
+     anche quando la parola e' la stessa.
+     `publisher` NON si mostra: l'editore e' gia' nella scheda (g.publisher) e qui sarebbe
+     una seconda volta.
+     */
+  const uscite = g.uscite_regionali || [];
+  if (!uscite.length) return "";
+  /* Una riga per regione: l'`edizione` e' una lista di parole separate da virgola,
+     e il punto mediano la rende leggibile a colpo d'occhio. La tiratura (`numero_lp`) c'e' solo per
+     300 uscite su 5633 e NON si mostra mai come stringa vuota. */
+  const righe = uscite.map((u) => {
+    const ed = (u.edizione || "").split(",").map((x) => x.trim()).filter(Boolean).join(" \u00b7 ");
+    /* LA DATA DISTINGUE LE RIGHE, e senza di essa due righe diverse sembrano la stessa.
+       Misurato: 24 duplicati su 12 giochi (5633 uscite, 5598 distinte per
+       regione+edizione+tiratura). Non erano errori: sono RILASCI diversi dello stesso
+       codice — DOOM in EU esce il 10/11/2017 e di nuovo il 03/09/2021, Human: Fall Flat
+       in EU tre volte (2020, 2022, 2023). Con la data ogni riga e' distinta e il numero
+       nell'intestazione non mente; senza, l'app mostrava due volte «EU · Standard» e
+       perdeva il fatto che le distingue. E' lo stesso principio del suffisso delle
+       edizioni: si mostra cio' che DISTINGUE. */
+    const data = u.data_uscita ? `<span class="meta">${dataBreve(u.data_uscita)}</span>` : "";
+    const lp = u.numero_lp ? `<span class="meta">tiratura ${u.numero_lp}</span>` : "";
+    /* `annunciata` e' un fatto, non un difetto: l'app lo dice. Sui nostri dati e' 1
+       uscita su 5633, quindi la riga compare quasi mai — ed e' esattamente il motivo
+       per cui va scritta: quando compare, cambia la decisione di chi compra. */
+    const stato = u.stato === "annunciata" ? `<span class="meta">annunciata</span>` : "";
+    return `<li><span class="lato">${u.regione}
+      ${data}${lp}${stato}</span><strong>${ed}</strong></li>`;
+  }).join("");
+  const quante = uscite.length;
+  return `<details class="scatola">
+    <summary>Scheda della scatola (${quante} ${quante === 1 ? "uscita" : "uscite"})</summary>
+    <ul class="prezzi">${righe}</ul>
+  </details>`;
+}
+
 function chiudiScheda() {
   /* Svuota la scheda e rimette la lista dei risultati, con la query che e' ancora
      nel campo di ricerca. Nessuno stato salvato: il campo e' gia' la fonte.
@@ -332,6 +382,7 @@ function renderRisultato(g, prezzo, registra) {
         <h3>Altre statistiche</h3><ul class="prezzi">${bloccoStatistiche(g)}</ul>
         ${g.note ? `<p class="nota">${g.note}</p>` : ""}
       </details>` : ""}
+      ${bloccoScatola(g)}
     </article>`;
   /* Aggancio diretto dopo il render (stesso pattern di mostraLista e renderStorico):
      non esiste un contenitore comune fra la lista e la scheda. */
