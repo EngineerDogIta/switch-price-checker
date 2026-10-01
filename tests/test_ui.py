@@ -33,6 +33,22 @@ def _corpo(js, nome):
     return js[i:i + 1 + m.start()] if m else js[i:]
 
 
+def _blocco(js, marker, istruzioni=1):
+    """Da `marker` fino alla fine di N istruzioni (il primo/N-esimo `;`).
+
+    Serve dove `_corpo()` non si applica: le COSTANTI finiscono con un punto e virgola,
+    non con la `function` successiva, e a volte la cosa da verificare e' l'istruzione
+    DOPO il marker (il gestore agganciato al pulsante appena creato).
+    """
+    i = js.index(marker)
+    j = i
+    for _ in range(istruzioni):
+        j = js.find(";", j) + 1
+        if j == 0:
+            return js[i:]
+    return js[i:j]
+
+
 def _senza_commenti(js):
     """Toglie i commenti JS rispettando le stringhe.
 
@@ -270,14 +286,12 @@ class TestChiudiScheda(unittest.TestCase):
         cls.js = _js()
 
     def test_la_scheda_ha_un_pulsante_per_tornare_ai_risultati(self):
-        i = self.js.index("function renderRisultato")
-        corpo = self.js[i:i + 3000]
+        corpo = _corpo(self.js, "renderRisultato")
         self.assertIn('id="chiudi-scheda"', corpo,
                       "manca il pulsante che chiude la scheda")
 
     def test_il_pulsante_mostra_quanti_risultati_ci_sono(self):
-        i = self.js.index("function renderRisultato")
-        corpo = self.js[i:i + 3000]
+        corpo = _corpo(self.js, "renderRisultato")
         self.assertIn("Risultati", corpo,
                       "il pulsante deve dire quanti risultati si stanno nascondendo")
 
@@ -288,9 +302,8 @@ class TestChiudiScheda(unittest.TestCase):
         non la prima occorrenza della stringa nel file: quella sta nel template e la
         distanza dal gestore dipende da quanto codice c'e' in mezzo, quindi il test
         diventava rosso per dei commenti aggiunti invece che per un difetto."""
-        i = self.js.index('box.querySelector("#chiudi-scheda")')
-        intorno = self.js[i:i + 400]
-        self.assertIn("chiudiScheda", intorno,
+        blocco = _blocco(self.js, 'box.querySelector("#chiudi-scheda")', istruzioni=2)
+        self.assertIn("chiudiScheda", blocco,
                       "il pulsante non e' agganciato al gestore di chiusura")
 
 
@@ -358,8 +371,7 @@ class TestListaConPrezzi(unittest.TestCase):
         in chiaro: la mappa li traduce."""
         for k, v in (("deku_deals", "Deku Deals"), ("cex_it", "CeX Italia"),
                      ("vinted_switch_deals", "Vinted")):
-            i = self.js.index("const ETICHETTE_FONTE")
-            corpo = self.js[i:i + 400]
+            corpo = _blocco(self.js, "const ETICHETTE_FONTE")
             self.assertIn(k, corpo, f"manca la fonte {k} nella mappa")
             self.assertIn(v, corpo, f"{k} deve leggersi '{v}'")
         self.assertIn("function fonteLeggibile", self.js)
@@ -368,8 +380,7 @@ class TestListaConPrezzi(unittest.TestCase):
         """Prima chi COMINCIA con la parola cercata, poi chi la contiene: senza
         questo, «zelda» mette «Cadence of Hyrule ... Zelda» prima di «The Legend
         of Zelda»."""
-        i = self.js.index("function cercaTitolo")
-        corpo = self.js[i:i + 700]
+        corpo = _corpo(self.js, "cercaTitolo")
         self.assertIn("startsWith", corpo,
                       "cercaTitolo non ordina per rilevanza (chi inizia prima)")
 
@@ -423,8 +434,7 @@ class TestRicercaCorta(unittest.TestCase):
 
     def test_un_solo_carattere_non_svuota_la_lista(self):
         js = _js()
-        i = js.index("function mostraLista")
-        corpo = js[i:i + 900]
+        corpo = _corpo(js, "mostraLista")
         self.assertIn("length < 2", corpo,
                       "la lista deve restare invariata sotto i 2 caratteri, non svuotarsi")
         self.assertIn("return", corpo)

@@ -1,5 +1,12 @@
 import hashlib, json, os, shutil, subprocess, sys, tempfile, unittest
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# `build.py` vive in scripts/, non nella radice: senza questa riga l'import funziona
+# solo se un ALTRO test ha gia' messo scripts/ nel sys.path. MISURATO: `unittest
+# tests.test_build` da solo dava `ModuleNotFoundError: No module named 'build'`,
+# mentre `unittest tests.test_build tests.test_importa` passava. Un test che
+# dipende dall'ordine in cui lo si esegue non e' un test del file: e' un test della run.
+sys.path.insert(0, os.path.join(BASE, "scripts"))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 class TestBuild(unittest.TestCase):
     def test_build_idempotente(self):
         """Due build di fila devono dare lo stesso sha256: una build che legge il proprio output diverge.

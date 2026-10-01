@@ -1,7 +1,7 @@
 # Prezzi Switch
 
 [![Pages](https://img.shields.io/github/actions/workflow/status/EngineerDogIta/switch-price-checker/pages.yml?label=pages&logo=github)](https://github.com/EngineerDogIta/switch-price-checker/actions/workflows/pages.yml)
-[![Test](https://img.shields.io/badge/tests-393%20passing-brightgreen)](tests/)
+[![Test](https://img.shields.io/badge/tests-392%20passing-brightgreen)](tests/)
 [![Dipendenze](https://img.shields.io/badge/dipendenze-nessuna-blue)](scripts/)
 [![Offline](https://img.shields.io/badge/offline-first-important)](#)
 [![Nintendo Switch](https://img.shields.io/badge/Nintendo-Switch%201%20%2F%202-e60012)](#)
@@ -122,7 +122,7 @@ fotocamera servono `https://` o `localhost`.
 │   ├── schema.sql        #   DDL corrente
 │   └── migrazioni/       #   0001..0005, applicate in ordine da db.py init
 ├── scripts/              #   pipeline dei dati (Python 3, sola libreria standard)
-├── tests/                #   suite (393 test)
+├── tests/                #   suite (392 test)
 ├── data/                 #   dati di lavoro, rigenerabili e non versionati
 └── .github/workflows/    #   pubblicazione su GitHub Pages
 ```

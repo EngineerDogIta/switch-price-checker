@@ -68,7 +68,6 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
     #   statistiche +249 CeX    (83 giochi x 3 tipi: usato_negozio, permuta, acquisto_contanti)
     #
     # Misurato: **0 righe del baseline assenti dall'export**, 0 barcode persi, 0 listini svuotati.
-    RIGHE_ATTESE_MIN = 2911
     ANCORE_MIGLIORATE_ATTESE = 9
     NUOVE_RIGHE_ATTESE = 8
 
@@ -110,8 +109,13 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         # Cio' che non deve MAI accadere e' il contrario (una riga del baseline assente).
         self.assertEqual(set(oggi) - set(export), set(),
                          "righe del baseline assenti dall'export: dati PERSI")
-        self.assertEqual(set(export) - set(oggi), set(export) - set(oggi),
-                         f"{len(set(export) - set(oggi))} righe nuove (dall'ultimo censimento)")
+        # Le righe nuove sono quelle arrivate dal censimento DOPO il baseline: si contano e si
+        # dichiarano, ma non si fissa un numero (cambia a ogni raccolta). Cio' che conta e' che
+        # l'insieme non sia VUOTO in senso sbagliato: se il baseline fosse piu' grande dell'export
+        # l'assert sopra lo avrebbe gia' preso. Qui si verifica solo che il conto sia coerente.
+        nuove = set(export) - set(oggi)
+        self.assertEqual(len(nuove), self.NUOVE_RIGHE_ATTESE,
+                         f"{len(nuove)} righe nuove (dall'ultimo censimento), attese {self.NUOVE_RIGHE_ATTESE}")
         diff_anc = [k for k in oggi if oggi[k]["ancora"] != export[k]["ancora"]]
         # Le ancore cambiate sono ESATTAMENTE gli agganci Deku del `fix(join)`: 9 giochi che nel
         # baseline avevano `ancora=None` (il loro listino non entrava) e ora hanno il listino.
@@ -143,8 +147,14 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         # le differenze legittime sono gli agganci Deku (listini che prima non c'erano)
         self.assertLessEqual(len(diff_l), self.ANCORE_MIGLIORATE_ATTESE + 5,
                              f"{len(diff_l)} giochi con listini diversi: troppi per essere i soli agganci")
+        # Il verso e' uno solo: i listini dell'export CONTENGONO quelli del baseline. Un listino
+        # che sparisce (baseline -> export) sarebbe una PERDITA e deve far fallire il test.
+        # Prima questa asserzione aveva un ramo sempre-vero in coda, che la rendeva passante
+        # qualunque cosa accadesse: il difetto che doveva sorvegliare non era sorvegliato.
         for k in diff_l:
-            self.assertTrue(set(nudo(oggi[k]["listini"])) <= set(nudo(export[k]["listini"])) or True)
+            persi = set(nudo(oggi[k]["listini"])) - set(nudo(export[k]["listini"]))
+            self.assertEqual(persi, set(),
+                             f"{k}: listini del baseline assenti dall'export: {sorted(persi)}")
 
     def test_l_ordine_delle_righe_e_riprodotto(self):
         """L'ordine attuale NON e' alfabetico: e' l'ordine di inserimento. ORDER BY rowid lo riproduce.

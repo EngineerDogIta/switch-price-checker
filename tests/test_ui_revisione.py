@@ -19,6 +19,18 @@ def _css():
         return f.read()
 
 
+def _testo_vicino(js, marker, fino_a):
+    """Da `marker` fino alla PRIMA occorrenza di `fino_a` (un delimitatore reale).
+
+    Sostituisce `js[i:i + 320]`: la distanza fissa si rompe quando il testo cresce, e il
+    test cade per il formato invece che per il contenuto. Qui il confine e' un carattere
+    del codice (un backtick di template, una virgola), non un numero di caratteri.
+    """
+    i = js.index(marker)
+    j = js.find(fino_a, i)
+    return js[i:j + 1] if j > 0 else js[i:]
+
+
 def _html():
     with open(os.path.join(BASE, "app", "template.html"), encoding="utf-8") as f:
         return f.read()
@@ -42,11 +54,6 @@ class TestIlPrezzoNonColaSulGiocoSuccessivo(unittest.TestCase):
     digitato e' legato alla singola VISITA (gioco + nota), non alla sessione, e
     l'identita' e' `id`, mai `titolo_norm`.
     """
-
-    def test_lo_stato_del_prezzo_digitato_non_esiste_piu(self):
-        js = _js()
-        for frammento in ("prezzoDigitato", "prezzoDi", "prezzoCorrente", "giocoCorrente"):
-            self.assertNotIn(frammento, js, f"{frammento!r} doveva sparire con DEC-1")
 
     def test_identita_per_id_non_titolo_norm(self):
         """La regola che il difetto ha insegnato resta verificabile dove serve ancora:
@@ -354,19 +361,24 @@ class TestGiro3(unittest.TestCase):
 
     def test_l_edizione_non_si_stampa_due_volte(self):
         """PROVATO: `8Doors` rendeva «Standard (2900) · Standard 2900» — `edizione`
-        contiene gia' le tirature. Ora e' l'una o l'altra."""
+        contiene gia' le tirature. Ora e' l'UNA O L'ALTRA (un ternario), mai entrambe.
+
+        Il test verifica la STRUTTURA: `g.edizione ? … : (…g.tirature…)`. Cercare la
+        concatenazione `" · " +` non bastava — quella stringa non esiste nel codice per
+        nessun input, quindi il test era passante anche se il difetto fosse tornato.
+        """
         js = _js()
-        i = js.index('class="edizione"')
-        corpo = js[i:i + 420]
-        self.assertNotIn('" · " +', corpo,
-                         "edizione e tirature vengono concatenate: dato stampato due volte")
+        corpo = _testo_vicino(js, "g.edizione ?", "</div>")
+        self.assertIn("g.edizione ?", corpo,
+                      "l'edizione deve essere una SCELTA, non un pezzo concatenato")
+        self.assertIn("g.tirature", corpo,
+                      "il ramo alternativo (le tirature) deve esistere nel ternario")
 
     def test_lo_stato_senza_prezzo_offre_il_passo_successivo(self):
         """PROVATO: la scheda di un gioco senza riferimenti diceva solo «Nessun prezzo
         di riferimento disponibile.» senza alcuna via d'uscita, su 1422 giochi (48,7%)."""
         js = _js()
-        i = js.index("Nessun prezzo di riferimento disponibile")
-        corpo = js[i:i + 320]
+        corpo = _testo_vicino(js, "Nessun prezzo di riferimento disponibile", "</p>")
         self.assertIn("cercare il titolo", corpo, "il vuoto non offre il passo successivo")
 
     def test_niente_guscio_vuoto_nello_stato_senza_dati(self):

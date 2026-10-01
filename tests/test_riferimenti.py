@@ -24,6 +24,18 @@ VIETATE = ("non pagare", "non spendere", "conviene", "affare", "attenzione", "me
            "sei in linea", "buon prezzo", "ottimo", "consiglio")
 
 
+def _riga(js, marker):
+    """Da `marker` fino alla virgola che chiude la voce (una riga di un oggetto).
+
+    Sostituisce `js[i:i + 60]`: una distanza fissa dalla chiave si rompe quando la voce
+    si allunga o la mappa si riordina, e il test cade per il formato invece che per il
+    contenuto.
+    """
+    i = js.index(marker)
+    j = js.find(",", i)
+    return js[i:j + 1] if j > 0 else js[i:]
+
+
 def _funzione():
     """Estrae il corpo fra i due marcatori.
 
@@ -216,8 +228,7 @@ class TestDirezioneDelPrezzo(unittest.TestCase):
 
     def test_il_ritiro_e_nominato_come_tale(self):
         for k in ("acquisto_contanti", "permuta"):
-            i = self.js.index(k + ":")
-            riga = self.js[i:i + 60]
+            riga = _riga(self.js, k + ":")
             self.assertIn("Ritiro", riga,
                           f"'{k}' deve dire che e' un prezzo di RITIRO (il negozio paga)")
 
@@ -227,8 +238,7 @@ class TestDirezioneDelPrezzo(unittest.TestCase):
             "usato_mediano": "Usato fra privati",
         }
         for k, v in attesi.items():
-            i = self.js.index(k + ":")
-            self.assertIn(v, self.js[i:i + 80], f"'{k}' deve chiamarsi '{v}'")
+            self.assertIn(v, _riga(self.js, k + ":"), f"'{k}' deve chiamarsi '{v}'")
 
     def test_ogni_riga_dichiara_la_direzione(self):
         """Il raggruppamento in due gruppi ha bisogno del campo, non di un elenco

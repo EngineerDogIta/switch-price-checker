@@ -30,6 +30,18 @@ def _js():
         return f.read()
 
 
+def _costante(js, marker):
+    """Da `marker` fino al `;` che chiude l'istruzione.
+
+    Una finestra a lunghezza fissa (`js[i:i + 700]`) si rompe quando la costante cresce:
+    il test diventa rosso perche' non trova piu' la stringa, non perche' il codice e'
+    sbagliato. Delimitare e' l'unica difesa che non invecchia.
+    """
+    i = js.index(marker)
+    j = js.find(";", i)
+    return js[i:j + 1] if j > 0 else js[i:]
+
+
 def _corpo(js, nome):
     i = js.index("function " + nome)
     m = re.search(r"\nfunction ", js[i + 1:])
@@ -47,8 +59,7 @@ class TestRegioneDellEtichetta(unittest.TestCase):
         il SUFFISSO del cart_id (EUR/USA/JPN, tre lettere) e il CODICE di regione
         delle uscite (EU/US/JP/AUS, due o tre). Con una sola chiave il nome usciva
         sbagliato: misurato in browser, «Etichetta eur» (EUR non era mappato)."""
-        i = self.js.index("const REGIONI")
-        mappa = self.js[i:i + 700]
+        mappa = _costante(self.js, "const REGIONI")
         for suffisso, nome in (("EUR", "Unione Europea"), ("USA", "Stati Uniti"),
                                ("JPN", "Giappone"), ("EU", "Unione Europea"),
                                ("US", "Stati Uniti"), ("AUS", "Australia")):
@@ -59,8 +70,7 @@ class TestRegioneDellEtichetta(unittest.TestCase):
     def test_EUR_si_legge_come_unione_europea_non_italia(self):
         """Il fraintendimento da prevenire e' esattamente questo."""
         nome = _corpo(self.js, "regioneNome")
-        i = self.js.index("const REGIONI")
-        mappa = self.js[i:i + 700]
+        mappa = _costante(self.js, "const REGIONI")
         self.assertIn('"Unione Europea"', mappa)
         # e la parola «Italia» non e' il valore di EUR
         riga_eur = [l for l in mappa.splitlines() if l.strip().startswith("EUR:")]
