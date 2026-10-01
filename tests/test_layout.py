@@ -384,6 +384,15 @@ class TestDesktopDueColonne(unittest.TestCase):
         self.assertIn('button[aria-current="true"]', _css(),
                       "il CSS non dipinge la riga scelta: il segno non si vedrebbe")
 
+    def test_il_posto_del_dettaglio_vuoto_si_dichiara(self):
+        """A 1200px la colonna destra vuota e' meta' schermo: sembra una pagina rotta.
+        Si dichiara con una riga tenue, che non e' un giudizio e non usa il vocabolario
+        vietato del progetto."""
+        t = _tpl()
+        self.assertRegex(t, r'id="risultato"[^>]*>\s*<p class="vuoto"',
+                         "il contenitore del dettaglio e' vuoto: a destra sembra un guasto")
+        self.assertIn("vuoto", _css(), "`.vuoto` deve restare stilizzata")
+
 
 if __name__ == "__main__":
     unittest.main()
