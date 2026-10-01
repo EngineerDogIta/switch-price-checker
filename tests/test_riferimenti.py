@@ -9,19 +9,20 @@ La funzione e' PURA: si estrae da app/app.js fra due marcatori e si esegue con N
 """
 import json
 import os
+import sys
 import re
 import subprocess
 import unittest
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from comuni import FRASI_VIETATE_NEL_TESTO, js as _js_raw, css as _css_raw, tpl as _tpl_raw, html as _html_raw, corpo as _corpo_raw
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INIZIO = "=== riferimentiPrezzo: inizio"
 FINE = "=== riferimentiPrezzo: fine ==="
 
 # Parole che rivelano un tono prescrittivo o un giudizio. Nessuna deve comparire
 # in alcun testo prodotto dalla funzione.
-VIETATE = ("non pagare", "non spendere", "conviene", "affare", "attenzione", "meglio",
-           "evita", "sovrapprezzato", "fino a", "non sappiamo",
-           "sei in linea", "buon prezzo", "ottimo", "consiglio")
+VIETATE = FRASI_VIETATE_NEL_TESTO
 
 
 def _riga(js, marker):
@@ -52,9 +53,6 @@ def _funzione():
     corpo = corpo.split("*/", 1)[1] if "*/" in corpo else corpo   # togli la coda del commento
     return corpo.split(FINE, 1)[0].rsplit("/*", 1)[0]
 
-
-def _js():
-    return open(os.path.join(BASE, "app", "app.js"), encoding="utf-8").read()
 
 
 def _corpo(js, nome):
@@ -99,6 +97,11 @@ GIOCO = {
          "data_lettura": "2026-09-30", "etichetta": "Permuta"},
     ],
 }
+
+
+
+def _js():
+    return _js_raw()
 
 
 class TestRiferimentiBase(unittest.TestCase):

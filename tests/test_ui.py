@@ -6,10 +6,12 @@ runtime. Lo storico e' locale: nessuna rete, mai.
 """
 import json
 import os
+import sys
 import re
 import subprocess
 import unittest
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -17,73 +19,26 @@ def _css():
     return open(os.path.join(BASE, "app", "style.css"), encoding="utf-8").read()
 
 
-def _tpl():
-    return open(os.path.join(BASE, "app", "template.html"), encoding="utf-8").read()
+from comuni import (PAROLE_VIETATE_NEL_SORGENTE, FRASI_VIETATE_NEL_TESTO,
+                    js as _js_raw, css as _css_raw, tpl as _tpl, corpo as _corpo_raw,
+                    blocco as _blocco, senza_commenti as _senza_commenti_raw)
 
 
+# I nomi storici del file restano, ma ora puntano a un'unica implementazione.
 def _js():
-    return open(os.path.join(BASE, "app", "app.js"), encoding="utf-8").read()
+    return _js_raw()
+
+
+def _css():
+    return _css_raw()
+
 
 def _corpo(js, nome):
-    """Il corpo di una funzione, dalla sua riga fino alla funzione successiva.
-    Una finestra a lunghezza fissa si rompe appena il codice cresce: il test
-    fallisce perche' non trova piu' la stringa, non perche' il codice e' sbagliato."""
-    i = js.index("function " + nome)
-    m = re.search(r"\nfunction ", js[i + 1:])
-    return js[i:i + 1 + m.start()] if m else js[i:]
-
-
-def _blocco(js, marker, istruzioni=1):
-    """Da `marker` fino alla fine di N istruzioni (il primo/N-esimo `;`).
-
-    Serve dove `_corpo()` non si applica: le COSTANTI finiscono con un punto e virgola,
-    non con la `function` successiva, e a volte la cosa da verificare e' l'istruzione
-    DOPO il marker (il gestore agganciato al pulsante appena creato).
-    """
-    i = js.index(marker)
-    j = i
-    for _ in range(istruzioni):
-        j = js.find(";", j) + 1
-        if j == 0:
-            return js[i:]
-    return js[i:j]
+    return _corpo_raw(js, nome)
 
 
 def _senza_commenti(js):
-    """Toglie i commenti JS rispettando le stringhe.
-
-    Un regex non basta, e sbaglia in due modi opposti: `re.sub(r"//[^\n]*", ...)` mangia
-    anche `https://` dentro una stringa, e `re.sub(r"/\*.*?\*/")` non distingue un
-    commento da un `/*` dentro una stringa. Qui si scorre il sorgente carattere per
-    carattere: dentro una stringa (', ", `) non si cerca mai l'inizio di un commento,
-    e dentro un commento non si contano le stringhe.
-    """
-    out, i, n = [], 0, len(js)
-    while i < n:
-        c = js[i]
-        if c == "/" and i + 1 < n and js[i + 1] == "*":
-            j = js.find("*/", i + 2)
-            i = n if j < 0 else j + 2
-            continue
-        if c == "/" and i + 1 < n and js[i + 1] == "/":
-            j = js.find("\n", i)
-            i = n if j < 0 else j
-            continue
-        if c in "\"'`":
-            q = c
-            out.append(c); i += 1
-            while i < n:
-                if js[i] == "\\" and i + 1 < n:
-                    out.append(js[i]); out.append(js[i + 1]); i += 2; continue
-                out.append(js[i])
-                i += 1
-                if out[-1] == q:
-                    break
-            continue
-        out.append(c); i += 1
-    return "".join(out)
-
-
+    return _senza_commenti_raw(js)
 
 
 class TestCssValido(unittest.TestCase):
@@ -597,9 +552,38 @@ class TestNessunTonoPrescrittivoNelSorgente(unittest.TestCase):
     Il controllo e' LETTERALE su app/app.js: commenti inclusi, minuscole comprese.
     """
 
-    VIETATE = ("non pagare", "non spendere", "conviene", "affare", "attenzione", "meglio",
-               "evita", "sovrapprezzato", "non sappiamo", "sei in linea", "buon prezzo",
-               "ottimo", "consiglio", "n/d")
+    VIETATE = PAROLE_VIETATE_NEL_SORGENTE
+
+    def test_il_vocabolario_vietato_non_ha_copie_locali(self):
+        """Le liste delle parole vietate vivono in UN SOLO posto, con nomi che dicono lo SCOPE.
+
+        PRIMA: la lista era in 3 file e i contenuti erano DIVERSI — `fino a` in uno, `n/d`
+        in un altro, `non ` e `sovrap` (prefissi, non parole) in un terzo. Non era una
+        regola applicata tre volte: erano TRE regole diverse che sembravano la stessa, e
+        chi le avesse «allineate» ne avrebbe rotta una senza sapere quale.
+        Questa guardia impedisce che rinascano copie locali: chi riscrive una tupla di
+        parole in un file di test invece di importarla, se ne accorge subito.
+        """
+        import glob
+        qui = os.path.dirname(os.path.abspath(__file__))
+        # Questo file e' escluso: i marker sono scritti nel corpo della guardia stessa,
+        # e cercarli qui dentro farebbe fallire il controllo su se stesso (e' lo stesso
+        # scherzo del commento che fa scattare il proprio controllo).
+        for f in sorted(glob.glob(os.path.join(qui, "test_*.py"))):
+            if os.path.basename(f) == os.path.basename(__file__):
+                continue
+            src = open(f, encoding="utf-8").read()
+            for marker in ("VIETATE = (", "vietate = (", "BANDITE = ("):
+                self.assertNotIn(marker, src,
+                                 f"{os.path.basename(f)} definisce una lista locale: "
+                                 f"importa da comuni.py")
+        # le due liste NON devono coincidere: hanno scope diversi, ed e' il punto
+        self.assertNotEqual(set(FRASI_VIETATE_NEL_TESTO), set(PAROLE_VIETATE_NEL_SORGENTE),
+                            "le due liste hanno lo stesso contenuto: lo scope si e' perso")
+        self.assertIn("fino a", FRASI_VIETATE_NEL_TESTO,
+                      "«fino a» e' una FRASE: vale nel testo visibile")
+        self.assertNotIn("fino a", PAROLE_VIETATE_NEL_SORGENTE,
+                         "«fino a» in un commento italiano e' innocua: non va nel sorgente")
 
     def test_nessuna_parola_vietata_in_app_js(self):
         js = _js().lower()

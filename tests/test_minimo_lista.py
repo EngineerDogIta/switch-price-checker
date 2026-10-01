@@ -22,16 +22,15 @@ si scrive «usato». Ed e' CORTA perche' la riga e' stretta: in lista la colonna
 """
 import json
 import os
+import sys
 import re
 import subprocess
 import unittest
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from comuni import js as _js_raw, css as _css_raw, tpl as _tpl_raw, html as _html_raw, corpo as _corpo_raw
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-
-def _js():
-    with open(os.path.join(BASE, "app", "app.js"), encoding="utf-8") as f:
-        return f.read()
 
 
 def _corpo(js, nome):
@@ -60,6 +59,11 @@ def _minimo(statistiche):
 def _stat(tipo, valore, n=1):
     return {"tipo": tipo, "valore": valore, "valuta": "EUR", "n": n,
             "fonte": "cex_it", "data_lettura": "2026-09-30"}
+
+
+
+def _js():
+    return _js_raw()
 
 
 class TestMinimoAcquistabile(unittest.TestCase):

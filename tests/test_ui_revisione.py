@@ -4,19 +4,13 @@ I difetti qui sotto sono stati riprodotti con Chromium headless sull'app reale, 
 Ogni test cita la prova nel docstring: se qualcuno rimette il comportamento vecchio, il test
 cade e la ragione e' scritta li'.
 """
-import os, re, unittest
+import os, re, sys, unittest
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from comuni import js as _js_raw, css as _css_raw, tpl as _tpl_raw, html as _html_raw, corpo as _corpo_raw
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def _js():
-    with open(os.path.join(BASE, "app", "app.js"), encoding="utf-8") as f:
-        return f.read()
-
-
-def _css():
-    with open(os.path.join(BASE, "app", "style.css"), encoding="utf-8") as f:
-        return f.read()
 
 
 def _testo_vicino(js, marker, fino_a):
@@ -31,9 +25,18 @@ def _testo_vicino(js, marker, fino_a):
     return js[i:j + 1] if j > 0 else js[i:]
 
 
+
+
+def _js():
+    return _js_raw()
+
+
+def _css():
+    return _css_raw()
+
+
 def _html():
-    with open(os.path.join(BASE, "app", "template.html"), encoding="utf-8") as f:
-        return f.read()
+    return _html_raw()
 
 
 class TestIlPrezzoNonColaSulGiocoSuccessivo(unittest.TestCase):

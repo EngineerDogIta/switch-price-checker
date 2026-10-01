@@ -1,5 +1,7 @@
 import os, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from comuni import FRASI_VIETATE_NEL_TESTO
 from join import unisci, aggancia_barcode
 def _deku(**kw):
     base = {"slug": "foo", "titolo": "Foo", "titolo_norm": "foo", "listini": [49.99, 44.90],
@@ -218,7 +220,7 @@ class TestStatisticheCeX(unittest.TestCase):
         from ingest import statistiche_da_cex
         r = {"prezzo_vendita": 30.0, "prezzo_contanti": 15.0, "prezzo_permuta": 20.0,
              "negozi": 1, "fonte": "cex_it", "data_lettura": "2026-09-30"}
-        vietate = ("non ", "conviene", "affare", "attenzione", "meglio", "evita", "sovrap")
+        vietate = FRASI_VIETATE_NEL_TESTO
         for x in statistiche_da_cex(r):
             bassa = x["etichetta"].lower()
             for v in vietate:

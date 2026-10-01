@@ -26,15 +26,14 @@ diverse. Il test lo difende.
 """
 import json
 import os
+import sys
 import re
 import unittest
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from comuni import js as _js_raw, css as _css_raw, tpl as _tpl_raw, html as _html_raw, corpo as _corpo_raw
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-
-def _js():
-    with open(os.path.join(BASE, "app", "app.js"), encoding="utf-8") as f:
-        return f.read()
 
 
 def _corpo(js, nome):
@@ -60,6 +59,11 @@ def _esegui_blocco(uscite):
     if r.returncode != 0:
         raise AssertionError("node: " + r.stderr[-500:])
     return r.stdout
+
+
+
+def _js():
+    return _js_raw()
 
 
 class TestSchedaDellaScatola(unittest.TestCase):

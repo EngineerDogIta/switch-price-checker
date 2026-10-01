@@ -9,18 +9,24 @@ Regola: la copertina non deve mai essere caricata pigramente, e il fallimento di
 caricamento non deve lasciare un buco nel layout.
 """
 import os
+import sys
 import re
 import unittest
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from comuni import js as _js_raw, css as _css_raw, tpl as _tpl_raw, html as _html_raw, corpo as _corpo_raw
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+
+
+
 def _js():
-    return open(os.path.join(BASE, "app", "app.js"), encoding="utf-8").read()
+    return _js_raw()
 
 
 def _css():
-    return open(os.path.join(BASE, "app", "style.css"), encoding="utf-8").read()
+    return _css_raw()
 
 
 class TestCopertine(unittest.TestCase):

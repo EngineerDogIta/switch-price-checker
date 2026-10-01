@@ -9,22 +9,28 @@ ricerca appariva tagliata. Nessun test se ne accorgeva perche' nessuno misurava
 la larghezza: il campo *esisteva*, era solo stretto.
 """
 import os
+import sys
 import re
 import unittest
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from comuni import js as _js_raw, css as _css_raw, tpl as _tpl_raw, html as _html_raw, corpo as _corpo_raw
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def _css():
-    return open(os.path.join(BASE, "app", "style.css"), encoding="utf-8").read()
 
-
-def _tpl():
-    return open(os.path.join(BASE, "app", "template.html"), encoding="utf-8").read()
 
 
 def _js():
-    return open(os.path.join(BASE, "app", "app.js"), encoding="utf-8").read()
+    return _js_raw()
+
+
+def _css():
+    return _css_raw()
+
+
+def _tpl():
+    return _tpl_raw()
 
 
 class TestLarghezzaCampi(unittest.TestCase):

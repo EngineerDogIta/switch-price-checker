@@ -36,9 +36,15 @@ def _leggi(p):
         return f.read()
 
 
-def _senza_commenti(sql):
-    """Rimuove i commenti `-- ...` riga per riga: 'ON DELETE CASCADE' o un DELETE
-    citato in un commento non devono contare come riscrittura di dati."""
+def _sql_senza_commenti(sql):
+    """Rimuove i commenti `-- ...` riga per riga: «ON DELETE CASCADE» o un DELETE citato
+    in un commento non devono contare come riscrittura di dati.
+
+    Si chiama `_sql_senza_commenti` e NON `_senza_commenti` di proposito: in `tests/comuni.py`
+    esiste un `senza_commenti` per il JAVASCRIPT (`//` e `/* */`). Due funzioni con lo stesso
+    nome e semantica diversa — un commento SQL e un commento JS non si tolgono allo stesso
+    modo — sono la trappola piu' facile da scambiare per un duplicato da fondere.
+    """
     return "\n".join(re.sub(r"--.*$", "", riga) for riga in sql.splitlines())
 
 
@@ -69,7 +75,7 @@ class TestConvenzioneMigrazioni(unittest.TestCase):
                            re.IGNORECASE)
         for p in sorted(glob.glob(os.path.join(MIGRAZIONI_REALI, "*.sql"))):
             sql = _leggi(p)
-            riscrive = forma.search(_senza_commenti(sql))
+            riscrive = forma.search(_sql_senza_commenti(sql))
             if riscrive:
                 self.assertIn("RISCRIVE-DATI:", sql,
                               f"{os.path.basename(p)} usa {riscrive.group(1)} ma non dichiara RISCRIVE-DATI")
