@@ -12,6 +12,7 @@ FONTI = [
     ("nscollectors",        "r/NSCollectors", "censimento",  None,                        None),
     ("cataloghi",           "Cataloghi",      "catalogo",    None,                        None),
     ("cambi",               "Cambio BCE",     "cambio",      "https://frankfurter.app/",  None),
+    ("nswitch_db",          "nswitch-db",     "catalogo",    None,                        None),
 ]
 
 # Campi di nintendo_eu.json non mappati su colonne: entrano in gioco.extra_json (YAGNI schema).
@@ -264,23 +265,76 @@ def carica_cambi(c):
     return n
 
 
+def carica_uscite_nswitch(c):
+    """Le uscite fisiche regionali da `data/fonti/nswitch_uscite.json` (F1a di F3).
+
+    UPSERT sulla PK (cart_id, regione, chiave_naturale): la fonte puo' essere
+    riletta quante volte si vuole senza duplicare, e una riga aggiornata a monte
+    sostituisce quella vecchia invece di affiancarla. `fonte` e `data_lettura`
+    viaggiano con la riga (la provenienza e' una dimensione).
+    """
+    percorso = os.path.join(DATI, "fonti", "nswitch_uscite.json")
+    if not os.path.exists(percorso):
+        print("  nswitch_uscite.json assente: salto l'import delle uscite regionali")
+        return 0
+    with open(percorso, encoding="utf-8") as f:
+        dati = json.load(f)
+    # SINCRONIZZAZIONE PER SOSTITUZIONE, non per accumulo. La fonte e' un'ISTANTANEA
+    # (il DB di nswitch-db a una certa data), non un flusso di osservazioni con una
+    # storia da conservare: `uscite_regionali` e' un fatto di catalogo, non un prezzo.
+    # Con il solo UPSERT le righe che escono dalla fonte resterebbero — e' successo:
+    # un primo import senza filtro aveva lasciato 5936 righe, e il conteggio leggeva
+    # 9463 invece di 3527. Si cancellano SOLO le righe di questa fonte.
+    c.execute("DELETE FROM uscita_regionale WHERE fonte = 'nswitch_db'")
+    # SI CARICA LA FONTE INTERA, non solo cio' che si aggancia OGGI — e il costo e'
+    # stato MISURATO, non stimato. Un filtro per i soli `cart_id` del catalogo
+    # sembrava una economia: le 5936 righe su giochi che non abbiamo sarebbero "peso
+    # morto in un file tracciato". Falso: la dimensione del DB e' IDENTICA (7,0 MB con
+    # 3527 righe e con 9463 — il file e' dominato da `gioco` e `osservazione`), mentre
+    # il filtro TOGLIE il dato a 1398 giochi su 2356 che hanno una variante regionale
+    # diversa da EU/AUS. E senza le righe degli altri giochi il join per codice base
+    # non trova le varianti -JPN / -USA dello STESSO gioco (Minecraft: AUS+EU senza,
+    # AUS+EU+JP+KOR+US con).
+    righe = dati.get("righe", [])
+    n = 0
+    for r in righe:
+        c.execute(
+            """INSERT INTO uscita_regionale
+                 (cart_id, regione, edizione, numero_lp, stato, supporto,
+                  data_uscita, publisher, chiave_naturale, fonte, data_lettura)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?)
+               ON CONFLICT(cart_id, regione, chiave_naturale) DO UPDATE SET
+                 edizione=excluded.edizione, numero_lp=excluded.numero_lp,
+                 stato=excluded.stato, supporto=excluded.supporto,
+                 data_uscita=excluded.data_uscita, publisher=excluded.publisher,
+                 data_lettura=excluded.data_lettura""",
+            (r["cart_id"], r["regione"], r.get("edizione"), r.get("numero_lp"),
+             r["stato"], r["supporto"], r.get("data_uscita"), r.get("publisher"),
+             r["chiave_naturale"], r.get("fonte") or "nswitch_db", r.get("data_lettura")))
+        n += 1
+    return n
+
+
 def main(percorso=DB):
     print(f"DB: {percorso}")
     c = apri(percorso)
     letti, scritti = carica_catalogo(c)
     carica_costanti(c)
     n_cambi = carica_cambi(c)
+    n_uscite = carica_uscite_nswitch(c)
     n = arricchisci_nintendo(c)
     c.commit()
     print(f"  catalogo-grezzo.json: letti {letti} · scritti {scritti}")
     print(f"  nintendo_eu.json: arricchiti {n}")
+    print(f"  nswitch_uscite.json: uscite regionali {n_uscite}")
     if n_cambi:
         tassi = " · ".join(f"1 {r[0]} = {r[1]} EUR ({r[2]})" for r in c.execute(
             "SELECT valuta,tasso,data_lettura FROM cambio ORDER BY valuta"))
         print(f"  cambi: {tassi}")
     print(f"  gioco={c.execute('SELECT count(*) FROM gioco').fetchone()[0]}"
           f" osservazione={c.execute('SELECT count(*) FROM osservazione').fetchone()[0]}"
-          f" barcode={c.execute('SELECT count(*) FROM codice_a_barre').fetchone()[0]}")
+          f" barcode={c.execute('SELECT count(*) FROM codice_a_barre').fetchone()[0]}"
+          f" uscita_regionale={c.execute('SELECT count(*) FROM uscita_regionale').fetchone()[0]}")
     # chiudi() e non c.close(): consolida il WAL nel file del DB, che e' quello TRACCIATO.
     # Senza, i dati scritti restano in un file che git non versiona e il DB del repository
     # resta indietro in silenzio (misurato: 5609 committate contro 5633 scritte).

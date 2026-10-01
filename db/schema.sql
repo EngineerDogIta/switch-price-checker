@@ -179,4 +179,24 @@ BEGIN
     VALUES (OLD.valuta, OLD.base, OLD.tasso, OLD.fonte, OLD.data_lettura);
 END;
 
-PRAGMA user_version = 4;
+
+-- Le uscite fisiche regionali da nswitch-db (migrazione 0005): la dimensione
+-- «uscita regionale», agganciata per cart_id. Vedi db/migrazioni/0005 per il perche'.
+CREATE TABLE uscita_regionale (
+  cart_id         TEXT NOT NULL,
+  regione         TEXT NOT NULL,
+  edizione        TEXT,
+  numero_lp       TEXT,
+  stato           TEXT NOT NULL CHECK (stato IN ('rilasciata','annunciata')),
+  supporto        TEXT NOT NULL,
+  data_uscita     TEXT,
+  publisher       TEXT,
+  chiave_naturale TEXT NOT NULL,
+  fonte           TEXT NOT NULL REFERENCES fonte(fonte_id),
+  data_lettura    TEXT,
+  PRIMARY KEY (cart_id, regione, chiave_naturale)
+);
+CREATE INDEX ix_uscita_cart ON uscita_regionale(cart_id);
+CREATE INDEX ix_uscita_regione ON uscita_regionale(regione);
+
+PRAGMA user_version = 5;

@@ -205,8 +205,18 @@ class TestImportCatalogo(unittest.TestCase):
                                   "nota_ancora"})
 
     def test_le_fonti_sono_registrate(self):
+        """Un PAVIMENTO, non un'uguaglianza: le fonti crescono a ogni fonte nuova.
+        Un `assertEqual(n, 5)` trasforma ogni aggiunta legittima in un rosso (e' successo
+        con `nswitch_db`): il numero minimo si asserisce, il resto e' la storia del repo."""
         n = self.c.execute("SELECT count(*) FROM fonte").fetchone()[0]
-        self.assertEqual(n, 5)
+        self.assertGreaterEqual(n, 5)
+        # e ognuna delle fonti note deve esserci. `cambi` NON entra nell'elenco: e' nella
+        # tupla FONTI ma le sue righe vivono nella tabella `cambio`, non in `osservazione`,
+        # quindi non ha una riga in `fonte` — pretenderla sarebbe rosso su dati corretti.
+        id_fonti = {r[0] for r in self.c.execute("SELECT fonte_id FROM fonte")}
+        for atteso in ("deku_deals", "cex_it", "vinted_switch_deals", "nscollectors",
+                       "cataloghi", "nswitch_db"):
+            self.assertIn(atteso, id_fonti, f"la fonte {atteso} non e' registrata")
 
     def test_osservazioni_senza_titolo_norm_join(self):
         """Il campo `titolo_norm` delle statistiche e' una chiave di join estranea: non entra."""

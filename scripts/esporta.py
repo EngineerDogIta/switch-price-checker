@@ -62,6 +62,12 @@ def esporta(c):
             "edizione_limitata": bool(g["edizione_limitata"]), "regione_edizione": g["regione_edizione"],
             "tirature": [[r["tipo"], r["quantita"]] for r in c.execute(
                 "SELECT tipo,quantita FROM tiratura WHERE gioco_uid=?", (g["uid"],))],
+            # La REGIONE DELL'ETICHETTA: il suffisso del `cart_id` (EUR/USA/JPN/...).
+            # E' un fatto della scatola, non un'opinione: si ricava dal `cart_id`, non
+            # si deduce dal titolo. `None` quando il `cart_id` manca (563 giochi) e
+            # l'app lo dichiara assente invece di inventarlo.
+            "regione_cartuccia": (g["cart_id"] or "").rsplit("-", 1)[-1] if g["cart_id"] else None,
+            "uscite_regionali": uscite_di(c, g["cart_id"]),
         })
     out = {"generato": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
            "data_lettura": cost.get("data_lettura") or __import__("datetime").date.today().isoformat(),
@@ -70,6 +76,40 @@ def esporta(c):
     if "</script>" in txt: raise SystemExit("payload con '</script>': romperebbe l'HTML")
     open(DEST, "w", encoding="utf-8").write(txt)
     return righe
+
+
+def uscite_di(c, cart_id):
+    """Le uscite regionali che condividono il CODICE BASE del `cart_id` del gioco.
+
+    Perche' il codice base e non il `cart_id` intero: l'utente vuole vedere le
+    VARIANTI DI REGIONE dello stesso gioco. Minecraft e' LA-H-AEUCA-EUR (EU e AUS),
+    -JPN (JP e KOR) e -USA (US): filtrare sul `cart_id` intero mostrerebbe una regione
+    sola e le altre tre sparirebbero.
+
+    `regione` e' la REGIONE DELL'ETICHETTA (dove e' stampata la confezione), NON il
+    paese di vendita: `LA-H-<CODICE>-EUR` copre l'Unione Europea E l'Australia
+    (misurato: le uscite AUS hanno quasi sempre lo stesso `cart_id` delle EU). Per
+    questo l'app non scrive mai «italiana» o «spagnola»: le uscite IT nella fonte
+    sono 0.
+    """
+    if not cart_id or "-" not in cart_id:
+        return []
+    # Il `cart_id` ha QUATTRO parti: `LA-H-<CODICE>-<REGIONE>` (es. LA-H-AEUCA-EUR).
+    # Il codice base e' tutto tranne l'ULTIMA parte. Sbagliarlo (prendendo le prime
+    # due) da' `LA-H`, che come prefisso matcha OGNI uscita della tabella: e' successo,
+    # e il payload e' esploso a 1,9 GB con 3527 uscite su ogni gioco.
+    base = cart_id.rsplit("-", 1)[0]
+    return [
+        {"regione": r["regione"], "cart_id": r["cart_id"], "edizione": r["edizione"],
+         "numero_lp": r["numero_lp"], "stato": r["stato"], "data_uscita": r["data_uscita"],
+         "fonte": r["fonte"], "data_lettura": r["data_lettura"]}
+        for r in c.execute(
+            """SELECT regione, cart_id, edizione, numero_lp, stato, data_uscita,
+                      fonte, data_lettura
+                 FROM uscita_regionale
+                WHERE cart_id LIKE ? || '-%' ESCAPE '\\'
+                ORDER BY regione, edizione""", (base.replace("%", "\\%").replace("_", "\\_"),))
+    ]
 
 
 def main(percorso=DB):
