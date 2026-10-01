@@ -366,9 +366,15 @@ function renderRisultato(g, prezzo, registra) {
         <div class="chi">
           <h2>${g.titolo}</h2>
           <p class="plat">${g.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"}${g.cartuccia ? " · cartuccia" : ""}${
-            (g.barcode || []).some((e) => (indicePerBarcode.get(e) || []).length > 1)
-              ? ` · lo stesso codice sta su ${(indicePerBarcode.get((g.barcode || [])[0]) || []).length} edizioni`
-              : ""}</p>
+            /* Il conteggio e la decisione di mostrarlo devono guardare LO STESSO barcode:
+               con `barcode[0]` per contare e `some()` per decidere, 3 giochi rendevano
+               «lo stesso codice sta su 1 edizioni», che si contraddice da solo. */
+            (() => {
+              const condiviso = (g.barcode || []).find((e) => (indicePerBarcode.get(e) || []).length > 1);
+              if (!condiviso) return "";
+              const n = (indicePerBarcode.get(condiviso) || []).length;
+              return ` · lo stesso codice sta su ${n} edizioni`;
+            })()}</p>
           ${g.edizione ? `<p class="edizione">${g.edizione}</p>`
             : ((g.tirature || []).length ? `<p class="edizione">${g.tirature.map(
                 (t) => `${t[0]} ${t[1]}`).join(", ")}</p>` : "")}
@@ -473,15 +479,29 @@ function testoCercabile(g) {
   return t;
 }
 
-/* La ricerca lavora a PAROLE, non a frase esatta: nel dato l'edizione si scrive
-   «limited (2500)», quindi «limited edition» come frase non compare mai e i 32 giochi
-   con quell'edizione restavano irraggiungibili (8 risultati, tutti per titolo).
-   Tutte le parole devono essere presenti, in qualunque ordine; se nessun gioco le ha
-   tutte, si ripiega sulla frase intera (il caso di un titolo vero). */
+/* La ricerca lavora a PAROLE INTERE, non a pezzi di parola.
+   Due correzioni in sequenza, perche' la prima ne aveva creata una seconda:
+   - la frase esatta non bastava («limited edition» non trovava «limited (2500)»);
+   - il pezzo di parola e' troppo permissivo: «art» dava 60 risultati di cui 54 spuri
+     (dentro AiRoheart, Kart, Shark, Party), e in fiera un risultato sbagliato costa
+     piu' di un risultato mancante.
+   Ogni parola cercata deve comparire come PAROLA (inizio, fine o separatore attorno).
+   Le parole corte (<=2) non si cercano: «the» non discrimina e riempirebbe la lista. */
+function contieneParola(testo, w) {
+  let i = testo.indexOf(w);
+  while (i >= 0) {
+    const prima = i === 0 ? " " : testo[i - 1];
+    const dopo = i + w.length >= testo.length ? " " : testo[i + w.length];
+    if (!/[a-z0-9]/.test(prima) && !/[a-z0-9]/.test(dopo)) return true;
+    i = testo.indexOf(w, i + 1);
+  }
+  return false;
+}
+
 function corrisponde(g, parole, frase) {
   const t = testoCercabile(g) + " " + (g.piattaforma === "nsw2" ? "switch 2 s2" : "switch 1 s1");
   if (frase.length > 3 && t.includes(frase)) return true;
-  return parole.every((w) => t.includes(w));
+  return parole.every((w) => (w.length > 2 ? contieneParola(t, w) : true));
 }
 
 function contaRisultati(q) {
@@ -586,15 +606,25 @@ function mostraLista(q) {
        riferimento piu' alto. Il digitale e' un dato, e l'etichetta lo dichiara. */
     const r = riferimentiPrezzo(g);
     const list = (g.listini || []);
-    const listino = g.ancora != null
+    let listino = g.ancora != null
       ? { valore: g.ancora, valuta: g.ancora_valuta || "EUR", fonte: fonteListino(g) }
       : (list.length
           ? { valore: (list.find((l) => l.tipo === "listino_fisico") || list[0]).valore,
               valuta: (list.find((l) => l.tipo === "listino_fisico") || list[0]).valuta || "EUR",
               fonte: (list.find((l) => l.tipo === "listino_fisico") || list[0]).fonte || "" }
           : (r.length ? r[0] : null));
+    /* Quando il ripiego e' una STATISTICA di negozio (non un listino) l'etichetta lo
+       dichiara. Prima la riga mostrava «12,00 € · CeX Italia» identica a un listino:
+       un numero vero, ma di natura diversa, e il lettore veloce non poteva saperlo.
+       Il titolo della riga e' l'unica parola che lo distingue, quindi c'e' sempre. */
+    if (listino && !list.length && g.ancora == null && listino.tipo
+        && listino.tipo !== "listino" && listino.etichetta) {
+      listino = { valore: listino.valore, valuta: listino.valuta || "EUR",
+                  fonte: listino.fonte, natura: listino.etichetta };
+    }
     const coda = listino
-      ? `<span class="cifra">${importo(listino)}<span class="fonte-mini">${fonteLeggibile(listino.fonte)}</span></span>`
+      ? `<span class="cifra">${importo(listino)}<span class="fonte-mini">${
+          listino.natura ? listino.natura : fonteLeggibile(listino.fonte)}</span></span>`
       : `<span class="cifra vuota">—</span>`;
     /* La parte che distingue resta in coda al titolo e prende un peso diverso:
        cosi' l'occhio cade sulla parola che cambia, non sul prefisso ripetuto. */
@@ -630,6 +660,15 @@ function mostraLista(q) {
     /* Nessun prezzo passato: `renderRisultato` tiene lo stato SOLO se e' lo stesso
        gioco, altrimenti azzera. Passare `prezzoCorrente()` era la via del difetto A1. */
     b.addEventListener("click", () => renderRisultato(res[Number(b.dataset.i)])));
+  /* Il troncamento del prefisso va DICHIARATO, non subito: «The Legend of Heroes: Trails
+     of Cold Steel III» rendeva «The Legend of Heroes: Trails of III» — 9 caratteri
+     persi senza un segno, e sembrava un titolo sbagliato. Si misura dopo il render
+     (solo dove c'e' un suffisso, quindi poche righe) e si marca per l'ellissi. */
+  lista.querySelectorAll("#lista .riga-titolo").forEach((rt) => {
+    const pre = rt.querySelector(".prefisso");
+    if (!pre) return;
+    if (pre.scrollHeight > pre.clientHeight + 2) rt.classList.add("troncato");
+  });
 }
 function prezzoCorrente() {
   /* Il campo #prezzo vive DENTRO la scheda e non esiste prima di aprire un gioco.

@@ -265,8 +265,15 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
    ORA: il suffisso ha una RIGA PROPRIA e non e' clippato da nessuno. Non dipende dallo
    spazio rimasto, quindi si vede sempre, a qualunque larghezza. Il prefisso si tronca. */
 #lista .riga-titolo { flex: 1; min-width: 0; }
+/* Il prefisso si tronca, ma non in SILENZIO: senza un segno, «The Legend of Heroes:
+   Trails of Cold Steel III» rendeva «The Legend of Heroes: Trails of III» (9 caratteri
+   persi senza avviso) e sembrava un titolo sbagliato. `-webkit-line-clamp` non mette
+   l'ellissi da solo su tutte le versioni: si aggiunge un «…» esplicito via ::after sul
+   contenitore del titolo quando il prefisso e' tagliato, e lo si emette solo se serve
+   (il render aggiunge la classe `troncato`). */
 #lista .riga-titolo .prefisso { display: -webkit-box; -webkit-line-clamp: 2;
        -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+#lista .riga-titolo.troncato .prefisso::after { content: "…"; font-weight: 400; }
 #lista .riga-titolo .t-attr { display: block; font-weight: 650; overflow-wrap: anywhere; }
 /* La parte che distingue (il suffisso che cambia fra edizioni simili) e' l'unica
    cosa da leggere quando il prefisso si ripete su quattro righe: le si da' un peso
