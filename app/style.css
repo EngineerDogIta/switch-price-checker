@@ -10,18 +10,24 @@
   --sovrapprezzato-testo: #ff6b6b;  /* TESTO: #e74c3c dava 3,98:1, sotto il minimo 4,5:1,
                                        e il messaggio piu' importante era il meno leggibile
                                        proprio sotto la luce forte di un negozio */
-  /* Colore di un confine che deve vedersi (bordo di un campo): #26303a dava 1,29:1
-     contro la superficie, sotto il 3:1 richiesto per un componente. #3a4653 sale. */
-  --bordo-forte: #3a4653;
+  /* Confine di un componente che deve VEDERSI (bordo di un campo): serve il 3:1 di
+     WCAG 1.4.11. #26303a dava 1,29:1 e #3a4653 1,80:1: entrambi insufficienti, e il
+     commento precedente dichiarava il 3:1 senza raggiungerlo. #647485 = 3,62:1. */
+  --bordo-forte: #647485;
   --tocco: 44px;                    /* bersaglio tattile minimo (linea guida Apple HIG) */
 }
 *, *::before, *::after { box-sizing: border-box; }
+/* L'anello di focus dell'UA era invisibile: #005fcc su #b3000d da 1,20:1, e su #q
+   l'outline usava --acc, cioe' lo stesso rosso del pulsante. Un anello bianco si vede
+   su ogni fondo di questa app (7,19:1 sul rosso, 17,36:1 sulla superficie). Chi naviga
+   da tastiera, o con un dispositivo esterno, deve vedere dove si trova. */
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 6px; }
 body { margin: 0; background: var(--sfondo); color: var(--testo);
        font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
        padding: 0 14px 40px; -webkit-font-smoothing: antialiased; }
 
 /* ---------- testata ---------- */
-#testata { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 20px 0 12px; }
+#testata { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 8px 0 8px; }
 header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin: 0; }
 .sotto { color: var(--tenue); font-size: .82rem; margin: 0; text-align: right; }
 
@@ -112,7 +118,7 @@ h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: 
 .vuoto { color: var(--tenue); font-size: .9rem; margin: 14px 0; }
 
 /* ---------- storico delle cartucce viste ---------- */
-.storico { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--bordo); }
+.storico { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--bordo); }
 .storico-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; }
 .storico-testa h3 { margin: 0; padding: 0; }
 .storico button.azzera { background: 0; border: 0; color: var(--tenue); font-size: .82rem;
@@ -187,7 +193,10 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 .confronto-riga .meta { font-size: .82rem; }
 
 /* ---------- campo di confronto, in fondo e discreto ---------- */
-.confronta { margin-top: 14px; }
+/* Il campo sta SOPRA l'elenco dei riferimenti: e' il gesto della fiera e il suo esito
+   e' in cima alla scheda. Sotto l'elenco finiva a 713px su 844 con la tastiera che lo
+   copre: si digita e non si vede l'effetto (misurato: 0/40 casi visibili insieme). */
+.confronta { margin-top: 10px; }
 .confronta label { display: block; font-size: .78rem; color: var(--tenue); margin-bottom: 6px; }
 .confronta #prezzo { flex: none; width: 100%; padding: 13px 14px; border-radius: 12px;
        border: 1px dashed var(--bordo); background: transparent; color: var(--testo);
@@ -230,8 +239,15 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 .storico .destra .esito .rispetto { color: var(--tenue); }
 
 /* ---------- lista dei risultati: evidenzia la parte che distingue ---------- */
-#lista .riga-titolo { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+#lista .riga-titolo { flex: 1; min-width: 0; display: flex; align-items: baseline; }
+/* DUE SPAN, e la differenza e' tutto. Il prefisso e' flessibile e si tronca; il
+   suffisso (`.t-attr`) e' l'unica cosa che distingue due edizioni simili, quindi NON
+   si tronca MAI. Stavano nello stesso contenitore con `text-overflow: ellipsis`, e il
+   suffisso era la prima cosa a sparire: «Trails of Cold Steel III» e «IV» rendevano lo
+   stesso testo con prezzi diversi (59,99 contro 32,00). */
+#lista .riga-titolo .prefisso { min-width: 0; overflow: hidden; text-overflow: ellipsis;
        white-space: nowrap; }
+#lista .riga-titolo .t-attr { flex: none; white-space: nowrap; }
 /* La parte che distingue (il suffisso che cambia fra edizioni simili) e' l'unica
    cosa da leggere quando il prefisso si ripete su quattro righe: le si da' un peso
    maggiore del resto del titolo, cosi' l'occhio ci cade sopra. Un colore piu'

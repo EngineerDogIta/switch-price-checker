@@ -122,7 +122,8 @@ class TestContrattoDom(unittest.TestCase):
                       "il prezzo non e' legato a un gioco: cola sulla cartuccia successiva")
         self.assertRegex(js, r"function prezzoCorrente\(\)\s*\{[^}]*return prezzoDigitato;")
         # e la scheda deve azzerarlo quando il gioco cambia
-        self.assertRegex(js, r"prezzoDi !== g\.titolo_norm")
+        # l'identita' e' `id`: `titolo_norm` non distingue due edizioni dello stesso gioco
+        self.assertRegex(js, r"prezzoDi === g\.id")
 
 
 class TestNessunaRisorsaEsterna(unittest.TestCase):
@@ -243,11 +244,16 @@ class TestChiudiScheda(unittest.TestCase):
                       "il pulsante deve dire quanti risultati si stanno nascondendo")
 
     def test_il_pulsante_richiama_mostraLista(self):
-        # il pulsante deve ripristinare la lista con la query corrente
-        i = self.js.index("chiudi-scheda")
-        intorno = self.js[max(0, i - 1500):i + 1500]
-        self.assertTrue("mostraLista" in intorno or "chiudiScheda" in intorno,
-                        "il pulsante non ripristina la lista dei risultati")
+        """Il pulsante di chiusura deve ripristinare la lista con la query corrente.
+
+        Si guarda il punto in cui il gestore viene AGGANCIATO (`box.querySelector`),
+        non la prima occorrenza della stringa nel file: quella sta nel template e la
+        distanza dal gestore dipende da quanto codice c'e' in mezzo, quindi il test
+        diventava rosso per dei commenti aggiunti invece che per un difetto."""
+        i = self.js.index('box.querySelector("#chiudi-scheda")')
+        intorno = self.js[i:i + 400]
+        self.assertIn("chiudiScheda", intorno,
+                      "il pulsante non e' agganciato al gestore di chiusura")
 
 
 class TestListaConPrezzi(unittest.TestCase):

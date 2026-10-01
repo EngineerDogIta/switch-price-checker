@@ -181,7 +181,9 @@ function risolviCodice(codiceGrezzo, formato, prezzo) {
   const box = document.getElementById("risultato");
   if (r.ean) {
     const g = giocoDaBarcode(r.ean);
-    if (g) { renderRisultato(g, prezzo); return { esito: "trovato", ean: r.ean, gioco: g }; }
+    /* `prezzo` appartiene al gioco aperto PRIMA della scansione: passarlo al gioco
+       trovato era un'altra via del difetto A1 (colava sulla cartuccia scansionata). */
+    if (g) { renderRisultato(g); return { esito: "trovato", ean: r.ean, gioco: g }; }
     /* La copertura si conta sul DATASET, non si scrive a mano: una cifra fissa
        invecchia e diventa falsa (diceva ~470 su ~2000, misurato 919 su 2919). */
     const giochiConEan = GIOCHI.filter((x) => (x.barcode || []).length).length;
@@ -320,13 +322,20 @@ function renderRisultato(g, prezzo, registra) {
       o leggi il codice dal retro della scatola.</p>`;
     return;
   }
-  /* L'ORDINE CONTA. La lista passa `prezzoCorrente()`, cioe' il prezzo del gioco
-     PRECEDENTE: adottandolo prima del controllo, la guardia veniva aggirata e il
-     numero tornava a colare sulla cartuccia nuova (verificato). Prima si azzera se
-     il gioco e' cambiato, POI si adotta un prezzo solo se e' pertinente. */
-  const prezzoEreditato = (prezzo !== undefined) && (prezzoDi === g.titolo_norm);
-  if (prezzoDi !== g.titolo_norm) { prezzoDigitato = null; prezzoDi = g.titolo_norm; }
-  if (prezzoEreditato) prezzoDigitato = prezzo;
+  /* L'IDENTITA' E' `id`, NON `titolo_norm`. Con titolo_norm la guardia non chiudeva il
+     difetto: due EDIZIONI dello stesso gioco (Balatro per Switch 1 e per Switch 2)
+     condividono il titolo normalizzato — 60 gruppi nel catalogo — e il prezzo di una
+     colava sull'altra, che lo presentava come un confronto valido.
+     E le PROVENIENZE vanno distinte, perche' i gesti sono due e opposti:
+       - `prezzo === undefined`  -> l'utente ha APERTO una riga. Se e' lo STESSO gioco
+         (riaperto dallo storico) il prezzo e' un dato di quel gioco e si conserva;
+         se e' un gioco diverso, si azzera: e' il difetto A1.
+       - `prezzo === null`       -> l'utente ha SVUOTATO il campo: azzeramento voluto.
+       - altrimenti              -> un prezzo passato dal chiamante per QUEL gioco.
+     Prima si azzera, poi si adotta: adottare prima aggira la guardia (verificato). */
+  const stesso = (prezzoDi === g.id);
+  if (!stesso) { prezzoDigitato = null; prezzoDi = g.id; }
+  if (prezzo !== undefined && prezzo !== null) prezzoDigitato = prezzo;
   titoloCorrente = g.titolo_norm;
   const p = prezzoDigitato;
   const mn = minimoNegozio(g);
@@ -346,13 +355,20 @@ function renderRisultato(g, prezzo, registra) {
         <div class="chi">
           <h2>${g.titolo}</h2>
           <p class="plat">${g.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"}${g.cartuccia ? " · cartuccia" : ""}</p>
-          ${(g.edizione || (g.tirature || []).length) ? `<p class="edizione">${
-            g.edizione ? g.edizione : "tiratura"
-          }${(g.tirature || []).length ? " · " + g.tirature.map(
-            (t) => `${t[0]} ${t[1]}`).join(", ") : ""}</p>` : ""}
+          ${g.edizione ? `<p class="edizione">${g.edizione}</p>`
+            : ((g.tirature || []).length ? `<p class="edizione">${g.tirature.map(
+                (t) => `${t[0]} ${t[1]}`).join(", ")}</p>` : "")}
         </div>
       </div>
       <div id="esito-prezzo">${bloccoConfronto(g, p)}</div>
+      ${(g.ancora != null || righe.length) ? `
+      <div class="confronta">
+        <label for="prezzo">Hai un prezzo in mano? Confronta…</label>
+        <input id="prezzo" type="number" inputmode="decimal" step="0.01" min="0"
+               placeholder="€" aria-label="Prezzo in negozio"
+               value="${p == null ? "" : p}">
+      </div>` : ""}
+
       <div class="riferimenti">
         <span class="etichetta">Riferimenti di prezzo</span>
         ${righe.length ? (() => {
@@ -377,22 +393,17 @@ function renderRisultato(g, prezzo, registra) {
               </li>`).join("")}</ul>`;
           };
           return gruppo("Chiesti in negozio", chiesti) + gruppo("Ritiro dal negozio", ritiri);
-        })() : `<p class="vuoto">Nessun prezzo di riferimento disponibile.</p>`}
+        })() : `<p class="vuoto">Nessun prezzo di riferimento disponibile.${
+          (g.barcode || []).length ? " Il codice a barre di questa scatola lo identifica." : ""
+        } Prova a cercare il titolo: l'edizione puo' avere un'altra riga.</p>`}
         ${note.map((n) => `<div class="avviso">⚠ ${n}</div>`).join("")}
       </div>
-      ${(g.ancora != null || righe.length) ? `
-      <div class="confronta">
-        <label for="prezzo">Hai un prezzo in mano? Confronta…</label>
-        <input id="prezzo" type="number" inputmode="decimal" step="0.01" min="0"
-               placeholder="€" aria-label="Prezzo in negozio"
-               value="${p == null ? "" : p}">
-      </div>` : ""}
-      <details>
+      ${((g.listini || []).length + (g.statistiche || []).length) ? `<details>
         <summary>Listini e statistiche (${(g.listini || []).length + (g.statistiche || []).length})</summary>
         <h3>Listini</h3><ul class="prezzi">${bloccoListini(g)}</ul>
         <h3>Altre statistiche</h3><ul class="prezzi">${bloccoStatistiche(g)}</ul>
         ${g.note ? `<p class="nota">${g.note}</p>` : ""}
-      </details>
+      </details>` : ""}
     </article>`;
   /* Aggancio diretto dopo il render (stesso pattern di mostraLista e renderStorico):
      non esiste un contenitore comune fra la lista e la scheda. */
@@ -401,8 +412,13 @@ function renderRisultato(g, prezzo, registra) {
   /* Aprire una riga in fondo a una lista scorsa lasciava la scheda fuori schermo:
      misurato con la lista scorsa a 1200px, il titolo finiva a -1479px. L'utente
      toccava e non vedeva nulla, cioe' sembrava che il tocco non avesse funzionato.
-     Si porta la cima della scheda in vista (block: "start" rispetta l'header sticky). */
-  box.scrollIntoView({ block: "start", behavior: "instant" });
+     Ma spostare SEMPRE la pagina e' un secondo difetto: aprendo un risultato con la
+     scheda gia' visibile la pagina saltava lo stesso (a scrollY 197 da zero,
+     verificato). Si sposta SOLO quando serve. */
+  const r0 = box.getBoundingClientRect();
+  if (r0.top >= window.innerHeight || r0.bottom <= 0) {
+    box.scrollIntoView({ block: "start", behavior: "instant" });
+  }
   if (registra !== false) renderStorico(registraStorico(g, p));
 }
 
@@ -523,9 +539,13 @@ function mostraLista(q) {
       : `<span class="cifra vuota">—</span>`;
     /* La parte che distingue resta in coda al titolo e prende un peso diverso:
        cosi' l'occhio cade sulla parola che cambia, non sul prefisso ripetuto. */
+    /* Il suffisso che distingue le edizioni NON deve essere troncabile: stava dentro
+       il contenitore con `text-overflow: ellipsis` ed era la PRIMA cosa a sparire —
+       «Trails of Cold Steel III» e «IV» rendevano lo stesso testo con prezzi diversi.
+       Il prefisso si tronca, il suffisso no: due span, il primo flessibile. */
     const comune = prefissoComune(titoli, g.titolo);
     const testoTitolo = comune && g.titolo.length > comune.length
-      ? `${comune}<span class="t-attr">${g.titolo.slice(comune.length)}</span>`
+      ? `<span class="prefisso">${comune}</span><span class="t-attr">${g.titolo.slice(comune.length)}</span>`
       : g.titolo;
     return `<li><button type="button" data-i="${i}">
       <span class="riga-titolo">${testoTitolo}</span>
@@ -548,7 +568,9 @@ function mostraLista(q) {
   avviso.textContent = totale > res.length ? `${res.length} di ${totale}` : "";
   lista.before(avviso);
   lista.querySelectorAll("button").forEach((b) =>
-    b.addEventListener("click", () => renderRisultato(res[Number(b.dataset.i)], prezzoCorrente())));
+    /* Nessun prezzo passato: `renderRisultato` tiene lo stato SOLO se e' lo stesso
+       gioco, altrimenti azzera. Passare `prezzoCorrente()` era la via del difetto A1. */
+    b.addEventListener("click", () => renderRisultato(res[Number(b.dataset.i)])));
 }
 function prezzoCorrente() {
   /* Il campo #prezzo vive DENTRO la scheda e non esiste prima di aprire un gioco.
@@ -889,6 +911,10 @@ document.getElementById("risultato").addEventListener("input", (e) => {
   const g = GIOCHI.find((x) => x.titolo_norm === titoloCorrente);
   const esito = document.getElementById("esito-prezzo");
   if (g && esito) esito.innerHTML = bloccoConfronto(g, prezzoDigitato);
+  /* La voce di storico va aggiornata QUI. Registrandola solo all'apertura salvava
+     prezzo:null (il campo e' vuoto quando la scheda nasce): lo storico mostrava
+     l'ancora al posto del prezzo digitato e lo scarto firmato non veniva mai scritto. */
+  if (g) renderStorico(registraStorico(g, prezzoDigitato));
 });
 /* la data che conta e' quella dei PREZZI, non quella di generazione del file:
    due date diverse confondono. E non basta la data dei listini: le righe di

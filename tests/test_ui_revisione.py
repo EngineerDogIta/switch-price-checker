@@ -31,10 +31,16 @@ class TestIlPrezzoNonColaSulGiocoSuccessivo(unittest.TestCase):
     piu' pezzi di fila: era il gesto piu' frequente a produrre un numero falso."""
 
     def test_lo_stato_del_prezzo_e_legato_al_gioco(self):
+        """L'identita' deve essere `id`, non `titolo_norm`: due EDIZIONI dello stesso
+        gioco (Balatro per Switch 1 e per Switch 2) condividono il titolo normalizzato
+        — 60 gruppi nel catalogo — e con `titolo_norm` il prezzo di una colava
+        sull'altra, presentandolo come un confronto valido (misurato)."""
         js = _js()
         self.assertIn("prezzoDi", js)
-        self.assertRegex(js, r"prezzoDi !== g\.titolo_norm",
-                         "manca l'azzeramento quando cambia il gioco")
+        self.assertRegex(js, r"prezzoDi === g\.id",
+                         "lo stato del prezzo non e' legato all'identita' dell'uscita")
+        self.assertRegex(js, r"if \(!stesso\) \{ prezzoDigitato = null",
+                         "manca l'azzeramento quando il gioco cambia")
 
     def test_il_valore_non_si_legge_da_un_globale_nudo(self):
         """Il campo `value` della scheda deve venire da uno stato legato al gioco, non
@@ -203,6 +209,93 @@ class TestCromaticita(unittest.TestCase):
         css = _css()
         for morto in ("--ambra", "--ambra-bg", "--verde-bg"):
             self.assertNotIn(morto, css, f"{morto} e' definito e mai usato")
+
+
+class TestGiro3(unittest.TestCase):
+    """Le correzioni del giro 2, ognuna con la sua prova nella docstring."""
+
+    def test_il_suffisso_delle_edizioni_non_e_troncabile(self):
+        """PROVATO: `.t-attr` stava dentro lo stesso contenitore con `text-overflow:
+        ellipsis`, quindi era la PRIMA cosa a sparire — «Trails of Cold Steel III» e
+        «IV» rendevano lo stesso testo con prezzi diversi (59,99 contro 32,00), e su
+        «the legend of heroes» il suffisso era tagliato su 27/60 righe. Ora sono due
+        span: il prefisso si tronca, il suffisso no."""
+        css = _css()
+        pre = re.search(r"#lista \.riga-titolo \.prefisso\s*\{([^}]*)\}", css)
+        att = re.search(r"#lista \.riga-titolo \.t-attr\s*\{([^}]*)\}", css)
+        self.assertIsNotNone(pre, "manca la regola del prefisso troncabile")
+        self.assertIsNotNone(att, "manca la regola del suffisso")
+        self.assertIn("ellipsis", pre.group(1), "il prefisso non si tronca")
+        self.assertNotIn("ellipsis", att.group(1), "il suffisso si tronca ancora")
+        self.assertIn("flex: none", att.group(1), "il suffisso non e' rigido: puo' sparire")
+        js = _js()
+        self.assertIn('class="prefisso"', js, "il render non separa prefisso e suffisso")
+
+    def test_lo_storico_salva_il_prezzo_digitato(self):
+        """REGRESSIONE del giro 2: `registraStorico(g, p)` era chiamato solo all'apertura,
+        quando p e' null per costruzione, quindi la voce salvava `prezzo: null` e il
+        prezzo digitato non veniva mai scritto. Lo scarto firmato e la forma ▲▼●
+        restavano morti per ogni voce dell'utente."""
+        js = _js()
+        # ci si ancora al gestore del campo #prezzo, non al primo `addEventListener`
+        i = js.index('e.target.id !== "prezzo"')
+        corpo = js[i:i + 1500]
+        self.assertRegex(corpo, r"registraStorico\(g, prezzoDigitato\)",
+                         "il prezzo digitato non viene registrato nello storico")
+
+    def test_lo_scroll_non_salta_se_la_scheda_e_visibile(self):
+        """PROVATO: aprire un risultato con la scheda gia' visibile portava la pagina a
+        scrollY 197 da zero. Ora si sposta solo se la scheda e' FUORI dal viewport."""
+        js = _js()
+        self.assertRegex(js, r"if \(r0\.top >= window\.innerHeight \|\| r0\.bottom <= 0\)",
+                         "la pagina viene spostata anche quando non serve")
+
+    def test_l_anello_di_focus_e_visibile(self):
+        """PROVATO: l'outline UA era #005fcc su #b3000d = 1,20:1, e su #q usava --acc,
+        cioe' lo stesso rosso del pulsante (invisibile). Un anello bianco da 7,19:1."""
+        css = _css()
+        m = re.search(r":focus-visible\s*\{([^}]*)\}", css)
+        self.assertIsNotNone(m, "manca una regola :focus-visible")
+        self.assertIn("solid", m.group(1))
+        self.assertRegex(m.group(1), r"outline:\s*3px")
+
+    def test_i_bordi_dei_componenti_vedono_3_a_1(self):
+        """PROVATO: #26303a dava 1,29:1 e #3a4653 1,80:1 — il commento dichiarava il 3:1
+        senza raggiungerlo. #647485 da 3,62:1 sulla superficie."""
+        css = _css()
+        bf = re.search(r"--bordo-forte:\s*(#[0-9a-fA-F]{6})", css).group(1)
+        def lum(h):
+            h = h.lstrip("#"); rgb = [int(h[i:i+2], 16) for i in (0, 2, 4)]
+            f = lambda v: (v / 255) / 12.92 if v / 255 <= 0.03928 else (((v / 255) + 0.055) / 1.055) ** 2.4
+            r, g, b = (f(x) for x in rgb)
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b
+        r1 = (max(lum(bf), lum("#141b22")) + 0.05) / (min(lum(bf), lum("#141b22")) + 0.05)
+        self.assertGreaterEqual(round(r1, 2), 3.0,
+                                f"--bordo-forte {bf} da {r1:.2f}:1, minimo 3:1")
+
+    def test_l_edizione_non_si_stampa_due_volte(self):
+        """PROVATO: `8Doors` rendeva «Standard (2900) · Standard 2900» — `edizione`
+        contiene gia' le tirature. Ora e' l'una o l'altra."""
+        js = _js()
+        i = js.index('class="edizione"')
+        corpo = js[i:i + 420]
+        self.assertNotIn('" · " +', corpo,
+                         "edizione e tirature vengono concatenate: dato stampato due volte")
+
+    def test_lo_stato_senza_prezzo_offre_il_passo_successivo(self):
+        """PROVATO: la scheda di un gioco senza riferimenti diceva solo «Nessun prezzo
+        di riferimento disponibile.» senza alcuna via d'uscita, su 1422 giochi (48,7%)."""
+        js = _js()
+        i = js.index("Nessun prezzo di riferimento disponibile")
+        corpo = js[i:i + 320]
+        self.assertIn("cercare il titolo", corpo, "il vuoto non offre il passo successivo")
+
+    def test_niente_guscio_vuoto_nello_stato_senza_dati(self):
+        """PROVATO: la scheda disegnava «Listini e statistiche (0)», cioe' un contenitore
+        richiudibile che non contiene nulla."""
+        js = _js()
+        self.assertRegex(js, r"\(\(g\.listini \|\| \[\]\)\.length \+ \(g\.statistiche \|\| \[\]\)\.length\) \? `<details>",
+                         "il blocco dei dettagli si disegna anche quando e' vuoto")
 
 
 if __name__ == "__main__":
