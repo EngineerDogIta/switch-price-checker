@@ -109,7 +109,7 @@ summary { padding: 13px 14px; font-size: .88rem; font-weight: 600; cursor: point
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "▾"; color: var(--tenue); }
 details[open] summary::after { content: "▴"; }
-h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tenue); margin: 12px 14px 2px; }
+h3 { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tenue); margin: 12px 14px 2px; }
 .prezzi { list-style: none; padding: 0 14px 10px; margin: 0; font-size: .87rem; }
 .prezzi li { display: flex; gap: 8px; justify-content: space-between; align-items: baseline;
        padding: 8px 0; border-top: 1px solid var(--bordo-tenue); }
