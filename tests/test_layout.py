@@ -9,6 +9,8 @@ ricerca appariva tagliata. Nessun test se ne accorgeva perche' nessuno misurava
 la larghezza: il campo *esisteva*, era solo stretto.
 """
 import os
+import shutil
+import subprocess
 import sys
 import re
 import unittest
@@ -392,6 +394,43 @@ class TestDesktopDueColonne(unittest.TestCase):
         self.assertRegex(t, r'id="risultato"[^>]*>\s*<p class="vuoto"',
                          "il contenitore del dettaglio e' vuoto: a destra sembra un guasto")
         self.assertIn("vuoto", _css(), "`.vuoto` deve restare stilizzata")
+
+
+class TestDisallineamentoSchedaListaStorico(unittest.TestCase):
+    """Il gioco aperto nella scheda, la riga marcata nella lista e la voce dello
+    storico devono raccontare la STESSA cosa.
+
+    BUG STORICO: aprire una voce dello storico di un gioco diverso da quello in
+    lista lasciava la scheda sul gioco ripescato e la riga marcata su un ALTRO
+    titolo (`aria-current` non veniva toccata); una nuova ricerca lasciava la
+    scheda del gioco precedente in alto, senza alcuna riga marcata che la
+    spiegasse. Misurato col probe `tests/probe_disallineamento.js` (Chromium
+    headless, DOM vivo): DUE «DISALLINEATO? SI».
+
+    Il test ESEGUE il probe, non ispeziona il sorgente: una regola «tenere
+    allineati i tre punti» si puo' soddisfare in mille modi, e solo il DOM vivo
+    dice quale gioco e' davvero aperto.
+    """
+
+    # Il probe guida Brave con --remote-debugging: su un runner senza browser
+    # grafico non ha senso fingere una misura. Stessa politica di `probe_desktop`.
+    BRAVE = "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"
+
+    @unittest.skipUnless(os.path.exists(BRAVE) and shutil.which("node"),
+                         "serve node e Brave per il probe nel browser")
+    def test_il_probe_non_trova_disallineamenti(self):
+        r = subprocess.run(["node", "tests/probe_disallineamento.js"],
+                           cwd=BASE, capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0,
+                         "il probe e' uscito non-zero:\n" + r.stdout + r.stderr[-800:])
+        # Il probe allinea le colonne con padEnd: fra l'etichetta e l'esito non
+        # c'e' UNO spazio ma una serie. Si cerca lo schema, non la stringa esatta.
+        self.assertIsNone(re.search(r"DISALLINEATO\?\s+SI", r.stdout),
+                          "i tre punti non raccontano lo stesso gioco:\n" + r.stdout)
+        # Il probe dichiara DUE casi: se ne collassasse a uno, un «no» solo
+        # farebbe passare il test senza aver misurato nulla. Va contato.
+        self.assertGreaterEqual(len(re.findall(r"DISALLINEATO\?\s+no", r.stdout)), 2,
+                                "il probe non ha misurato entrambi i casi:\n" + r.stdout)
 
 
 if __name__ == "__main__":

@@ -43,6 +43,16 @@ for (const g of GIOCHI) {
   indicePerTitolo.get(g.titolo_norm).push(g);
 }
 
+/* IL GIOCO APERTO NELLA SCHEDA. E' l'unico punto di verita' che tiene allineati i
+   TRE racconti della stessa cartuccia: la scheda, la riga marcata nella lista e la
+   voce dello storico. Prima la riga marcata era solo «l'ultima cliccata»: aprire una
+   voce dello storico di un altro gioco lasciava il segno sulla vecchia riga, e una
+   nuova ricerca lasciava in alto la scheda del gioco precedente senza alcun segno in
+   lista che la spiegasse (misurato: due «DISALLINEATO? SI» in
+   tests/probe_disallineamento.js). L'identita' e' `id`, non `titolo_norm`: due
+   edizioni dello stesso gioco condividono il titolo normalizzato. */
+let giocoInScheda = null;
+
 /* ---------- storico delle cartucce viste: solo sul telefono, mai in rete ---------- */
 const CHIAVE_STORICO = "switch-prezzi:storico:v2";
 /* La v1 e' quella scritta fino a oggi: le sue voci portano `prezzo` e `scarto`, campi
@@ -161,7 +171,7 @@ function risolviCodice(codiceGrezzo, formato) {
   const box = document.getElementById("risultato");
   if (r.ean) {
     const g = giocoDaBarcode(r.ean);
-    if (g) { renderRisultato(g); return { esito: "trovato", ean: r.ean, gioco: g }; }
+    if (g) { aggiornaScheda(g); return { esito: "trovato", ean: r.ean, gioco: g }; }
     /* La copertura si conta sul DATASET, non si scrive a mano: una cifra fissa
        invecchia e diventa falsa (diceva ~470 su ~2000, misurato 919 su 2919). */
     const giochiConEan = GIOCHI.filter((x) => (x.barcode || []).length).length;
@@ -169,16 +179,19 @@ function risolviCodice(codiceGrezzo, formato) {
       I barcode coprono ${giochiConEan} titoli su ${GIOCHI.length}: scrivi il titolo nella ricerca.</p>`;
     document.getElementById("q").value = "";
     mostraLista("");
+    giocoInScheda = null; segna(null);
     return { esito: "ean_ignoto", ean: r.ean };
   }
   if (r.formato === "qr_testo" && r.testo) {
     box.innerHTML = `<p class="vuoto">QR letto: <strong>${r.testo}</strong>. Non è un codice prodotto:
       cerco per titolo.</p>`;
     document.getElementById("q").value = r.testo;
+    giocoInScheda = null;
     mostraLista(r.testo);
     return { esito: "qr_testo", testo: r.testo };
   }
   box.innerHTML = `<p class="vuoto">Codice non utilizzabile: ${r.motivo || "formato non riconosciuto"}.</p>`;
+  giocoInScheda = null; segna(null);
   return { esito: "non_usabile", motivo: r.motivo };
 }
 
@@ -285,12 +298,49 @@ function bloccoScatola(g) {
   </details>`;
 }
 
+/* Marca UNA sola riga della lista, quella del gioco aperto. `aria-current` e' il modo
+   corretto (lo legge anche il lettore di schermo) e non e' una classe CSS nuova, che il
+   test del CSS morto vieterebbe. La decisione e' per IDENTITA' (`id`), non per
+   `titolo_norm`: due edizioni dello stesso gioco condividono il titolo normalizzato.
+   Senza gioco aperto nessuna riga e' marcata: una riga marcata per un gioco chiuso
+   sarebbe un secondo disallineamento. */
+function segna(gioco) {
+  const lista = document.getElementById("lista");
+  if (!lista) return;
+  lista.querySelectorAll('button[aria-current="true"]').forEach((x) => x.removeAttribute("aria-current"));
+  if (!gioco) return;
+  const b = [...lista.querySelectorAll("button")]
+    .find((x) => (lista._giochi || [])[Number(x.dataset.i)] === gioco);
+  if (b) b.setAttribute("aria-current", "true");
+}
+
+/* Apre o RIPORTA la scheda sul gioco. `registra=false` NON scrive nello storico: serve
+   a riaprire una voce senza riscriverla e riordinarle tutte. `allineaLista=true` porta
+   la lista nel contesto del gioco (ricerca per titolo) prima di marcarlo: aprendo una
+   voce dello storico di un gioco diverso da quelli in lista, la lista mostrerebbe
+   zelda mentre la scheda apre Mario — ed e' esattamente il disallineamento misurato
+   (CASO A del probe). L'ordine e' quello giusto: prima lo stato, poi la scheda, poi il
+   segno in lista (e' `mostraLista` a ridefinire la lista), infine lo storico generato
+   dalla stessa apertura — cosi' i tre racconti non possono divergere. */
+function aggiornaScheda(g, registra = true, allineaLista = false) {
+  giocoInScheda = g;
+  if (allineaLista && g) {
+    document.getElementById("q").value = g.titolo;
+    mostraLista(g.titolo);
+  }
+  renderRisultato(g, undefined, registra);
+  segna(g);
+}
+
 function chiudiScheda() {
   /* Svuota la scheda e rimette la lista dei risultati, con la query che e' ancora
-     nel campo di ricerca. Nessuno stato salvato: il campo e' gia' la fonte.
-     Serve a non rendere irraggiungibili i risultati: la scheda arriva a ~975px
-     con uno schermo alto 844px, e la lista resta sotto il bordo. */
+     nel campo di ricerca. Serve a non rendere irraggiungibili i risultati: la scheda
+     arriva a ~975px con uno schermo alto 844px, e la lista resta sotto il bordo.
+     Il gioco aperto si azzera e la riga marcata si spegne INSIEME: nessuna riga
+     marcata per una scheda chiusa, nessuna scheda che sopravvive senza segno. */
   document.getElementById("risultato").innerHTML = "";
+  giocoInScheda = null;
+  segna(null);
   const q = document.getElementById("q").value;
   if (q) mostraLista(q);
   document.getElementById("q").focus();
@@ -547,6 +597,12 @@ function mostraLista(q) {
     return;
   }
   const res = cercaTitolo(q);
+  /* Il gioco aperto che non e' piu' fra i risultati si chiude: una scheda in alto
+     sara' pure un altro gioco, e la lista non lo mostra (CASO B del probe). */
+  if (giocoInScheda && !res.some((x) => x === giocoInScheda)) {
+    giocoInScheda = null;
+    document.getElementById("risultato").innerHTML = "";
+  }
   /* Zero risultati mostravano una lista vuota: indistinguibile da un'app guasta.
      Si dice che non c'e' nulla e si offre il passo successivo. */
   if (!res.length) {
@@ -640,19 +696,15 @@ function mostraLista(q) {
      chi cerca una parola comune poteva credere che il gioco mancasse. Ora sta in cima. */
   avviso.textContent = totale > res.length ? `${res.length} di ${totale}` : "";
   lista.before(avviso);
-  /* La riga scelta si VEDE. Sul desktop la lista resta accanto al dettaglio, e senza un
-     segno non si sa piu' quale gioco sta a destra: si tocca la seconda riga e la lista
-     sembra identica. `aria-current` e' il modo corretto (lo legge anche il lettore di
-     schermo) e non e' una classe CSS nuova, che il test del CSS morto vieterebbe. */
-  const segna = (b) => {
-    lista.querySelectorAll("button[aria-current]").forEach((x) => x.removeAttribute("aria-current"));
-    if (b) b.setAttribute("aria-current", "true");
-  };
+  /* La lista ricorda QUALI giochi ha disegnato: `segna` ritrova la riga per identita'
+     di gioco, non per posizione, e la marca. La riga scelta si VEDE: sul desktop la
+     lista sta accanto al dettaglio, e senza un segno non si sa piu' quale gioco sta a
+     destra. `aria-current` e' il modo corretto (lo legge anche il lettore di schermo) e
+     non e' una classe CSS nuova, che il test del CSS morto vieterebbe. */
+  lista._giochi = res;
+  segna(giocoInScheda);
   lista.querySelectorAll("button").forEach((b) =>
-    b.addEventListener("click", () => {
-      segna(b);
-      renderRisultato(res[Number(b.dataset.i)]);
-    }));
+    b.addEventListener("click", () => aggiornaScheda(res[Number(b.dataset.i)])));
   /* Il troncamento del prefisso va DICHIARATO, non subito: «The Legend of Heroes: Trails
      of Cold Steel III» rendeva «The Legend of Heroes: Trails of III» — 9 caratteri
      persi senza un segno, e sembrava un titolo sbagliato. Si misura dopo il render
@@ -694,8 +746,10 @@ function renderStorico(voci) {
   box.querySelectorAll("ul button").forEach((b) => b.addEventListener("click", () => {
     const voce = v[Number(b.dataset.i)];
     const g = GIOCHI.find((x) => x.id === voce.id);
-    /* registra=false: riaprire una voce non deve riscriverla e riordinarle tutte */
-    if (g) renderRisultato(g, false);
+    /* registra=false: riaprire una voce non deve riscriverla e riordinarle tutte.
+       allineaLista=true: la voce di storico e' la stessa cartuccia, e la lista deve
+       mostrarla E marcarla, non restare sui risultati della ricerca precedente. */
+    if (g) aggiornaScheda(g, false, true);
   }));
   const azz = document.getElementById("btn-azzera");
   if (azz) azz.addEventListener("click", () => {
