@@ -304,3 +304,29 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
        font-weight: 400; }
 .scatola .prezzi li strong { font-size: .84rem; font-weight: 400; color: var(--testo);
        text-align: right; max-width: 62%; }
+
+/* ---------- DESKTOP: la stessa interfaccia, lista a sinistra e dettaglio a destra ---------- */
+/* Il mobile e' il caso d'uso reale (in negozio, col telefono in mano) e non cambia di
+   una virgola: TUTTO quello che segue vive dentro la media query. Se una di queste
+   regole uscisse dal blocco, #vista diventerebbe una griglia anche a 320px, la lista
+   finirebbe in una colonna stretta e l'app smetterebbe di funzionare in negozio.
+   1000px e' la soglia: sotto, due colonne lascerebbero meno di 300px per la lista, che
+   e' la larghezza a cui il titolo perde la coda (difetto gia' pagato tre volte). */
+@media (min-width: 1000px) {
+  /* `main` si allarga solo qui: 640px e' la misura del telefono, e a 1180px la lista
+     ha ~360px (come un telefono) e la scheda il resto. */
+  main { max-width: 1180px; }
+  #vista { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+           gap: 0 28px; align-items: start; }
+  /* Chi sta a sinistra: il campo di ricerca (che e' anche il fuoco della pagina), il
+     conteggio e i risultati. #storico resta in fondo alla colonna come sul telefono.
+     `#lista` e' l'ULTIMO selettore della lista: il test legge la sua cella cercando il
+     selettore attaccato alla graffa, e in una lista dev'essere quindi l'ultimo. */
+  #vista > #cerca, #vista > #conteggio, #vista > #storico, #vista > #lista { grid-column: 1; }
+  /* Il dettaglio prende la colonna 2 dalla PRIMA riga: si allinea in alto col campo di
+     ricerca, cosi' i due pannelli si leggono come una cosa sola.
+     `grid-row: 1` e non `1 / -1`: con le righe implicite `-1` non e' affidabile, e il
+     contenuto piu' alto della riga 1 esce dal proprio riquadro senza essere tagliato —
+     che e' esattamente cio' che serve (la scheda e' alta, la lista continua sotto). */
+  #vista > #risultato { grid-column: 2; grid-row: 1; }
+}
