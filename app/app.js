@@ -983,6 +983,7 @@ async function scansionaDaImmagine() {
 const ETICHETTE_FONTE = {
   deku_deals: "Deku Deals",
   cex_it: "CeX Italia",
+  cex_uk: "CeX Regno Unito",
   vinted_switch_deals: "Vinted",
   "media dei listini": "media dei listini",
 };

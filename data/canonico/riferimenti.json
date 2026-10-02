@@ -35,6 +35,12 @@
    "tipo": "statistica",
    "url": "https://it.webuy.com/"
   },
+  "cex_uk": {
+   "licenza": null,
+   "nome": "CeX Regno Unito",
+   "tipo": "statistica",
+   "url": "https://uk.webuy.com/"
+  },
   "deku_deals": {
    "licenza": null,
    "nome": "deku_deals",
