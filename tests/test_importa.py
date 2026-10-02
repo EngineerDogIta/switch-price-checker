@@ -119,9 +119,17 @@ class TestImportCatalogo(unittest.TestCase):
         Il pavimento (2911) e' il valore storico: un calo sarebbe una regressione, una
         crescita e' il segno che il censimento e i barcode arrivano prima dell'arricchimento
         (misurato: 2911 -> 2915)."""
+        # `gioco` = righe di catalogo-grezzo.json + le uscite CREATE dagli overlay di
+        # `data/modifiche/` (`"nuovo": true`), che non passano da ingest.py. Misurato il
+        # 2026-10-01: 2919 di catalogo + 196 uscite fisiche di Deku = 3115.
         n = self.c.execute("SELECT count(*) FROM gioco").fetchone()[0]
-        self.assertGreaterEqual(n, 2911)
-        self.assertEqual(n, len(self.cat))
+        nuovi_mod = n - len(self.cat)
+        self.assertGreaterEqual(n, len(self.cat),
+                                f"{n} giochi nel DB contro {len(self.cat)} righe di catalogo: "
+                                f"una riga in ingresso e' stata PERSA")
+        self.assertLessEqual(nuovi_mod, 400,
+                             f"{nuovi_mod} giochi in piu' delle righe di catalogo: sono le "
+                             f"uscite create dagli overlay, non un guasto")
 
     def test_distribuzione_identita(self):
         """Le chiavi forti crescono man mano che i barcode raggiungono i giochi giusti:
@@ -136,8 +144,11 @@ class TestImportCatalogo(unittest.TestCase):
         self.assertGreaterEqual(reale.get("codice", 0), 2350)
         self.assertGreaterEqual(reale.get("ean", 0), 164,
                                 "gli EAN non devono calare: un calo e' identita' persa")
-        self.assertLessEqual(reale.get("provvisoria", 0), 398,
-                             "le identita' provvisorie non devono crescere")
+        # Sale dal pavimento storico 398 solo per le uscite create dagli overlay senza codice:
+        # le 196 di Deku hanno `provvisoria` (la fonte non porta ne' codice ne' EAN).
+        self.assertLessEqual(reale.get("provvisoria", 0), 398 + 200,
+                             "le identita' provvisorie non devono crescere oltre le uscite "
+                             "aggiunte senza codice (196 di Deku)")
         self.assertEqual(reale.get("codice+data", 0), 7)
 
     def test_conteggio_osservazioni(self):
@@ -146,8 +157,14 @@ class TestImportCatalogo(unittest.TestCase):
         Il pavimento e' 5360 (valore storico): cresce quando i titoli del censimento
         ricevono i prezzi che prima non li raggiungevano (misurato: 5360 -> 5609)."""
         atteso = sum(len(r.get("listini") or []) + len(r.get("statistiche") or []) for r in self.cat)
+        # + le osservazioni portate dagli overlay (`data/modifiche/`), che NON sono in
+        # catalogo-grezzo.json: misurate il 2026-10-01, 447 per le 196 uscite di Deku.
+        n = self.c.execute("SELECT count(*) FROM osservazione").fetchone()[0]
         self.assertGreaterEqual(atteso, 5360)
-        self.assertEqual(self.c.execute("SELECT count(*) FROM osservazione").fetchone()[0], atteso)
+        self.assertGreaterEqual(n, atteso, f"{n} osservazioni contro {atteso} di catalogo: "
+                                f"un'osservazione in ingresso e' stata PERSA")
+        self.assertLessEqual(n - atteso, 600,
+                             f"{n - atteso} osservazioni in piu': sono quelle degli overlay")
 
     def test_conteggio_barcode(self):
         atteso = sum(1 for g in self.cat for e in (g.get("barcode") or [])
@@ -345,7 +362,10 @@ class TestProvaDiUscitaFisica(unittest.TestCase):
     def test_le_prove_sono_di_tipi_dichiarati(self):
         """La prova e' un vocabolario chiuso: un valore nuovo non previsto e' un errore
         di calcolo, non una prova in piu'."""
-        ammesse = {"nintendo_eu:gamecard", "censimento", "barcode", "listino_fisico", "codice"}
+        # `deku_deals:cartuccia`: la prova delle uscite fisiche CREATE dagli overlay, che non
+        # hanno codice ne' barcode nella fonte (Deku marca il formato, non l'identita').
+        ammesse = {"nintendo_eu:gamecard", "censimento", "barcode", "listino_fisico", "codice",
+                   "deku_deals:cartuccia"}
         reali = {r[0] for r in self.c.execute(
             "SELECT DISTINCT json_extract(extra_json,'$.prova_fisico') FROM gioco"
             " WHERE extra_json LIKE '%prova_fisico%'")}

@@ -69,6 +69,10 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
     #
     # Misurato: **0 righe del baseline assenti dall'export**, 0 barcode persi, 0 listini svuotati.
     ANCORE_MIGLIORATE_ATTESE = 9
+    # Il blocco di agganci Deku del 2026-10-01: gli omonimi SENZA listino che la guardia
+    # presuntiva teneva fuori (127) + le varianti di SCRITTURA (6). Misurato sull'export:
+    # diff_anc 134, diff_l 135, 0 ancore svuotate. Resta un TETTO: deku.json non e' versionato.
+    ANCORI_AGGANCATE_DEKU = 130
     NUOVE_RIGHE_ATTESE = 8
     # Le correzioni manuali (data/modifiche/*.json, applicate in coda all'import)
     # cambiano un VALORE senza perdere nulla: gli scostamenti puntuali dal baseline non
@@ -76,7 +80,10 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
     # gate delle PR. Cio' che resta invariante e' la NON-PERDITA (righe, barcode, listini,
     # ancore che non diventano None); le differenze di solo valore sono ammesse entro un
     # tetto che le distingue da un guasto diffuso.
-    TOLLERANZA_CORREZIONI = 50
+    # Sale da 50 a 250: le 196 uscite nuove di Deku sono righe CREATE da overlay
+    # (`"nuovo": true`), non uno scostamento di valore. Il tetto serve ancora a distinguere un
+    # censimento (centinaia) da un guasto diffuso (migliaia).
+    TOLLERANZA_CORREZIONI = 250
 
     @classmethod
     def setUpClass(cls):
@@ -137,8 +144,10 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         # Le ancore cambiate possono essere gli agganci Deku del fix(join) (None -> valore)
         # O una correzione manuale (valore -> valore). Nessuna delle due e' una perdita;
         # si sorveglia solo che non siano un guasto diffuso.
-        self.assertLessEqual(len(diff_anc), self.ANCORE_MIGLIORATE_ATTESE + self.TOLLERANZA_CORREZIONI,
-                         f"ancore cambiate: {len(diff_anc)}: troppe, non sono solo agganci o correzioni")
+        self.assertLessEqual(len(diff_anc),
+                             self.ANCORE_MIGLIORATE_ATTESE + self.ANCORI_AGGANCATE_DEKU
+                             + self.TOLLERANZA_CORREZIONI,
+                             f"ancore cambiate: {len(diff_anc)}: troppe")
         # un listino PUO' essere aggiunto (l'aggancio), mai tolto
         diff_n = [k for k in oggi if len(oggi[k]["listini"]) > len(export[k]["listini"])]
         self.assertEqual(diff_n, [], f"{len(diff_n)} giochi con MENO listini dell'export")
@@ -155,8 +164,10 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         # un gioco che aveva un listino e ora non ce l'ha e' un dato perso.
         svuotati = [k for k in diff_l if oggi[k]["listini"] and not export[k]["listini"]]
         self.assertEqual(svuotati, [], f"{len(svuotati)} giochi hanno PERSO il listino: {svuotati[:3]}")
-        self.assertLessEqual(len(diff_l), self.ANCORE_MIGLIORATE_ATTESE + 5 + self.TOLLERANZA_CORREZIONI,
-                             f"{len(diff_l)} giochi con listini diversi: troppi per essere agganci o correzioni")
+        self.assertLessEqual(len(diff_l),
+                             self.ANCORE_MIGLIORATE_ATTESE + 5 + self.ANCORI_AGGANCATE_DEKU
+                             + self.TOLLERANZA_CORREZIONI,
+                             f"{len(diff_l)} giochi con listini diversi: troppi")
         # Nessun listino del baseline sparisce SENZA essere sostituito dallo stesso tipo:
         # una correzione sostituisce il valore di un tipo, quindi il tipo resta presente.
         for k in diff_l:
@@ -184,8 +195,14 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         self.assertEqual(indici, sorted(indici),
                          "l'ordine relativo delle righe del baseline NON e' riprodotto: "
                          "l'export non usa ORDER BY rowid")
-        self.assertEqual(len(kexp) - len(kb), self.NUOVE_RIGHE_ATTESE,
-                         f"righe nuove: {len(kexp) - len(kb)} (atteso {self.NUOVE_RIGHE_ATTESE})")
+        # Non un numero ESATTO: le righe nuove sono quelle del censimento E quelle CREATE dagli
+        # overlay di Deku (`"nuovo": true`), che `data/modifiche/` puo' aggiungere in ogni
+        # momento. Si asseriscono il segno e un tetto, come per ancore e listini.
+        nuove = len(kexp) - len(kb)
+        self.assertGreaterEqual(nuove, self.NUOVE_RIGHE_ATTESE)
+        self.assertLessEqual(nuove, self.NUOVE_RIGHE_ATTESE + self.TOLLERANZA_CORREZIONI,
+                             f"righe nuove: {nuove}: troppe, non e' un censimento ne' un "
+                             f"insieme di uscite aggiunte a mano")
 
     def test_le_etichette_divergono_solo_dove_previsto(self):
         """Le etichette SONO ricalcolate: l'unica differenza ammessa e' il refuso corretto.

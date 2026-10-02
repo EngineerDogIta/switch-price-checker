@@ -90,10 +90,18 @@ class TestValidazione(unittest.TestCase):
         p = self.valida(_overlay(uid="nsw1:ZZZZZ", gioco={"editore": "X"}))
         self.assertTrue(any("non esiste nel DB" in m for m in p), p)
 
-    def test_uid_esistente_dichiarato_nuovo(self):
-        d = _overlay(gioco={"editore": "X"}); d["nuovo"] = True
+    def test_uid_esistente_dichiarato_nuovo_non_e_un_errore(self):
+        """`nuovo: true` su un uid che esiste gia' e' VALIDO: significa «crea se manca».
+
+        Era un errore, ed era il difetto che fermava il bot: `rigenera-db.yml` riapplica tutti
+        gli overlay a ogni run, quindi ogni uscita creata la prima volta diventava «invalida»
+        la seconda e `applica_modifiche.py` usciva 1. La regola e' cambiata (vedi
+        `tests.test_modifiche::test_applicazione_idempotente_di_un_gioco_nuovo`), e questo test
+        la difende: un `nuovo` su uid esistente si applica come aggiornamento, non si rifiuta."""
+        d = _overlay(gioco={"piattaforma": "nsw1", "titolo": "Titolo", "editore": "X"})
+        d["nuovo"] = True
         p = self.valida(d)
-        self.assertTrue(any("esiste gia'" in m for m in p), p)
+        self.assertEqual(p, [], f"un 'nuovo' su uid esistente non e' piu' un errore: {p}")
 
     def test_nuovo_richiede_piattaforma_e_titolo(self):
         d = {"uid": "nsw1:ZZZZZ", "nuovo": True, "motivo": "x",
@@ -201,6 +209,44 @@ class TestApplicazione(unittest.TestCase):
         s = self.applica(p)
         self.assertEqual(s["osservazioni"], 1)
         self.assertEqual(self.oss(), (29.99, "manuale_prezzo"))
+
+    def test_applicazione_idempotente_di_un_gioco_nuovo(self):
+        """Un overlay `"nuovo": true` riapplicato non deve fallire.
+
+        IL DIFETTO, e il suo costo. `verifica_overlay` rifiuta un uid dichiarato `nuovo` quando
+        esiste gia' nel DB — giusto per una PR, ma il workflow `rigenera-db.yml` riapplica
+        TUTTI gli overlay di `data/modifiche/` a ogni run, partendo dal DB del commit
+        precedente. Il primo run crea il gioco, il secondo lo trova esistente e lo dichiara
+        invalido: `applica_modifiche.py` esce 1, il bot non rigenera piu' nulla, e la catena si
+        ferma in silenzio. Misurato: 196 uscite di Deku -> 196 overlay invalidi.
+        """
+        p = self.scrivi("nuovo.json", {
+            "uid": "nsw1:ZZZZZ", "nuovo": True, "motivo": "uscita fisica assente dal catalogo",
+            "modifiche": {"gioco": {"piattaforma": "nsw1", "titolo": "Titolo Nuovo",
+                                    "supporto": "cartuccia", "prova_fisico": "deku_deals:cartuccia",
+                                    "stato_identita": "provvisoria",
+                                    "identita_chiave": "provvisoria", "edizione_limitata": 0},
+                          "osservazioni": [{"tipo": "listino_fisico", "valore": 19.99,
+                                            "fonte": "manuale_prezzo",
+                                            "data_lettura": "2026-10-01"}],
+                          "dato": {"fonte": "deku_deals", "slug": "titolo-nuovo"}}})
+        s = self.applica(p)
+        self.assertEqual(s["saltati"], [], f"prima applicazione rifiutata: {s['saltati']}")
+        d1, _ = stato_db.impronta(self.db)
+        s2 = self.applica(p)
+        self.assertEqual(s2["saltati"], [], f"riapplicazione rifiutata: {s2['saltati']}")
+        d2, _ = stato_db.impronta(self.db)
+        self.assertEqual(d1, d2, "la riapplicazione ha cambiato il catalogo")
+        c = apri(self.db)
+        try:
+            r = c.execute("SELECT uid, titolo, supporto FROM gioco WHERE uid='nsw1:ZZZZZ'").fetchone()
+            self.assertIsNotNone(r, "il gioco nuovo non e' stato creato")
+            self.assertEqual(r["titolo"], "Titolo Nuovo")
+            self.assertEqual(
+                c.execute("SELECT count(*) FROM osservazione WHERE gioco_uid='nsw1:ZZZZZ'")
+                .fetchone()[0], 1, "la riapplicazione ha duplicato l'osservazione")
+        finally:
+            chiudi(c)
 
     def test_applicazione_idempotente(self):
         p = self.scrivi("a.json", _overlay(osservazioni=[{

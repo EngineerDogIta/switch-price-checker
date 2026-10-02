@@ -69,12 +69,18 @@ class TestNonPerdita(unittest.TestCase):
                 pass
 
     def test_conteggio_giochi(self):
-        self.assertEqual(self.c.execute("SELECT count(*) FROM gioco").fetchone()[0], len(self.cat))
+        """Le righe di catalogo-grezzo.json sono TUTTE nel DB, piu' quelle create dagli overlay
+        di `data/modifiche/` (`"nuovo": true`), che non passano da ingest.py."""
+        n = self.c.execute("SELECT count(*) FROM gioco").fetchone()[0]
+        self.assertGreaterEqual(n, len(self.cat), "una riga del catalogo e' stata PERSA")
+        self.assertLessEqual(n - len(self.cat), 400, "troppi giochi in piu' del catalogo")
 
     def test_ogni_listino_e_nel_db(self):
         atteso = sum(len(g.get("listini") or []) for g in self.cat)
-        self.assertEqual(self.c.execute(
-            "SELECT count(*) FROM osservazione WHERE tipo LIKE 'listino_%'").fetchone()[0], atteso)
+        n = self.c.execute(
+            "SELECT count(*) FROM osservazione WHERE tipo LIKE 'listino_%'").fetchone()[0]
+        self.assertGreaterEqual(n, atteso, "un listino del catalogo e' stato PERSO")
+        self.assertLessEqual(n - atteso, 600, "troppi listini in piu': sono quelli degli overlay")
 
     def test_ogni_statistica_e_nel_db(self):
         """Tutte le statistiche di ogni gioco sono in `osservazione`.
@@ -90,8 +96,10 @@ class TestNonPerdita(unittest.TestCase):
         """
         atteso = sum(len(g.get("statistiche") or []) for g in self.cat)
         self.assertGreaterEqual(atteso, 3173)
-        self.assertEqual(self.c.execute(
-            "SELECT count(*) FROM osservazione WHERE tipo NOT LIKE 'listino_%'").fetchone()[0], atteso)
+        n = self.c.execute(
+            "SELECT count(*) FROM osservazione WHERE tipo NOT LIKE 'listino_%'").fetchone()[0]
+        self.assertGreaterEqual(n, atteso, "una statistica del catalogo e' stata PERSA")
+        self.assertLessEqual(n - atteso, 600, "troppe statistiche in piu': sono quelle degli overlay")
 
     def test_ogni_barcode_valido_e_nel_db(self):
         """Una riga EAN per OCCORRENZA valida in `catalogo-grezzo.json`.

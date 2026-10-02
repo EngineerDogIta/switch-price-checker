@@ -102,8 +102,14 @@ def verifica_overlay(dati, uid_esistenti=None, fonti=None):
         _errore(p, "campo 'uid' mancante o vuoto")
     nuovo = bool(dati.get("nuovo"))
     if uid_esistenti is not None:
-        if nuovo and uid in uid_esistenti:
-            _errore(p, f"uid {uid!r}: dichiarato 'nuovo' ma esiste gia' nel DB")
+        # `nuovo: true` significa «crea se manca», NON «deve essere nuova». Il workflow
+        # `rigenera-db.yml` riapplica TUTTI gli overlay di `data/modifiche/` a ogni run, partendo
+        # dal DB del commit precedente: se un uid dichiarato `nuovo` fosse invalido quando esiste
+        # gia', il primo run creerebbe il gioco e il secondo dichiarerebbe l'overlay rotto —
+        # `applica_modifiche.py` uscirebbe 1 e il bot non rigenererebbe piu' il catalogo, in
+        # silenzio. Misurato: 196 uscite di Deku -> 196 overlay invalidi al secondo run.
+        # Il conflitto che conta e' l'opposto: un overlay che NON dichiara `nuovo` e punta a un
+        # uid inesistente (sotto), perche' li' l'utente credeva di correggere un gioco che c'e'.
         if not nuovo and uid not in uid_esistenti:
             _errore(p, f"uid {uid!r}: non esiste nel DB (per crearlo, aggiungi \"nuovo\": true)")
 

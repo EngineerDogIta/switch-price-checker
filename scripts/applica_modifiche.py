@@ -114,7 +114,10 @@ def applica(c, cartella=CARTELLA, solo=None):
             continue
         uid = dati["uid"]
         mod = dati["modifiche"]
-        if dati.get("nuovo"):
+        # `nuovo: true` = «crea se manca». Alla seconda applicazione (il bot rigira su un DB
+        # che gia' contiene il gioco) il gioco NON si ricrea: l'INSERT violerebbe la PRIMARY KEY
+        # su `uid` e farebbe fallire l'intero overlay, fermando la rigenerazione.
+        if dati.get("nuovo") and uid not in uid_esistenti:
             _crea_gioco(c, uid, mod["gioco"])
             uid_esistenti.add(uid)
         if mod.get("gioco"):
@@ -126,6 +129,15 @@ def applica(c, cartella=CARTELLA, solo=None):
                 _scrivi_prova_fisico(c, uid, mod["gioco"]["prova_fisico"])
         if mod.get("dato"):
             _scrivi_dato_fonte(c, uid, mod["dato"])
+        # `titolo_alt` e' la tabella dei titoli alternativi (alias) di un gioco. `importa.py` la
+        # popola per le righe di catalogo; un gioco CREATO da un overlay non ci passava, e
+        # l'alias restava 0 per le 196 uscite nuove. La chiave e' (gioco_uid,titolo): INSERT OR
+        # IGNORE, quindi e' idempotente come il resto dell'overlay.
+        if dati.get("nuovo"):
+            titolo = (mod.get("gioco") or {}).get("titolo")
+            if titolo:
+                c.execute("INSERT OR IGNORE INTO titolo_alt(gioco_uid,titolo) VALUES(?,?)",
+                          (uid, normalizza_titolo(titolo)))
         for o in mod.get("osservazioni") or []:
             tipo = o["tipo"]
             fonte = o.get("fonte") or "manuale_prezzo"
