@@ -225,7 +225,12 @@ function importo(x) {
   const numerico = val.toFixed(2).replace(".", ",");
   const c = CAMBI[v];
   if (!c || !c.tasso) return numerico + " " + v;
-  const nota = `${numerico} ${v} · cambio ${c.tasso.toFixed(4).replace(".", ",")} del ${dataLettura({ data: c.data })}`;
+  /* LA DATA DEL CAMBIO E' UNA DATA, NON UNA LETTURA. `dataLettura()` rende «letto il
+     30/09/2026», che e' la forma per la data di LETTURA di un prezzo: concatentata a
+     «del» produce «del letto il 30/09/2026» — un testo che non vuol dire nulla, e che
+     nessun test copriva (il percorso si attiva solo con un prezzo NON in euro, e i
+     prezzi in GBP sono arrivati con CeX UK il 2026-10-02). */
+  const nota = `${numerico} ${v} \u00b7 cambio ${c.tasso.toFixed(4).replace(".", ",")} del ${dataBreve(c.data)}`;
   return `${eur(val * c.tasso)} <span class="cambio-importo">${nota}</span>`;
 }
 
