@@ -165,6 +165,7 @@ class TestCifraDiTestaSoloFisica(unittest.TestCase):
         corpo = corpo[:corpo.index("\nfunction ")]
         for vietato, perche in (("g.ancora", "l'ancora e' una media"),
                                 ("riferimentiPrezzo(g)", "una statistica"),
+                                ("riepilogoPrezzi(g)", "un'aggregazione di statistiche"),
                                 ("fonteLeggibile", "il nome della fonte")):
             self.assertNotIn(vietato, corpo, f"la cifra di testa ripiega su {perche}")
 

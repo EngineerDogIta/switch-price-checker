@@ -208,6 +208,20 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 .riferimenti .gruppo:first-of-type { margin-top: 10px; }
 /* Una data per gruppo, non ripetuta su ogni riga: e' un DATO, quindi 13px. */
 .riferimenti .date-gruppo { font-size: .82rem; color: var(--tenue); margin: 0 0 4px; }
+
+/* ---------- riepilogo: due blocchi direzionali, tre celle ciascuno ---------- */
+/* I numeri che l'utente legge in negozio. Le due griglie condividono le colonne,
+   cosi' minimo↔minimo e media↔media cadono sulla stessa verticale: il confronto
+   acquisto/vendita e' immediato. NIENTE numero «eroe»: i tre valori sono paritari
+   (un carattere piu' grande sarebbe un giudizio implicito, che il progetto vieta).
+   `tabular-nums`: le cifre restano incolonnate anche fra blocchi diversi. */
+.riepilogo-blocco { margin-top: 4px; }
+.riepilogo-celle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 8px; padding: 0; margin: 0; }
+.riferimenti .riepilogo-celle li { display: block; padding: 8px 0; border-top: 0; }
+.riepilogo-etichetta { display: block; color: var(--tenue); font-size: .82rem; }
+.riepilogo-valore { display: block; font-size: 1rem; font-weight: 700;
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* Il caso «pari» e' il piu' frequente: non puo' essere il piu' debole. La sua
    fascia sinistra era #26303a su #141b22 = 1,29:1, invisibile. */
 

@@ -21,8 +21,10 @@ Non esprime giudizi e non dà consigli: mostra **quanto costa** e **quanto è st
 Cercando un titolo — o leggendo il codice a barre dal retro della scatola con la fotocamera — l'app mostra:
 
 - la **cifra di testa**: il listino della cartuccia, cioè il prezzo nuovo dell'edizione fisica;
-- il **minimo per averla**: il prezzo d'acquisto più basso fra quelli raccolti (in offerta, usato);
-- i **prezzi di ritiro**: quello che un negozio paga a chi vende (permuta, contanti);
+- i **prezzi d'acquisto**: minimo, **media** e listino della cartuccia, raccolti in un blocco *chiesti in
+  negozio* (la media è pesata per tipo di fonte; il listino è una cella a parte, non entra nella media);
+- i **prezzi di ritiro**: minimo, **media** e massimo di quello che un negozio paga a chi vende (permuta,
+  contanti), in un blocco *ritiro dal negozio* allineato a quello d'acquisto;
 - la **regione dell'etichetta** stampata sulla confezione (`EUR`, `USA`, `JPN`…), con le varianti regionali
   dello stesso gioco;
 - i **dettagli della scatola**: edizione (Standard, Deluxe, Limited…), data di uscita, tiratura numerata.
@@ -40,8 +42,11 @@ un trattino lungo — `—` — invece di inventare una cifra.
 3. **Oppure scansiona**: *Scansiona* apre la fotocamera e legge l'EAN dal retro della scatola. Se il codice
    non è nel catalogo l'app lo dice e propone la ricerca per titolo. *Da una foto* fa lo stesso su una foto
    già scattata — utile quando la lettura dal vivo non aggancia.
-4. **Apri una riga** per la scheda completa: i riferimenti divisi fra *chiesti in negozio* e *ritiro dal
-   negozio*, la regione dell'etichetta, e — richiudibile — la scheda della scatola con le varianti regionali.
+4. **Apri una riga** per la scheda completa: i numeri in cima sono due blocchi direzionali — *chiesti in
+   negozio* (minimo · media · listino) e *ritiro dal negozio* (minimo · media · massimo). Sotto, il dettaglio
+   richiudibile **Fonti e date** conserva la riga di ogni singola fonte, con il suo giorno e il numero di
+   rilevazioni. Restano poi la regione dell'etichetta e — richiudibile — la scheda della scatola con le
+   varianti regionali.
 5. **Le cartucce viste** restano in fondo alla pagina, sul telefono e senza rete: sono l'elenco di ciò che hai
    cercato o scansionato, con la cifra di riferimento.
 

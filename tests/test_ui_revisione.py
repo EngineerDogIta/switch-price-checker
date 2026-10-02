@@ -386,10 +386,19 @@ class TestGiro3(unittest.TestCase):
 
     def test_niente_guscio_vuoto_nello_stato_senza_dati(self):
         """PROVATO: la scheda disegnava «Listini e statistiche (0)», cioe' un contenitore
-        richiudibile che non contiene nulla."""
+        richiudibile che non contiene nulla.
+
+        Il contenitore e' diventato «Fonti e date». Il difetto da impedire e' lo stesso:
+        il <details> si disegna solo se ha almeno una riga o un listino. Il guard e'
+        cambiato forma (ora `quante`), quindi la regex cerca il guard nuovo, non quello
+        vecchio: adeguare il test senza dichiararlo sarebbe stato un test aggiustato."""
         js = _js()
-        self.assertRegex(js, r"\(\(g\.listini \|\| \[\]\)\.length \+ \(g\.statistiche \|\| \[\]\)\.length\) \? `<details>",
-                         "il blocco dei dettagli si disegna anche quando e' vuoto")
+        i = js.index('class="riferimenti"')
+        corpo = js[i:js.index("bloccoScatola", i)]
+        self.assertRegex(corpo, r"if \(!quante\) return",
+                         "il dettaglio «Fonti e date» si disegna anche quando e' vuoto")
+        self.assertIn("const quante = righe.length", corpo,
+                      "il guard deve contare le righe della tabella (inclusi i listini)")
 
 
 if __name__ == "__main__":

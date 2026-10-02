@@ -346,6 +346,45 @@ function chiudiScheda() {
   document.getElementById("q").focus();
 }
 
+/* IL RIEPILOGO VISIBILE: due blocchi direzionali con tre celle ciascuno.
+   In cima i numeri che l'utente legge in negozio; sotto, richiudibile, la tabella
+   per fonte con fonte+data+n (la regola del progetto: mai un numero senza
+   provenienza). Le due griglie condividono le colonne, cosi' minimo↔minimo e
+   media↔media si leggono sulla stessa verticale. La terza cella e' VOLUTAMENTE
+   asimmetrica: `Listino` nell'acquisto (chiude col prezzo di lancio), `Massimo` nel
+   ritiro (chiude con quanto si puo' ottenere). */
+function cellaRiepilogo(etichetta, valore, valuta) {
+  return `<li class="riepilogo-cella">
+    <span class="riepilogo-etichetta">${etichetta}</span>
+    <strong class="riepilogo-valore">${importo({ valore: valore, valuta: valuta })}</strong>
+  </li>`;
+}
+function bloccoRiepilogo(g, rie) {
+  const r = rie || riepilogoPrezzi(g);
+  const costruisci = (titolo, blocco, terza) => {
+    /* Un blocco senza statistiche ma col solo listino resta visibile: il listino e'
+       un dato (prezzo di lancio), e mostrarlo con minimo/media a «—» e' onesto. */
+    if (!blocco.esiste && blocco.listino == null) return "";
+    const date = blocco.date.length
+      ? `<p class="date-gruppo">${blocco.date.map(dataBreve).join(" \u00b7 ")}</p>` : "";
+    const ultima = terza === "listino"
+      ? cellaRiepilogo("Listino", blocco.listino, blocco.listino_valuta)
+      : cellaRiepilogo("Massimo", blocco.massimo, blocco.valuta);
+    return `<div class="riepilogo-blocco">
+      <h3 class="gruppo">${titolo}</h3>${date}
+      <ul class="prezzi riepilogo-celle">
+        ${cellaRiepilogo("Minimo", blocco.minimo, blocco.valuta)}
+        ${cellaRiepilogo("media", blocco.media, blocco.valuta)}
+        ${ultima}
+      </ul>
+    </div>`;
+  };
+  const acq = costruisci("Chiesti in negozio", r.acquisto, "listino");
+  const ven = costruisci("Ritiro dal negozio", r.vendita, "massimo");
+  if (!acq && !ven) return "";
+  return `<div class="riepilogo">${acq}${ven}</div>`;
+}
+
 function renderRisultato(g, prezzo, registra) {
   const box = document.getElementById("risultato");
   if (!g) {
@@ -353,7 +392,6 @@ function renderRisultato(g, prezzo, registra) {
       o leggi il codice dal retro della scatola.</p>`;
     return;
   }
-  const righe = riferimentiPrezzo(g);
   const note = [];
   if (g.ancora_incerta) note.push("i listini divergono molto: riferimento poco affidabile.");
   /* Ordine deciso nella revisione UI/UX: prima QUALE gioco e', poi il prezzo,
@@ -407,39 +445,65 @@ function renderRisultato(g, prezzo, registra) {
 
       <div class="riferimenti">
         <span class="etichetta">Riferimenti di prezzo</span>
-        ${righe.length ? (() => {
-          /* Una data sola per gruppo, non ripetuta su cinque righe. Se una riga ha
-             una data diversa dal suo gruppo resta visibile sulla riga: e' li' che
-             la differenza e' il dato. */
-          const chiesti = righe.filter((r) => !r.ritiro);
-          const ritiri = righe.filter((r) => r.ritiro);
-          const gruppo = (titolo, voci) => {
-            if (!voci.length) return "";
-            const date = [...new Set(voci.map((r) => r.data).filter(Boolean))].sort();
-            const comune = date[date.length - 1] || "";
-            return `
-            <h3 class="gruppo">${titolo}</h3>
-            <p class="date-gruppo">${date.map(dataBreve).join(" \u00b7 ")}</p>
-            <ul class="prezzi">${voci.map((r) => `
-              <li${r.tipo === "minimo_negozio_oggi" ? ' class="minimo"' : ""}>
-                <span class="lato">${r.etichetta}
-                  <span class="meta">${fonteLeggibile(r.fonte)}${r.data && r.data !== comune ? " \u00b7 " + dataBreve(r.data) : ""}</span>
-                  ${r.minimo != null ? `<span class="minimo-in-coda">minimo ${importo({ valore: r.minimo, valuta: r.minimo_valuta })}${r.n ? ` su ${r.n} offerte` : ""}</span>` : ""}</span>
-                <strong>${importo(r)}</strong>
-              </li>`).join("")}</ul>`;
-          };
-          return gruppo("Chiesti in negozio", chiesti) + gruppo("Ritiro dal negozio", ritiri);
-        })() : `<p class="vuoto">Nessun prezzo di riferimento disponibile.${
-          (g.barcode || []).length ? " Il codice a barre di questa scatola lo identifica." : ""
-        } Prova a cercare il titolo: l'edizione può avere un'altra riga.</p>`}
+        ${(() => {
+          /* I numeri in cima: due blocchi direzionali. Le fonti non si nominano qui
+             (richiesta dell'utente); vivono nel dettaglio «Fonti e date» sotto. */
+          const rie = bloccoRiepilogo(g);
+          if (rie) return rie;
+          /* Nessuna statistica e nessun listino: la frase di stato offre il passo
+             successivo, come prima. */
+          return `<p class="vuoto">Nessun prezzo di riferimento disponibile.${
+            (g.barcode || []).length ? " Il codice a barre di questa scatola lo identifica." : ""
+          } Prova a cercare il titolo: l'edizione può avere un'altra riga.</p>`;
+        })()}
         ${note.map((n) => `<div class="avviso">⚠ ${n}</div>`).join("")}
       </div>
-      ${((g.listini || []).length + (g.statistiche || []).length) ? `<details>
-        <summary>Listini e statistiche (${(g.listini || []).length + (g.statistiche || []).length})</summary>
-        <h3>Listini</h3><ul class="prezzi">${bloccoListini(g)}</ul>
-        <h3>Altre statistiche</h3><ul class="prezzi">${bloccoStatistiche(g)}</ul>
-        ${g.note ? `<p class="nota">${g.note}</p>` : ""}
-      </details>` : ""}
+      ${(() => {
+        /* «FONTI E DATE»: il dettaglio richiudibile UNICO. Conserva la tabella per
+           fonte di prima (l'audit trail della media): ogni numero con fonte, data e,
+           dove c'e', il numero di offerte. E' anche il posto delle righe Listini, che
+           non hanno un'altra casa nel riepilogo.
+           Il contenitore compare solo se contiene qualcosa (mai un guscio vuoto). */
+        const righe = riferimentiPrezzo(g);
+        const chiesti = righe.filter((r) => !r.ritiro);
+        const ritiri = righe.filter((r) => r.ritiro);
+        /* I listini FISICI sono gia' nella riga «Listino cartuccia» di `righe` (che vi
+           fonde anche il minimo): qui restano solo gli ALTRI listini, cioe' i digitali,
+           che altrimenti non avrebbero casa. Cosi' il prezzo cartuccia non compare due
+           volte e il conteggio non lo conta due volte. */
+        const altriListini = (g.listini || []).filter((l) => l.tipo !== "listino_fisico");
+        /* Le statistiche di un tipo NON mappato in ETICHETTE_PREZZO non entrano in
+           `riferimentiPrezzo`: senza questa sezione sparirebbero in silenzio. Oggi i
+           5 tipi sono tutti mappati (0 casi), ma un tipo futuro non va perso. */
+        const nonMappate = (g.statistiche || [])
+          .filter((s) => s.valore != null && !ETICHETTE_PREZZO[s.tipo]);
+        const gruppo = (titolo, voci) => {
+          if (!voci.length) return "";
+          const date = [...new Set(voci.map((r) => r.data).filter(Boolean))].sort();
+          const comune = date[date.length - 1] || "";
+          return `
+          <h3>${titolo}</h3>
+          <p class="date-gruppo">${date.map(dataBreve).join(" \u00b7 ")}</p>
+          <ul class="prezzi">${voci.map((r) => `
+            <li${r.tipo === "minimo_negozio_oggi" ? ' class="minimo"' : ""}>
+              <span class="lato">${r.etichetta}
+                <span class="meta">${fonteLeggibile(r.fonte)}${r.data && r.data !== comune ? " \u00b7 " + dataBreve(r.data) : ""}</span>
+                ${r.minimo != null
+                  ? `<span class="minimo-in-coda">minimo ${importo({ valore: r.minimo, valuta: r.minimo_valuta })}${r.n ? ` su ${r.n} ${r.n === 1 ? "rilevazione" : "rilevazioni"}` : ""}</span>`
+                  : (r.n ? `<span class="minimo-in-coda">su ${r.n} ${r.n === 1 ? "rilevazione" : "rilevazioni"}</span>` : "")}</span>
+              <strong>${importo(r)}</strong>
+            </li>`).join("")}</ul>`;
+        };
+        const quante = righe.length + altriListini.length + nonMappate.length;
+        if (!quante) return "";
+        return `<details>
+          <summary>Fonti e date (${quante})</summary>
+          ${gruppo("Chiesti in negozio", chiesti)}${gruppo("Ritiro dal negozio", ritiri)}
+          ${altriListini.length ? `<h3>Listini</h3><ul class="prezzi">${bloccoListini({ listini: altriListini })}</ul>` : ""}
+          ${nonMappate.length ? `<h3>Altre statistiche</h3><ul class="prezzi">${bloccoStatistiche({ statistiche: nonMappate })}</ul>` : ""}
+          ${g.note ? `<p class="nota">${g.note}</p>` : ""}
+        </details>`;
+      })()}
       ${bloccoScatola(g)}
     </article>`;
   /* Aggancio diretto dopo il render (stesso pattern di mostraLista e renderStorico):
@@ -460,10 +524,15 @@ function renderRisultato(g, prezzo, registra) {
 }
 
 function dataLettura(s) {
-  /* 2026-09-22 -> "letto il 22/09/2026". Un solo formato di data in tutta l'app. */
-  if (!s || !s.data) return "";
-  const p = String(s.data).split("-");
-  return p.length === 3 ? `letto il ${p[2]}/${p[1]}/${p[0]}` : `letto il ${String(s.data)}`;
+  /* 2026-09-22 -> "letto il 22/09/2026". Un solo formato di data in tutta l'app.
+     `data` O `data_lettura`: i listini portano il campo lungo, le righe dei
+     riferimenti lo accorciano in `data`. Leggere un campo solo lasciava i listini
+     SENZA data nel dettaglio «Fonti e date» (difetto preesistente, ora chiuso). */
+  if (!s) return "";
+  const d = s.data != null ? s.data : s.data_lettura;
+  if (!d) return "";
+  const p = String(d).split("-");
+  return p.length === 3 ? `letto il ${p[2]}/${p[1]}/${p[0]}` : `letto il ${String(d)}`;
 }
 
 function dateGlobali() {
@@ -995,6 +1064,114 @@ function minimoAcquistabile(g) {
            etichetta: ETICHETTE_MINIMO[m.tipo] || m.tipo, fonte: m.fonte || "",
            data_lettura: m.data_lettura || "" };
 }
+
+/* === riepilogoPrezzi: inizio (testato da tests/test_riepilogo.py) === */
+/* IL RIEPILOGO A DUE BLOCCHI. Sostituisce la tabella per fonte con due blocchi
+   direzionali: «Chiesti in negozio» (quanto paghi) e «Ritiro dal negozio» (quanto
+   ti danno). I nomi degli store non si mostrano: l'utente vuole i numeri in fretta
+   (richiesta esplicita), e le fonti restano verificabili nel dettaglio richiudibile.
+
+   PERCHE' LA MEDIA E' PESATA PER TIPO. Le statistiche misurano cose diverse e non
+   sono intercambiabili: `usato_negozio` e' un prezzo retail realmente pagato (il
+   piu' solido), `minimo_negozio_oggi` e' un MINIMO su N offerte (sottostima),
+   `usato_mediano` e' gia' una mediana di annunci privati (prezzo CHIESTO, non
+   concluso). Il peso e' una scelta editoriale dichiarata, non una stima: per questo
+   vive in una tabella esplicita e nel dettaglio ogni numero resta leggibile.
+
+   PERCHE' `n` NON E' UN PESO. `n` conta unita' diverse — offerte eShop (Deku),
+   copie in negozio (CeX), annunci privati (Vinted) — e vale 0 in 991 righe CeX:
+   usarlo come peso azzererebbe osservazioni valide. Resta solo confidenza nel
+   dettaglio ("su N offerte"), mai aggregato fra fonti.
+
+   PERCHE' IL LISTINO E' FUORI DALLA MEDIA. E' un prezzo di LANCIO (chiesto, non
+   pagato oggi) ed e' sempre >= del minimo d'acquisto (misurato: 0 casi sopra su
+   1138): dentro la media la gonfierebbe verso il listino. Resta una cella a parte. */
+const PESI_PREZZO = {
+  /* Acquisto: il prezzo retail pagato pesa piu' del minimo e della mediana. */
+  usato_negozio: 1.5,
+  minimo_negozio_oggi: 1.0,
+  usato_mediano: 1.0,
+  /* Ritiro: il contante e' liquidita' immediata, la permuta e' credito (vale meno). */
+  acquisto_contanti: 1.5,
+  permuta: 1.0,
+};
+function mediaPesata(fonti) {
+  /* Media pesata per tipo, con dedup sul VALORE: due fonti con lo stesso identico
+     valore sono una informazione sola (misurato: minimo e listino coincidono in 701
+     casi). Fra due pesi sullo stesso valore vince il maggiore. `null` senza valori.
+     La somma e' in CENTESIMI INTERI: `Math.round(x*100)` addendo per addendo tiene
+     l'arrotondamento del mezzo centesimo di `Math.round(somma*100)` (22,255 non e'
+     rappresentabile e arrotonderebbe a 22,25). La chiave tiene il valore vero in un
+     oggetto, non lo ricava da una stringa: `"|"` nei dati non puo' rompere lo split. */
+  const perValore = new Map();
+  for (const f of fonti) {
+    const k = f.valuta + "|" + f.valore;
+    const w = PESI_PREZZO[f.tipo] != null ? PESI_PREZZO[f.tipo] : 1;
+    const cur = perValore.get(k);
+    if (!cur) perValore.set(k, { valore: f.valore, w: w });
+    else if (w > cur.w) cur.w = w;
+  }
+  if (!perValore.size) return null;
+  let centesimi = 0, pesi = 0;
+  for (const { valore, w } of perValore.values()) {
+    centesimi += Math.round(valore * 100) * w;
+    pesi += w;
+  }
+  return Math.round(centesimi / pesi) / 100;
+}
+function riepilogoPrezzi(g) {
+  /* I due blocchi direzionali. `esiste` guarda le STATISTICHE: un gioco col solo
+     listino non ha un prezzo d'acquisto pagato. Il listino e' comunque una cella. */
+  const stat = (g.statistiche || []).filter((s) => s.valore != null);
+  const acq = [], rit = [];
+  for (const s of stat) {
+    if (TIPI_ACQUISTO.indexOf(s.tipo) >= 0) acq.push(s);
+    if (TIPI_RITIRO.indexOf(s.tipo) >= 0) rit.push(s);
+  }
+  const blocco = (voci, conMassimo) => {
+    const fonti = voci.map((s) => ({
+      tipo: s.tipo, etichetta: ETICHETTE_PREZZO[s.tipo] || String(s.tipo).replace(/_/g, " "),
+      valore: s.valore, valuta: s.valuta || "EUR", n: s.n || 0,
+      fonte: s.fonte || "", data_lettura: s.data_lettura || "",
+    }));
+    const valori = fonti.map((f) => f.valore);
+    /* La valuta mista e' PER BLOCCO, non globale: un prezzo di ritiro in USD non deve
+       azzerare la media d'acquisto, che e' in EUR. Se il blocco e' misto, min/max
+       confronterebbero grandezze non omogenee: si sospendono TUTTI gli aggregati e
+       restano le sole righe per fonte (con la loro valuta). Oggi 0 casi reali. */
+    const miste = new Set(fonti.map((f) => f.valuta)).size > 1;
+    return {
+      esiste: fonti.length > 0,
+      minimo: (valori.length && !miste) ? Math.min.apply(null, valori) : null,
+      media: (valori.length && !miste) ? mediaPesata(fonti) : null,
+      massimo: (conMassimo && valori.length && !miste) ? Math.max.apply(null, valori) : null,
+      listino: null, listino_valuta: "EUR", listino_data: "",
+      valuta: fonti.length ? fonti[0].valuta : "EUR",
+      fonti, n_fonti: fonti.length,
+      date: [...new Set(fonti.map((f) => f.data_lettura).filter(Boolean))].sort(),
+      valute_miste: miste,
+    };
+  };
+  const acquisto = blocco(acq, false);
+  const vendita = blocco(rit, true);
+  /* Il listino e' SOLO una cella del blocco acquisto: mai dentro la media, e
+     `listino_digitale` non ne e' un sostituto (l'app e' solo versioni fisiche).
+     Formulazione volutamente distinta da `mostraLista`: il test di mutazione di
+     `test_cifra_di_testa.py` pretende che il suo frammento sia UNICO nel sorgente. */
+  const fis = (g.listini || []).filter((l) => l.tipo === "listino_fisico")[0];
+  if (fis) {
+    acquisto.listino = fis.valore;
+    acquisto.listino_valuta = fis.valuta || "EUR";
+    acquisto.listino_data = fis.data_lettura || "";
+    /* La data del listino entra nella riga di date del blocco: cosi' la cella
+       «Listino» non resta senza il suo giorno quando il gioco ha il solo listino. */
+    if (acquisto.listino_data) {
+      acquisto.date = [...new Set(acquisto.date.concat(acquisto.listino_data))].sort();
+    }
+  }
+  return { acquisto, vendita };
+}
+/* === riepilogoPrezzi: fine === */
 
 function riferimentiPrezzo(g) {
   /* Restituisce le righe di riferimento di prezzo, dal valore piu' alto al piu'
