@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           # Il progetto usa la sola libreria standard; la versione serve a fissare
           # l'ambiente, non una dipendenza.

@@ -1,0 +1,40 @@
+{
+  "uid": "nsw1:tmp:risk of rain 2 risk of rain 1",
+  "nuovo": true,
+  "motivo": "Uscita fisica con cartuccia presente in Deku Deals (`risk-of-rain-2-risk-of-rain-1`) e assente dal catalogo. Il prezzo e' il listino della cartuccia letto dalla fonte il 2026-09-22. La fonte non porta ne' un `cart_id` ne' un EAN, quindi l'identita' resta provvisoria e la prova di uscita fisica e' dichiarata da Deku stesso.",
+  "modifiche": {
+    "gioco": {
+      "piattaforma": "nsw1",
+      "titolo": "Risk of Rain 2 + Risk of Rain 1",
+      "supporto": "cartuccia",
+      "stato_identita": "provvisoria",
+      "identita_chiave": "provvisoria",
+      "edizione_limitata": 0,
+      "prova_fisico": "deku_deals:cartuccia"
+    },
+    "osservazioni": [
+      {
+        "tipo": "listino_fisico",
+        "valore": 31.65,
+        "valuta": "EUR",
+        "fonte": "deku_deals",
+        "data_lettura": "2026-09-22"
+      },
+      {
+        "tipo": "minimo_negozio_oggi",
+        "valore": 31.65,
+        "valuta": "EUR",
+        "n": 1,
+        "fonte": "deku_deals",
+        "data_lettura": "2026-09-22"
+      }
+    ],
+    "barcode": [],
+    "rimuovi_barcode": [],
+    "dato": {
+      "fonte": "deku_deals",
+      "slug": "risk-of-rain-2-risk-of-rain-1",
+      "listino_fonte": "listino_card"
+    }
+  }
+}

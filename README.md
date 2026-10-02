@@ -54,11 +54,15 @@ un trattino lungo — `—` — invece di inventare una cifra.
 
 ## Limiti dichiarati
 
-- **Il codice a barre copre il 31,5% del catalogo** (919 giochi su 2919). Nessun dataset aperto associa un
+- **Il codice a barre copre il 29,5% del catalogo** (919 giochi su 3115). Nessun dataset aperto associa un
   EAN a un gioco Nintendo: la ricerca per titolo resta la via principale, la scansione è una scorciatoia.
-- **1138 giochi su 2919 hanno un listino fisico**; per gli altri la cifra di testa è `—` e restano leggibili
+- **1457 giochi su 3115 hanno un listino fisico**; per gli altri la cifra di testa è `—` e restano leggibili
   le statistiche raccolte. È un fatto di copertura dei dati, non un difetto dell'interfaccia.
 - **I dati non sono live**: ogni prezzo riporta la propria `data_lettura`.
+- **Ogni gioco porta la sua anagrafica**: la scheda ufficiale (`url_nintendo`, 2283 giochi su 3115),
+  da cosa è identificato l'aggancio (`identita_chiave`: codice, EAN, o titolo), la riga di origine
+  di un prezzo inserito a mano (196 uscite di Deku) e il valore originale di un `cart_id` che non
+  era un codice (47). Un campo assente **non si mostra**, non diventa un trattino.
 - **Su iPhone** Safari non espone `BarcodeDetector`: la lettura usa un decoder WebAssembly incluso
   nell'app. Un codice piccolo o sfocato può non essere leggibile.
 
@@ -217,7 +221,7 @@ comprese quelle che pesano poco.
 
 | Fonte | Cosa fornisce | Righe |
 |---|---|---|
-| Deku Deals | listino della cartuccia, listino digitale, minimo in negozio | 3355 (1138 + 1064 + 1153) |
+| Deku Deals | listino della cartuccia, listino digitale, minimo in negozio | 4116 (1456 + 1186 + 1474) |
 | CeX Italia | prezzo di rivendita, permuta, acquisto in contanti | 2263 |
 | Vinted | mediana dell'usato fra privati: **un tentativo**, vedi sotto | 15 |
 | `api.frankfurter.app` | tassi di riferimento BCE, memorizzati nel canonico | 2 (USD, GBP) |
@@ -226,12 +230,12 @@ comprese quelle che pesano poco.
 
 | Fonte | Cosa fornisce | Righe |
 |---|---|---|
-| r/NSCollectors | censimento delle uscite fisiche: titoli, `cart_id`, tirature | 2919 giochi, 323 tirature |
+| r/NSCollectors | censimento delle uscite fisiche: titoli, `cart_id`, tirature | 3115 giochi, 323 tirature |
 | nswitch-db | varianti regionali: regione, edizione, data di uscita, publisher | 9463 uscite (7366 `cart_id`) |
 
 ### Vinted: un tentativo dichiarato
 
-Vinted contribuisce **15 giochi su 2919** (0,5%), e li teniamo come **tentativo documentato**, non come fonte
+Vinted contribuisce **15 giochi su 3115** (0,5%), e li teniamo come **tentativo documentato**, non come fonte
 consolidata. La mediana dell'usato fra privati richiede almeno **3 annunci comparabili**.
 
 Il conto, per intero: da **171 annunci** raccolti, **24 titoli** raggiungono la soglia dei 3 comparabili. Di
