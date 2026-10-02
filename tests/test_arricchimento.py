@@ -27,6 +27,7 @@ import unittest
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMINIO = os.path.join(BASE, "data", "canonico")
 sys.path.insert(0, os.path.join(BASE, "scripts"))
+import arricchisci                                                # noqa: E402
 
 
 def _leggi(nome):
@@ -130,6 +131,60 @@ class TestPrezziArricchiti(unittest.TestCase):
         rif = _leggi("riferimenti.json")
         self.assertIn("cex_uk", rif["fonte"], "la fonte cex_uk non e' dichiarata")
         self.assertEqual(rif["fonte"]["cex_uk"]["tipo"], "statistica")
+
+
+class TestCoperturaEan(unittest.TestCase):
+    """Il gate della copertura: un EAN di fonte con il gioco GIA' in catalogo non sparisce
+    in silenzio, e il gate si e' VISTO FALLIRE.
+
+    La misura e' sul DATASET (canonico + fonti di lavoro), non sul codice: e' l'unico modo
+    di accorgersi che una fonte porta un codice che non arriva a nessun gioco.
+    """
+
+    def _fonti(self):
+        fonti = []
+        for nome, etichetta in (("cex.json", "cex_it"), ("cex_uk.json", "cex_uk"),
+                                ("barcode.json", "barcode")):
+            p = os.path.join(BASE, "data", "fonti", nome)
+            if not os.path.exists(p):
+                self.skipTest(f"fonti di lavoro assenti ({nome}): esegui la pipeline prima")
+            d = json.load(open(p, encoding="utf-8"))
+            fonti.append((etichetta, d["righe"] if isinstance(d, dict) else d))
+        return fonti
+
+    def test_nessuna_riga_di_fonte_con_il_gioco_in_catalogo_senza_ean(self):
+        """Il valore atteso a valle dei Task 1-2 e' ZERO. Le tre condizioni che definiscono
+        una PERDITA stanno in `arricchisci.ean_recuperabili`; qui si controlla il numero."""
+        giochi = json.load(open(os.path.join(DOMINIO, "giochi.json"), encoding="utf-8"))
+        recuperabili = arricchisci.ean_recuperabili(giochi, self._fonti())
+        self.assertEqual(recuperabili, [],
+                         f"{len(recuperabili)} EAN di fonte con il gioco in catalogo: "
+                         f"{sorted({u for _, _, u in recuperabili})[:5]}")
+
+    def test_il_gate_fallisce_su_una_perdita_provocata(self):
+        """LA PROVA DELL'OPPOSTO. Un gate che non si e' mai visto fallire e'
+        indistinguibile da un gate che non esiste. Qui si toglie di proposito un EAN a un
+        gioco e si pretende che la misura lo segnali."""
+        giochi = json.load(open(os.path.join(DOMINIO, "giochi.json"), encoding="utf-8"))
+        # un gioco a caso che ha un EAN, e quell'EAN tolto: se quel codice vive ancora in
+        # una fonte, la misura deve ritrovarlo come perdita
+        fonti = self._fonti()
+        ean_per_uid = {}
+        for etichetta, righe in fonti:
+            for r in righe:
+                ean_per_uid.setdefault(r.get("ean"), etichetta)
+        vittima, ean = None, None
+        for g in giochi:
+            for e in g["barcode"]:
+                if e in ean_per_uid:
+                    vittima, ean = g, e
+                    break
+            if vittima:
+                break
+        self.assertIsNotNone(vittima, "nessun gioco con EAN presente in una fonte: misura impossibile")
+        g2 = {**vittima, "barcode": [x for x in vittima["barcode"] if x != ean]}
+        trovate = [x for x in arricchisci.ean_recuperabili([g2], fonti) if x[1] == ean]
+        self.assertTrue(trovate, f"l'EAN {ean} tolto a {vittima['uid']} non e' stato rilevato come perdita")
 
 
 class TestIdempotenza(unittest.TestCase):

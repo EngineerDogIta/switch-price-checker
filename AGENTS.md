@@ -14,8 +14,8 @@ Tutto è in **italiano**: codice, commenti, README, test, messaggi di commit. Le
 python3 scripts/esporta.py                    # canonico -> data/catalogo.json (payload)
 python3 scripts/build.py                      # payload + template.html -> app/index.html
 python3 scripts/verify.py; echo "exit=$?"     # il gate: non-zero al primo problema
-python3 -m unittest discover -s tests -t .    # 389 test, ~17s, sola libreria standard
-python3 scripts/bump_cache.py --current       # stampa la versione di CACHE (ora 30)
+python3 -m unittest discover -s tests -t .    # 411 test, ~19s, sola libreria standard
+python3 scripts/bump_cache.py --current       # stampa la versione di CACHE (ora 33)
 ```
 
 Un singolo test: `python3 -m unittest tests.test_build`. Il gate va eseguito **dopo** `esporta.py` e

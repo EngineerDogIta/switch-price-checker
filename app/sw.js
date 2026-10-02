@@ -1,4 +1,4 @@
-const CACHE = "switch-prezzi-v32";
+const CACHE = "switch-prezzi-v33";
 const ASSET = ["./", "./index.html", "./style.css", "./app.js",
                "./vendor/barcode-detector-polyfill.min.js", "./vendor/zxing_reader.wasm",
                "./vendor/icona-192.png", "./manifest.webmanifest"];

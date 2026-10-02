@@ -22,6 +22,83 @@ class TestAgganciaBarcode(unittest.TestCase):
         self.assertEqual(aggancia_barcode(giochi, bc), 0)
         self.assertEqual(giochi[0]["barcode"], [])
         self.assertEqual(bc[0]["esito"], "orfano")
+class TestUnisciBarcodeTuttiICandidati(unittest.TestCase):
+    """Il merge dei barcode non perde piu' un EAN che l'utente ha in mano.
+
+    Il caso reale: due scatole Italiane dello stesso titolo (Smash EU `0045496422882` e
+    Smash UK `0045496422899`). Prima si prendeva UN solo EAN per titolo e la seconda
+    perdeva in silenzio.
+    """
+
+    def test_unisci_barcode_tiene_tutti_gli_ean_del_titolo(self):
+        from ingest import unisci_barcode
+        gioco = {"titolo_norm": "foo", "barcode": []}
+        per_titolo = {"foo": ["0045496422882", "0045496422899"]}
+        barcode, aggiunti = unisci_barcode(gioco, per_titolo)
+        self.assertEqual(aggiunti, 2)
+        self.assertEqual(barcode, ["0045496422882", "0045496422899"])
+
+    def test_unisci_barcode_non_duplica_un_ean_gia_presente(self):
+        from ingest import unisci_barcode
+        gioco = {"titolo_norm": "foo", "barcode": ["0045496422899"]}
+        barcode, aggiunti = unisci_barcode(gioco, {"foo": ["0045496422899"]})
+        self.assertEqual(aggiunti, 0)
+        self.assertEqual(barcode, ["0045496422899"])
+
+    def test_aggancia_barcode_raccoglie_tutti_i_candidati_del_titolo(self):
+        """Due righe di fonte per lo STESSO gioco: due scatole, due EAN, entrambi agganciati.
+        Prima `[:1]` ne teneva uno."""
+        giochi = [{"id": "nsw1:foo", "titolo": "Foo", "titolo_norm": "foo",
+                   "piattaforma": "nsw1", "barcode": []}]
+        bc = [{"ean": "0045496422882", "titolo": "Foo", "titolo_norm": "foo", "piattaforma": "nsw1"},
+              {"ean": "0045496422899", "titolo": "Foo", "titolo_norm": "foo", "piattaforma": "nsw1"}]
+        self.assertEqual(aggancia_barcode(giochi, bc), 2)
+        self.assertEqual(giochi[0]["barcode"], ["0045496422882", "0045496422899"])
+
+    def test_aggancia_barcode_candidato_unico_ne_prende_uno_solo(self):
+        """La modalita' `candidato_unico=True`: un EAN per gioco, mai due. E' il contratto di
+        `arricchisci_barcode`, dove due EAN dello stesso titolo sono due scatole diverse e
+        il gioco ne riceve UNA."""
+        giochi = [{"id": "nsw1:foo", "titolo": "Foo", "titolo_norm": "foo",
+                   "piattaforma": "nsw1", "barcode": []}]
+        bc = [{"ean": "0045496422882", "titolo": "Foo", "titolo_norm": "foo", "piattaforma": "nsw1"},
+              {"ean": "0045496422899", "titolo": "Foo", "titolo_norm": "foo", "piattaforma": "nsw1"}]
+        self.assertEqual(aggancia_barcode(giochi, bc, candidato_unico=True), 1)
+        self.assertEqual(len(giochi[0]["barcode"]), 1)
+
+
+class TestChiaveTitoloBase(unittest.TestCase):
+    """L'articolo in coda: le due scritture dello stesso titolo si incontrano.
+
+    E' il caso dell'utente: `legend of zelda tears of the kingdom` (fonte) contro
+    `legend of zelda tears of the kingdom the` (catalogo).
+    """
+
+    def test_l_articolo_in_coda_non_separa_le_due_scritture(self):
+        from join import chiave_titolo_base
+        self.assertEqual(chiave_titolo_base("legend of zelda tears of the kingdom the"),
+                         chiave_titolo_base("legend of zelda tears of the kingdom"))
+
+    def test_l_ordine_delle_parole_non_conta(self):
+        from join import chiave_titolo_base
+        self.assertEqual(chiave_titolo_base("the witcher 3 wild hunt"),
+                         chiave_titolo_base("witcher 3 wild hunt the"))
+
+    def test_le_parole_di_edizione_restano(self):
+        """Il rimedio troppo aggressivo passa tutti gli altri test e sbaglia i prezzi:
+        unire un'EDIZIONE al gioco base e' la fusione sbagliata gia' pagata due volte."""
+        from join import chiave_titolo_base
+        self.assertNotEqual(chiave_titolo_base("minecraft story mode complete adventure"),
+                            chiave_titolo_base("minecraft"))
+        self.assertNotEqual(chiave_titolo_base("9 r i p limited edition"),
+                            chiave_titolo_base("9 r i p"))
+
+    def test_un_titolo_di_una_sola_parola_non_sparisce(self):
+        from join import chiave_titolo_base
+        self.assertEqual(chiave_titolo_base("balatro"), "balatro")
+        self.assertEqual(chiave_titolo_base("the"), "")
+
+
 class TestUnisci(unittest.TestCase):
     def test_ogni_gioco_ha_la_stessa_forma_di_prezzo(self):
         """La regola delle rev. 2-3: ancora_tipo identico per TUTTI, sempre."""

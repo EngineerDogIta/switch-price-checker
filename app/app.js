@@ -173,10 +173,16 @@ function risolviCodice(codiceGrezzo, formato) {
     const g = giocoDaBarcode(r.ean);
     if (g) { aggiornaScheda(g); return { esito: "trovato", ean: r.ean, gioco: g }; }
     /* La copertura si conta sul DATASET, non si scrive a mano: una cifra fissa
-       invecchia e diventa falsa (diceva ~470 su ~2000, misurato 919 su 2919). */
+       invecchia e diventa falsa (diceva ~470 su ~2000, misurato 919 su 2919).
+       E si dice anche QUANTE sono le scatole europee: la cifra totale e' fatta in gran
+       parte di EAN di terze parti (1998 con EAN, ma solo 200 con un codice Nintendo EU),
+       ed e' il motivo per cui chi ha in mano una scatola italiana legge un rifiuto. */
     const giochiConEan = GIOCHI.filter((x) => (x.barcode || []).length).length;
+    const europee = GIOCHI.filter((x) => (x.barcode || []).some(
+      (e) => e.startsWith("0045496") && (e[7] === "2" || e[7] === "4"))).length;
     box.innerHTML = `<p class="vuoto">EAN <strong>${r.ean}</strong> non è nel database.
-      I barcode coprono ${giochiConEan} titoli su ${GIOCHI.length}: scrivi il titolo nella ricerca.</p>`;
+      I barcode coprono ${giochiConEan} titoli su ${GIOCHI.length}: di questi, ${europee} sono
+      scatole Nintendo europee. Scrivi il titolo nella ricerca.</p>`;
     document.getElementById("q").value = "";
     mostraLista("");
     giocoInScheda = null; segna(null);

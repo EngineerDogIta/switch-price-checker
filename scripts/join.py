@@ -87,6 +87,36 @@ def chiave_scrittura(titolo_norm):
             " ".join(sorted(titolo_norm.split())))
 
 
+def chiave_titolo_base(titolo_norm):
+    """La chiave per AGGANCIARE un identificatore esterno (l'EAN), non per unire i giochi.
+
+    PERCHE' ESISTE, e perche' le tre chiavi di sopra non bastano. `chiave_piattaforma()`
+    toglie il rumore di piattaforma, `chiave_scrittura()` lega `The X` / `X, The`. Ma la
+    scrittura dell'ARTICOLO IN CODA produce anche una seconda differenza: l'ordine delle
+    parole. Misurato il 2026-10-02 sul caso reale dell'utente:
+
+        `legend of zelda tears of the kingdom the`   (catalogo)
+        `legend of zelda tears of the kingdom`       (fonte CeX IT e barcode.json)
+
+    `chiave_scrittura()` su questo titolo produce anche `kingdom legend of of tears the
+    the zelda`, che non combacia con niente: la riga resta orfana e l'EAN della scatola
+    italiana non entra. Toglie l'articolo INIZIALE e quello IN Coda e rende irrilevante
+    l'ordine: sono le due scritture dello stesso titolo. Sull'esempio sopra basta una
+    parola su otto, quindi il rischio di accostare due prodotti diversi e' alto e la
+    chiave va usata SOLO con UN candidato (o con la piu' stretta delle chiavi).
+
+    NON tocca MAI le parole di EDIZIONE (regola P3 di `chiave_piattaforma`): «Complete
+    Adventure» non e' «The Complete Adventure». La differenza c'e' ed e' voluta: quella
+    regola e' la ragione per cui questo repo non ha fuso 42 prodotti distinti.
+    """
+    parole = titolo_norm.split()
+    if parole and parole[0] in ("the", "a", "an"):
+        parole = parole[1:]
+    if parole and parole[-1] in ("the", "a", "an"):
+        parole = parole[:-1]
+    return " ".join(sorted(parole))
+
+
 def _candidato_deku(per_norm, orfani, r):
     """Il gioco a cui appartiene una riga Deku, e il motivo. UNICO criterio: lo usano sia
     l'aggancio sia la diagnosi del residuo (`residuo_deku`), cosi' un gioco che la diagnosi
@@ -222,9 +252,24 @@ def residuo_deku(catalogo, deku):
     return classi
 
 
-def aggancia_barcode(giochi, barcode):
-    """1) chiave (titolo_norm, piattaforma); 2) piattaforma ignota risolta a favore del gioco.
-    Mai fra console diverse (P3). Mai un orfano scartato in silenzio: resta con esito='orfano'."""
+def aggancia_barcode(giochi, barcode, candidato_unico=False):
+    """Aggancia gli EAN ai giochi. Due modalita', e la differenza e' la REGOLA, non un dettaglio.
+
+    1) `candidato_unico=False` (default, usato da `unisci()`): si raccolgono TUTTI i
+    candidati del titolo compatibili con la piattaforma. Prima si prendeva `[:1]`, cioe'
+    il PRIMO della lista, e un conflitto uno-a-molti (due scatole dello stesso titolo)
+    perdeva in silenzio. Misurato il 2026-10-02: 196 titoli di `barcode.json` portano
+    piu' di un EAN e il `[:1]` ne scartava 231.
+
+    2) `candidato_unico=True` (usato da `arricchisci_barcode()`): un solo EAN per gioco,
+    mai due. Serve perche' quel percorso NON ha un elenco di righe di fonte da cui
+    prendere tutti i codici: prende un EAN da ogni chiave, e con la chiave nuova
+    (l'articolo in coda, che lega due SCRITTURE dello stesso titolo) due EAN diversi
+    finirebbero sullo stesso gioco. Misurato su Zelda TotK: il barcode.json porta
+    `0045496597092` e `0045496478759` sotto lo stesso titolo, e sono due scatole diverse.
+
+    L'orfano non si scarta MAI in silenzio: resta con esito='orfano'.
+    """
     idx, per_titolo = collections.defaultdict(list), collections.defaultdict(list)
     for b in barcode:
         idx[(b["titolo_norm"], b["piattaforma"])].append(b)
@@ -234,7 +279,10 @@ def aggancia_barcode(giochi, barcode):
         candidati = idx.get((g["titolo_norm"], g["piattaforma"]), [])
         if not candidati:
             candidati = [b for b in per_titolo.get(g["titolo_norm"], [])
-                         if b["piattaforma"] in ("da_risolvere", g["piattaforma"])][:1]
+                         if b["piattaforma"] in ("da_risolvere", g["piattaforma"])]
+        if candidato_unico:
+            # UN solo EAN nuovo per gioco: il primo candidato che ne porta uno nuovo.
+            candidati = [b for b in candidati if b["ean"] not in g["barcode"]][:1]
         for b in candidati:
             if b["ean"] not in g["barcode"]:
                 g["barcode"].append(b["ean"])
