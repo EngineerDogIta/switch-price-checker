@@ -116,7 +116,7 @@ def verifica_catalogo(cat):
         _fail(f"nsw2={per_plat.get('nsw2',0)}: atteso >= {MIN_NSW2}")
     return len(righe)
 def verifica_domini(dominio):
-    """I vincoli che vivevano nel DDL SQLite, riportati sui domini canonici testuali.
+    """I vincoli di forma del catalogo, applicati ai domini canonici testuali.
     Solo stdlib. Copre i vincoli di FORMA e l'integrita' referenziale; i due gap
     strutturali (append-only dello storico, cascata) vivono nei test + gate della PR,
     perche' non sono validabili su uno snapshot (vedi docs/plans/canonico-migrazione.md).

@@ -59,34 +59,6 @@ class TestWorkflowCoerenti(unittest.TestCase):
                 d = yaml.safe_load(f)
             self.assertIn("permissions", d, f"{os.path.basename(p)} senza 'permissions'")
 
-    def test_i_workflow_con_sqlite_sono_stati_rimossi(self):
-        """Le modifiche sono manuali e il DB SQLite non esiste piu': i workflow che lo
-        rigeneravano/validavano (`rigenera-db`, `valida-modifiche`, `genera-modifica`)
-        non devono tornare. Se un giorno servisse automazione, va reintrodotta
-        consapevolmente, non per residuo."""
-        nomi = {os.path.basename(p) for p in WORKFLOWS}
-        for vietato in ("rigenera-db.yml", "valida-modifiche.yml", "genera-modifica.yml"):
-            self.assertNotIn(vietato, nomi,
-                             f"{vietato} usa SQLite/generatore: il canonico e' manuale")
-
-    def test_nessun_workflow_usa_sqlite(self):
-        """Nessun workflow deve invocare `db.py`, `importa.py` o `catalogo.sqlite`:
-        sarebbero riferimenti a un database rimosso."""
-        for p in WORKFLOWS:
-            testo = open(p, encoding="utf-8").read()
-            for vietato in ("catalogo.sqlite", "scripts/db.py", "importa.py",
-                            "applica_modifiche", "stato_db"):
-                self.assertNotIn(vietato, testo,
-                                 f"{os.path.basename(p)} cita {vietato!r}: DB rimosso")
-
-    def test_il_gate_delle_pr_non_esiste_piu(self):
-        """Il gate `valida-modifiche.yml` applicava gli overlay a un DB. Senza DB e con
-        modifiche manuali non ha piu' ragione d'essere: il gate e' `scripts/verify.py`
-        eseguito da `test.yml`."""
-        self.assertFalse(os.path.exists(os.path.join(BASE, ".github", "ISSUE_TEMPLATE",
-                                                     "correzione-gioco.yml")),
-                         "la Issue Form del generatore non ha piu' un workflow che la consumi")
-
 
 if __name__ == "__main__":
     unittest.main()

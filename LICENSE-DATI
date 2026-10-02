@@ -3,10 +3,10 @@ LICENZE E PROVENIENZA DEI DATI
 
 Questo repository è composto da due cose diverse, con condizioni diverse:
 
-  · il CODICE e la pagina (app/, scripts/, tests/, db/schema.sql, db/migrazioni/)
+  · il CODICE e la pagina (app/, scripts/, tests/)
     → GNU GPL v3 o successiva, vedi LICENSE.
 
-  · i DATI (db/catalogo.sqlite, app/index.html costruito, data/)
+  · i DATI (app/index.html costruito, data/)
     → NON sono opera dell'autore di questo repository, NON sono rilasciati sotto
       GPL, e NON sono coperti da alcuna garanzia (vedi «Limitazione di
       responsabilità»). Restano dei rispettivi proprietari.
@@ -111,7 +111,7 @@ PREZZI E LISTINI
       Tassi di riferimento BCE (USD→EUR, GBP→EUR).
       Il servizio è di dominio pubblico; i tassi sono pubblicati dalla Banca
       Centrale Europea, che ne detiene la titolarità.
-      I tassi sono memorizzati nel database con la data di lettura: l'app
+      I tassi sono memorizzati in `data/canonico/riferimenti.json` con la data di lettura: l'app
       converte gli importi in valuta estera senza contattare la rete.
 
 CENSIMENTO DELLE USCITE FISICHE

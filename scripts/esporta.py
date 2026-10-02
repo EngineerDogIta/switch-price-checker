@@ -1,6 +1,6 @@
 """Domini canonici -> `data/catalogo.json` (il payload che `app.js` legge).
 
-Il database SQLite non esiste piu': la FONTE di verita' e' `data/canonico/`
+La FONTE di verita' e' `data/canonico/`
 (vedi docs/plans/canonico-migrazione.md). Questo script ricostruisce le righe annidate
 dai domini e scrive il payload, che e' un DERIVATO — non si modifica a mano.
 

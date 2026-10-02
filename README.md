@@ -54,15 +54,14 @@ un trattino lungo — `—` — invece di inventare una cifra.
 
 ## Limiti dichiarati
 
-- **Il codice a barre copre il 29,5% del catalogo** (919 giochi su 3115). Nessun dataset aperto associa un
+- **Il codice a barre copre il 31,5% del catalogo** (919 giochi su 2919). Nessun dataset aperto associa un
   EAN a un gioco Nintendo: la ricerca per titolo resta la via principale, la scansione è una scorciatoia.
-- **1457 giochi su 3115 hanno un listino fisico**; per gli altri la cifra di testa è `—` e restano leggibili
+- **1138 giochi su 2919 hanno un listino fisico**; per gli altri la cifra di testa è `—` e restano leggibili
   le statistiche raccolte. È un fatto di copertura dei dati, non un difetto dell'interfaccia.
 - **I dati non sono live**: ogni prezzo riporta la propria `data_lettura`.
-- **Ogni gioco porta la sua anagrafica**: la scheda ufficiale (`url_nintendo`, 2283 giochi su 3115),
-  da cosa è identificato l'aggancio (`identita_chiave`: codice, EAN, o titolo), la riga di origine
-  di un prezzo inserito a mano (196 uscite di Deku) e il valore originale di un `cart_id` che non
-  era un codice (47). Un campo assente **non si mostra**, non diventa un trattino.
+- **L'anagrafica vive nel canonico, non nella pagina**: `url_nintendo` (2283 giochi su 2919) e
+  `identita_chiave` stanno in `data/canonico/giochi.json`. Il payload servito porta solo i campi che
+  `app.js` disegna: un campo assente **non si mostra**, non diventa un trattino.
 - **Su iPhone** Safari non espone `BarcodeDetector`: la lettura usa un decoder WebAssembly incluso
   nell'app. Un codice piccolo o sfocato può non essere leggibile.
 
@@ -115,7 +114,7 @@ python3 -m unittest discover -s tests -t .
 
 **Il canonico (`data/canonico/`) è la fonte di verità: il payload si rigenera, non si modifica a mano.**
 Le soglie del catalogo (tolleranza, soglia in euro) vivono in `riferimenti.json`, fuori dal codice.
-Le modifiche al catalogo sono **manuali** e passano da una pull request (vedi sotto).
+Le modifiche al catalogo sono **manuali**: si apre una pull request, e il diff è il documento (vedi sotto).
 
 **I test nel browser** (`tests/test_selenium.py`) guidano l'app vera — aprono `index.html`, digitano,
 cliccano e leggono il DOM calcolato — e coprono i percorsi d'uso e la resa a 1200px e a 390px. Sono
@@ -134,8 +133,8 @@ Chrome del runner.
 
 ### Correggere un gioco
 
-Le correzioni sono **manuali** ed è **git** la revisione: si edita il dominio canonico, non un database.
-Non esiste più un generatore automatico (le Action con SQLite sono state rimosse).
+Le correzioni sono **manuali** ed è **git** la revisione: si edita il dominio canonico e si apre una
+pull request. Nessun generatore propone modifiche al posto tuo: il diff è il documento.
 
 ```bash
 # 1. trova l'uid del gioco
@@ -202,9 +201,7 @@ fotocamera servono `https://` o `localhost`.
 ├── scripts/              #   pipeline dei dati (Python 3, sola libreria standard)
 ├── tests/                #   suite (340 test, di cui alcuni nel browser)
 └── .github/
-    ├── workflows/        #   test.yml, pages.yml
-    ├── pull_request_template.md
-    └── CODEOWNERS        #   canonico e artefatto passano da una review
+    └── workflows/        #   test.yml, pages.yml
 ```
 
 ---

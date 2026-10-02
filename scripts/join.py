@@ -149,8 +149,7 @@ def aggancia_listini_deku(catalogo, deku):
     sarebbero due prezzi eShop diversi, e il primo e' quello letto da `unisci()`.
 
     Il resto delle righe Deku (196 su 1428, misurate il 2026-10-01) ha un titolo che il catalogo
-    non ha: non si indovina, si porta in catalogo come uscita nuova (vedi
-    `scripts/genera_nuovi_da_deku.py`) e si conta in `residuo_deku()`.
+    non ha: non si indovina, si conta in `residuo_deku()` e non entra nel catalogo.
     """
     per_norm = collections.defaultdict(list)
     for g in catalogo:
