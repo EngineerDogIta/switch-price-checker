@@ -2731,7 +2731,10 @@
   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Let-s-Sing-2022-2086783.html"
  },
  {
-  "barcode": [],
+  "barcode": [
+   "3760156489629",
+   "3760156489995"
+  ],
   "boxart": null,
   "cart_id": "LA-H-A32DA-EUR",
   "codice_nintendo": "A32DA",
@@ -8947,6 +8950,7 @@
  },
  {
   "barcode": [
+   "0810023037682",
    "0810023038122"
   ],
   "boxart": null,
@@ -20867,7 +20871,10 @@
   "url_nintendo": null
  },
  {
-  "barcode": [],
+  "barcode": [
+   "0045496420048",
+   "0045496420055"
+  ],
   "boxart": null,
   "cart_id": "LA-H-AAAAA-EUR",
   "codice_nintendo": "AAAAA",
@@ -20898,7 +20905,8 @@
   "barcode": [
    "0045496422899",
    "0045496423872",
-   "0045496592998"
+   "0045496592998",
+   "0045496422882"
   ],
   "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SuperSmashBrosUltimate_02_image500w.jpg",
   "cart_id": "LA-H-AAABA-EUR",
@@ -25170,7 +25178,11 @@
   "url_nintendo": null
  },
  {
-  "barcode": [],
+  "barcode": [
+   "0045496421212",
+   "0045496421229",
+   "0045496591663"
+  ],
   "boxart": null,
   "cart_id": "LA-H-AF3CA-EUR",
   "codice_nintendo": "AF3CA",
@@ -33453,7 +33465,9 @@
   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Mutant-Football-League-Dynasty-Edition-1465429.html"
  },
  {
-  "barcode": [],
+  "barcode": [
+   "0811949030399"
+  ],
   "boxart": null,
   "cart_id": "LA-H-APV9A-EUR",
   "codice_nintendo": "APV9A",
@@ -35470,7 +35484,9 @@
   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Broforce-1433995.html"
  },
  {
-  "barcode": [],
+  "barcode": [
+   "0810023033974"
+  ],
   "boxart": null,
   "cart_id": "LA-H-AQNLB-EUR",
   "codice_nintendo": "AQNLB",
@@ -36473,7 +36489,10 @@
   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/SWORD-ART-ONLINE-FATAL-BULLET-Complete-Edition-1616386.html"
  },
  {
-  "barcode": [],
+  "barcode": [
+   "0045496424435",
+   "0045496424466"
+  ],
   "boxart": null,
   "cart_id": "LA-H-AR3NA-EUR",
   "codice_nintendo": "AR3NA",
@@ -40083,7 +40102,9 @@
   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Battle-Worlds-Kronos-1562792.html"
  },
  {
-  "barcode": [],
+  "barcode": [
+   "0045496598075"
+  ],
   "boxart": null,
   "cart_id": "LA-H-AS8SA-EUR",
   "codice_nintendo": "AS8SA",
@@ -46397,7 +46418,10 @@
   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Remothered-Tormented-Fathers-1595976.html"
  },
  {
-  "barcode": [],
+  "barcode": [
+   "5902367640705",
+   "5902367642051"
+  ],
   "boxart": null,
   "cart_id": "LA-H-AURVC-EUR",
   "codice_nintendo": "AURVC",
@@ -53676,7 +53700,10 @@
   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/PGA-TOUR-2K21-1827485.html"
  },
  {
-  "barcode": [],
+  "barcode": [
+   "0045496478728",
+   "0045496478759"
+  ],
   "boxart": null,
   "cart_id": "LA-H-AXN7A-EUR",
   "codice_nintendo": "AXN7A",
@@ -56169,7 +56196,9 @@
   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Ghostrunner-1874125.html"
  },
  {
-  "barcode": [],
+  "barcode": [
+   "5902367642051"
+  ],
   "boxart": null,
   "cart_id": "LA-H-AY8KA-EUR",
   "codice_nintendo": "AY8KA",
@@ -58267,7 +58296,10 @@
   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Mario-Party-Superstars-1987416.html"
  },
  {
-  "barcode": [],
+  "barcode": [
+   "0045496427801",
+   "0045496427832"
+  ],
   "boxart": null,
   "cart_id": "LA-H-AZ89A-EUR",
   "codice_nintendo": "AZ89A",
@@ -65059,7 +65091,9 @@
   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Barbie-DreamHouse-Adventures-2449710.html"
  },
  {
-  "barcode": [],
+  "barcode": [
+   "3701529508554"
+  ],
   "boxart": null,
   "cart_id": "LA-H-BC72A-EUR",
   "codice_nintendo": "BC72A",
@@ -67588,7 +67622,8 @@
  },
  {
   "barcode": [
-   "0045496512408"
+   "0045496512408",
+   "0045496512439"
   ],
   "boxart": null,
   "cart_id": "LA-H-BDGEA-EUR",
@@ -68480,7 +68515,9 @@
   "url_nintendo": null
  },
  {
-  "barcode": [],
+  "barcode": [
+   "3701529503535"
+  ],
   "boxart": null,
   "cart_id": "LA-H-BE9MA-EUR",
   "codice_nintendo": "BE9MA",
@@ -73147,7 +73184,8 @@
  },
  {
   "barcode": [
-   "0810100864439"
+   "0810100864439",
+   "0810100864484"
   ],
   "boxart": null,
   "cart_id": "LA-H-BHPXD-EUR",
@@ -73611,6 +73649,7 @@
  },
  {
   "barcode": [
+   "0860012458226",
    "3391892033458",
    "3391892033472"
   ],
@@ -79781,6 +79820,8 @@
  },
  {
   "barcode": [
+   "0045496478728",
+   "0045496478759",
    "0045496905736",
    "0045496905743"
   ],

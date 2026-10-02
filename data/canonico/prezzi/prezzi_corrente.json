@@ -1857,6 +1857,32 @@
    "valuta": "GBP"
   }
  ],
+ "nsw1:A32DA": [
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 1,
+   "tipo": "acquisto_contanti",
+   "valore": 12.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 1,
+   "tipo": "permuta",
+   "valore": 16.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 1,
+   "tipo": "usato_negozio",
+   "valore": 25.0,
+   "valuta": "EUR"
+  }
+ ],
  "nsw1:A348A": [
   {
    "data_lettura": "2026-10-02",
@@ -14829,6 +14855,32 @@
    "valuta": "EUR"
   }
  ],
+ "nsw1:AAAAA": [
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 6,
+   "tipo": "acquisto_contanti",
+   "valore": 20.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 6,
+   "tipo": "permuta",
+   "valore": 26.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 6,
+   "tipo": "usato_negozio",
+   "valore": 40.0,
+   "valuta": "EUR"
+  }
+ ],
  "nsw1:AAABA": [
   {
    "data_lettura": "2026-09-30",
@@ -18040,6 +18092,32 @@
    "n": 2,
    "tipo": "usato_negozio",
    "valore": 32.0,
+   "valuta": "EUR"
+  }
+ ],
+ "nsw1:AF3CA": [
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 3,
+   "tipo": "acquisto_contanti",
+   "valore": 24.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 3,
+   "tipo": "permuta",
+   "valore": 32.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 3,
+   "tipo": "usato_negozio",
+   "valore": 48.0,
    "valuta": "EUR"
   }
  ],
@@ -25119,6 +25197,32 @@
    "valuta": "GBP"
   }
  ],
+ "nsw1:AQNLB": [
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 0,
+   "tipo": "acquisto_contanti",
+   "valore": 24.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 0,
+   "tipo": "permuta",
+   "valore": 32.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 0,
+   "tipo": "usato_negozio",
+   "valore": 48.0,
+   "valuta": "EUR"
+  }
+ ],
  "nsw1:AQNVA": [
   {
    "data_lettura": "2026-10-02",
@@ -25784,6 +25888,32 @@
    "n": 0,
    "tipo": "usato_negozio",
    "valore": 25.0,
+   "valuta": "EUR"
+  }
+ ],
+ "nsw1:AR3NA": [
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 7,
+   "tipo": "acquisto_contanti",
+   "valore": 20.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 7,
+   "tipo": "permuta",
+   "valore": 26.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 7,
+   "tipo": "usato_negozio",
+   "valore": 40.0,
    "valuta": "EUR"
   }
  ],
@@ -32171,6 +32301,16 @@
    "valuta": "EUR"
   }
  ],
+ "nsw1:AURVC": [
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 0,
+   "tipo": "usato_negozio",
+   "valore": 45.0,
+   "valuta": "EUR"
+  }
+ ],
  "nsw1:AUSDB": [
   {
    "data_lettura": "2026-09-30",
@@ -37693,6 +37833,32 @@
    "valuta": "EUR"
   }
  ],
+ "nsw1:AXN7A": [
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 6,
+   "tipo": "acquisto_contanti",
+   "valore": 21.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 6,
+   "tipo": "permuta",
+   "valore": 28.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 6,
+   "tipo": "usato_negozio",
+   "valore": 42.0,
+   "valuta": "EUR"
+  }
+ ],
  "nsw1:AXNNA": [
   {
    "data_lettura": "2026-10-02",
@@ -39487,6 +39653,32 @@
    "valuta": "EUR"
   }
  ],
+ "nsw1:AY8KA": [
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 0,
+   "tipo": "acquisto_contanti",
+   "valore": 22.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 0,
+   "tipo": "permuta",
+   "valore": 30.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 0,
+   "tipo": "usato_negozio",
+   "valore": 45.0,
+   "valuta": "EUR"
+  }
+ ],
  "nsw1:AY97A": [
   {
    "data_lettura": "2026-09-22",
@@ -40980,6 +41172,32 @@
    "n": 5,
    "tipo": "usato_negozio",
    "valore": 40.0,
+   "valuta": "EUR"
+  }
+ ],
+ "nsw1:AZ89A": [
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 3,
+   "tipo": "acquisto_contanti",
+   "valore": 25.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 3,
+   "tipo": "permuta",
+   "valore": 33.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 3,
+   "tipo": "usato_negozio",
+   "valore": 50.0,
    "valuta": "EUR"
   }
  ],
@@ -45633,6 +45851,32 @@
    "valuta": "EUR"
   }
  ],
+ "nsw1:BC72A": [
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_uk",
+   "n": 12,
+   "tipo": "acquisto_contanti",
+   "valore": 9.0,
+   "valuta": "GBP"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_uk",
+   "n": 12,
+   "tipo": "permuta",
+   "valore": 13.0,
+   "valuta": "GBP"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_uk",
+   "n": 12,
+   "tipo": "usato_negozio",
+   "valore": 20.0,
+   "valuta": "GBP"
+  }
+ ],
  "nsw1:BC7JA": [
   {
    "data_lettura": "2026-09-30",
@@ -48037,6 +48281,32 @@
    "tipo": "usato_negozio",
    "valore": 22.0,
    "valuta": "EUR"
+  }
+ ],
+ "nsw1:BE9MA": [
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_uk",
+   "n": 10,
+   "tipo": "acquisto_contanti",
+   "valore": 10.0,
+   "valuta": "GBP"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_uk",
+   "n": 10,
+   "tipo": "permuta",
+   "valore": 14.0,
+   "valuta": "GBP"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_uk",
+   "n": 10,
+   "tipo": "usato_negozio",
+   "valore": 22.0,
+   "valuta": "GBP"
   }
  ],
  "nsw1:BECFA": [
@@ -55409,6 +55679,14 @@
  ],
  "nsw1:ean:0045496905736": [
   {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 6,
+   "tipo": "acquisto_contanti",
+   "valore": 21.0,
+   "valuta": "EUR"
+  },
+  {
    "data_lettura": "2026-09-22",
    "fonte": "deku_deals",
    "n": null,
@@ -55430,6 +55708,22 @@
    "n": 4,
    "tipo": "minimo_negozio_oggi",
    "valore": 67.5,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 6,
+   "tipo": "permuta",
+   "valore": 28.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 6,
+   "tipo": "usato_negozio",
+   "valore": 42.0,
    "valuta": "EUR"
   }
  ],
@@ -61393,6 +61687,14 @@
  ],
  "nsw1:tmp:the alliance alive hd remastered": [
   {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 0,
+   "tipo": "acquisto_contanti",
+   "valore": 24.0,
+   "valuta": "EUR"
+  },
+  {
    "data_lettura": "2026-09-22",
    "fonte": "deku_deals",
    "n": null,
@@ -61414,6 +61716,22 @@
    "n": 1,
    "tipo": "minimo_negozio_oggi",
    "valore": 41.46,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 0,
+   "tipo": "permuta",
+   "valore": 32.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 0,
+   "tipo": "usato_negozio",
+   "valore": 48.0,
    "valuta": "EUR"
   }
  ],
@@ -61751,6 +62069,14 @@
  ],
  "nsw1:tmp:the elder scrolls v skyrim": [
   {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 3,
+   "tipo": "acquisto_contanti",
+   "valore": 24.0,
+   "valuta": "EUR"
+  },
+  {
    "data_lettura": "2026-09-22",
    "fonte": "deku_deals",
    "n": null,
@@ -61772,6 +62098,22 @@
    "n": 3,
    "tipo": "minimo_negozio_oggi",
    "valore": 50.5,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 3,
+   "tipo": "permuta",
+   "valore": 32.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 3,
+   "tipo": "usato_negozio",
+   "valore": 48.0,
    "valuta": "EUR"
   }
  ],
@@ -62007,6 +62349,14 @@
  ],
  "nsw1:tmp:the house of the dead remake": [
   {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 1,
+   "tipo": "acquisto_contanti",
+   "valore": 12.0,
+   "valuta": "EUR"
+  },
+  {
    "data_lettura": "2026-09-22",
    "fonte": "deku_deals",
    "n": null,
@@ -62028,6 +62378,22 @@
    "n": 1,
    "tipo": "minimo_negozio_oggi",
    "valore": 39.21,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 1,
+   "tipo": "permuta",
+   "valore": 16.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 1,
+   "tipo": "usato_negozio",
+   "valore": 25.0,
    "valuta": "EUR"
   }
  ],
@@ -62427,6 +62793,14 @@
  ],
  "nsw1:tmp:the legend of heroes trails through daybreak ii": [
   {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 0,
+   "tipo": "acquisto_contanti",
+   "valore": 29.0,
+   "valuta": "EUR"
+  },
+  {
    "data_lettura": "2026-09-22",
    "fonte": "deku_deals",
    "n": null,
@@ -62448,6 +62822,22 @@
    "n": 2,
    "tipo": "minimo_negozio_oggi",
    "valore": 60.99,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 0,
+   "tipo": "permuta",
+   "valore": 38.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 0,
+   "tipo": "usato_negozio",
+   "valore": 58.0,
    "valuta": "EUR"
   }
  ],
@@ -62603,6 +62993,14 @@
  ],
  "nsw1:tmp:the legend of zelda breath of the wild": [
   {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 6,
+   "tipo": "acquisto_contanti",
+   "valore": 20.0,
+   "valuta": "EUR"
+  },
+  {
    "data_lettura": "2026-09-22",
    "fonte": "deku_deals",
    "n": null,
@@ -62625,9 +63023,33 @@
    "tipo": "minimo_negozio_oggi",
    "valore": 65.4,
    "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 6,
+   "tipo": "permuta",
+   "valore": 26.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 6,
+   "tipo": "usato_negozio",
+   "valore": 40.0,
+   "valuta": "EUR"
   }
  ],
  "nsw1:tmp:the legend of zelda echoes of wisdom": [
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 7,
+   "tipo": "acquisto_contanti",
+   "valore": 21.0,
+   "valuta": "EUR"
+  },
   {
    "data_lettura": "2026-09-22",
    "fonte": "deku_deals",
@@ -62651,9 +63073,33 @@
    "tipo": "minimo_negozio_oggi",
    "valore": 55.98,
    "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 7,
+   "tipo": "permuta",
+   "valore": 28.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 7,
+   "tipo": "usato_negozio",
+   "valore": 42.0,
+   "valuta": "EUR"
   }
  ],
  "nsw1:tmp:the legend of zelda link s awakening": [
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 7,
+   "tipo": "acquisto_contanti",
+   "valore": 20.0,
+   "valuta": "EUR"
+  },
   {
    "data_lettura": "2026-09-22",
    "fonte": "deku_deals",
@@ -62677,9 +63123,33 @@
    "tipo": "minimo_negozio_oggi",
    "valore": 57.74,
    "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 7,
+   "tipo": "permuta",
+   "valore": 26.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 7,
+   "tipo": "usato_negozio",
+   "valore": 40.0,
+   "valuta": "EUR"
   }
  ],
  "nsw1:tmp:the legend of zelda skyward sword hd": [
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 3,
+   "tipo": "acquisto_contanti",
+   "valore": 25.0,
+   "valuta": "EUR"
+  },
   {
    "data_lettura": "2026-09-22",
    "fonte": "deku_deals",
@@ -62702,6 +63172,22 @@
    "n": 3,
    "tipo": "minimo_negozio_oggi",
    "valore": 65.99,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 3,
+   "tipo": "permuta",
+   "valore": 33.0,
+   "valuta": "EUR"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 3,
+   "tipo": "usato_negozio",
+   "valore": 50.0,
    "valuta": "EUR"
   }
  ],
@@ -63243,6 +63729,32 @@
    "valuta": "GBP"
   }
  ],
+ "nsw1:tmp:the smurfs 2 the prisoner of the green stone": [
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_uk",
+   "n": 12,
+   "tipo": "acquisto_contanti",
+   "valore": 9.0,
+   "valuta": "GBP"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_uk",
+   "n": 12,
+   "tipo": "permuta",
+   "valore": 13.0,
+   "valuta": "GBP"
+  },
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_uk",
+   "n": 12,
+   "tipo": "usato_negozio",
+   "valore": 20.0,
+   "valuta": "GBP"
+  }
+ ],
  "nsw1:tmp:the smurfs dreams": [
   {
    "data_lettura": "2026-10-02",
@@ -63522,6 +64034,16 @@
    "n": 0,
    "tipo": "usato_negozio",
    "valore": 15.0,
+   "valuta": "EUR"
+  }
+ ],
+ "nsw1:tmp:the witcher 3 wild hunt complete edition": [
+  {
+   "data_lettura": "2026-10-02",
+   "fonte": "cex_it",
+   "n": 0,
+   "tipo": "usato_negozio",
+   "valore": 45.0,
    "valuta": "EUR"
   }
  ],

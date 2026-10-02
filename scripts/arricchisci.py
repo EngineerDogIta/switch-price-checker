@@ -53,7 +53,7 @@ import time
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "scripts"))
 from canonico import DOMINIO, fold_prezzi, scrivi_atomico          # noqa: E402
-from join import chiave_piattaforma, chiave_scrittura              # noqa: E402
+from join import chiave_piattaforma, chiave_scrittura, chiave_titolo_base   # noqa: E402
 from normalize import ean13_valido                                 # noqa: E402
 
 FONTI = os.path.join(BASE, "data", "fonti")
@@ -79,7 +79,7 @@ def _leggi(percorso, default=None):
 
 
 def _indice_per_chiavi(righe):
-    """{titolo_norm: [righe]} + gli indici ALLENTATI per piattaforma e per scrittura.
+    """{titolo_norm: [righe]} + gli indici ALLENTATI per piattaforma, scrittura e articolo.
 
     UNICA costruzione: la usano barcode e prezzi, cosi' le due regole non possono
     divergere (un gioco che riceve l'EAN deve ricevere anche il prezzo).
@@ -87,30 +87,44 @@ def _indice_per_chiavi(righe):
     per_titolo = collections.defaultdict(list)
     for r in righe:
         per_titolo[r["titolo_norm"]].append(r)
-    per_plat, per_scrittura = collections.defaultdict(list), collections.defaultdict(list)
+    per_plat, per_scrittura, per_articolo = (collections.defaultdict(list) for _ in range(3))
     for k, v in per_titolo.items():
         per_plat[chiave_piattaforma(k)].extend(v)
         a, b = chiave_scrittura(k)
         per_scrittura[a].extend(v)
         per_scrittura[b].extend(v)
-    return per_titolo, per_plat, per_scrittura
+        per_articolo[chiave_titolo_base(k)].extend(v)
+    return per_titolo, per_plat, per_scrittura, per_articolo
 
 
-def _candidato(g, indici):
+def _candidato(g, indici, solo_strette=False):
     """Il candidato UNICO per un gioco, e la chiave che l'ha trovato.
 
-    Ritorna (riga, esito) con esito in {titolo, piattaforma, scrittura} o (None, None).
-    Le chiavi allentate sono accettate SOLO se danno UN candidato: con due si salta.
+    Ritorna (riga, esito) con esito in {titolo, piattaforma, scrittura, articolo} o
+    (None, None). Le chiavi allentate sono accettate SOLO se danno UN candidato: con due
+    si salta.
+
+    L'ordine dei ripieghi va DALLA PIU' STRETTA alla PIU' LARGA, e l'ultimo e' la chiave
+    dell'ARTICOLO IN CODA (`chiave_titolo_base`): e' quella che lega
+    `legend of zelda tears of the kingdom` a `... kingdom the`, ed e' anche la piu'
+    rischiosa (basta una parola su otto), quindi sta in fondo e con UN candidato solo.
+
+    `solo_strette=True` limita al titolo ESATTO. Serve a chi ha un'identita' PROVVISORIA
+    (vedi `arricchisci_barcode`): le chiavi allentate decidono un'identita' che il
+    canonico ha dichiarato non decisa, e creano una riga doppia.
     """
-    per_titolo, per_plat, per_scrittura = indici
+    per_titolo, per_plat, per_scrittura, per_articolo = indici
     esatto = per_titolo.get(g["titolo_norm"], [])
     if esatto:
         # gli omonimi sono lo STESSO titolo normalizzato: si prende il primo, come fa
         # `unisci()` (il titolo esatto e' la chiave piu' forte).
         return esatto[0], "titolo"
+    if solo_strette:
+        return None, None
     for esito, chiave, tab in (("piattaforma", chiave_piattaforma(g["titolo_norm"]), per_plat),
                                ("scrittura", chiave_scrittura(g["titolo_norm"])[0], per_scrittura),
-                               ("scrittura", chiave_scrittura(g["titolo_norm"])[1], per_scrittura)):
+                               ("scrittura", chiave_scrittura(g["titolo_norm"])[1], per_scrittura),
+                               ("articolo", chiave_titolo_base(g["titolo_norm"]), per_articolo)):
         cand = tab.get(chiave, [])
         if len(cand) == 1:
             return cand[0], esito
@@ -202,23 +216,94 @@ def arricchisci_anagrafica(giochi, nsc, releases, conta):
 
 # ------------------------------------------------------------------ barcode
 
-def arricchisci_barcode(giochi, cex):
-    """Aggiunge gli EAN di CeX ai giochi che non ne hanno. Un EAN nuovo per gioco:
-    il primo per titolo ESATTO, poi piattaforma, poi scrittura (vedi `_candidato`)."""
+def ean_recuperabili(giochi, fonti):
+    """Le righe di fonte che sono una PERDITA, non un residuo. Ritorna [(fonte, ean, uid)].
+
+    PERCHE' ESISTE, ED E' IL GATE DELLA COPERTURA. `verify.py` non aveva alcuna soglia di
+    RECUPERO: un EAN che entra in una fonte e non raggiunge nessun gioco spariva senza un
+    errore. E' la forma esatta dei «96 giochi senza il loro barcode» gia' pagati una volta.
+
+    Il residuo grezzo (1638 righe il 2026-10-02) e' FISIOLOGICO: sono giochi che il
+    catalogo non ha. La sottoclasse che conta e' un'ALTRA, e ha TRE condizioni, tutte
+    necessarie, o si contano come perdite cose che non lo sono:
+
+      1. il gioco ESISTE in catalogo, e' SENZA EAN, e il candidato e' UNICO;
+      2. il candidato si trova con lo STESSO criterio dell'aggancio — le righe con
+         `stato_identita: 'provvisoria'` accettano solo il titolo esatto
+         (`_candidato(..., solo_strette=True)`). Senza questa condizione il gate
+         dichiarerebbe recuperabili 24 righe che l'aggancio salta DI PROPOSITO: sono i
+         giochi `nsw1:tmp:…`, duplicati per titolo di una riga confermata;
+      3. l'EAN non e' in NESSUN gioco del catalogo, E il gioco candidato e' SENZA alcun EAN.
+         Se un'altra riga l'ha gia' preso — e' il caso di `nsw1:AXN7A` e della sua gemella
+         `nsw1:ean:…`, che portano lo stesso codice — non e' una perdita: e' un EAN
+         assegnato una volta sola. E se il gioco un EAN ce l'ha gia' (magari da un'altra
+         fonte), la riga di fonte in piu' e' la SECONDA scatola dello stesso titolo:
+         l'aggancio ne prende una per gioco, di proposito.
+
+    Solo le tre condizioni insieme dicono «la fonte conosce il gioco, il gioco e' in casa,
+    SENZA codice, e il codice non arriva». Misurato: con la definizione larga (solo la 1)
+    33 righe; con la 1+2, 3 righe (tutte di giochi che un EAN l'avevano gia' preso altrove);
+    con la definizione corretta, 0 — che e' il valore atteso a valle dei Task 1-2.
+    """
+    in_catalogo = {e for g in giochi for e in g["barcode"]}
+    recuperabili = []
+    for etichetta, righe in fonti:
+        indici = _indice_per_chiavi([r for r in righe if ean13_valido(r["ean"])])
+        for g in giochi:
+            if g["barcode"]:
+                continue
+            r, _esito = _candidato(g, indici,
+                                   solo_strette=g.get("stato_identita") == "provvisoria")
+            if r and r["ean"] not in in_catalogo:
+                recuperabili.append((etichetta, r["ean"], g["uid"]))
+    return recuperabili
+
+
+def arricchisci_barcode(giochi, fonti):
+    """Aggiunge UN EAN per gioco dalle fonti a barre in casa.
+
+    `fonti` e' una tupla di elenchi di righe: `(cex_it, cex_uk, barcode)`. Il `barcode.json`
+    (Rola Games + Open Products Facts) era una fonte di EAN che la pipeline NON portava nel
+    canonico: l'ingest la usa, questo arricchimento no — e il gate della copertura lo ha
+    trovato, perche' contava `the walking dead the final season` (riga di `barcode.json`)
+    come una perdita mentre nessuno la leggeva. Aggiungere la terza fonte chiude anche
+    quella classe: misurato, +1 EAN su `nsw1:APV9A`.
+
+    Il primo per titolo ESATTO, poi piattaforma, poi scrittura, poi l'articolo in coda
+    (vedi `_candidato`). UNO SOLO per gioco: qui le righe di fonte sono indicizzate una
+    volta e le chiavi allentate possono pescare due EAN diversi dello stesso titolo
+    (misurato su Zelda TotK: `0045496597092` e `0045496478759`, due scatole diverse), e
+    in questo percorso non c'e' l'elenco dei candidati da prendere tutti.
+
+    E UNA GUARDIA SULL'IDENTITA'. I giochi con `stato_identita: 'provvisoria'` (398, nati
+    dal dump nintendo_eu senza codice) NON esistono nel canonico quando parte la pipeline:
+    sono creati da `esporta.py`, e per titolo identico a un gioco confermato producono una
+    RIGA DOPPIA — misurato: `nsw1:tmp:the legend of zelda links awakening` compare accanto
+    a `nsw1:AR3NA`, e la chiave articolo agganciava lo stesso EAN a tutte e due. Un EAN
+    agganciato a due righe non e' un arricchimento: e' un'identita' decisa a meta'. Per
+    quelle righe valgono SOLO le chiavi strette (il titolo esatto), e l'EAN che il canone
+    ha gia' preso non si riprende.
+    """
     # Gli indici si costruiscono UNA volta: farlo dentro il ciclo dei giochi sarebbe
     # O(2919 x righe) e ricostruirebbe lo stesso indice 2919 volte.
-    indici = [_indice_per_chiavi([r for r in righe if ean13_valido(r["ean"])]) for righe in cex]
+    indici = [_indice_per_chiavi([r for r in righe if ean13_valido(r["ean"])]) for righe in fonti]
     aggiunti = 0
+    visti = collections.defaultdict(set)      # ean -> gli uid che l'hanno gia' preso
     for g in giochi:
         presenti = set(g["barcode"])
-        nuovi = set()
+        righe = []
         for tab in indici:
-            r, _esito = _candidato(g, tab)
-            if r and r["ean"] not in presenti:
-                nuovi.add(r["ean"])
+            r, _esito = _candidato(g, tab,
+                                   solo_strette=g.get("stato_identita") == "provvisoria")
+            if r:
+                righe.append(r)
+        nuovi = {r["ean"] for r in righe
+                 if r["ean"] not in presenti and not visti[r["ean"]]}
         if nuovi:
             g["barcode"] = sorted(presenti | nuovi)
             aggiunti += 1
+        for e in nuovi:
+            visti[e].add(g["uid"])
     return aggiunti
 
 
@@ -318,19 +403,35 @@ def main(argv=None):
     nsc = _leggi(os.path.join(FONTI, "nscollectors.json"), default=[]) or []
     cex_it = _leggi(os.path.join(FONTI, "cex.json"), default=[]) or []
     cex_uk = _leggi(os.path.join(FONTI, "cex_uk.json"), default=[]) or []
+    # `barcode.json` (Rola Games + Open Products Facts): una fonte di EAN che l'ingest usa e
+    # che questo arricchimento NON leggeva. Il gate della copertura l'ha trovata.
+    barcode = _leggi(os.path.join(FONTI, "barcode.json"), default=[]) or []
     eventi = _leggi_log()
     corrente = json.load(open(os.path.join(DOMINIO, "prezzi", "prezzi_corrente.json"),
                               encoding="utf-8"))
 
     conta = collections.Counter()
+    prima_ean = {g["uid"]: set(g["barcode"]) for g in giochi}
+    prima_con_ean = sum(1 for g in giochi if g["barcode"])
+    prima_prezzi = sum(1 for g in giochi if g["uid"] in corrente)
     arricchisci_anagrafica(giochi, nsc, releases, conta)
-    n_bc = arricchisci_barcode(giochi, (cex_it, cex_uk))
+    n_bc = arricchisci_barcode(giochi, (cex_it, cex_uk, barcode))
     nuovi = eventi_prezzi(giochi, (cex_it, cex_uk), corrente, max(e["seq"] for e in eventi))
     rif, n_fonti = arricchisci_riferimenti()
 
+    # I NUMERI DELL'ARRICCHIMENTO. Il conteggio «N giochi hanno ricevuto un EAN nuovo»
+    # e' un numero di GIOCHI, non di EAN: con la chiave nuova un gioco puo' ricevere piu'
+    # di un codice (e' il caso di Zelda TotK: la scatola IT `0045496478759` e la sua
+    # variante `0045496597092`). Si stampano tutti e due, o il numero che il diff
+    # dichiara non e' rimisurabile.
+    ean_prima = sum(len(v) for v in prima_ean.values())
+    ean_dopo = sum(len(g["barcode"]) for g in giochi)
+    nuovi_dettaglio = [(g["uid"], sorted(set(g["barcode"]) - prima_ean[g["uid"]]))
+                       for g in giochi if set(g["barcode"]) - prima_ean[g["uid"]]]
     print(f"anagrafica: {dict(conta)}")
-    print(f"barcode: {n_bc} giochi hanno ricevuto almeno un EAN nuovo "
-          f"({sum(1 for g in giochi if g['barcode'])} con EAN in totale)")
+    print(f"barcode: {n_bc} giochi con almeno un EAN nuovo · "
+          f"EAN {ean_prima} -> {ean_dopo} (+{ean_dopo - ean_prima}) · "
+          f"giochi con EAN {prima_con_ean} -> {sum(1 for g in giochi if g['barcode'])}")
     print(f"prezzi: {len(nuovi)} eventi nuovi "
           f"({sum(1 for g in giochi if g['uid'] in corrente or any(e['uid'] == g['uid'] for e in nuovi))} "
           f"giochi con almeno un prezzo)")

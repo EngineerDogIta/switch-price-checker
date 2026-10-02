@@ -294,6 +294,50 @@ def verifica_vendor(path_app):
     if dim < 1000000:
         _fail(f"vendor: wasm di {dim} byte, atteso ~1093289 (v3.1.3). Versione sbagliata?")
     print(f"  vendor: wasm locale {dim} byte, pin di locateFile presente")
+def verifica_copertura_ean():
+    """Il gate della COPERTURA: un EAN di fonte che ha il gioco in catalogo non sparisce in silenzio.
+
+    PERCHE' FALLISCE SOLO SU QUESTA CLASSE, e non sul residuo. Il residuo e' fisiologico:
+    misurato il 2026-10-02, 1638 righe di fonte portano un EAN che non entra in nessun gioco,
+    e la ragione e' che il catalogo quel gioco non ce l'ha. Una soglia assoluta su quel
+    numero sarebbe un test che si impara a disattivare, e non direbbe nulla di azionabile.
+
+    La classe che conta e' un'ALTRA: il gioco ESISTE in catalogo, e' SENZA quell'EAN, e il
+    candidato e' UNICO — cioe' la fonte conosce il gioco, il gioco e' in casa, e il codice
+    non arriva. Quella e' una PERDITA. Si misura con lo stesso criterio dell'aggancio
+    (`arricchisci._candidato`), o il gate dichiarerebbe recuperabile cio' che l'aggancio
+    salta di proposito (le righe con `stato_identita: provvisoria`).
+
+    Il gate NON si disattiva se le fonti non sono in casa: le fonti sono di lavoro,
+    gitignorate. In quel caso la copertura non e' misurabile e si dichiara.
+    """
+    from arricchisci import ean_recuperabili
+    percorsi = [("cex.json", "cex_it"), ("cex_uk.json", "cex_uk"), ("barcode.json", "barcode")]
+    presenti, fonti = [], []
+    for nome, etichetta in percorsi:
+        p = os.path.join(BASE, "data", "fonti", nome)
+        if not os.path.exists(p):
+            continue
+        righe = json.load(open(p, encoding="utf-8"))
+        fonti.append((etichetta, righe["righe"] if isinstance(righe, dict) else righe))
+        presenti.append(nome)
+    if not fonti:
+        print("  copertura EAN: fonti di lavoro assenti, non misurabile")
+        return
+    giochi = json.load(open(os.path.join(BASE, "data", "canonico", "giochi.json"),
+                            encoding="utf-8"))
+    recuperabili = ean_recuperabili(giochi, fonti)
+    per_fonte = {}
+    for etichetta, ean, _uid in recuperabili:
+        per_fonte[etichetta] = per_fonte.get(etichetta, 0) + 1
+    print(f"  copertura EAN: recuperabili {len(recuperabili)} "
+          f"({', '.join(f'{k} {v}' for k, v in sorted(per_fonte.items())) or 'nessuna'})"
+          f" su {len(fonti)} fonti ({len(giochi)} giochi)")
+    if recuperabili:
+        _fail(f"{len(recuperabili)} righe di fonte hanno il gioco GIA' in catalogo e non "
+              f"sono agganciate: {sorted({u for _, _, u in recuperabili})[:5]}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--catalogo", default=os.path.join(BASE, "data", "catalogo.json"))
@@ -323,6 +367,7 @@ def main():
         verifica_vendor(os.path.join(BASE, "app"))
     else:
         print("  (app/index.html non ancora costruito: salto le asserzioni sull'artefatto)")
+    verifica_copertura_ean()
     print("GATE OK")
 if __name__ == "__main__":
     main()

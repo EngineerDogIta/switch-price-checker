@@ -100,5 +100,118 @@ class TestCatalogoDati(unittest.TestCase):
         self.assertGreater(us, 0, "nessun barcode Nintendo americano: merge fallito")
 
 
+@unittest.skipUnless(CATALOGO_PRESENTE, "data/catalogo.json assente (dato non versionato)")
+class TestCasiDellUtente(unittest.TestCase):
+    """I due EAN che l'utente ha realmente in mano, misurati il 2026-10-02.
+
+    Sono il criterio di chiusura del lavoro sugli EAN: se uno dei due torna a essere
+    irriconoscibile, la correzione e' regredita — e questo test lo dice subito, senza
+    dover riaprire la diagnosi.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.righe = _righe()
+        cls.per_uid = {g["id"]: g for g in cls.righe}
+
+    def test_zelda_tears_ha_l_ean_italiano(self):
+        """`nsw1:AXN7A` aveva `barcode: []` mentre il suo EAN viveva sulla riga gemella
+        `nsw1:ean:0045496905736`. La scatola IT e' `0045496478759`, e ora c'e'.
+
+        Il test NON fallisce se la riga porta anche una variante: sono due scatole
+        italiane dello stesso titolo, e il merge insiemistico le tiene entrambe.
+        """
+        g = self.per_uid.get("nsw1:AXN7A")
+        self.assertIsNotNone(g, "nsw1:AXN7A non e' piu' nel catalogo")
+        self.assertIn("0045496478759", g["barcode"])
+
+    def test_super_smash_ultimate_ha_i_quattro_ean(self):
+        """PROVATO il 2026-10-02: sul catalogo c'erano `0045496422899` (UK), `0045496423872`
+        e `0045496592998`. `0045496422882` (la scatola IT) NON era in nessuna fonte in casa,
+        e questo test lo VINCOLAVA a restare fuori — perche' un codice scritto a mano senza
+        fonte e' il tipo di dato che questo repo ha gia' pagato.
+
+        ORA C'E', e non e' scritto a mano: viene da una FOTO DELL'UTENTE del retro della
+        scatola (`HAC-P-AAABA`, `TRA-HAC-AAABA-ITA`, «0 45496 42288 2»), ed e' l'EAN della
+        scatola italiana che l'utente ha in mano. La provenienza sta in `data/modifiche/`,
+        non nel canonico, di proposito: il canonico contiene il DATO, la storia sta altrove
+        (`AGENTS.md`: «data/canonico/ non legge quella cartella»).
+
+        Il test NON e' stato cancellato: e' stato RIBALTATO. Prima difendeva l'ASSENZA, ora
+        difende la PRESENZA. La ragione e' la stessa — che il valore non nasca e non sparisca
+        senza che nessuno se ne accorga. E l'anagrafica si RIGENERA da `arricchisci.py`:
+        senza questo test, un valore che non viene da una fonte in casa si perde in silenzio
+        alla prima passata, e la scatola italiana torna invisibile.
+        """
+        g = self.per_uid.get("nsw1:AAABA")
+        self.assertIsNotNone(g, "nsw1:AAABA non e' piu' nel catalogo")
+        self.assertEqual(g["barcode"], ["0045496422899", "0045496423872",
+                                        "0045496592998", "0045496422882"])
+        self.assertIn("0045496422882", g["barcode"],
+                      "l'EAN della scatola IT (foto dell'utente) e' sparito: l'anagrafica "
+                      "si rigenera, e un valore senza fonte in casa va difeso da un test")
+
+    def test_un_ean_non_vive_su_due_righe_diverse(self):
+        """Un codice agganciato a due righe e' un'identita' decisa a meta': la riga doppia
+        `nsw1:tmp:…` non deve ricevere gli EAN della riga confermata. Misurato: prima della
+        guardia su `stato_identita`, 187 EAN vivevano su piu' righe dello stesso gruppo."""
+        per_ean = {}
+        for g in self.righe:
+            for e in g.get("barcode", []):
+                per_ean.setdefault(e, []).append(g["id"])
+        # gli EAN condivisi legittimi esistono (lo stesso codice su nsw1 e nsw2, 50 casi):
+        # qui si controlla il caso che NON deve esistere, due righe TUTTE DUE confermate
+        # sullo STESSO titolo normalizzato.
+        confermate = {u: g for u, g in self.per_uid.items() if g.get("stato_identita") == "confermata"}
+        sospette = []
+        for e, uids in per_ean.items():
+            titoli = {confermate[u]["titolo_norm"] for u in uids if u in confermate}
+            if len(titoli) > 1:
+                sospette.append((e, sorted(uids)))
+        self.assertEqual(sospette, [],
+                         f"{len(sospette)} EAN su due titoli diversi: {sospette[:3]}")
+
+
+@unittest.skipUnless(CATALOGO_PRESENTE, "data/catalogo.json assente (dato non versionato)")
+class TestCifraDelReadme(unittest.TestCase):
+    """La cifra del README si CONFRONTA col payload, non si ricorda.
+
+    PERCHE' ESISTE. Il README dichiarava «il 31,5% del catalogo (919 giochi su 2919)» — la
+    cifra del ciclo SQLite, invecchiata di un ciclo intero mentre il payload ne serviva
+    1988. Una cifra scritta a mano invecchia e diventa falsa senza che nulla lo segnali, e
+    in questo repo l'ha gia' fatto due volte (il messaggio dell'app diceva «~470 titoli su
+    ~2000»).
+    """
+
+    def test_la_cifra_del_readme_e_quella_del_payload(self):
+        letto = open(os.path.join(BASE, "README.md"), encoding="utf-8").read()
+        righe = _righe()
+        con_ean = sum(1 for g in righe if g.get("barcode"))
+        atteso = f"{con_ean} giochi su {len(righe)}"
+        self.assertIn(atteso, letto,
+                      f"il README non dichiara la copertura misurata nel payload ({atteso})")
+        # e la percentuale, con UNA cifra decimale, come la scrive il README
+        import re as _re
+        pct = _re.search(r"copre il ([\d,]+)% del catalogo", letto)
+        self.assertIsNotNone(pct, "il README non dichiara piu' la percentuale di copertura")
+        misurata = 100.0 * con_ean / len(righe)
+        self.assertEqual(pct.group(1), f"{misurata:.1f}".replace(".", ","),
+                         "la percentuale del README non e' quella del payload")
+
+    def test_le_scatole_europee_dichiarate_sono_quelle_del_payload(self):
+        """La cifra che conta davvero per l'utente: le scatole Nintendo EU. Il README la
+        nomina accanto al totale, o il totale (fatto di EAN di terze parti) e' una cifra
+        che rassicura a sproposito."""
+        letto = open(os.path.join(BASE, "README.md"), encoding="utf-8").read()
+        # il numero che l'app mostra e che l'utente puo' verificare sono i GIOCHI con almeno
+        # una scatola europea, non le occorrenze: due scatole dello stesso titolo sono un
+        # gioco solo, e contarle due volte gonfierebbe la cifra che dichiara il README.
+        eu = [g for g in _righe()
+              if any(e.startswith("0045496") and len(e) > 7 and e[7] in EU_7
+                     for e in g.get("barcode", []))]
+        self.assertIn(f"{len(eu)} giochi hanno una scatola", letto,
+                      f"il README non dichiara i {len(eu)} giochi con una scatola Nintendo europea")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -5,7 +5,7 @@ app consuma e' data/catalogo.json, e la produce scripts/esporta.py dal canonico
 (data/canonico/). Se l'ingresso e l'uscita della pipeline fossero lo stesso file, il primo
 export renderebbe l'import non riproducibile (provato: 45+2 righe perdevano cart_id_grezzo).
 """
-import json, os, sys, time
+import collections, json, os, sys, time
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "scripts"))
 from join import unisci, uscita_fisica, chiave_piattaforma, aggancia_listini_deku
@@ -33,18 +33,28 @@ def ean13_valido(codice):
 
 
 def unisci_barcode(gioco, per_titolo):
-    """Aggiunge al gioco l'EAN europeo trovato per il suo titolo normalizzato,
+    """Aggiunge al gioco TUTTI gli EAN europei trovati per il suo titolo normalizzato,
     SENZA togliere i barcode gia' presenti: edizione europea e americana dello
     stesso gioco hanno EAN diversi e l'utente puo' avere in mano l'una o l'altra.
 
-    per_titolo: {titolo_norm: ean}
-    Restituisce (barcode_ordinati, quanti_aggiunti)."""
+    per_titolo: {titolo_norm: [ean, ...]}
+    Restituisce (barcode_ordinati, quanti_aggiunti).
+
+    PERCHE' UNA LISTA E NON UN EAN SOLO. Fino al 2026-10-02 questa funzione prendeva
+    `per_titolo[titolo_norm]`, cioe' UN solo EAN (il primo arrivato nelle fonti), e un
+    titolo che le fonti portano con DUE scatole diverse perdeva la seconda in silenzio.
+    Misurato il 2026-10-02: 196 titoli di `barcode.json` portano piu' di un EAN, 231 EAN
+    in tutto che il dizionario scalare scartava — fra cui la scatola italiana di Super
+    Smash Bros. Ultimate. La regola «UN SOLO EAN per titolo» era il LIMITE STRUTTURALE del
+    merge per titolo, non una scelta: i candidati dello stesso titolo sono le scatole
+    della stessa edizione e vanno tenute TUTTE.
+    """
     presenti = list(gioco.get("barcode") or [])
-    ean = per_titolo.get(gioco.get("titolo_norm"))
     aggiunti = 0
-    if ean and ean13_valido(ean) and ean not in presenti:
-        presenti.append(ean)
-        aggiunti = 1
+    for ean in per_titolo.get(gioco.get("titolo_norm")) or []:
+        if ean and ean13_valido(ean) and ean not in presenti:
+            presenti.append(ean)
+            aggiunti += 1
     return sorted(presenti), aggiunti
 
 
@@ -183,10 +193,10 @@ def main():
     # perche' NESSUNA fonte barcode porta il codice Nintendo (nessun LA-H-, nessun
     # nsuId): verificato su barcode.json (1598 righe) e cex.json (1063). L'unico
     # identificatore esterno e' l'EAN, e serve a TROVARE il gioco, non a nominarlo.
-    barcode_per_titolo = {}
+    barcode_per_titolo = collections.defaultdict(list)
     for r in barcode:
         if r.get("ean") and r.get("titolo_norm"):
-            barcode_per_titolo.setdefault(r["titolo_norm"], r["ean"])
+            barcode_per_titolo[r["titolo_norm"]].append(r["ean"])
     catalogo = unisci(eu, us, deku, barcode, vinted, ancore, censimento=titoli_censiti)
     for g in catalogo:
         g["cartuccia"] = bool(g.get("cartuccia"))
@@ -205,8 +215,10 @@ def main():
         print("  data/fonti/nscollectors.json assente: esegui scripts/leggi_nscollectors.py")
 
     # --- barcode dai cataloghi a barre (fonte: fetch_barcodes.py) ---
-    # Va dopo `aggiungi_mancanti`: `unisci_barcode()` aggiunge UN solo EAN per titolo, e
-    # un gioco creato dopo di lui non riceve mai il suo codice a barre.
+    # Va dopo `aggiungi_mancanti`: un gioco creato dopo l'unione non riceverebbe mai il suo
+    # codice a barre (misurato: 96 giochi senza il loro barcode quando stava prima).
+    # `unisci_barcode()` ora porta TUTTI gli EAN dello stesso titolo, non il primo: due
+    # scatole italiane dello stesso gioco sono due candidati, e la seconda non si perde.
     if barcode_per_titolo:
         n_bc = 0
         for g in catalogo:
@@ -218,9 +230,9 @@ def main():
     # I barcode di serie vengono da Rola Games, un rivenditore americano: solo 3
     # codici Nintendo su 82 erano europei. Su CeX il barcode E' l'id prodotto.
     if cex:
-        per_titolo = {}
+        per_titolo = collections.defaultdict(list)
         for r in cex:
-            per_titolo.setdefault(r["titolo_norm"], r["ean"])
+            per_titolo[r["titolo_norm"]].append(r["ean"])
         n_bc_cex = 0
         for g in catalogo:
             g["barcode"], agg = unisci_barcode(g, per_titolo)

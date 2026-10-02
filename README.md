@@ -54,7 +54,9 @@ un trattino lungo — `—` — invece di inventare una cifra.
 
 ## Limiti dichiarati
 
-- **Il codice a barre copre il 31,5% del catalogo** (919 giochi su 2919). Nessun dataset aperto associa un
+- **Il codice a barre copre il 68,6% del catalogo** (2001 giochi su 2919) e **115 giochi hanno una scatola
+  Nintendo europea**: la cifra alta è fatta in gran parte di EAN di terze parti, e il conteggio europeo è
+  quello che decide se la scatola che hai in mano è leggibile. Nessun dataset aperto associa un
   EAN a un gioco Nintendo: la ricerca per titolo resta la via principale, la scansione è una scorciatoia.
 - **1138 giochi su 2919 hanno un listino fisico**; per gli altri la cifra di testa è `—` e restano leggibili
   le statistiche raccolte. È un fatto di copertura dei dati, non un difetto dell'interfaccia.
