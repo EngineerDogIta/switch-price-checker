@@ -259,6 +259,11 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
            `gg/mm/aaaa` -> `aaaa-mm-gg` PIU' la riga `TBD` -> `''` (007 First Light). Il piano
            dichiara 2271 perche' conta le sole `gg/mm/aaaa`, ma la sua stessa regola dice
            `TBD`/vuoto -> NULL: 2271 + 1 = 2272.
+           AGGIORNATO (arricchimento 2026-10-02): 7 delle 8 righe che il baseline aveva con
+           data VUOTA hanno ora una data (erano recuperabili dalle uscite regionali). Quindi
+           le righe «vuoto -> NULL» sono 8 e i totali salgono: 2272 -> 2279. La riga `TBD` e'
+           una sola (007 First Light); le altre 7 sono un MIGLIORAMENTO (vedi
+           `tests/test_arricchimento.py`).
         3. `statistiche[]`: il campo `titolo_norm` della chiave di join estranea — 15 righe
            (in `osservazione` non entra, per decisione del piano).
         """
@@ -272,9 +277,12 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         tbd = [k for k in diff_data if oggi[k]["data_uscita"] in ("TBD", "")]
         altre = [k for k in diff_data if k not in slash and k not in tbd]
         self.assertEqual(len(slash), 2271, f"`gg/mm/aaaa` -> ISO: {len(slash)} (atteso 2271)")
-        self.assertEqual(len(tbd), 1, f"`TBD`/vuoto -> NULL: {len(tbd)} (atteso 1, 007 First Light)")
+        # 8 = 1 `TBD` (007 First Light) + 7 righe che il baseline aveva VUOTE e che
+        # l'arricchimento 2026-10-02 ha riempito dalle uscite regionali. Il numero e' salito
+        # perche' la pipeline e' migliorata: non e' una divergenza nuova.
+        self.assertEqual(len(tbd), 8, f"`TBD`/vuoto -> NULL: {len(tbd)} (atteso 8: 1 TBD + 7 riempite)")
         self.assertEqual(altre, [], f"date cambiate non registrate: {[oggi[k]['data_uscita'] for k in altre]}")
-        self.assertEqual(len(diff_data), 2272, f"data_uscita diverse: {len(diff_data)} (atteso 2272)")
+        self.assertEqual(len(diff_data), 2279, f"data_uscita diverse: {len(diff_data)} (atteso 2279)")
 
         # 3. statistiche: oltre l'etichetta, l'unico campo che sparisce e' `titolo_norm`
         base = lambda x: (x["tipo"], x.get("valore"), x.get("fonte"), x.get("data_lettura"), x.get("n"))

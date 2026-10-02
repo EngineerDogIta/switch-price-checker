@@ -147,9 +147,13 @@ h3 { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color:
 .meta { display: block; color: var(--tenue); font-size: .82rem; }
 
 /* La nota del cambio sta ACCANTO all'equivalente in euro, non al posto suo: dice da dove
-   viene il numero. Importo estero leggibile senza conversione quando il tasso manca. */
+   viene il numero. Importo estero leggibile senza conversione quando il tasso manca.
+   E DEVE POTER ANDARE A CAPO. La nota sta DENTRO il `<strong>` della cifra, che ha
+   `white-space: nowrap`; senza questo `overflow-wrap` una nota lunga (~300px) non si
+   spezza e allarga la pagina a 502px su un telefono da 320 (misurato: il difetto si
+   attiva con i prezzi in GBP di CeX UK, il primo prezzo non-euro del catalogo). */
 .cambio-importo { display: block; font-weight: 400; color: var(--tenue); font-size: .78rem;
-       font-variant-numeric: tabular-nums; }
+       font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
 .nota { color: var(--tenue); font-size: .84rem; margin: 8px 14px 14px; }
 .vuoto { color: var(--tenue); font-size: .9rem; margin: 14px 0; }
 

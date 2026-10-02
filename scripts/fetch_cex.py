@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
-"""Codici a barre EUROPEI da CeX Italia (it.webuy.com), via l'indice Algolia prod_cex_it.
+"""Codici a barre e prezzi di negozio da CeX, via l'indice Algolia (`prod_cex_*`).
 
-Perche' serve: data/barcode.json viene da Rola Games, un rivenditore americano.
-Su 82 barcode Nintendo del catalogo, 58 hanno prefisso USA (0045496 5xxxxx) e solo 3
-quello europeo (0045496 4xxxxx): le scatole comprate in Italia non vengono riconosciute.
+DUE MERCATI, e la differenza decide la copertura:
+  - `cex_it` (it.webuy.com) -> `data/fonti/cex.json`, prezzi in EUR. E' la fonte
+    europea: su 82 barcode Nintendo del catalogo, 58 hanno il prefisso USA e solo 3
+    quello europeo, quindi senza CeX le scatole comprate in Italia non si riconoscono.
+    Su CeX il barcode E' l'identificativo prodotto (`boxId`), con `origin` IT.
+  - `cex_uk` (uk.webuy.com) -> `data/fonti/cex_uk.json`, prezzi in GBP. Aggiunto il
+    2026-10-02 perche' l'indice UK espone **2425** giochi Switch contro i 1198 dell'IT,
+    e copre i titoli che l'IT non tratta (`Farming Simulator`, `Into the Breach`, ...).
 
-Su CeX Italia il barcode E' l'identificativo prodotto (boxId) e `origin` vale IT:
-EAN e titolo arrivano dalla stessa riga, quindi non vanno dedotti.
-
-Limite dell'API: hitsPerPage massimo 1000 e la paginazione oltre la prima pagina
-restituisce 0 risultati (verificato 2026-09-30: nbHits 1198, pagina 1 -> 0 hit).
-Percio' si spezza con un filtro sull'intervallo numerico dei boxId.
+LA PAGINAZIONE NON FUNZIONA (`hitsPerPage` massimo 1000, `page>0` -> 0 hit;
+verificato 2026-10-02). E il filtro `boxId<...` NON partiziona (boxId non e' un
+attributo filtrabile in questo indice: `numericFilters: boxId<...` -> 0 hit). Si
+partiziona invece su `priceLastChanged_timestamp`, che **e'** filtrabile, con una
+ricerca ricorsiva a meta' intervallo: ogni chiamata che supera 1000 hit si divide in
+due, finche' ogni foglia ne ha <= 1000. Verificato: IT 1000 -> 1198, UK 1000 -> 2425.
 
 Nessuna dipendenza esterna: solo stdlib.
 """
+import argparse
 import json
 import os
 import re
@@ -23,14 +29,39 @@ import unicodedata
 import urllib.request
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONTI = os.path.join(BASE, "data", "fonti")
+# I DEST sono costanti di modulo nella forma canonica del repo (vedi tests/test_ciclo_aggiornamento.py):
+# il percorso di scrittura di un fetcher deve essere riconoscibile e dentro `data/`.
 DEST = os.path.join(BASE, "data", "fonti", "cex.json")
+DEST_UK = os.path.join(BASE, "data", "fonti", "cex_uk.json")
+
+# I due mercati. `indice` e `categorie` vengono dalla faccia del sito; `valuta` e'
+# l'INDICE del prezzo (non un campo: gli hit non portano `currency`).
+# ATTENZIONE ai NOMI DEI CAMPI, che differiscono fra gli indici: l'IT legge
+# `sellPrice`/`cashPriceCalculated`/`exchangePriceCalculated`, ma il nome della
+# categoria e' `categoryFriendlyName` in entrambi (`Switch Software` / `Switch Games`).
+MERCATI = {
+    "it": {
+        "indice": "prod_cex_it",
+        "categorie": ("Switch Software", "Switch 2 Software"),
+        "valuta": "EUR",
+        "origine": "IT",
+        "dest": DEST,
+    },
+    "uk": {
+        "indice": "prod_cex_uk",
+        "categorie": ("Switch Games", "Switch 2 Games"),
+        "valuta": "GBP",
+        "origine": "UK",
+        "dest": DEST_UK,
+    },
+}
 
 URL = "https://search.webuy.io/1/indexes/*/queries"
 APP = "LNNFEEWZVA"
 KEY = "bf79f2b6699e60a18ae330a1248b452c"       # public search key, stabile (skill cex-webuy)
-INDICE = "prod_cex_it"
-CATEGORIE = ("Switch Software", "Switch 2 Software")
 MAX_HIT = 1000
+TS_MAX = 10 ** 12                              # limite superiore dell'intervallo dei timestamp
 
 
 def normalizza_ean(codice):
@@ -63,10 +94,11 @@ def norm_titolo(s):
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
 
 
-def _chiedi(categoria, filtro=None):
-    """Una richiesta Algolia. `filtro` e' un filtro numerico opzionale su boxId."""
+def _chiedi(indice, categoria, filtro=None):
+    """Una richiesta Algolia. `filtro` e' un filtro opzionale (es. sull'intervallo
+    dei `priceLastChanged_timestamp`)."""
     r0 = {
-        "indexName": INDICE,
+        "indexName": indice,
         "query": "",
         "hitsPerPage": MAX_HIT,
         "facetFilters": [[f"categoryFriendlyName:{categoria}"]],
@@ -84,6 +116,24 @@ def _chiedi(categoria, filtro=None):
         return json.loads(r.read().decode())
 
 
+def _risposta(payload):
+    """La prima risposta di una richiesta multi-query: `nbHits` e' il conteggio VERO,
+    `hits` e' troncato a `hitsPerPage`. La partizione deve guardare `nbHits`, o una
+    foglia con 2500 prodotti sembra completa solo perche' ne ha restituiti 1000."""
+    risultati = payload.get("results", [])
+    if not risultati:
+        return {"nbHits": 0, "hits": []}
+    r = risultati[0]
+    return {"nbHits": r.get("nbHits", len(r.get("hits", []))), "hits": r.get("hits", [])}
+
+
+def _hits(payload):
+    hits = []
+    for risultato in payload.get("results", []):
+        hits.extend(risultato.get("hits", []))
+    return hits
+
+
 def _num(v):
     """Un prezzo di CeX, o None. Zero e' 'nessun prezzo', non un prezzo."""
     if v is None or v == "" or v == 0:
@@ -94,17 +144,73 @@ def _num(v):
         return None
 
 
-def righe_da_risposta(payload):
-    """Trasforma la risposta Algolia in righe piatte. Scarta i boxId che non sono
-    EAN-13 validi (sul campione reale l'84% lo e'; CeX usa a volte la forma UPC-A
-    a 12 cifre, normalizzata da normalizza_ean).
+def _ts(h):
+    try:
+        return int(h.get("priceLastChanged_timestamp") or 0)
+    except (TypeError, ValueError):
+        return 0
 
-    Salva TRE prezzi, perche' CeX ne espone tre e servono a rispondere a domande
-    diverse: a quanto si compra l'usato in negozio, quanto un negozio paga in
-    contanti, quanto paga in permuta. Tutti i 1065 prodotti Switch li hanno."""
-    hits = []
-    for risultato in payload.get("results", []):
-        hits.extend(risultato.get("hits", []))
+
+def scarica_categoria(indice, categoria, profondita_max=14):
+    """Tutte le righe di una categoria, partizionando su `priceLastChanged_timestamp`.
+
+    PERCHE' UNA RICERCA RICORSIVA. `hitsPerPage` non supera 1000 e la paginazione
+    oltre la prima pagina restituisce 0 hit: una categoria con piu' di 1000 prodotti
+    (IT 1198, UK 2425) verrebbe TRONCATA a 1000 in silenzio. Il filtro numerico sui
+    timestamp funziona, quindi ogni nodo che supera 1000 hit si divide a meta'
+    intervallo finche' ogni foglia sta sotto il tetto.
+    """
+    fuori = {}
+
+    def rec(lo, hi, profondita):
+        filtro = f"priceLastChanged_timestamp>={lo}"
+        if hi < TS_MAX:
+            filtro += f" AND priceLastChanged_timestamp<{hi}"
+        risposta = _risposta(_chiedi(indice, categoria, filtro))
+        hits = risposta["hits"]
+        # SI GUARDA `nbHits`, non `len(hits)`: gli hit sono troncati a `hitsPerPage`,
+        # quindi una foglia con 2500 prodotti ne restituisce 1000 e sembrerebbe completa.
+        if risposta["nbHits"] <= MAX_HIT:
+            for h in hits:
+                fuori[h["boxId"]] = h
+            return
+        if profondita >= profondita_max:
+            # Non si perde nulla in silenzio: si tiene cio' che c'e' e lo si DICHIARA.
+            print(f"    ATTENZIONE: profondita' massima su {indice}/{categoria} "
+                  f"[{lo},{hi}): {risposta['nbHits']} hit, la partizione si ferma", file=sys.stderr)
+            for h in hits:
+                fuori[h["boxId"]] = h
+            return
+        ts = sorted(_ts(h) for h in hits)
+        mezzo = ts[len(ts) // 2] if ts else (lo + hi) // 2
+        if mezzo <= lo:
+            mezzo = lo + 1
+        rec(lo, mezzo, profondita + 1)
+        rec(mezzo, hi, profondita + 1)
+
+    rec(0, TS_MAX, 0)
+    return fuori
+
+
+def scarica(mercato):
+    """Tutte le categorie del mercato, dedup per `boxId` (EAN)."""
+    conf = MERCATI[mercato]
+    per_box = {}
+    for categoria in conf["categorie"]:
+        righe = scarica_categoria(conf["indice"], categoria)
+        print(f"  {conf['indice']}/{categoria}: {len(righe)} prodotti")
+        per_box.update(righe)
+    return list(per_box.values())
+
+
+def righe_da_hits(hits, mercato):
+    """Hit Algolia -> righe piatte. Scarta i boxId che non sono EAN-13 validi (CeX usa
+    a volte la forma UPC-A a 12 cifre, normalizzata da `normalizza_ean`).
+
+    TRE prezzi, perche' CeX ne espone tre e rispondono a domande diverse: a quanto si
+    compra l'usato in negozio, quanto un negozio paga in contanti, quanto paga in permuta.
+    """
+    conf = MERCATI[mercato]
     oggi = time.strftime("%Y-%m-%d")
     righe = []
     for h in hits:
@@ -119,50 +225,37 @@ def righe_da_risposta(payload):
             "titolo_norm": norm_titolo(titolo),
             "categoria": categoria,
             "piattaforma": "nsw2" if "Switch 2" in categoria else "nsw1",
-            "origine": h.get("origin") or "",
+            "origine": h.get("origin") or conf["origine"],
+            "valuta": conf["valuta"],
             # i tre prezzi: a quanto vende, quanto paga in contanti, quanto in permuta
             "prezzo_vendita": _num(h.get("sellPrice")),
             "prezzo_contanti": _num(h.get("cashPriceCalculated")),
             "prezzo_permuta": _num(h.get("exchangePriceCalculated")),
             "negozi": len(h.get("stores") or []),
-            "fonte": "cex_it",
+            "fonte": "cex_" + mercato,
             "data_lettura": oggi,
         })
     return righe
 
 
-def scarica():
-    """Scarica tutte le categorie. Se una supera MAX_HIT si spezza in due meta'
-    per numero di prodotto, perche' la paginazione non funziona."""
-    per_ean = {}
-    for categoria in CATEGORIE:
-        primo = _chiedi(categoria)
-        res = primo["results"][0]
-        n = res["nbHits"]
-        print(f"  {categoria}: nbHits={n}")
-        righe = righe_da_risposta(primo)
-        if n > MAX_HIT:
-            visti = sorted(int(h["boxId"]) for h in res["hits"] if str(h.get("boxId", "")).isdigit())
-            mezzo = visti[len(visti) // 2]
-            for filtro in (f"boxId<{mezzo}", f"boxId>={mezzo}"):
-                parte = _chiedi(categoria, filtro)
-                righe.extend(righe_da_risposta(parte))
-                print(f"    + {filtro}: {parte['results'][0]['nbHits']} hit")
-        for r in righe:
-            per_ean[r["ean"]] = r            # dedup per EAN
-    return list(per_ean.values())
-
-
-def main():
-    righe = scarica()
-    os.makedirs(os.path.dirname(DEST), exist_ok=True)
-    json.dump({"generato": time.strftime("%Y-%m-%dT%H:%M:%S"),
-               "fonte": "cex_it (it.webuy.com, indice Algolia prod_cex_it)",
-               "righe": righe},
-              open(DEST, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    print(f"scritte {len(righe)} righe in {DEST}")
-    n_sw2 = sum(1 for r in righe if r["piattaforma"] == "nsw2")
-    print(f"  Switch 1: {len(righe) - n_sw2} | Switch 2: {n_sw2}")
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="EAN e prezzi di negozio da CeX")
+    ap.add_argument("--mercato", choices=sorted(MERCATI), default=None,
+                    help="un solo mercato; senza, si scaricano entrambi")
+    a = ap.parse_args(argv)
+    mercati = [a.mercato] if a.mercato else sorted(MERCATI)
+    for mercato in mercati:
+        conf = MERCATI[mercato]
+        righe = righe_da_hits(scarica(mercato), mercato)
+        os.makedirs(os.path.dirname(conf["dest"]), exist_ok=True)
+        with open(conf["dest"], "w", encoding="utf-8") as f:
+            json.dump({"generato": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                       "fonte": f"cex_{mercato} ({conf['indice']}, {conf['valuta']})",
+                       "valuta": conf["valuta"],
+                       "righe": righe}, f, ensure_ascii=False, separators=(",", ":"))
+        n_sw2 = sum(1 for r in righe if r["piattaforma"] == "nsw2")
+        print(f"scritte {len(righe)} righe in {conf['dest']}")
+        print(f"  Switch 1: {len(righe) - n_sw2} | Switch 2: {n_sw2}")
 
 
 if __name__ == "__main__":

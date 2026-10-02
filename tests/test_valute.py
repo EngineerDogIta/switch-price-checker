@@ -143,6 +143,59 @@ class TestConversioneNellApp(unittest.TestCase):
                         "app.js converte senza dichiarare il cambio: un numero plausibile "
                         "che nessuno puo' verificare")
 
+    def test_la_nota_del_cambio_non_dice_del_letto_il(self):
+        """IL DIFETTO: la nota del cambio usava `dataLettura()`, che rende «letto il
+        30/09/2026» — la forma della data di LETTURA di un prezzo. Concatenata a «del»
+        produceva «cambio 1,1701 del letto il 30/09/2026», un testo che non vuol dire
+        nulla. Nessun test lo copriva perche' il percorso si attiva solo con un prezzo
+        NON in euro, e i prezzi in GBP sono arrivati con CeX UK il 2026-10-02: il primo
+        prezzo estero del catalogo ha rivelato il difetto (e anche un overflow a 502px).
+
+        Qui si ESEGUE `importo()` in Node su un prezzo in GBP e si guarda l'HTML: un
+        test che ispeziona il sorgente non morderebbe, perche' le due funzioni esistono
+        entrambe e la differenza e' QUALE viene chiamata.
+        """
+        import json as _json
+        import subprocess
+        # `importo` usa `CAMBI` e `dataBreve`; `CAMBI` sta ACCANTO a `eur` (i tassi
+        # vivono con la funzione che li applica), quindi si prende anche quel blocco.
+        corpo = self._blocco("function importo")
+        self.assertIn("dataBreve", corpo, "l'importo ha smesso di usare `dataBreve`: "
+                      "e' la correzione del difetto, non un dettaglio")
+        script = """
+%s
+function dataBreve(iso) {
+  const p = String(iso || "").split("-");
+  return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : String(iso || "");
+}
+%s
+const CAMBI = %s;
+function dataLettura(s) {
+  const d = s && (s.data != null ? s.data : s.data_lettura);
+  const p = String(d || "").split("-");
+  return p.length === 3 ? `letto il ${p[2]}/${p[1]}/${p[0]}` : "";
+}
+console.log(importo({valore: 25.0, valuta: "GBP"}));
+""" % ("function eur(v) { return v == null ? \"\\u2014\" : v.toFixed(2).replace(\".\", \",\") + \" \\u20ac\"; }",
+       corpo,
+       _json.dumps({"GBP": {"tasso": 1.170097, "data": "2026-09-30"}, "USD": {}}))
+        r = subprocess.run(["node", "-e", script], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-400:])
+        html = r.stdout.strip()
+        self.assertIn("25,00 GBP", html, "l'importo estero non e' nella sua valuta")
+        self.assertIn("cambio 1,1701 del 30/09/2026", html,
+                      f"la nota del cambio non nomina la data del tasso: {html!r}")
+        self.assertNotIn("letto il", html,
+                         f"la nota del cambio usa la forma della data di LETTURA: {html!r}")
+
+    def _blocco(self, inizio):
+        """Il testo di una funzione top-level di `app.js`, per eseguirla in Node."""
+        import re as _re
+        m = _re.search(_re.escape(inizio) + r".*?\n\}", self.js, _re.S)
+        if not m:
+            self.fail(f"in app.js non trovo {inizio!r}")
+        return m.group(0)
+
 
 if __name__ == "__main__":
     unittest.main()

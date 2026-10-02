@@ -303,12 +303,25 @@ class TestContrattoDati(unittest.TestCase):
     def test_il_minimo_non_supera_il_listino(self):
         """Invariante gia' nota: il listino e' sempre >= del minimo d'acquisto.
         L'assert e' sull'INTERA lista (`casi`), non su `casi[:3]`: con uno slice il
-        test resterebbe verde se a rompersi fosse un gioco oltre i primi tre."""
+        test resterebbe verde se a rompersi fosse un gioco oltre i primi tre.
+
+        DAL 2026-10-02 (CeX UK) alcuni giochi hanno statistiche d'acquisto di DUE valute
+        (EUR dall'IT e GBP dal Regno Unito): li' `minimo` e' `None` perche' la media
+        mista non si calcola (`valute_miste`). Un `None` non e' «minimo sopra il
+        listino»: si escludono quei giochi, ed e' il criterio dichiarato nel codice.
+        """
         r = _rie_molti(self.cat)
         casi = [g["titolo"] for g, x in zip(self.cat, r)
                 if x["acquisto"]["esiste"] and x["acquisto"]["listino"] is not None
+                and x["acquisto"]["minimo"] is not None
                 and x["acquisto"]["minimo"] > x["acquisto"]["listino"]]
         self.assertEqual(casi, [], f"{len(casi)} giochi con minimo sopra il listino: {casi[:3]}")
+        # I blocchi misti sono un SEGNALE, non un guasto tollerato: la regola di
+        # arricchimento sceglie il mercato EUR (cex_it) per ogni tipo e usa il Regno
+        # Unito (GBP) solo per RIEMPIRE un buco, quindi un blocco con due valute non
+        # deve esistere. Se comparisse, la regola di preferenza sarebbe saltata.
+        misti = sum(1 for x in r if x["acquisto"]["valute_miste"] or x["vendita"]["valute_miste"])
+        self.assertEqual(misti, 0, f"blocchi a valuta mista (la preferenza EUR e' saltata): {misti}")
 
 
 if __name__ == "__main__":
