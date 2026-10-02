@@ -104,16 +104,17 @@ class TestContrattoDiAggiornamento(unittest.TestCase):
         self.assertEqual(mancanti, [],
                          f"ingest.py cita file che non esistono in data/ ne' in data/fonti/: {mancanti}")
 
-    def test_importa_legge_le_fonti_dove_sono(self):
-        _salta_senza_dati('catalogo-grezzo.json')
-        """`importa.py` legge `ancore.json` SENZA fallback: con il percorso sbagliato non
-        da un dato stantio, **crascha**. Ed e' un file che il riordino ha spostato."""
-        mancanti = []
-        for nome in sorted(_percorsi_letti("importa.py")):
-            if os.path.exists(os.path.join(BASE, "data", nome)) or os.path.exists(os.path.join(FONTI, nome)):
-                continue
-            mancanti.append(nome)
-        self.assertEqual(mancanti, [], f"importa.py legge da un percorso inesistente: {mancanti}")
+    def test_il_canonico_e_la_sorgente_e_il_payload_un_derivato(self):
+        """`importa.py` e' stato rimosso con il DB: la FONTE di verita' e' ora
+        `data/canonico/` (versionata, curata a mano) e `data/catalogo.json` e' un derivato
+        ricostruito da `scripts/esporta.py`. Questo test difende il contratto: il canonico
+        deve esistere dove `canonico.py` lo cerca, o la build parte a vuoto."""
+        import canonico
+        for nome in ("giochi.json", "releases.json", "riferimenti.json"):
+            p = os.path.join(canonico.DOMINIO, nome)
+            self.assertTrue(os.path.exists(p), f"canonico incompleto: manca {nome}")
+        self.assertTrue(os.path.isdir(os.path.join(canonico.DOMINIO, "prezzi")),
+                        "canonico incompleto: manca la cartella prezzi/")
 
     def test_fetch_barcodes_legge_cex_dove_cex_vive(self):
         _salta_senza_dati('catalogo-grezzo.json')

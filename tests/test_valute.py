@@ -2,21 +2,22 @@
 
 PERCHE' QUESTI TEST ESISTONO. Le fonti di prezzo non sono tutte in euro (CeX UK vende in
 sterline) e l'app e' offline-first per progetto: non puo' chiedere il tasso al momento
-della visualizzazione. Il tasso si scarica alla rigenerazione dei dati e vive nel DB con
-la sua DATA. Un importo convertito senza il tasso che lo ha prodotto e' indistinguibile
-da un prezzo in euro, e questa e' la classe di errore peggiore: un numero plausibile che
-nessuno puo' verificare.
+della visualizzazione. Il tasso si scarica alla rigenerazione dei dati e vive nel canonico
+(`data/canonico/riferimenti.json`) con la sua DATA. Un importo convertito senza il tasso
+che lo ha prodotto e' indistinguibile da un prezzo in euro, e questa e' la classe di
+errore peggiore: un numero plausibile che nessuno puo' verificare.
 
 Tre proprieta' difese qui:
-  1. `valuta` esiste su OGNI osservazione (non si deduce dall'ordine delle colonne);
+  1. `valuta` esiste su OGNI osservazione (non si deduce dall'ordine dei campi);
   2. il tasso e' nel payload servito, con data e fonte (o l'app non puo' convertire);
   3. l'app NON deve convertire senza tasso: meglio mostrare la valuta originale.
 """
-import json, os, sqlite3, sys, unittest
+import json, os, sys, unittest
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "scripts"))
 PAYLOAD = os.path.join(BASE, "data", "catalogo.json")
+DOMINIO = os.path.join(BASE, "data", "canonico")
 
 
 def _payload():
@@ -26,44 +27,54 @@ def _payload():
         return json.load(f)
 
 
-class TestValuteNelDB(unittest.TestCase):
+def _riferimenti():
+    p = os.path.join(DOMINIO, "riferimenti.json")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+@unittest.skipUnless(os.path.exists(os.path.join(DOMINIO, "riferimenti.json")),
+                     "data/canonico/ assente (il canonico e' versionato)")
+class TestValuteNelCanonico(unittest.TestCase):
     """La valuta e' un DATO di ogni osservazione, non un'assunzione."""
 
     def test_ogni_osservazione_dichiara_la_sua_valuta(self):
         """`valuta` ha default 'EUR', ma un default e' un'assunzione: il valore deve
         essere presente e non vuoto, o una fonte estera entrerebbe come se fosse in euro."""
-        c = sqlite3.connect(os.path.join(BASE, "db", "catalogo.sqlite"))
-        mancanti = c.execute("SELECT count(*) FROM osservazione WHERE valuta IS NULL OR valuta=''").fetchone()[0]
+        corr = json.load(open(os.path.join(DOMINIO, "prezzi", "prezzi_corrente.json"),
+                              encoding="utf-8"))
+        mancanti = sum(1 for oss in corr.values() for o in oss
+                       if not (o.get("valuta") or "").strip())
         self.assertEqual(mancanti, 0, f"{mancanti} osservazioni senza valuta")
 
-    def test_esiste_la_tabella_dei_cambi(self):
-        c = sqlite3.connect(os.path.join(BASE, "db", "catalogo.sqlite"))
-        nomi = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        self.assertIn("cambio", nomi)
-        self.assertIn("cambio_storico", nomi)
+    def test_esistono_i_cambi_nel_canonico(self):
+        """I tassi vivono in `riferimenti.json` (erano la tabella `cambio`)."""
+        rif = _riferimenti()
+        self.assertIn("cambio", rif, "riferimenti.json senza la sezione `cambio`")
 
     def test_ogni_tasso_ha_data_e_fonte(self):
         """Un tasso senza data e' un numero senza tempo: non si puo' dire se e' vecchio."""
-        c = sqlite3.connect(os.path.join(BASE, "db", "catalogo.sqlite"))
-        n = c.execute("SELECT count(*) FROM cambio").fetchone()[0]
-        if not n:
+        cambi = _riferimenti()["cambio"]
+        if not cambi:
             self.skipTest("nessun tasso importato: eseguire scripts/fetch_cambi.py")
-        for r in c.execute("SELECT valuta,tasso,fonte,data_lettura FROM cambio"):
-            self.assertTrue(r[0] and len(r[0]) == 3, f"valuta non ISO a 3 lettere: {r[0]}")
-            self.assertGreater(r[1], 0, f"tasso non positivo per {r[0]}")
-            self.assertTrue(r[2], f"tasso {r[0]} senza fonte")
-            self.assertRegex(r[3], r"^\d{4}-\d{2}-\d{2}", f"data non ISO per {r[0]}: {r[3]}")
+        for valuta, x in cambi.items():
+            self.assertTrue(valuta and len(valuta) == 3, f"valuta non ISO a 3 lettere: {valuta}")
+            self.assertGreater(x["tasso"], 0, f"tasso non positivo per {valuta}")
+            self.assertTrue(x.get("fonte"), f"tasso {valuta} senza fonte")
+            self.assertRegex(x["data_lettura"], r"^\d{4}-\d{2}-\d{2}",
+                             f"data non ISO per {valuta}: {x['data_lettura']}")
 
     def test_il_tasso_e_eur_per_unita_estera(self):
         """La direzione conta: il tasso e' quanti EUR vale UNA unita' della valuta estera,
         cosi' la conversione e' `eur = prezzo * tasso`. Con la direzione opposta il numero
         sarebbe sbagliato di un fattore ~1.4 senza che nulla lo segnali."""
-        c = sqlite3.connect(os.path.join(BASE, "db", "catalogo.sqlite"))
-        for valuta, tasso in c.execute("SELECT valuta,tasso FROM cambio"):
+        for valuta, x in _riferimenti()["cambio"].items():
             # ordine di grandezza plausibile per USD/GBP rispetto all'euro
             if valuta in ("USD", "GBP"):
-                self.assertTrue(0.5 < tasso < 2.0,
-                                f"tasso {valuta}={tasso} fuori scala: direzione invertita?")
+                self.assertTrue(0.5 < x["tasso"] < 2.0,
+                                f"tasso {valuta}={x['tasso']} fuori scala: direzione invertita?")
 
 
 class TestCambioNelPayload(unittest.TestCase):

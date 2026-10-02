@@ -115,6 +115,97 @@ def verifica_catalogo(cat):
     if per_plat.get("nsw2", 0) < MIN_NSW2:
         _fail(f"nsw2={per_plat.get('nsw2',0)}: atteso >= {MIN_NSW2}")
     return len(righe)
+def verifica_domini(dominio):
+    """I vincoli che vivevano nel DDL SQLite, riportati sui domini canonici testuali.
+    Solo stdlib. Copre i vincoli di FORMA e l'integrita' referenziale; i due gap
+    strutturali (append-only dello storico, cascata) vivono nei test + gate della PR,
+    perche' non sono validabili su uno snapshot (vedi docs/plans/canonico-migrazione.md).
+
+    A differenza di `verifica_catalogo` (che valida il PAYLOAD derivato), questa valida
+    la FONTE: e' qui che devono mordere i CHECK, o un dato corrotto entra nel canonico.
+    """
+    import glob as _glob
+    giochi = json.load(open(os.path.join(dominio, "giochi.json"), encoding="utf-8"))
+    releases = json.load(open(os.path.join(dominio, "releases.json"), encoding="utf-8"))
+    rif = json.load(open(os.path.join(dominio, "riferimenti.json"), encoding="utf-8"))
+    corr = json.load(open(os.path.join(dominio, "prezzi", "prezzi_corrente.json"), encoding="utf-8"))
+    eventi = []
+    for p in sorted(_glob.glob(os.path.join(dominio, "prezzi", "prezzi-*.ndjson"))):
+        for riga in open(p, encoding="utf-8"):
+            riga = riga.strip()
+            if riga:
+                eventi.append(json.loads(riga))
+
+    uids = set()
+    TIPI_OBS = ("listino_fisico", "listino_digitale", "minimo_negozio_oggi", "usato_negozio",
+                "acquisto_contanti", "permuta", "usato_mediano")
+    for g in giochi:
+        if g["uid"] in uids:
+            _fail(f"giochi: uid duplicato {g['uid']!r}")
+        uids.add(g["uid"])
+        if g["piattaforma"] not in ("nsw1", "nsw2"):
+            _fail(f"{g['uid']}: piattaforma fuori dominio {g['piattaforma']!r}")
+        if g["supporto"] not in ("cartuccia", "digitale"):
+            _fail(f"{g['uid']}: supporto fuori dominio {g['supporto']!r}")
+        if g["edizione_limitata"] not in (0, 1):
+            _fail(f"{g['uid']}: edizione_limitata {g['edizione_limitata']!r} (atteso 0/1)")
+        cid = g.get("cart_id")
+        if cid is not None and not re.fullmatch(r"LA-H-.*-.*", cid):
+            _fail(f"{g['uid']}: cart_id fuori dominio GLOB 'LA-H-*-*': {cid!r}")
+        d = g.get("data_uscita")
+        if d is not None and not re.fullmatch(r"\d{4}(-\d{2})?(-\d{2})?", str(d)):
+            _fail(f"{g['uid']}: data_uscita non ISO {d!r}")
+        for e in g.get("barcode", []):
+            if not ean13_valido(e):
+                _fail(f"{g['uid']}: barcode non valido {e} (P6)")
+        for t, q in g.get("tirature", []):
+            if not isinstance(t, str) or (q is not None and not isinstance(q, int)):
+                _fail(f"{g['uid']}: tiratura malformata {[t, q]!r}")
+
+    # integrita' referenziale releases -> giochi (il CHECK che un FK farebbe)
+    visti_pk = set()
+    for r in releases:
+        pk = (r["cart_id"], r["regione"], r["chiave_naturale"])
+        if pk in visti_pk:
+            _fail(f"releases: PK duplicata {pk!r}")
+        visti_pk.add(pk)
+        # `uscita_regionale.cart_id` NON aveva il CHECK GLOB nello schema (solo `gioco`):
+        # la fonte contiene 9 cart_id malformati (`LA&H-...`, `LA-BHKSA`). Non si
+        # introducono vincoli che i dati reali violano: si richiede solo non-vuoto.
+        if not (r["cart_id"] or "").strip():
+            _fail("releases: cart_id vuoto")
+        if r["stato"] not in ("rilasciata", "annunciata"):
+            _fail(f"releases: stato fuori dominio {r['stato']!r}")
+        if r.get("uid") is not None and r["uid"] not in uids:
+            _fail(f"releases: uid inesistente {r['uid']!r} (FK violata)")
+
+    # fonte referenziata dai prezzi deve esistere in riferimenti.fonte
+    fonti = set(rif["fonte"])
+    for uid, oss in corr.items():
+        if uid not in uids:
+            _fail(f"prezzi: gioco inesistente {uid!r} (FK violata)")
+        visti = set()
+        for o in oss:
+            if o["tipo"] not in TIPI_OBS:
+                _fail(f"{uid}: tipo osservazione fuori enum {o['tipo']!r}")
+            if o["fonte"] not in fonti:
+                _fail(f"{uid}: fonte inesistente {o['fonte']!r} (FK violata)")
+            if o["valore"] is not None and not isinstance(o["valore"], (int, float)):
+                _fail(f"{uid}: valore non numerico {o['valore']!r} (guard typeof)")
+            k = (o["tipo"], o["fonte"])
+            if k in visti:
+                _fail(f"{uid}: (tipo,fonte) duplicato nello snapshot {k!r} (UNIQUE)")
+            visti.add(k)
+
+    # il log e' la fonte: la tabella di fold deve essere ORDINATA e con seq unici
+    seq = [e["seq"] for e in eventi]
+    if seq != sorted(seq) or len(set(seq)) != len(seq):
+        _fail("prezzi: `seq` non unico o fuori ordine nel log")
+    print(f"  domini: {len(giochi)} giochi · {len(releases)} releases · {len(eventi)} eventi"
+          f" · {sum(len(v) for v in corr.values())} prezzi correnti")
+    return len(giochi)
+
+
 def verifica_codici():
     """Il risolutore dei codici (punto A) deve restare coerente col decoder: un formato
     che il decoder puo' restituire e che il risolutore non conosce e' un buco silenzioso."""
@@ -217,6 +308,10 @@ def main():
         sys.exit(1)
     cat = json.load(open(a.catalogo, encoding="utf-8"))
     n = verifica_catalogo(cat)
+    # I domini canonici, quando presenti, sono la FONTE: i loro CHECK sono validati qui.
+    dominio = os.path.join(BASE, "data", "canonico")
+    if os.path.exists(os.path.join(dominio, "giochi.json")):
+        verifica_domini(dominio)
     verifica_codici()
     html = a.html or os.path.join(BASE, "app", "index.html")
     # l'artefatto si confronta col CATALOGO DEL PROGETTO, non con quello passato con

@@ -1,9 +1,9 @@
-# I binari rigenerati dal bot non si fondono a mano: git non deve tentare un merge
-# testuale su SQLite/HTML e produrre un file corrotto. La rigenerazione avviene dal
-# sorgente testuale (data/modifiche/*.json), non da un merge del binario.
-db/catalogo.sqlite  binary -diff -merge
+# L'artefatto costruito non si fonde a mano: git non deve tentare un merge testuale
+# su HTML con dati incorporati. Si rigenera dal canonico (`scripts/build.py`).
 app/index.html      binary -diff -merge
 
-# Gli overlay e i fixture sono testo: fine riga stabile su ogni piattaforma.
-data/modifiche/*.json  text eol=lf
+# Il canonico, il log prezzi e i fixture sono testo: fine riga stabile e diff per riga.
+# Il log dei prezzi e' NDJSON: una riga per evento, append-only, diffabile.
+data/canonico/*.json       text eol=lf
+data/canonico/prezzi/*.ndjson  text eol=lf
 tests/fixtures/*.json  text eol=lf

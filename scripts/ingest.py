@@ -1,9 +1,9 @@
 """Orchestratore: fonti grezze -> data/catalogo-grezzo.json. Solo stdlib.
 
-Questo file e' l'INGRESSO dell'import, non l'uscita della pipeline: l'uscita che la web app
-consuma e' data/catalogo.json, e la produce scripts/esporta.py dal database. Se l'ingresso
-dell'import e l'uscita della pipeline fossero lo stesso file, il primo export renderebbe
-l'import non riproducibile (provato: 45+2 righe perdevano cart_id_grezzo).
+Questo file e' l'INGRESSO dell'arricchimento, non l'uscita della pipeline: l'uscita che la web
+app consuma e' data/catalogo.json, e la produce scripts/esporta.py dal canonico
+(data/canonico/). Se l'ingresso e l'uscita della pipeline fossero lo stesso file, il primo
+export renderebbe l'import non riproducibile (provato: 45+2 righe perdevano cart_id_grezzo).
 """
 import json, os, sys, time
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -11,9 +11,9 @@ sys.path.insert(0, os.path.join(BASE, "scripts"))
 from join import unisci, uscita_fisica, chiave_piattaforma, aggancia_listini_deku
 DATI = os.path.join(BASE, "data")
 # Sorgenti storici riordinati in data/fonti/ (Task 5.2). NON e' una cancellazione:
-# deku/cex/vinted/barcode/nscollectors contengono prezzi, EAN ed edizioni che il DB
-# non ha, sono l'unica copia di recupero. nintendo_eu.json resta in data/ (enorme,
-# non riproducibile, e letto da importa.py).
+# deku/cex/vinted/barcode/nscollectors contengono prezzi, EAN ed edizioni che il
+# canonico non ha, sono l'unica copia di recupero. nintendo_eu.json resta in data/
+# (enorme, non riproducibile, e letto dall'arricchimento).
 FONTI = os.path.join(DATI, "fonti")
 def carica(nome, default=None, cartella=None):
     p = os.path.join(cartella or DATI, nome)

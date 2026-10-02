@@ -1,13 +1,10 @@
-# CODEOWNERS file — database and build artifacts require review
+# CODEOWNERS file — catalogo e artefatto richiedono review
 
-# Le correzioni per-gioco: sono il SORGENTE testuale del catalogo, quindi passano da
-# una review come i binari che generano.
-data/modifiche/         @EngineerDogIta
+# Il canonico testuale e' la FONTE di verita' del catalogo: ogni modifica passa da una
+# review. Le modifiche sono gestite a mano (nessun generatore automatico).
+data/canonico/          @EngineerDogIta
 
-# Database, schema e artefatto — solo EngineerDogIta puo' approvarne le modifiche.
-# (data/catalogo.json NON e' qui: e' gitignorato, non e' tracciato, non si approva.)
-db/catalogo.sqlite      @EngineerDogIta
-db/migrazioni/          @EngineerDogIta
+# L'artefatto pubblicato.
 app/index.html          @EngineerDogIta
 
 # Workflow e automazione — solo EngineerDogIta puo' modificarli.

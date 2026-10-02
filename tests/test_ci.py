@@ -59,43 +59,33 @@ class TestWorkflowCoerenti(unittest.TestCase):
                 d = yaml.safe_load(f)
             self.assertIn("permissions", d, f"{os.path.basename(p)} senza 'permissions'")
 
-    def test_rigenera_usa_contenuti_in_scrittura_e_serializza(self):
-        d = self.carica("rigenera-db.yml")
-        self.assertEqual(d["permissions"].get("contents"), "write")
-        self.assertIn("concurrency", d, "senza concurrency due run scrivono lo stesso binario")
+    def test_i_workflow_con_sqlite_sono_stati_rimossi(self):
+        """Le modifiche sono manuali e il DB SQLite non esiste piu': i workflow che lo
+        rigeneravano/validavano (`rigenera-db`, `valida-modifiche`, `genera-modifica`)
+        non devono tornare. Se un giorno servisse automazione, va reintrodotta
+        consapevolmente, non per residuo."""
+        nomi = {os.path.basename(p) for p in WORKFLOWS}
+        for vietato in ("rigenera-db.yml", "valida-modifiche.yml", "genera-modifica.yml"):
+            self.assertNotIn(vietato, nomi,
+                             f"{vietato} usa SQLite/generatore: il canonico e' manuale")
 
-    def test_valida_non_scrive_e_gira_sui_fork(self):
-        """Il gate delle PR non deve avere permessi di scrittura: cosi' e' sicuro anche
-        per le PR da fork, dove non arrivano segreti. E non deve usare
-        `pull_request_target`, che eseguirebbe codice di fork con accesso ai segreti."""
-        d = self.carica("valida-modifiche.yml")
-        self.assertEqual(d["permissions"].get("contents"), "read")
-        trigger = d.get(True, d.get("on"))
-        self.assertIn("pull_request", trigger)
-        self.assertNotIn("pull_request_target", trigger,
-                         "pull_request_target con checkout di codice fork espone segreti")
+    def test_nessun_workflow_usa_sqlite(self):
+        """Nessun workflow deve invocare `db.py`, `importa.py` o `catalogo.sqlite`:
+        sarebbero riferimenti a un database rimosso."""
+        for p in WORKFLOWS:
+            testo = open(p, encoding="utf-8").read()
+            for vietato in ("catalogo.sqlite", "scripts/db.py", "importa.py",
+                            "applica_modifiche", "stato_db"):
+                self.assertNotIn(vietato, testo,
+                                 f"{os.path.basename(p)} cita {vietato!r}: DB rimosso")
 
-    def test_genera_modifica_e_innescato_da_una_etichetta_esistente(self):
-        d = self.carica("genera-modifica.yml")
-        trigger = d.get(True, d.get("on"))
-        self.assertIn("issues", trigger)
-        testo = open(os.path.join(BASE, ".github", "workflows", "genera-modifica.yml"),
-                     encoding="utf-8").read()
-        self.assertIn("modifica-gioco", testo)
-
-    def test_l_issue_form_e_l_etichetta_del_workflow_coincidono(self):
-        """Un rename dell'etichetta nella Issue Form senza aggiornare il workflow
-        spegnerebbe la generazione in silenzio: qui si verifica che combacino."""
-        p = os.path.join(BASE, ".github", "ISSUE_TEMPLATE", "correzione-gioco.yml")
-        with open(p, encoding="utf-8") as f:
-            form = yaml.safe_load(f)
-        etichette = form.get("labels") or []
-        self.assertTrue(etichette, "la Issue Form non dichiara etichette")
-        workflow = open(os.path.join(BASE, ".github", "workflows", "genera-modifica.yml"),
-                        encoding="utf-8").read()
-        for etichetta in etichette:
-            self.assertIn(etichetta, workflow,
-                          f"l'etichetta {etichetta!r} della Issue Form non compare nel workflow")
+    def test_il_gate_delle_pr_non_esiste_piu(self):
+        """Il gate `valida-modifiche.yml` applicava gli overlay a un DB. Senza DB e con
+        modifiche manuali non ha piu' ragione d'essere: il gate e' `scripts/verify.py`
+        eseguito da `test.yml`."""
+        self.assertFalse(os.path.exists(os.path.join(BASE, ".github", "ISSUE_TEMPLATE",
+                                                     "correzione-gioco.yml")),
+                         "la Issue Form del generatore non ha piu' un workflow che la consumi")
 
 
 if __name__ == "__main__":

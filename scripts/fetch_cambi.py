@@ -8,11 +8,12 @@ al momento della visualizzazione sarebbe un requisito di rete, e senza rete il p
 sparirebbe.
 
 Quindi il tasso si scarica **ORA**, al momento della rigenerazione dei dati, e si salva
-nel DB con la sua DATA e la sua FONTE. L'app converte in locale, in modo deterministico,
+nel canonico con la sua DATA e la sua FONTE. L'app converte in locale, in modo deterministico,
 e accanto all'importo convertito puo' mostrare il cambio usato e il giorno. Un numero
 senza il suo tasso e la sua data sarebbe indistinguibile da un prezzo in euro.
 
-Scrive su data/fonti/cambi.json: NON e' la fonte di verita'. La fonte e' db/catalogo.sqlite.
+Scrive su data/fonti/cambi.json: NON e' la fonte di verita'. La fonte e'
+data/canonico/riferimenti.json (sezione `cambio`).
 """
 import json, os, sys, time
 import urllib.request

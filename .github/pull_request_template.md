@@ -2,25 +2,25 @@
 
 <!-- Una frase. Se e' una correzione di un gioco, dimmi l'UID e il campo. -->
 
-## Correzione per-gioco
+## Correzione del catalogo
 
 <!--
-Compila questa sezione SOLO se la PR tocca data/modifiche/.
-Se la PR e' stata generata automaticamente da una issue, lascia cio' che c'e'.
+Le modifiche al catalogo sono MANUALI: si edita `data/canonico/` (i domini testuali),
+non un database. Se la PR tocca `data/canonico/`, compila questa sezione.
 -->
 
 - **UID:** `nsw1:...`
+- **Dominio toccato:** <!-- giochi.json | releases.json | prezzi/ | riferimenti.json -->
 - **Campo o osservazione:** <!-- es. editore | listino_fisico -->
 - **Fonti:** <!-- da dove viene il valore -->
 - **Data della lettura:** <!-- AAAA-MM-GG -->
 
 ## Checklist
 
-- [ ] Ho letto la scheda di **un solo gioco** (una PR, un uid) o sto cambiando altro (codice, docs).
-- [ ] Il file in `data/modifiche/` dichiara `motivo`, `fonte` e `data_lettura`.
-- [ ] **Non** ho modificato a mano `db/catalogo.sqlite` ne' `app/index.html`: li rigenera il bot.
-- [ ] `python3 scripts/verifica_modifica.py --cartella data/modifiche --db db/catalogo.sqlite` passa.
-- [ ] `python3 scripts/verify.py` passa.
+- [ ] Il canonico (`data/canonico/`) resta ordinato per `uid` e la scrittura e' atomica.
+- [ ] Ho eseguito `python3 scripts/verify.py` (gate sul catalogo e sui domini).
+- [ ] Ho eseguito la suite: `python3 -m unittest discover -s tests -t .`.
+- [ ] **Non** ho modificato a mano `app/index.html`: si rigenera con `scripts/build.py`.
 
 ## Per chi revisiona
 

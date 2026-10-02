@@ -18,19 +18,13 @@ data/*.xlsx
 data/fonti/*.xlsx
 data/incoming/
 
-# Le modifiche per-gioco NON sono dati di lavoro: sono la SORGENTE testuale delle
-# correzioni al catalogo e si versionano. La negazione difende da un futuro glob
-# piu' largo su data/.
-!data/modifiche/
-!data/modifiche/*.json
+# IL CANONICO E' LA FONTE DI VERITA': si versiona. La negazione deve venire DOPO il
+# glob `data/*.json` (git applica l'ultima regola che combacia) e copre i tre file +
+# il log dei prezzi. Le modifiche sono manuali: ogni cambiamento passa da una review.
+!data/canonico/
+!data/canonico/**
 
 # app/index.html NON e' ignorato: l'artefatto costruito viene pubblicato cosi' com'e'.
-
-# ---------- database ----------
-# File di lavoro di SQLite: backup e WAL non si versionano (il .sqlite SI).
-db/*.bak
-db/*.sqlite-wal
-db/*.sqlite-shm
 
 # ---------- strumenti locali ----------
 # File di lavoro dell'agente (analisi temporanee, cache): non appartengono al repo.

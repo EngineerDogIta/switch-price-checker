@@ -65,17 +65,27 @@ Una pagina statica — **HTML, CSS e JavaScript senza framework** — servita da
 `app/app.js` è un file esterno e **non** è un modulo ES: `type="module"` verrebbe bloccato dal CORS su
 `file://` e l'app resterebbe muta.
 
-I dati vivono in **SQLite** (`db/catalogo.sqlite`, versionato): il JSON che il sito consuma è un derivato,
-rigenerato dagli script. La pipeline è in **Python 3 con la sola libreria standard**, nessuna dipendenza da
-installare.
+I dati vivono in **file JSON versionati** sotto `data/canonico/` — la **fonte di verità** del catalogo,
+leggibile e diffabile come qualsiasi altro file di testo. Il JSON che il sito consuma (`data/catalogo.json`)
+e la pagina (`app/index.html`) sono **derivati**, ricostruiti dagli script. La pipeline è in **Python 3 con
+la sola libreria standard**, nessuna dipendenza da installare.
+
+I domini sono divisi per **ciclo di vita**, così git diffa solo ciò che cambia:
+
+```
+data/canonico/giochi.json              anagrafica, 1 oggetto per gioco (ordine uid)
+data/canonico/releases.json            TUTTE le uscite regionali (anche le non agganciate)
+data/canonico/riferimenti.json         costanti, tassi di cambio, fonti
+data/canonico/prezzi/prezzi-YYYY.ndjson  prezzi: log append-only, una riga per evento
+data/canonico/prezzi/prezzi_corrente.json  snapshot = fold(log), cache di lettura
+```
 
 ```
 fetch_*.py          raccolgono le fonti            -> data/fonti/*.json
 ingest.py           unifica e filtra i fisici        -> data/catalogo-grezzo.json
-importa.py          scrive nel database             -> db/catalogo.sqlite   (fonte di verità)
-applica_modifiche.py applica le correzioni manuali  -> db/catalogo.sqlite   (in coda a importa)
-esporta.py          deriva il payload               -> data/catalogo.json
-build.py            incorpora i dati nel template   -> app/index.html       (artefatto pubblicato)
+canonico.py         legge i domini, fonde i prezzi   (la logica condivisa)
+esporta.py          ricostruisce il payload           -> data/catalogo.json
+build.py            incorpora i dati nel template     -> app/index.html       (artefatto pubblicato)
 verify.py           il gate: esce non-zero al primo problema
 ```
 
@@ -87,13 +97,16 @@ verify.py           il gate: esce non-zero al primo problema
 git clone https://github.com/EngineerDogIta/switch-price-checker.git
 cd switch-price-checker
 
-python3 scripts/db.py init        # applica le migrazioni (idempotente)
-python3 scripts/esporta.py        # database -> data/catalogo.json
+python3 scripts/esporta.py        # canonico -> data/catalogo.json
 python3 scripts/build.py          # data/catalogo.json -> app/index.html
 python3 scripts/verify.py; echo "exit=$?"
 
 python3 -m unittest discover -s tests -t .
 ```
+
+**Il canonico (`data/canonico/`) è la fonte di verità: il payload si rigenera, non si modifica a mano.**
+Le soglie del catalogo (tolleranza, soglia in euro) vivono in `riferimenti.json`, fuori dal codice.
+Le modifiche al catalogo sono **manuali** e passano da una pull request (vedi sotto).
 
 **I test nel browser** (`tests/test_selenium.py`) guidano l'app vera — aprono `index.html`, digitano,
 cliccano e leggono il DOM calcolato — e coprono i percorsi d'uso e la resa a 1200px e a 390px. Sono
@@ -110,39 +123,45 @@ python3 -m venv .venv
 e la pipeline resta a sola libreria standard. Un job in `.github/workflows/test.yml` li esegue con il
 Chrome del runner.
 
-**Il database è la fonte di verità: il JSON si rigenera, non si modifica a mano.** Le soglie del catalogo
-(tolleranza, soglia in euro) vivono nella tabella `costante` del database, fuori dal codice.
-
 ### Correggere un gioco
 
-Le correzioni non si fanno sul database binario (che non è revisionabile come diff) ma su un piccolo
-file di testo per gioco, in `data/modifiche/<nome>.json`. Il database viene **rigenerato** applicando
-quei file *dopo* l'import delle fonti, così l'ultima parola spetta a chi ha corretto:
+Le correzioni sono **manuali** ed è **git** la revisione: si edita il dominio canonico, non un database.
+Non esiste più un generatore automatico (le Action con SQLite sono state rimosse).
 
 ```bash
-python3 scripts/genera_modifica.py --search "mario kart"   # trova l'uid
-python3 scripts/genera_modifica.py --uid nsw1:AACCA         # scheletro con i valori correnti
-# ... compila 'motivo' e almeno una voce in 'modifiche' ...
-python3 scripts/verifica_modifica.py data/modifiche/*.json  # le regole, prima del DB
-python3 scripts/applica_modifiche.py                        # applica al database
-python3 scripts/stato_db.py                                 # impronta logica del catalogo
+# 1. trova l'uid del gioco
+python3 - <<'PY'
+import json
+for g in json.load(open("data/canonico/giochi.json")):
+    if "mario kart" in g["titolo_norm"]: print(g["uid"], g["titolo"])
+PY
+
+# 2. edita il dominio giusto:
+#    - anagrafica (editore, data, edizione, cart_id...)  -> data/canonico/giochi.json
+#    - una uscita regionale                              -> data/canonico/releases.json
+#    - un prezzo                                         -> appendi un evento a
+#      data/canonico/prezzi/prezzi-<anno>.ndjson, poi rigenera lo snapshot
+#    - soglie / tassi / fonti                            -> data/canonico/riferimenti.json
+
+# 3. rigenera lo snapshot dei prezzi e verifica
+python3 - <<'PY'
+import sys; sys.path.insert(0, "scripts")
+import canonico, json
+ev = canonico.leggi_log_prezzi("data/canonico/prezzi")
+snap = canonico.fold_prezzi(ev)
+canonico.scrivi_atomico("data/canonico/prezzi/prezzi_corrente.json",
+    json.dumps(snap, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+PY
+python3 scripts/verify.py          # il gate: vincoli di forma e integrità
+python3 -m unittest discover -s tests -t .
+python3 scripts/esporta.py && python3 scripts/build.py
 ```
 
-Ogni modifica dichiara un `motivo`, la `fonte` e la `data_lettura`; i tipi di osservazione, il dominio
-dei `cart_id` e la cifra di controllo degli EAN sono verificati **prima** che il valore tocchi il
-database. Le fonti delle correzioni manuali (`manuale`, `manuale_prezzo`) arrivano con la migrazione
-`0006`. L'applicazione è **idempotente**: applicare due volte gli stessi file dà lo stesso catalogo.
-
-Chi non usa git può compilare la scheda **«Correggi un gioco»** (una Issue Form): aprendo la
-issue, `genera-modifica.yml` trasforma le risposte in un overlay e propone da sé la pull request, che
-tocca **solo** `data/modifiche/`. Non serve conoscere il JSON.
-
-In una pull request la catena è automatica: `valida-modifiche.yml` applica gli overlay a una copia di
-lavoro del database, esegue `health`, rigenera payload e artefatto, fa passare `verify.py` e la suite,
-e pubblica un'anteprima. Dopo il merge, `rigenera-db.yml` esegue la stessa catena sul branch `main`,
-committa `db/catalogo.sqlite` e `app/index.html` (incrementando `CACHE` in `app/sw.js` solo se
-l'artefatto è cambiato) e ripubblica. I file binari **non si modificano mai in una PR**: li scrive solo
-il bot, così non si creano conflitti.
+La validazione è in **`scripts/verify.py`** (`verifica_domini`): enum, dominio dei `cart_id`, formato
+delle date, cifra di controllo degli EAN, integrità referenziale (nessun figlio senza padre, nessun
+prezzo di un gioco inesistente) e la monotonia del log prezzi. Il log è **append-only**: una sostituzione
+non cancella l'evento vecchio, lo marca `superato`; il valore corrente è sempre l'ultimo evento per
+`(uid, tipo, fonte)`.
 
 La build è **idempotente**: due esecuzioni consecutive producono lo stesso `sha256` di `app/index.html`.
 `app/sw.js` va aggiornato nel campo `CACHE` a ogni modifica di `style.css`, `app.js` o dei dati, altrimenti
@@ -164,20 +183,19 @@ fotocamera servono `https://` o `localhost`.
 │   ├── style.css
 │   ├── sw.js             #   service worker: precache e funzionamento offline
 │   └── vendor/           #   decoder barcode (WebAssembly, pinnato in locale)
-├── db/
-│   ├── catalogo.sqlite   #   fonte di verità, versionata
-│   ├── schema.sql        #   DDL corrente
-│   └── migrazioni/       #   0001..0006, applicate in ordine da db.py init
+├── data/
+│   ├── canonico/         #   FONTE DI VERITÀ, versionata, curata a mano
+│   │   ├── giochi.json   #     anagrafica, 1 oggetto per gioco
+│   │   ├── releases.json #     tutte le uscite regionali
+│   │   ├── riferimenti.json #  costanti, tassi, fonti
+│   │   └── prezzi/       #     log append-only + snapshot corrente
+│   └── fonti/            #   dati grezzi delle fonti (rigenerabili, non versionati)
 ├── scripts/              #   pipeline dei dati (Python 3, sola libreria standard)
-├── tests/                #   suite (427 test, di cui 25 nel browser)
-├── data/                 #   dati di lavoro, rigenerabili e non versionati
-│   └── modifiche/        #   correzioni per-gioco (testo, VERSIONATE)
+├── tests/                #   suite (340 test, di cui alcuni nel browser)
 └── .github/
-    ├── workflows/        #   test.yml, valida-modifiche.yml, rigenera-db.yml,
-    │                     #   genera-modifica.yml, pages.yml
-    ├── ISSUE_TEMPLATE/   #   "Correggi un gioco": la scheda per-elemento
+    ├── workflows/        #   test.yml, pages.yml
     ├── pull_request_template.md
-    └── CODEOWNERS        #   DB, artefatto e modifiche passano da una review
+    └── CODEOWNERS        #   canonico e artefatto passano da una review
 ```
 
 ---
@@ -197,7 +215,7 @@ comprese quelle che pesano poco.
 | Deku Deals | listino della cartuccia, listino digitale, minimo in negozio | 3355 (1138 + 1064 + 1153) |
 | CeX Italia | prezzo di rivendita, permuta, acquisto in contanti | 2263 |
 | Vinted | mediana dell'usato fra privati: **un tentativo**, vedi sotto | 15 |
-| `api.frankfurter.app` | tassi di riferimento BCE, memorizzati nel database | 2 (USD, GBP) |
+| `api.frankfurter.app` | tassi di riferimento BCE, memorizzati nel canonico | 2 (USD, GBP) |
 
 ### Catalogo e uscite fisiche
 
@@ -212,7 +230,7 @@ Vinted contribuisce **15 giochi su 2919** (0,5%), e li teniamo come **tentativo 
 consolidata. La mediana dell'usato fra privati richiede almeno **3 annunci comparabili**.
 
 Il conto, per intero: da **171 annunci** raccolti, **24 titoli** raggiungono la soglia dei 3 comparabili. Di
-questi **18 si agganciano** a un titolo di catalogo e **15 arrivano nel database**. Le due cause del divario
+questi **18 si agganciano** a un titolo di catalogo e **15 arrivano nel catalogo**. Le due cause del divario
 sono diverse:
 
 - **6 titoli non si agganciano affatto**: gli annunci sono scritti a mano dai venditori e arrivano con la coda

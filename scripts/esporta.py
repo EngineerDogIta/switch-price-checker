@@ -1,126 +1,61 @@
-"""DB -> data/catalogo.json. Riproduce il contratto che app.js legge (vedi piano §5).
-Nessun derivato e' salvato: ancora* si ricalcola qui, in un solo punto."""
-import json, os, re, sys
+"""Domini canonici -> `data/catalogo.json` (il payload che `app.js` legge).
+
+Il database SQLite non esiste piu': la FONTE di verita' e' `data/canonico/`
+(vedi docs/plans/canonico-migrazione.md). Questo script ricostruisce le righe annidate
+dai domini e scrive il payload, che e' un DERIVATO — non si modifica a mano.
+
+L'ordine delle righe e' `uid` (deterministico). Il payload storico era ordinato per
+`rowid` (artefatto d'import): il contenuto e' identico, cambia solo l'ordine dell'array.
+
+Usage:
+    esporta.py [--dominio data/canonico] [--out data/catalogo.json]
+"""
+import argparse, datetime, json, os, sys
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from db import apri, chiudi, DB
-from prezzo import media_listini_fisici
+from canonico import DOMINIO, confronta, etichetta, leggi, ricostruisci, scrivi_atomico
+
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = os.path.join(BASE, "data", "catalogo.json")
 
-def etichetta(tipo, n, fonte):
-    if tipo == "listino_fisico":   return "listino cartuccia"
-    if tipo == "listino_digitale": return "listino eShop (edizione digitale)"
-    if tipo == "minimo_negozio_oggi":
-        k = n or 1
-        return f"minimo in negozio oggi ({k} offert{'a' if k == 1 else 'e'})"
-    if tipo == "usato_negozio":    return "Vendita usato"
-    if tipo == "acquisto_contanti":return "Acquisto contanti"
-    if tipo == "permuta":          return "Permuta"
-    if tipo == "usato_mediano":
-        return f"usato mediano su {n} annunci Vinted"
-    return tipo.replace("_", " ")          # tipo nuovo: non rompe la resa
+# `etichetta` e' ri-esportata: la usavano i test e `canonico.py`. Ora vive in
+# `canonico.py` (unica implementazione); qui resta come alias per non rompere l'import.
+__all__ = ["etichetta", "esporta", "main"]
 
 
-def esporta(c):
-    cost = {r["chiave"]: json.loads(r["valore"]) for r in c.execute("SELECT chiave,valore FROM costante")}
-    ancore = {k: cost[k] for k in ("tolleranza","soglia_eur","soglia_dispersione","min_comparabili_usato")
-              if k in cost}
-    for k in ("nota_tolleranza","nota_soglia_eur","nota_ancora"):
-        if k in cost: ancore[k] = cost[k]
-    # I tassi di cambio sono DATI per l'app: le permettono di convertire in euro i prezzi
-    # di fonti estere (CeX UK vende in sterline) SENZA rete, che e' il vincolo del progetto.
-    # Ogni tasso porta la sua data: un importo convertito con un cambio vecchio non e' lo
-    # stesso numero di un importo in euro, e l'app deve poterlo dire.
-    cambi = {r["valuta"]: {"tasso": r["tasso"], "data": r["data_lettura"], "fonte": r["fonte"]}
-             for r in c.execute("SELECT valuta,tasso,fonte,data_lettura FROM cambio ORDER BY valuta")}
-    righe = []
-    for g in c.execute("SELECT * FROM gioco ORDER BY rowid"):
-        oss = list(c.execute("SELECT tipo,valore,valuta,fonte,data_lettura,n FROM osservazione"
-                             " WHERE gioco_uid=? ORDER BY tipo,data_lettura", (g["uid"],)))
-        listini = [{"tipo": o["tipo"], "valore": o["valore"], "valuta": o["valuta"] or "EUR",
-                    "fonte": o["fonte"], "data_lettura": o["data_lettura"],
-                    "etichetta": etichetta(o["tipo"], o["n"], o["fonte"])}
-                   for o in oss if o["tipo"].startswith("listino_")]
-        stat = [{"tipo": o["tipo"], "valore": o["valore"], "valuta": o["valuta"] or "EUR",
-                 "n": o["n"], "fonte": o["fonte"], "data_lettura": o["data_lettura"],
-                 "etichetta": etichetta(o["tipo"], o["n"], o["fonte"])}
-                for o in oss if not o["tipo"].startswith("listino_")]
-        m = media_listini_fisici(listini)          # stessa funzione che usa il gate: una sola verita'
-        righe.append({
-            "id": g["uid"], "titolo": g["titolo"], "titolo_norm": g["titolo_norm"],
-            "piattaforma": g["piattaforma"], "cartuccia": g["supporto"] == "cartuccia",
-            "publisher": g["editore"], "data_uscita": g["data_uscita"] or "",
-            "boxart": g["boxart"], "barcode": [r["ean13"] for r in c.execute(
-                "SELECT ean13 FROM codice_a_barre WHERE gioco_uid=? ORDER BY ean13", (g["uid"],))],
-            "listini": listini, "statistiche": stat,
-            "ancora": m["ancora"], "ancora_tipo": "listino_medio", "ancora_n_listini": m["n"],
-            "ancora_valuta": m.get("valuta") or "EUR",
-            "ancora_fonte_unica": len({l["fonte"] for l in listini if l["tipo"] == "listino_fisico"}) == 1,
-            "ancora_dispersione": m["dispersione"], "ancora_incerta": bool(m["incerta"]),
-            "note": "", "cart_id": g["cart_id"], "codice_gioco": g["codice_nintendo"],
-            "numero_catalogo": g["numero_catalogo"], "edizione": g["edizione"],
-            "edizione_limitata": bool(g["edizione_limitata"]), "regione_edizione": g["regione_edizione"],
-            "tirature": [[r["tipo"], r["quantita"]] for r in c.execute(
-                "SELECT tipo,quantita FROM tiratura WHERE gioco_uid=?", (g["uid"],))],
-            # La REGIONE DELL'ETICHETTA: il suffisso del `cart_id` (EUR/USA/JPN/...).
-            # E' un fatto della scatola, non un'opinione: si ricava dal `cart_id`, non
-            # si deduce dal titolo. `None` quando il `cart_id` manca (563 giochi) e
-            # l'app lo dichiara assente invece di inventarlo.
-            "regione_cartuccia": (g["cart_id"] or "").rsplit("-", 1)[-1] if g["cart_id"] else None,
-            "uscite_regionali": uscite_di(c, g["cart_id"]),
-        })
-    out = {"generato": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
-           "data_lettura": cost.get("data_lettura") or __import__("datetime").date.today().isoformat(),
-           "ancore": ancore, "cambi": cambi, "righe": righe}
+def esporta(dominio=DOMINIO):
+    """Il payload completo, con i metadati di pubblicazione `generato`/`data_lettura`
+    (che cambiano a ogni run: non sono dati e non entrano nella parita')."""
+    out = ricostruisci(dominio)
+    return {
+        "generato": datetime.datetime.now().isoformat(timespec="seconds"),
+        "data_lettura": datetime.date.today().isoformat(),
+        **out,
+    }
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Canonico -> data/catalogo.json")
+    ap.add_argument("--dominio", default=DOMINIO)
+    ap.add_argument("--out", default=DEST)
+    ap.add_argument("--baseline", default=None,
+                    help="payload di riferimento: verifica la parita' per contenuto")
+    a = ap.parse_args(argv)
+    print(f"canonico: {a.dominio}")
+    out = esporta(a.dominio)
     txt = json.dumps(out, ensure_ascii=False, indent=1)
-    if "</script>" in txt: raise SystemExit("payload con '</script>': romperebbe l'HTML")
-    open(DEST, "w", encoding="utf-8").write(txt)
-    return righe
-
-
-def uscite_di(c, cart_id):
-    """Le uscite regionali che condividono il CODICE BASE del `cart_id` del gioco.
-
-    Perche' il codice base e non il `cart_id` intero: l'utente vuole vedere le
-    VARIANTI DI REGIONE dello stesso gioco. Minecraft e' LA-H-AEUCA-EUR (EU e AUS),
-    -JPN (JP e KOR) e -USA (US): filtrare sul `cart_id` intero mostrerebbe una regione
-    sola e le altre tre sparirebbero.
-
-    `regione` e' la REGIONE DELL'ETICHETTA (dove e' stampata la confezione), NON il
-    paese di vendita: `LA-H-<CODICE>-EUR` copre l'Unione Europea E l'Australia
-    (misurato: le uscite AUS hanno quasi sempre lo stesso `cart_id` delle EU). Per
-    questo l'app non scrive mai «italiana» o «spagnola»: le uscite IT nella fonte
-    sono 0.
-    """
-    if not cart_id or "-" not in cart_id:
-        return []
-    # Il `cart_id` ha QUATTRO parti: `LA-H-<CODICE>-<REGIONE>` (es. LA-H-AEUCA-EUR).
-    # Il codice base e' tutto tranne l'ULTIMA parte. Sbagliarlo (prendendo le prime
-    # due) da' `LA-H`, che come prefisso matcha OGNI uscita della tabella: e' successo,
-    # e il payload e' esploso a 1,9 GB con 3527 uscite su ogni gioco.
-    base = cart_id.rsplit("-", 1)[0]
-    return [
-        {"regione": r["regione"], "cart_id": r["cart_id"], "edizione": r["edizione"],
-         "numero_lp": r["numero_lp"], "stato": r["stato"], "data_uscita": r["data_uscita"],
-         "fonte": r["fonte"], "data_lettura": r["data_lettura"]}
-        for r in c.execute(
-            """SELECT regione, cart_id, edizione, numero_lp, stato, data_uscita,
-                      fonte, data_lettura
-                 FROM uscita_regionale
-                WHERE cart_id LIKE ? || '-%' ESCAPE '\\'
-                ORDER BY regione, edizione""", (base.replace("%", "\\%").replace("_", "\\_"),))
-    ]
-
-
-def main(percorso=DB):
-    print(f"DB: {percorso}")
-    c = apri(percorso)
-    righe = esporta(c)
-    # chiudi() consolida il WAL: l'esportatore e' l'ultimo che tocca il DB nella pipeline,
-    # ed e' il punto in cui il file tracciato deve coincidere con quello su disco.
-    chiudi(c)
-    print(f"  scritto {DEST}: {len(righe)} righe")
-    print(f"  ancora: {sum(1 for r in righe if r['ancora'] is not None)}")
+    if "</script>" in txt:
+        raise SystemExit("payload con '</script>': romperebbe l'HTML")
+    scrivi_atomico(a.out, txt)
+    con_ancora = sum(1 for r in out["righe"] if r["ancora"] is not None)
+    print(f"  scritto {a.out}: {len(out['righe'])} righe")
+    print(f"  ancora: {con_ancora}")
+    if a.baseline:
+        ok, dif, ordine = confronta(out, leggi(a.baseline))
+        print("PARITA':", "OK" if ok else "FALLITA", "| ordine righe identico:", ordine)
+        for d in dif[:20]:
+            print("  -", d)
+        return 0 if ok else 1
     return 0
 
 

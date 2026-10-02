@@ -70,22 +70,21 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
     # Misurato: **0 righe del baseline assenti dall'export**, 0 barcode persi, 0 listini svuotati.
     ANCORE_MIGLIORATE_ATTESE = 9
     NUOVE_RIGHE_ATTESE = 8
-    # Le correzioni manuali (data/modifiche/*.json, applicate in coda all'import)
-    # cambiano un VALORE senza perdere nulla: gli scostamenti puntuali dal baseline non
-    # sono piu' fissabili a un numero esatto, o una correzione legittima farebbe rosso il
-    # gate delle PR. Cio' che resta invariante e' la NON-PERDITA (righe, barcode, listini,
-    # ancore che non diventano None); le differenze di solo valore sono ammesse entro un
-    # tetto che le distingue da un guasto diffuso.
+    # Le correzioni manuali (editate nei domini canonici) cambiano un VALORE senza perdere
+    # nulla: gli scostamenti puntuali dal baseline non sono piu' fissabili a un numero
+    # esatto, o una correzione legittima farebbe rosso il gate delle PR. Cio' che resta
+    # invariante e' la NON-PERDITA (righe, barcode, listini, ancore che non diventano None);
+    # le differenze di solo valore sono ammesse entro un tetto che le distingue da un guasto.
     TOLLERANZA_CORREZIONI = 50
 
     @classmethod
     def setUpClass(cls):
-        """Produce l'export dal DB nella directory temporanea. Se il DB o le sue dipendenze non
-        ci sono (clone appena fatto, pipeline non ancora eseguita), si SALTA con un messaggio
-        chiaro invece di fallire: un test che pretende lo stato di lavoro locale non e' un test."""
+        """Produce l'export dal CANONICO nella directory temporanea. Se il canonico non c'e'
+        (checkout incompleto), si SALTA con un messaggio chiaro invece di fallire: il
+        canonico e' versionato, quindi in un clone normale c'e'."""
         import tempfile as _t  # noqa: F401  (il modulo e' importato in testa)
-        if not os.path.exists(os.path.join(BASE, "db", "catalogo.sqlite")):
-            raise unittest.SkipTest("db/catalogo.sqlite assente: esegui prima scripts/db.py init + importa.py")
+        if not os.path.exists(os.path.join(BASE, "data", "canonico", "giochi.json")):
+            raise unittest.SkipTest("data/canonico/ assente: il canonico e' versionato")
         r = subprocess.run([sys.executable, os.path.join(BASE, "scripts", "esporta.py")],
                            cwd=BASE, capture_output=True, text=True)
         if r.returncode != 0 or not os.path.exists(os.path.join(BASE, "data", "catalogo.json")):
@@ -165,25 +164,22 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
             self.assertEqual(tipi_oggi - tipi_export, set(),
                              f"{k}: un tipo di listino e' sparito del tutto: {sorted(tipi_oggi - tipi_export)}")
 
-    def test_l_ordine_delle_righe_e_riprodotto(self):
-        """L'ordine attuale NON e' alfabetico: e' l'ordine di inserimento. ORDER BY rowid lo riproduce.
+    def test_le_righe_sono_ordinate_per_uid_e_nessuna_e_persa(self):
+        """L'export e' ordinato per `uid` (deterministico), non piu' per `rowid`.
 
-        Confrontato sulle chiavi di contenuto: l'`id` cambia (vedi docstring della classe), la
-        POSIZIONE della riga no. Misurato: 2911/2911 posizioni con la stessa (piattaforma, titolo_norm).
+        Il payload storico era ordinato per `rowid` (artefatto d'import, non un fatto). Il
+        canonico e' `uid`-sorted: cambia l'ordine dell'array, non il contenuto. L'invariante
+        che conta — nessuna riga del baseline persa — resta verificata qui; l'ordine relativo
+        del baseline non e' piu' un invariante.
         """
         b, e = self._carica()
-        # Le righe nuove (dall'ultimo censimento) si inseriscono in coda: le 2911 del baseline
-        # devono comparire nello STESSO ORDINE relativo, non necessariamente nelle stesse posizioni
-        # assolute. Si confronta la SOTTOSEQUENZA dei comuni.
         kexp = [self._chiave(g) for g in e]
+        self.assertEqual([g["id"] for g in e], sorted(g["id"] for g in e),
+                         "l'export non e' ordinato per uid: la build non e' deterministica")
         posizione = {k: i for i, k in enumerate(kexp)}
         kb = [self._chiave(g) for g in b]
         self.assertTrue(all(k in posizione for k in kb),
                         "una riga del baseline non compare nell'export: e' un dato PERSO")
-        indici = [posizione[k] for k in kb]
-        self.assertEqual(indici, sorted(indici),
-                         "l'ordine relativo delle righe del baseline NON e' riprodotto: "
-                         "l'export non usa ORDER BY rowid")
         self.assertEqual(len(kexp) - len(kb), self.NUOVE_RIGHE_ATTESE,
                          f"righe nuove: {len(kexp) - len(kb)} (atteso {self.NUOVE_RIGHE_ATTESE})")
 
