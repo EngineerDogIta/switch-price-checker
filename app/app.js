@@ -248,6 +248,81 @@ function minimoNegozio(g) {
   return s ? { valore: s.valore, n: s.n || 0, fonte: s.fonte, data: s.data_lettura } : null;
 }
 
+function bloccoAnagrafica(g) {
+  /* LA SCHEDA DEL GIOCO: cosa il database SA di questa cartuccia, e da dove lo sa.
+
+     PERCHE' ESISTE. Il DB conservava quattro informazioni che il payload scartava in
+     silenzio e la scheda non diceva: la scheda ufficiale (`url_nintendo`, 2283 giochi),
+     da cosa il gioco e' identificato (`stato_identita` / `identita_chiave`), la
+     provenienza di un prezzo importato da un overlay (`provenienza`, 196) e il valore
+     originale di un `cart_id` che non era un codice (`cart_id_grezzo`, 47). Un dato che
+     nessuno puo' leggere non e' un dato.
+
+     E' UNA TABELLA DI FATTI, NON DI GIUDIZI. Ogni riga e' soggetto + valore + provenienza;
+     nessun aggettivo, nessun verbo all'imperativo (il vocabolario vietato vale qui come
+     altrove, e `tests/test_anagrafica.py` lo verifica su questo blocco).
+
+     UN DATO ASSENTE NON DIVENTA UNA RIGA VUOTA: `url_nintendo` manca su 832 giochi, e li'
+     la riga NON compare. Un trattino al posto di un URL sarebbe peggio di nessuna riga,
+     perche' sembrerebbe un dato. E' la stessa regola della regione dell'etichetta, che
+     pero' DICHIARA l'assenza perche' li' l'assenza e' un fatto che cambia l'acquisto.
+
+     `nsw2` senza identificatore e' il caso che conta: `identita_chiave = provvisoria`
+     significa che il gioco e' identificato dal TITOLO, non da un codice — e chi compra
+     deve saperlo, perche' il prezzo potrebbe appartenere a un'altra scatola. Si dice
+     cosi', senza allarmismi: e' una dichiarazione di provenienza, non un avviso.
+     */
+  const righe = [];
+
+  /* 1. La scheda ufficiale: si LINK A, non si cita. E' un fatto verificabile, e la
+        provenienza di un dato si mostra rendendolo raggiungibile. `rel="noopener"` su un
+        link esterno aperto in una scheda nuova: senza, la pagina aperta puo' manipolare
+        questa (`window.opener`). */
+  if (g.url_nintendo) {
+    righe.push(`<li><span class="lato">Scheda ufficiale
+      <span class="meta">nintendo.com</span></span>
+      <strong><a href="${g.url_nintendo}" target="_blank" rel="noopener">apri</a></strong></li>`);
+  }
+
+  /* 2. Da cosa e' identificato il gioco. `codice`/`codice+data`/`ean` sono identificatori
+        forti (un codice stampato sulla scatola); `provvisoria` e' il titolo. */
+  const IDENT = {
+    "codice": "dal codice della cartuccia",
+    "codice+data": "dal codice della cartuccia, con la data",
+    "ean": "dal codice a barre",
+    "provvisoria": "dal titolo: nessun codice nella fonte",
+  };
+  if (g.identita_chiave) {
+    righe.push(`<li><span class="lato">Identificazione
+      <span class="meta">${g.stato_identita === "confermata" ? "confermata da un codice" : "non confermata"}</span></span>
+      <strong>${IDENT[g.identita_chiave] || g.identita_chiave}</strong></li>`);
+  }
+
+  /* 3. Il valore originale di un `cart_id` che non era un codice (un nome di editore, 47
+        giochi): il campo della fonte non ha il formato `LA-H-<CODICE>-<REGIONE>` e il valore
+        si conserva invece di perderlo. Si dichiara che NON e' un codice, o sembrerebbe tale. */
+  if (g.cart_id_grezzo) {
+    righe.push(`<li><span class="lato">Valore originale della fonte
+      <span class="meta">non è un codice cartuccia</span></span>
+      <strong>${g.cart_id_grezzo}</strong></li>`);
+  }
+
+  /* 4. La provenienza di un prezzo che non viene da un listino automatico ma da un
+        inserimento (un overlay della fonte Deku). Lo `slug` permette di risalire alla riga
+        esatta: senza, il numero non e' verificabile (regola P5). */
+  if (g.provenienza && g.provenienza.slug) {
+    righe.push(`<li><span class="lato">Riga di origine
+      <span class="meta">${fonteLeggibile(g.provenienza.fonte)}</span></span>
+      <strong>${g.provenienza.slug}</strong></li>`);
+  }
+
+  if (!righe.length) return "";
+  return `<details class="anagrafica">
+    <summary>Scheda del gioco (${righe.length})</summary>
+    <ul class="prezzi">${righe.join("")}</ul>
+  </details>`;
+}
+
 function bloccoScatola(g) {
   /* LA «SCHEDA DELLA SCATOLA»: cosa c'e' dentro la confezione, per REGIONE.
      Sta in un <details> perche' e' un DETTAGLIO: l'utente ha chiesto di accorpare
@@ -440,6 +515,7 @@ function renderRisultato(g, prezzo, registra) {
         <h3>Altre statistiche</h3><ul class="prezzi">${bloccoStatistiche(g)}</ul>
         ${g.note ? `<p class="nota">${g.note}</p>` : ""}
       </details>` : ""}
+      ${bloccoAnagrafica(g)}
       ${bloccoScatola(g)}
     </article>`;
   /* Aggancio diretto dopo il render (stesso pattern di mostraLista e renderStorico):

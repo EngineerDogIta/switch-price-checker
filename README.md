@@ -54,6 +54,10 @@ un trattino lungo — `—` — invece di inventare una cifra.
 - **1457 giochi su 3115 hanno un listino fisico**; per gli altri la cifra di testa è `—` e restano leggibili
   le statistiche raccolte. È un fatto di copertura dei dati, non un difetto dell'interfaccia.
 - **I dati non sono live**: ogni prezzo riporta la propria `data_lettura`.
+- **Ogni gioco porta la sua anagrafica**: la scheda ufficiale (`url_nintendo`, 2283 giochi su 3115),
+  da cosa è identificato l'aggancio (`identita_chiave`: codice, EAN, o titolo), la riga di origine
+  di un prezzo inserito a mano (196 uscite di Deku) e il valore originale di un `cart_id` che non
+  era un codice (47). Un campo assente **non si mostra**, non diventa un trattino.
 - **Su iPhone** Safari non espone `BarcodeDetector`: la lettura usa un decoder WebAssembly incluso
   nell'app. Un codice piccolo o sfocato può non essere leggibile.
 

@@ -309,6 +309,23 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 .scatola .prezzi li strong { font-size: .84rem; font-weight: 400; color: var(--testo);
        text-align: right; max-width: 62%; }
 
+/* ---------- l'anagrafica del gioco (dettaglio, in <details>) ---------- */
+/* Stessa forma del blocco della scatola: etichetta a sinistra, valore a destra. Il valore
+   puo' essere un LINK (la scheda ufficiale): si sottolinea, perche' un collegamento che
+   sembra testo non si trova. */
+.anagrafica { margin-top: 14px; }
+.anagrafica summary { cursor: pointer; color: var(--testo); font-size: .88rem; font-weight: 600;
+       padding: 10px 2px; min-height: var(--tocco); display: flex; align-items: center; }
+.anagrafica summary:hover { color: var(--testo); }
+.anagrafica .prezzi { margin: 0; }
+.anagrafica .prezzi li { padding: 9px 2px; }
+.anagrafica .prezzi li .lato { color: var(--testo); font-size: .84rem; font-weight: 600; }
+.anagrafica .prezzi li .lato .meta { display: block; color: var(--tenue); font-size: .82rem;
+       font-weight: 400; }
+.anagrafica .prezzi li strong { font-size: .84rem; font-weight: 400; color: var(--testo);
+       text-align: right; max-width: 62%; overflow-wrap: anywhere; }
+.anagrafica .prezzi li strong a { color: var(--testo); text-decoration: underline; }
+
 /* ---------- DESKTOP: la stessa interfaccia, lista a sinistra e dettaglio a destra ---------- */
 /* Il mobile e' il caso d'uso reale (in negozio, col telefono in mano) e non cambia di
    una virgola: TUTTO quello che segue vive dentro la media query. Se una di queste

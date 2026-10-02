@@ -21,6 +21,32 @@ def etichetta(tipo, n, fonte):
     return tipo.replace("_", " ")          # tipo nuovo: non rompe la resa
 
 
+def extra(campo):
+    """Una chiave di `gioco.extra_json`, o None. UNICA lettura: `extra_json` e' testo e un
+    valore corrotto non deve far cadere l'export (un `json.loads` nudo solleverebbe)."""
+    if not campo:
+        return None
+    try:
+        return (json.loads(campo) or {}).get("dato")
+    except (ValueError, TypeError):
+        return None
+
+
+def valore_extra(campo, chiave):
+    """Una chiave qualsiasi di `extra_json` (es. `cart_id_grezzo`), o None.
+
+    PERCHE' NON E' UNA COLONNA. Questi campi vivono in `extra_json` per la scelta dello
+    schema (YAGNI): sono rari e non interrogati. Ma erano anche ILLEGGIBILI — conservati
+    nel DB e assenti dal payload — e un dato che nessuno puo' leggere non e' un dato.
+    """
+    if not campo:
+        return None
+    try:
+        return (json.loads(campo) or {}).get(chiave)
+    except (ValueError, TypeError):
+        return None
+
+
 def esporta(c):
     cost = {r["chiave"]: json.loads(r["valore"]) for r in c.execute("SELECT chiave,valore FROM costante")}
     ancore = {k: cost[k] for k in ("tolleranza","soglia_eur","soglia_dispersione","min_comparabili_usato")
@@ -58,6 +84,22 @@ def esporta(c):
             "ancora_fonte_unica": len({l["fonte"] for l in listini if l["tipo"] == "listino_fisico"}) == 1,
             "ancora_dispersione": m["dispersione"], "ancora_incerta": bool(m["incerta"]),
             "note": "", "cart_id": g["cart_id"], "codice_gioco": g["codice_nintendo"],
+            # L'ANAGRAFICA DEL GIOCO. Quattro informazioni che il DB aveva e il payload
+            # scartava in silenzio (regola di scripts/build.py: le chiavi sono esplicite).
+            # Ognuna si dichiara ASSENTE quando non c'e': mai un valore inventato.
+            #   url_nintendo    la scheda ufficiale: un FATTO verificabile, non una stringa
+            #                   da citare (manca su 832 giochi su 3115)
+            #   stato_identita / identita_chiave  DA COSA il gioco e' identificato (codice,
+            #                   EAN, o titolo provvisorio): dice quanto fidarsi dell'aggancio
+            #   provenienza     da dove viene un prezzo importato da un overlay (lo slug
+            #                   della fonte): senza, il numero non si puo' risalire
+            #   cart_id_grezzo  il valore originale di un `cart_id` che NON era un codice
+            #                   (un nome di editore, 47 giochi): il dato era conservato e
+            #                   invisibile
+            "url_nintendo": g["url_nintendo"],
+            "stato_identita": g["stato_identita"], "identita_chiave": g["identita_chiave"],
+            "provenienza": extra(g["extra_json"]),
+            "cart_id_grezzo": valore_extra(g["extra_json"], "cart_id_grezzo"),
             "numero_catalogo": g["numero_catalogo"], "edizione": g["edizione"],
             "edizione_limitata": bool(g["edizione_limitata"]), "regione_edizione": g["regione_edizione"],
             "tirature": [[r["tipo"], r["quantita"]] for r in c.execute(
