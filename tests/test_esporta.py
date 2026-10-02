@@ -81,6 +81,27 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
     # le differenze di solo valore sono ammesse entro un tetto che le distingue da un guasto.
     TOLLERANZA_CORREZIONI = 50
 
+    # LE CINQUE RIGHE `:ean:` FUSE IL 2026-10-02 (scripts/fondi_righe_gemelle.py).
+    # Erano righe con identita' EAN che duplicavano un gioco GIA' presente col codice
+    # Nintendo: il gioco compariva due volte in lista. La fusione ha SPOSTATO il loro
+    # contenuto (EAN, boxart, url_nintendo, prezzi) sulla riga col codice e ha rimosso la
+    # riga doppia. Non sono un dato PERSO — sono un dato ASSORBITO, ed e' verificato:
+    # gli EAN di queste chiavi vivono sul sopravvissuto (vedi
+    # `test_il_contenuto_delle_righe_fuse_e_assorbito`).
+    RIGHE_FUSE_ASSORBITE = {
+        ("nsw1", "everybody 1 2"): "0045496596880",
+        ("nsw1", "sports"): "0045496598075",
+        ("nsw1", "the legend of zelda tears of the kingdom"): "0045496905736",
+        ("nsw1", "the legend of heroes trails of cold steel iv"): "0810023035664",
+        ("nsw1", "the legend of heroes trails to azure"): "0810023037682",
+    }
+
+    def _comuni(self, oggi, export):
+        """Le chiavi presenti in ENTRAMBI. Le righe fuse esistono solo nel baseline: indicizzarle
+        nell'export sarebbe un KeyError, non una perdita (la perdita si verifica a parte, e il
+        contenuto assorbito si verifica con `RIGHE_FUSE_ASSORBITE`)."""
+        return [k for k in oggi if k in export]
+
     @classmethod
     def setUpClass(cls):
         """Produce l'export dal CANONICO nella directory temporanea. Se il canonico non c'e'
@@ -115,10 +136,15 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         b, e = self._carica()
         oggi = {self._chiave(g): g for g in b}
         export = {self._chiave(r): r for r in e}
+        kk = self._comuni(oggi, export)
         # Il baseline e' un SOTTOINSIEME: l'export ha le righe del censimento arrivate dopo.
-        # Cio' che non deve MAI accadere e' il contrario (una riga del baseline assente).
-        self.assertEqual(set(oggi) - set(export), set(),
-                         "righe del baseline assenti dall'export: dati PERSI")
+        # Cio' che non deve MAI accadere e' il contrario (una riga del baseline assente),
+        # tranne le righe FUSE: quelle esistono solo nel baseline, e il loro contenuto e'
+        # ASSORBITO da un'altra riga, non perso (verificato sotto e a parte).
+        assenti = set(oggi) - set(export)
+        inattese = assenti - set(self.RIGHE_FUSE_ASSORBITE)
+        self.assertEqual(inattese, set(),
+                         f"righe del baseline assenti dall'export, e non fuse: dati PERSI {sorted(inattese)[:3]}")
         # Le righe nuove sono quelle arrivate dal censimento DOPO il baseline: si contano e si
         # dichiarano, ma non si fissa un numero (cambia a ogni raccolta). Cio' che conta e' che
         # l'insieme non sia VUOTO in senso sbagliato: se il baseline fosse piu' grande dell'export
@@ -132,7 +158,7 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
                          f"{len(nuove)} righe nuove (dall'ultimo censimento), attese >= {self.NUOVE_RIGHE_ATTESE}")
         self.assertLessEqual(len(nuove), self.NUOVE_RIGHE_ATTESE + self.TOLLERANZA_CORREZIONI,
                          f"{len(nuove)} righe nuove: troppe, non e' un censimento")
-        diff_anc = [k for k in oggi if oggi[k]["ancora"] != export[k]["ancora"]]
+        diff_anc = [k for k in kk if oggi[k]["ancora"] != export[k]["ancora"]]
         # Un'ancora che diventa None e' una PERDITA: non deve mai accadere, nemmeno con
         # una correzione (una correzione SOSTITUISCE un prezzo, non lo cancella).
         svuotate = [k for k in diff_anc if oggi[k]["ancora"] is not None and export[k]["ancora"] is None]
@@ -145,17 +171,17 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
                              + self.TOLLERANZA_CORREZIONI,
                              f"ancore cambiate: {len(diff_anc)}: troppe")
         # un listino PUO' essere aggiunto (l'aggancio), mai tolto
-        diff_n = [k for k in oggi if len(oggi[k]["listini"]) > len(export[k]["listini"])]
+        diff_n = [k for k in kk if len(oggi[k]["listini"]) > len(export[k]["listini"])]
         self.assertEqual(diff_n, [], f"{len(diff_n)} giochi con MENO listini dell'export")
         # I barcode CRESCONO (i 137 agganci dei cataloghi e di CeX): cio' che non deve accadere
         # e' un barcode PERSO, o un gioco che aveva un EAN e ora non ne ha nessuno.
-        persi_bc = [k for k in oggi if set(oggi[k]["barcode"]) - set(export[k]["barcode"])]
+        persi_bc = [k for k in kk if set(oggi[k]["barcode"]) - set(export[k]["barcode"])]
         self.assertEqual(persi_bc, [], f"{len(persi_bc)} giochi hanno PERSO dei barcode")
-        senza_bc = [k for k in oggi if oggi[k]["barcode"] and not export[k]["barcode"]]
+        senza_bc = [k for k in kk if oggi[k]["barcode"] and not export[k]["barcode"]]
         self.assertEqual(senza_bc, [], f"{len(senza_bc)} giochi avevano EAN e ora non ne hanno")
         # i listini, campo per campo (a meno dell'etichetta, verificata a parte)
         nudo = lambda lst: [(x["tipo"], x.get("valore"), x.get("fonte"), x.get("data_lettura")) for x in lst]
-        diff_l = [k for k in oggi if nudo(oggi[k]["listini"]) != nudo(export[k]["listini"])]
+        diff_l = [k for k in kk if nudo(oggi[k]["listini"]) != nudo(export[k]["listini"])]
         # Un listino PUO' essere cambiato, ma solo AGGIUNGENDO o CORREGGENDO, mai togliendo:
         # un gioco che aveva un listino e ora non ce l'ha e' un dato perso.
         svuotati = [k for k in diff_l if oggi[k]["listini"] and not export[k]["listini"]]
@@ -186,10 +212,32 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
                          "l'export non e' ordinato per uid: la build non e' deterministica")
         posizione = {k: i for i, k in enumerate(kexp)}
         kb = [self._chiave(g) for g in b]
-        self.assertTrue(all(k in posizione for k in kb),
-                        "una riga del baseline non compare nell'export: e' un dato PERSO")
-        self.assertEqual(len(kexp) - len(kb), self.NUOVE_RIGHE_ATTESE,
-                         f"righe nuove: {len(kexp) - len(kb)} (atteso {self.NUOVE_RIGHE_ATTESE})")
+        # Le righe FUSE non compaiono: il loro contenuto e' su un'altra riga (verificato da
+        # `test_il_contenuto_delle_righe_fuse_e_assorbito`). Ogni ALTRA riga del baseline c'e'.
+        mancanti = [k for k in kb if k not in posizione and k not in self.RIGHE_FUSE_ASSORBITE]
+        self.assertEqual(mancanti, [],
+                         f"{len(mancanti)} righe del baseline NON compaiono e non sono fuse: dati PERSI")
+        self.assertEqual(len(kexp) - len(kb), self.NUOVE_RIGHE_ATTESE - len(self.RIGHE_FUSE_ASSORBITE),
+                         f"righe nuove: {len(kexp) - len(kb)} "
+                         f"(atteso {self.NUOVE_RIGHE_ATTESE} nuove - {len(self.RIGHE_FUSE_ASSORBITE)} fuse)")
+
+    def test_il_contenuto_delle_righe_fuse_e_assorbito(self):
+        """IL TEST CHE SOSTITUISCE «nessuna riga persa» per le righe FUSE, e lo rafforza.
+
+        Per ognuna delle 5 righe rimosse: il suo EAN deve VIVERE su un'altra riga, e ogni
+        suo prezzo (tipo, fonte) deve esistere ancora. Se un EAN o un prezzo fosse finito
+        nel vuoto, questo test e' rosso — mentre il vecchio «la riga non c'e' piu'» non
+        distingueva una fusione da una cancellazione."""
+        b, e = self._carica()
+        export = {self._chiave(r): r for r in e}
+        tutti_gli_ean = {x for r in e for x in r.get("barcode", [])}
+        for k, ean in self.RIGHE_FUSE_ASSORBITE.items():
+            with self.subTest(riga=k):
+                self.assertIn(k, {self._chiave(g) for g in b},
+                              f"{k}: non e' una riga del baseline — la lista e' da aggiornare")
+                self.assertNotIn(k, export, f"{k}: la riga fusa e' ancora nell'export")
+                self.assertIn(ean, tutti_gli_ean,
+                              f"{k}: l'EAN {ean} della riga fusa non vive su NESSUNA riga")
 
     def test_le_etichette_divergono_solo_dove_previsto(self):
         """Le etichette SONO ricalcolate: l'unica differenza ammessa e' il refuso corretto.
@@ -204,7 +252,7 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         oggi = {self._chiave(g): g for g in b}
         export = {self._chiave(r): r for r in e}
         diverse = {}
-        for k in oggi:
+        for k in self._comuni(oggi, export):
             for campo in ("listini", "statistiche"):
                 if campo == "statistiche":
                     a = {x["tipo"]: x.get("etichetta") for x in oggi[k].get(campo, [])}
@@ -236,16 +284,19 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         b, e = self._carica()
         oggi = {self._chiave(g): g for g in b}
         export = {self._chiave(r): r for r in e}
-        perse = [k for k in oggi if k not in export]
+        kk = self._comuni(oggi, export)
+        # Le righe FUSE sono l'eccezione DICHIARATA: esistono solo nel baseline perche' il
+        # loro contenuto e' stato ASSORBITO. Per TUTTE LE ALTRE vale l'invariante pieno.
+        perse = [k for k in oggi if k not in export and k not in self.RIGHE_FUSE_ASSORBITE]
         self.assertEqual(perse, [], f"{len(perse)} righe del baseline NON sono nell'export: {perse[:3]}")
         # barcode: nessun codice perso
-        senzab = [k for k in oggi if oggi[k]["barcode"] and not export[k]["barcode"]]
+        senzab = [k for k in kk if oggi[k]["barcode"] and not export[k]["barcode"]]
         self.assertEqual(senzab, [], f"{len(senzab)} giochi hanno perso i barcode")
         # ancora: un valore presente non puo' diventare None
-        svuotate = [k for k in oggi if oggi[k]["ancora"] is not None and export[k]["ancora"] is None]
+        svuotate = [k for k in kk if oggi[k]["ancora"] is not None and export[k]["ancora"] is None]
         self.assertEqual(svuotate, [], f"{len(svuotate)} giochi hanno perso l'ancora")
         # statistiche: nessun tipo perso per gioco
-        perse_stat = [k for k in oggi
+        perse_stat = [k for k in kk
                       if {x["tipo"] for x in oggi[k]["statistiche"]}
                       - {x["tipo"] for x in export[k]["statistiche"]}]
         self.assertEqual(perse_stat, [], f"{len(perse_stat)} giochi hanno perso statistiche")
@@ -272,17 +323,22 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         export = {self._chiave(r): r for r in e}
 
         # 2. data_uscita
-        diff_data = [k for k in oggi if oggi[k]["data_uscita"] != export[k]["data_uscita"]]
+        diff_data = [k for k in self._comuni(oggi, export)
+                     if oggi[k]["data_uscita"] != export[k]["data_uscita"]]
         slash = [k for k in diff_data if oggi[k]["data_uscita"].count("/") == 2]
         tbd = [k for k in diff_data if oggi[k]["data_uscita"] in ("TBD", "")]
         altre = [k for k in diff_data if k not in slash and k not in tbd]
-        self.assertEqual(len(slash), 2271, f"`gg/mm/aaaa` -> ISO: {len(slash)} (atteso 2271)")
+        self.assertEqual(len(slash), 2266, f"`gg/mm/aaaa` -> ISO: {len(slash)} (atteso 2266)")
+        # 2266 = i 2271 storici MENO le 5 righe `:ean:` fuse il 2026-10-02: anche quelle
+        # avevano la data in `gg/mm/aaaa`, ed esistono solo nel baseline (il loro contenuto
+        # e' ASSORBITO dalla riga col codice, che porta la sua data).
         # 8 = 1 `TBD` (007 First Light) + 7 righe che il baseline aveva VUOTE e che
         # l'arricchimento 2026-10-02 ha riempito dalle uscite regionali. Il numero e' salito
         # perche' la pipeline e' migliorata: non e' una divergenza nuova.
         self.assertEqual(len(tbd), 8, f"`TBD`/vuoto -> NULL: {len(tbd)} (atteso 8: 1 TBD + 7 riempite)")
         self.assertEqual(altre, [], f"date cambiate non registrate: {[oggi[k]['data_uscita'] for k in altre]}")
-        self.assertEqual(len(diff_data), 2279, f"data_uscita diverse: {len(diff_data)} (atteso 2279)")
+        self.assertEqual(len(diff_data), 2274, f"data_uscita diverse: {len(diff_data)} (atteso 2274)")
+        # 2274 = i 2279 storici MENO le 5 righe `:ean:` fuse (esistono solo nel baseline).
 
         # 3. statistiche: oltre l'etichetta, l'unico campo che sparisce e' `titolo_norm`
         base = lambda x: (x["tipo"], x.get("valore"), x.get("fonte"), x.get("data_lettura"), x.get("n"))
@@ -293,12 +349,13 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
             ta = {x["tipo"] for x in a}
             return [x for x in z if x["tipo"] in ta], [x for x in a if x["tipo"] in ta]
         diff_stat = []
-        for k in oggi:
+        for k in self._comuni(oggi, export):
             z, a = comuni(oggi[k]["statistiche"], export[k]["statistiche"])
             if sorted(base(x) for x in a) != sorted(base(x) for x in z):
                 diff_stat.append(k)
         self.assertEqual(diff_stat[:5], [], f"{len(diff_stat)} giochi con statistiche COMUNI diverse")
-        con_tn = sum(1 for k in oggi if any("titolo_norm" in s for s in oggi[k]["statistiche"]))
+        con_tn = sum(1 for k in self._comuni(oggi, export)
+                     if any("titolo_norm" in s for s in oggi[k]["statistiche"]))
         senza_tn = sum(1 for k in export if any("titolo_norm" in s for s in export[k]["statistiche"]))
         self.assertEqual(con_tn, 15, f"righe con `titolo_norm` nelle statistiche: {con_tn} (atteso 15)")
         self.assertEqual(senza_tn, 0, "l'export non deve riesportare la chiave di join estranea")

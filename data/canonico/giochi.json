@@ -8953,7 +8953,7 @@
    "0810023037682",
    "0810023038122"
   ],
-  "boxart": null,
+  "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_TheLegendOfHeroesTrailsToAzure_image500w.jpg",
   "cart_id": "LA-H-A5ELA-EUR",
   "codice_nintendo": "A5ELA",
   "data_uscita": "2023-03-17",
@@ -8961,7 +8961,11 @@
   "edizione": null,
   "edizione_limitata": 0,
   "extra": {
-   "prova_fisico": "codice"
+   "cartuccia": true,
+   "fs_id": "2345804",
+   "physical_version_b": true,
+   "prova_fisico": "codice",
+   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Heroes-Trails-to-Azure-2345804.html"
   },
   "identita_chiave": "codice",
   "numero_catalogo": "Limited, Deluxe",
@@ -8972,7 +8976,8 @@
   "supporto": "cartuccia",
   "tirature": [],
   "titoli_alt": [
-   "legend of heroes trails to azure the"
+   "legend of heroes trails to azure the",
+   "the legend of heroes trails to azure"
   ],
   "titolo": "Legend of Heroes: Trails to Azure, The",
   "titolo_norm": "legend of heroes trails to azure the",
@@ -37936,9 +37941,10 @@
  {
   "barcode": [
    "0045496479381",
-   "0045496479411"
+   "0045496479411",
+   "0045496596880"
   ],
-  "boxart": null,
+  "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_Everybody12Switch_image500w.jpg",
   "cart_id": "LA-H-ARGTA-EUR",
   "codice_nintendo": "ARGTA",
   "data_uscita": "2023-06-30",
@@ -37946,7 +37952,11 @@
   "edizione": null,
   "edizione_limitata": 0,
   "extra": {
-   "prova_fisico": "barcode"
+   "cartuccia": true,
+   "fs_id": "2392520",
+   "physical_version_b": true,
+   "prova_fisico": "barcode",
+   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Everybody-1-2-Switch--2392520.html"
   },
   "identita_chiave": "codice",
   "numero_catalogo": null,
@@ -37957,7 +37967,8 @@
   "supporto": "cartuccia",
   "tirature": [],
   "titoli_alt": [
-   "everybody 1 2 switch"
+   "everybody 1 2 switch",
+   "everybody 1 2"
   ],
   "titolo": "Everybody 1-2-Switch!",
   "titolo_norm": "everybody 1 2 switch",
@@ -40105,7 +40116,7 @@
   "barcode": [
    "0045496598075"
   ],
-  "boxart": null,
+  "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_NintendoSwitchSports_2024_image500w.jpg",
   "cart_id": "LA-H-AS8SA-EUR",
   "codice_nintendo": "AS8SA",
   "data_uscita": "2022-04-29",
@@ -40113,7 +40124,11 @@
   "edizione": null,
   "edizione_limitata": 0,
   "extra": {
-   "prova_fisico": "codice"
+   "cartuccia": true,
+   "fs_id": "2168292",
+   "physical_version_b": true,
+   "prova_fisico": "codice",
+   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Nintendo-Switch-Sports-2168292.html"
   },
   "identita_chiave": "codice",
   "numero_catalogo": null,
@@ -40124,7 +40139,8 @@
   "supporto": "cartuccia",
   "tirature": [],
   "titoli_alt": [
-   "nintendo switch sports"
+   "nintendo switch sports",
+   "sports"
   ],
   "titolo": "Nintendo Switch Sports",
   "titolo_norm": "nintendo switch sports",
@@ -50459,7 +50475,7 @@
    "0810023035619",
    "0810023035664"
   ],
-  "boxart": null,
+  "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TheLegendOfHeroesTrailsOfColdSteelIV_image500w.jpg",
   "cart_id": "LA-H-AW7CA-EUR",
   "codice_nintendo": "AW7CA",
   "data_uscita": "2021-04-09",
@@ -50467,7 +50483,11 @@
   "edizione": null,
   "edizione_limitata": 0,
   "extra": {
-   "prova_fisico": "codice"
+   "cartuccia": true,
+   "fs_id": "1933903",
+   "physical_version_b": true,
+   "prova_fisico": "codice",
+   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Heroes-Trails-of-Cold-Steel-IV-1933903.html"
   },
   "identita_chiave": "codice",
   "numero_catalogo": "Limited, Frontline",
@@ -50478,7 +50498,8 @@
   "supporto": "cartuccia",
   "tirature": [],
   "titoli_alt": [
-   "legend of heroes trails of cold steel iv the"
+   "legend of heroes trails of cold steel iv the",
+   "the legend of heroes trails of cold steel iv"
   ],
   "titolo": "Legend of Heroes: Trails of Cold Steel IV, The",
   "titolo_norm": "legend of heroes trails of cold steel iv the",
@@ -53702,9 +53723,11 @@
  {
   "barcode": [
    "0045496478728",
-   "0045496478759"
+   "0045496478759",
+   "0045496905736",
+   "0045496905743"
   ],
-  "boxart": null,
+  "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_TloZTearsOfTheKingdom_BASE_image500w.jpg",
   "cart_id": "LA-H-AXN7A-EUR",
   "codice_nintendo": "AXN7A",
   "data_uscita": "2023-05-12",
@@ -53712,7 +53735,11 @@
   "edizione": null,
   "edizione_limitata": 0,
   "extra": {
-   "prova_fisico": "codice"
+   "cartuccia": true,
+   "fs_id": "1576884",
+   "physical_version_b": true,
+   "prova_fisico": "codice",
+   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Zelda-Tears-of-the-Kingdom-1576884.html"
   },
   "identita_chiave": "codice",
   "numero_catalogo": "Standard, Collectors",
@@ -53723,7 +53750,8 @@
   "supporto": "cartuccia",
   "tirature": [],
   "titoli_alt": [
-   "legend of zelda tears of the kingdom the"
+   "legend of zelda tears of the kingdom the",
+   "the legend of zelda tears of the kingdom"
   ],
   "titolo": "Legend of Zelda: Tears of the Kingdom, The",
   "titolo_norm": "legend of zelda tears of the kingdom the",
@@ -79711,43 +79739,6 @@
  },
  {
   "barcode": [
-   "0045496479381",
-   "0045496479411",
-   "0045496596880"
-  ],
-  "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_Everybody12Switch_image500w.jpg",
-  "cart_id": null,
-  "codice_nintendo": null,
-  "data_uscita": "2023-06-30",
-  "editore": "Nintendo",
-  "edizione": null,
-  "edizione_limitata": 0,
-  "extra": {
-   "cartuccia": true,
-   "digital_version_b": false,
-   "fs_id": "2392520",
-   "physical_version_b": true,
-   "prova_fisico": "nintendo_eu:gamecard",
-   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Everybody-1-2-Switch--2392520.html"
-  },
-  "identita_chiave": "ean",
-  "numero_catalogo": null,
-  "piattaforma": "nsw1",
-  "regione_cartuccia": null,
-  "regione_edizione": null,
-  "stato_identita": "confermata",
-  "supporto": "cartuccia",
-  "tirature": [],
-  "titoli_alt": [
-   "everybody 1 2"
-  ],
-  "titolo": "Everybody 1-2-Switch!",
-  "titolo_norm": "everybody 1 2",
-  "uid": "nsw1:ean:0045496596880",
-  "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Everybody-1-2-Switch--2392520.html"
- },
- {
-  "barcode": [
    "0045496427429",
    "0045496427450",
    "0045496597634"
@@ -79782,79 +79773,6 @@
   "titolo_norm": "hades",
   "uid": "nsw1:ean:0045496597634",
   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Hades-1821819.html"
- },
- {
-  "barcode": [
-   "0045496598075"
-  ],
-  "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_NintendoSwitchSports_2024_image500w.jpg",
-  "cart_id": null,
-  "codice_nintendo": null,
-  "data_uscita": "2022-04-29",
-  "editore": "Nintendo",
-  "edizione": null,
-  "edizione_limitata": 0,
-  "extra": {
-   "cartuccia": true,
-   "digital_version_b": false,
-   "fs_id": "2168292",
-   "physical_version_b": true,
-   "prova_fisico": "nintendo_eu:gamecard",
-   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Nintendo-Switch-Sports-2168292.html"
-  },
-  "identita_chiave": "ean",
-  "numero_catalogo": null,
-  "piattaforma": "nsw1",
-  "regione_cartuccia": null,
-  "regione_edizione": null,
-  "stato_identita": "confermata",
-  "supporto": "cartuccia",
-  "tirature": [],
-  "titoli_alt": [
-   "sports"
-  ],
-  "titolo": "Nintendo Switch Sports",
-  "titolo_norm": "sports",
-  "uid": "nsw1:ean:0045496598075",
-  "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Nintendo-Switch-Sports-2168292.html"
- },
- {
-  "barcode": [
-   "0045496478728",
-   "0045496478759",
-   "0045496905736",
-   "0045496905743"
-  ],
-  "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_TloZTearsOfTheKingdom_BASE_image500w.jpg",
-  "cart_id": null,
-  "codice_nintendo": null,
-  "data_uscita": "2023-05-12",
-  "editore": "Nintendo",
-  "edizione": null,
-  "edizione_limitata": 0,
-  "extra": {
-   "cartuccia": true,
-   "digital_version_b": false,
-   "fs_id": "1576884",
-   "physical_version_b": true,
-   "prova_fisico": "nintendo_eu:gamecard",
-   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Zelda-Tears-of-the-Kingdom-1576884.html"
-  },
-  "identita_chiave": "ean",
-  "numero_catalogo": null,
-  "piattaforma": "nsw1",
-  "regione_cartuccia": null,
-  "regione_edizione": null,
-  "stato_identita": "confermata",
-  "supporto": "cartuccia",
-  "tirature": [],
-  "titoli_alt": [
-   "the legend of zelda tears of the kingdom"
-  ],
-  "titolo": "The Legend of Zelda: Tears of the Kingdom",
-  "titolo_norm": "the legend of zelda tears of the kingdom",
-  "uid": "nsw1:ean:0045496905736",
-  "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Zelda-Tears-of-the-Kingdom-1576884.html"
  },
  {
   "barcode": [
@@ -80714,78 +80632,6 @@
   "titolo_norm": "raidou remastered the mystery of the soulless army",
   "uid": "nsw1:ean:0730865220878",
   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/RAIDOU-Remastered-The-Mystery-of-the-Soulless-Army-2777747.html"
- },
- {
-  "barcode": [
-   "0810023035619",
-   "0810023035664"
-  ],
-  "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TheLegendOfHeroesTrailsOfColdSteelIV_image500w.jpg",
-  "cart_id": null,
-  "codice_nintendo": null,
-  "data_uscita": "2021-04-09",
-  "editore": "NIS America",
-  "edizione": null,
-  "edizione_limitata": 0,
-  "extra": {
-   "cartuccia": true,
-   "digital_version_b": false,
-   "fs_id": "1933903",
-   "physical_version_b": true,
-   "prova_fisico": "nintendo_eu:gamecard",
-   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Heroes-Trails-of-Cold-Steel-IV-1933903.html"
-  },
-  "identita_chiave": "ean",
-  "numero_catalogo": null,
-  "piattaforma": "nsw1",
-  "regione_cartuccia": null,
-  "regione_edizione": null,
-  "stato_identita": "confermata",
-  "supporto": "cartuccia",
-  "tirature": [],
-  "titoli_alt": [
-   "the legend of heroes trails of cold steel iv"
-  ],
-  "titolo": "The Legend of Heroes: Trails of Cold Steel IV",
-  "titolo_norm": "the legend of heroes trails of cold steel iv",
-  "uid": "nsw1:ean:0810023035664",
-  "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Heroes-Trails-of-Cold-Steel-IV-1933903.html"
- },
- {
-  "barcode": [
-   "0810023037682",
-   "0810023038122"
-  ],
-  "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_TheLegendOfHeroesTrailsToAzure_image500w.jpg",
-  "cart_id": null,
-  "codice_nintendo": null,
-  "data_uscita": "2023-03-17",
-  "editore": "NIS America",
-  "edizione": null,
-  "edizione_limitata": 0,
-  "extra": {
-   "cartuccia": true,
-   "digital_version_b": false,
-   "fs_id": "2345804",
-   "physical_version_b": true,
-   "prova_fisico": "nintendo_eu:gamecard",
-   "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Heroes-Trails-to-Azure-2345804.html"
-  },
-  "identita_chiave": "ean",
-  "numero_catalogo": null,
-  "piattaforma": "nsw1",
-  "regione_cartuccia": null,
-  "regione_edizione": null,
-  "stato_identita": "confermata",
-  "supporto": "cartuccia",
-  "tirature": [],
-  "titoli_alt": [
-   "the legend of heroes trails to azure"
-  ],
-  "titolo": "The Legend of Heroes: Trails to Azure",
-  "titolo_norm": "the legend of heroes trails to azure",
-  "uid": "nsw1:ean:0810023037682",
-  "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Heroes-Trails-to-Azure-2345804.html"
  },
  {
   "barcode": [

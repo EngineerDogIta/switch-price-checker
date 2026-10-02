@@ -91,6 +91,28 @@ def verifica_catalogo(cat):
         print(f"  barcode Nintendo: {len(nint)} | europei: {eu} | americani: {us}")
         if eu == 0:
             _fail("nessun barcode europeo Nintendo: il merge con CeX non ha funzionato")
+    # NESSUNA riga con identita' EAN deve duplicare un gioco GIA' presente col codice
+    # Nintendo: sarebbe il gioco che compare DUE volte in lista (il difetto chiuso il
+    # 2026-10-02 da `scripts/fondi_righe_gemelle.py`). Il conteggio si STAMPA perche' e'
+    # la prova che il lavoro copre tutto; si FALLISCE solo se risale, o la fusione e'
+    # stata disfatta in silenzio. Le righe `:ean:` senza un gemello col codice sono
+    # giochi DISTINTI (digital-only): non si toccano, e non fanno fallire.
+    from join import chiave_piattaforma, chiave_titolo_base
+    ean_rows = [g for g in righe if ":ean:" in g["id"]]
+    senza_codice = [g for g in righe if ":ean:" not in g["id"]]
+    indici = set()
+    for g in senza_codice:
+        indici.add((g["piattaforma"], chiave_piattaforma(g["titolo_norm"])))
+        indici.add((g["piattaforma"], chiave_titolo_base(g["titolo_norm"])))
+    dup = {(g["piattaforma"], chiave_piattaforma(g["titolo_norm"]), chiave_titolo_base(g["titolo_norm"]))
+           for g in ean_rows
+           if (g["piattaforma"], chiave_piattaforma(g["titolo_norm"])) in indici
+           or (g["piattaforma"], chiave_titolo_base(g["titolo_norm"])) in indici}
+    print(f"  righe identita'-EAN: {len(ean_rows)} (di cui {len(dup)} duplicano un gioco "
+          f"con codice: atteso 0)")
+    if dup:
+        _fail(f"{len(dup)} righe `:ean:` duplicano un gioco gia' presente: il gioco compare "
+              f"due volte in lista {sorted(dup)[:3]}")
     # I prezzi di negozio fisico vengono da CeX: se sparissero, l'app tornerebbe a
     # mostrare solo listini online senza che nulla segnali il guasto.
     n_vendita = sum(1 for g in righe
