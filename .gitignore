@@ -20,7 +20,7 @@ data/incoming/
 
 # IL CANONICO E' LA FONTE DI VERITA': si versiona. La negazione deve venire DOPO il
 # glob `data/*.json` (git applica l'ultima regola che combacia) e copre i tre file +
-# il log dei prezzi. Le modifiche sono manuali: ogni cambiamento passa da una review.
+# il log dei prezzi. Le modifiche sono manuali: ogni cambiamento passa da una pull request.
 !data/canonico/
 !data/canonico/**
 

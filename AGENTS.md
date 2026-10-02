@@ -1,81 +1,118 @@
-# AGENTS.md
+# AGENTS.md — Prezzi Switch
 
-Repo in italiano: codice, commenti, README, test, messaggi di commit e PR sono **in italiano**. Scrivi allo stesso modo. Le docstring spiegano *perche'* una scelta e' stata fatta (spesso con il difetto gia' pagato): non riscriverle in inglese.
+PWA statica (HTML/CSS/JS vanilla, nessun framework né bundler) per valutare **in negozio** il prezzo di
+una cartuccia Nintendo Switch. Gira su GitHub Pages, funziona offline, UI in italiano. I dati vivono in
+`data/canonico/` (JSON testuali, curati a mano); il payload e l'artefatto pubblicato sono **derivati**.
+Il repository **non genera prezzi**: raccoglie dati pubblicamente visibili, con fonte e data.
 
-## Cos'e'
-
-Pagina statica (HTML/CSS/JS, nessun framework) per riferimenti di prezzo dei giochi fisici Nintendo Switch. I dati vivono in SQLite; il JSON che il sito consuma e `app/index.html` sono **derivati**.
-
-L'app **non emette giudizi**: mostra numeri con fonte e data, o `—`. I test sorvegliano un vocabolario vietato nel testo visibile e nel sorgente (`app/app.js`, `app/style.css`, commenti): niente "conviene", "meglio", "affare", "ottimo", "consiglio", "fino a", "n/d"… Vedi `tests/comuni.py`. Non introdurli.
+Tutto è in **italiano**: codice, commenti, README, test, messaggi di commit. Le docstring spiegano
+*perché* una scelta è stata fatta, spesso nominando il difetto già pagato: non riscriverle in inglese.
 
 ## Comandi
 
-Pipeline dati (Python 3, **solo libreria standard**; in CI Python 3.13):
-
 ```bash
-python3 scripts/db.py init            # migrazioni, idempotente
-python3 scripts/esporta.py            # DB -> data/catalogo.json
-python3 scripts/build.py              # data/catalogo.json -> app/index.html
-python3 scripts/verify.py; echo "exit=$?"   # il gate: non-zero al primo problema
-python3 -m unittest discover -s tests -t .
+python3 scripts/esporta.py                    # canonico -> data/catalogo.json (payload)
+python3 scripts/build.py                      # payload + template.html -> app/index.html
+python3 scripts/verify.py; echo "exit=$?"     # il gate: non-zero al primo problema
+python3 -m unittest discover -s tests -t .    # 389 test, ~17s, sola libreria standard
+python3 scripts/bump_cache.py --current       # stampa la versione di CACHE (ora 30)
 ```
 
-Un singolo test: `python3 -m unittest tests.test_build` (o `-k`). Non serve installare nulla per la suite normale.
+Un singolo test: `python3 -m unittest tests.test_build`. Il gate va eseguito **dopo** `esporta.py` e
+`build.py`: confronta il payload col canonico *e* l'artefatto col payload. Senza `data/catalogo.json`
+`verify.py` non gira: stampa la sequenza dei fetcher ed esce 1.
 
-Test opzionali (dev-only, `requirements-dev.txt`): `tests/test_selenium.py` guida il browser vero e `tests/test_ci.py` valida i workflow YAML. Senza Selenium/PyYAML **si saltano**, la suite resta verde.
+Solo se servono le fonti grezze (non versionate, richiedono rete) — `verify.py` le nomina in quest'ordine:
+
+```bash
+python3 scripts/fetch_nintendo_eu.py && python3 scripts/fetch_nintendo_us.py \
+  && python3 scripts/fetch_barcodes.py && python3 scripts/fetch_deku.py \
+  && python3 scripts/fetch_vinted.py && python3 scripts/ingest.py
+```
+
+`scripts/ingest.py` è lo script che arricchisce le fonti grezze e scrive `data/catalogo-grezzo.json`
+(l'**ingresso** della pipeline); `esporta.py` produce invece `data/catalogo.json`, l'**uscita** che l'app
+consuma. I due file sono distinti di proposito: se fossero lo stesso, il primo export renderebbe l'import
+non riproducibile. `ingest.py` richiede `data/fonti/*` (gitignorati), `esporta.py` no: su un clone fresco
+si parte da `esporta.py`.
+
+Test nel browser (dev-only, `requirements-dev.txt`; in CI Selenium gira con `SE_PREZZI_NO_SANDBOX=1`,
+impostato in `.github/workflows/test.yml`):
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m unittest tests.test_selenium -v
 ```
 
-Ordine corretto quando si tocca la pipeline: `importa.py` -> `applica_modifiche.py` -> `esporta.py` -> `build.py` -> `verify.py` -> test. `importa.py` richiede `data/fonti/*` non versionati; su un clone fresco parti da `esporta.py` (il DB e' versionato e gia' popolato).
+Senza Selenium/PyYAML i test opzionali **si saltano** e la suite resta verde: non "aggiustarli"
+facendoli fallire.
 
-## Fonte di verita' e artefatti
+## Fonte di verità e artefatti
 
-- **`db/catalogo.sqlite` e' la fonte di verita'** ed e' versionato. Non modificarlo a mano: le correzioni sono overlay testuali in `data/modifiche/<slug>.json` (versionati), applicati in coda all'import. Le fonti riscrivono i valori corretti a mano, gli overlay no.
-- **Non modificare `app/index.html`**: e' un artefatto. Si modifica `app/template.html`; `build.py` ricostruisce. La build e' idempotente.
-- **`data/*.json` e `data/fonti/*` NON sono versionati** (si rigenerano). `data/modifiche/` invece **e' versionato** (e' la sorgente testuale).
-- In una PR i binari (`db/catalogo.sqlite`, `app/index.html`) **non si toccano**: li rigenera il bot dopo il merge (`rigenera-db.yml`). Ma `tests/test_db_tracciato.py` confronta il DB su disco con `HEAD`: se rigeneri in locale, committa il DB o i test falliscono.
-
-### Gotcha del database: WAL
-
-SQLite gira in modalita' WAL e `-wal`/`-shm` sono gitignorati. Apri/chiudi **solo** con `db.apri()` / `db.chiudi()`: `chiudi()` fa `wal_checkpoint(TRUNCATE)`. Con `c.close()` i dati restano nel WAL e il `.sqlite` committato e' indietro **senza che `git status` lo segnali**. Questo difetto e' documentato in `scripts/db.py:15` e testato in `tests/test_db_tracciato.py`.
-
-## Il gate (`scripts/verify.py`) — vincoli non ovvi
-
-Modificare questi punti fa fallire il gate: non sono dettagli.
-
-- `app.js` **non** deve essere caricato come `type="module"` (su `file://` il CORS lo blocca e l'app resta muta).
-- Il polyfill barcode deve **precedere** `app.js` nell'HTML.
-- Il wasm in `app/vendor/` deve restare **locale** (pin di `locateFile`). Il codice e' scaricato da `scripts/vendor.py`; non editare il bundle a mano.
-- `verify.py` esige conteggi esatti di costanti in `app/app.js` (`const ANCORE`, `const TOLLERANZA`, `TOLLERANZA`, `SOGLIA_EUR`, `const GIOCHI`). Se tocchi quelle costanti aggiorna i conteggi e i commenti.
-- I tipi di osservazione/listino sono chiusi: aggiungerne uno richiede update coordinato di schema, `verifica_modifica.py`, il gate e `app.js`.
+- **`data/canonico/` è la fonte di verità** (`giochi.json`, `releases.json`, `riferimenti.json`,
+  `prezzi/*.ndjson` + `prezzi_corrente.json`). Le correzioni sono **manuali**: si edita il dominio
+  canonico e si apre una pull request (vedi «Modificare il catalogo»).
+- **`app/index.html` è un artefatto**: si modifica `app/template.html`, `build.py` ricostruisce.
+  È marcato `binary -diff -merge` in `.gitattributes`: **non si fonde a mano**.
+- **`data/*.json` e `data/fonti/*` non sono versionati** (si rigenerano); `data/canonico/`,
+  `data/modifiche/` e `app/index.html` lo sono.
+- Il log prezzi è **append-only**: una sostituzione non cancella l'evento vecchio, lo marca `superato`.
+  Il valore corrente è l'ultimo evento per `(uid, tipo, fonte)`.
+- `data/modifiche/` è **storia**: `data/canonico/` non legge quella cartella, e il suo contenuto non
+  entra nel catalogo.
 
 ## Convenzioni
 
-- **Cache/offline**: `app/sw.js` ha `const CACHE = "switch-prezzi-vN"`. Va incrementato a ogni modifica di `style.css`, `app.js` o dei dati, altrimenti il telefono serve la versione vecchia. Usa `python3 scripts/bump_cache.py` (il bot lo fa solo se l'HTML e' cambiato).
-- Chiavi del payload servito sono **esplicite** in `scripts/build.py:20`: una chiave nuova non aggiunta li' viene scartata in silenzio.
-- `scripts/esporta.py:101`: il codice base del `cart_id` e' `cart_id.rsplit("-", 1)[0]`. Prendere le prime due parti da `LA-H` e fa esplodere il payload (1,9 GB).
-- Le soglie del catalogo (tolleranza, soglia euro, dispersione) vivono nella tabella `costante` del DB, non nel codice.
-- `scripts/stato_db.py` da' l'**impronta logica** del catalogo (SQLite non e' byte-riproducibile): usala per confrontare due DB, non `sha256`.
-- `.opencode/` e `.hermes/` sono gitignorati: non committarli.
-- `CODEOWNERS`: `scripts/`, `.github/workflows/`, `db/`, `app/index.html`, `data/modifiche/` richiedono review di `@EngineerDogIta`.
+- Commit: `tipo(ambito): frase in minuscolo` — `feat`, `fix`, `refactor`, `chore`, `test`, `ci`, `merge`.
+- Soglie del catalogo (tolleranza, soglia in euro, dispersione) vivono in `riferimenti.json`, mai nel codice.
+- Le chiavi del payload sono **esplicite** in `scripts/build.py`: una chiave nuova non aggiunta lì
+  viene scartata in silenzio. La stessa regola vale per `app/sw.js` → `CACHE`, da incrementare con
+  `python3 scripts/bump_cache.py` a ogni modifica di `style.css`, `app.js` o dei dati.
+- `tests/comuni.py` fornisce gli helper condivisi (`js()`, `css()`, `tpl()`, `blocco()`,
+  `FRASI_VIETATE_NEL_TESTO`): non duplicarli nei file di test.
+- Ogni modifica passa da una **pull request**: il diff è il documento, e i numeri che dichiara vanno
+  rimisurati sul repo prima di approvarlo.
+- `.opencode/` e `.hermes/` sono gitignorati: `git add -A` li prende lo stesso se la regola cambia.
+  Sono definizioni di agenti di altri strumenti e file di lavoro dell'agente, non appartengono al repo.
+  Prima di pushare, guarda sempre `git show --stat`.
 
-## Correggere un gioco (flusso tipico)
+## Il gate: vincoli che rompono la build
 
-```bash
-python3 scripts/genera_modifica.py --search "mario kart"   # trova l'uid
-python3 scripts/genera_modifica.py --uid nsw1:AACCA        # scheletro coi valori correnti
-# compila 'motivo' + almeno una voce in 'modifiche'
-python3 scripts/verifica_modifica.py --cartella data/modifiche --db db/catalogo.sqlite
-python3 scripts/applica_modifiche.py
-```
+- `app/app.js` **non** deve essere caricato come `type="module"` (su `file://` il CORS lo blocca e l'app
+  resta muta) e il polyfill barcode deve **precedere** `app.js`.
+- Il wasm in `app/vendor/` deve restare **locale** (pin di `locateFile`): si scarica con
+  `scripts/vendor.py`, non si edita il bundle a mano.
+- `verify.py` esige conteggi **esatti** di costanti in `app/app.js`: `const ANCORE` 1,
+  `const TOLLERANZA` 1, `TOLLERANZA` 1, `SOGLIA_EUR` 1, `const GIOCHI` 1. Toccarle senza aggiornare i
+  conteggi fa fallire il gate.
+- L'app **non emette giudizi**: mostra numeri con fonte e data, o `—`. Un vocabolario vietato è
+  sorvegliato nel testo visibile e nel sorgente: niente "conviene", "meglio", "affare", "ottimo",
+  "consiglio", "fino a", "n/d". Vedi `FRASI_VIETATE_NEL_TESTO`.
+- Il codice base del `cart_id` è `cart_id.rsplit("-", 1)[0]` (`codice_base_cart_id()` in
+  `scripts/canonico.py`): il `cart_id` ha **quattro** parti (`LA-H-AEUCA-EUR`). Prendere le prime due da
+  `LA-H` fa esplodere il payload.
 
-Schema editor (non autorevole): `data/modifiche/schema.json`. La validazione vera e' `scripts/verifica_modifica.py`. Ogni overlay dichiara `motivo`, `fonte`, `data_lettura`; l'applicazione e' idempotente.
+## Modificare il catalogo
 
-## Test: cose da sapere
+1. `git switch -c modifica/<cosa>`: mai lavorare su `main`.
+2. Si edita il **dominio**, non il derivato: anagrafica in `giochi.json`, uscite regionali in
+   `releases.json`, un prezzo appendendo un evento a `prezzi/prezzi-<anno>.ndjson`, soglie, tassi e
+   fonti in `riferimenti.json`. Il log è append-only: una sostituzione marca `superato` l'evento
+   vecchio, non lo cancella.
+3. Si rigenera nell'ordine: `prezzi_corrente.json` (fold del log), `esporta.py`, `build.py`, e
+   `bump_cache.py` se è cambiato `style.css`, `app.js` o un dato.
+4. `verify.py` e la suite devono essere verdi **prima** del commit.
+5. `git push` e **pull request**. Chi revisiona rimisura i numeri che il diff dichiara
+   (`git show --stat`) e controlla che l'artefatto sia stato rigenerato.
 
-- La cartella `tests/` usa helper condivisi in `tests/comuni.py` (lettori `js()`/`css()`/`tpl()`, estrattori di blocchi, vocabolario vietato). Non duplicarli nei file.
-- I test che dipendono da file locali non versionati **si saltano** se assenti; non "aggiustarli" facendoli fallire.
-- `tests/test_ci.py` richiede PyYAML; senza, si salta.
+## Trappole
+
+- **L'ordine conta**: `esporta.py` → `build.py` → `verify.py` → test.
+- **`app/index.html` è tracciato**: dopo ogni modifica ai dati o al template va rigenerato **e
+  committato insieme al sorgente**. Pubblicare il codice nuovo coi dati vecchi non fa fallire niente.
+- **Il proprietario lavora dal web di GitHub**: un `git push` respinto è normale, **mai `--force`**.
+  Rifai il merge e riverifica suite, gate e artefatto prima di ripushare.
+- `app/index.html` si apre da `file://` (i dati sono incorporati), ma la **fotocamera** richiede `https://`
+  o `localhost`.
+- I test che dipendono da file locali non versionati **si saltano** se assenti: non sono rossi da
+  aggiustare. `tests/test_ci.py` richiede PyYAML; senza, si salta.

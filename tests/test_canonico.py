@@ -1,18 +1,18 @@
 """I domini canonici (data/canonico): fold dei prezzi, integrita', e i due gap che
 `verify.py` non puo' coprire su uno snapshot.
 
-PERCHE' QUESTI TEST ESISTONO. La migrazione da SQLite ai domini testuali
-(docs/plans/canonico-migrazione.md) sposta i vincoli del DDL in validazione Python. Due
-vincoli NON sono validabili su uno snapshot statico e vivono qui:
+PERCHE' QUESTI TEST ESISTONO. I domini testuali sono file piatti: i vincoli che in un
+database sarebbero garantiti dallo schema qui vanno validati in Python. Due vincoli NON
+sono validabili su uno snapshot statico e vivono qui:
 
-  1. APPEND-ONLY dello storico. In SQLite era un trigger AFTER UPDATE: una sostituzione
-     archiviava il valore vecchio. Su file piatti non c'e' un trigger: la garanzia e' che
-     il log non perda eventi e che il fold li ricostruisca. Un log troncato o con `seq`
-     non monotono e' un guasto silenzioso, e questo test lo cattura.
+  1. APPEND-ONLY dello storico. Su file piatti non c'e' un trigger che archivia il valore
+     superato: la garanzia e' che il log non perda eventi e che il fold li ricostruisca.
+     Un log troncato o con `seq` non monotono e' un guasto silenzioso, e questo test lo
+     cattura.
 
-  2. CASCATA DI CANCELLAZIONE. `ON DELETE CASCADE` non esiste nei file: un gioco rimosso
-     deve portare con se' le sue osservazioni e i suoi barcode. Qui si verifica che
-     l'esportazione non lasci orfani (figli senza padre).
+  2. RIFERIMENTI SENZA PADRE. Un gioco rimosso deve portare con se' le sue osservazioni e
+     i suoi barcode. Qui si verifica che l'esportazione non lasci orfani (figli senza
+     padre).
 
 In piu': il FOLD deve riprodurre esattamente lo stato corrente. E' l'unico punto in cui
 una correzione sbagliata (fold per `(uid,tipo)` invece di `(uid,tipo,fonte)`) farebbe
@@ -55,7 +55,7 @@ class TestDominiCanonici(unittest.TestCase):
                          "prezzi_corrente.json != fold(log): la cache e' disallineata")
 
     def test_fold_per_uid_tipo_fonte_non_collassa_le_fonti(self):
-        """Il fold DEVE essere per (uid,tipo,fonte), la chiave del DB, non (uid,tipo):
+        """Il fold DEVE essere per (uid,tipo,fonte), la chiave dell'osservazione, non (uid,tipo):
         collassare per (uid,tipo) fonderebbe fonti diverse e rifarebbe la media dei
         prezzi — l'equivoco che la migrazione 0002 ha rimosso.
 

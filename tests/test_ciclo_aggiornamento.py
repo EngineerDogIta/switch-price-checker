@@ -1,11 +1,11 @@
 """Il contratto di aggiornamento: chi scrive i dati e chi li legge devono concordare.
 
 PERCHE' QUESTO TEST ESISTE. La versione originale del piano spostava i fetcher in
-`data/incoming/` mentre `importa.py` leggeva da `data/`: l'aggiornamento dei prezzi
-sarebbe morto **in silenzio**, senza un errore, e il DB avrebbe continuato a servire
-i prezzi vecchi. Il riordino in `data/fonti/` ha risolto il problema per una via
-diversa (i fetcher scrivono dove `ingest.py` legge), ma **senza un test il contratto
-non e' difeso**: basta che qualcuno sposti un file per reintrodurre il buco.
+`data/incoming/` mentre il lettore leggeva da `data/`: l'aggiornamento dei prezzi
+sarebbe morto **in silenzio**, senza un errore, e l'ingest avrebbe continuato a
+servire i prezzi vecchi. Il riordino in `data/fonti/` ha risolto il problema per una
+via diversa (i fetcher scrivono dove `ingest.py` legge), ma **senza un test il
+contratto non e' difeso**: basta che qualcuno sposti un file per reintrodurre il buco.
 
 Questi test sono meccanici e in sola lettura: leggono i percorsi dal codice vero, non
 da un elenco scritto a mano che invecchia. Il difetto che presidiano e' esattamente
@@ -83,7 +83,7 @@ class TestContrattoDiAggiornamento(unittest.TestCase):
 
     def test_ogni_scrittore_scrive_in_una_cartella_letta_dall_import(self):
         """Se un fetcher scrivesse fuori da `data/`, il suo aggiornamento non entrerebbe
-        mai nel DB: e' il difetto del piano originale, e non produce nessun errore."""
+        mai nel catalogo: e' il difetto del piano originale, e non produce nessun errore."""
         colpevoli = []
         for f in FETCHER:
             for p in _percorsi_scritti(f):
@@ -105,8 +105,8 @@ class TestContrattoDiAggiornamento(unittest.TestCase):
                          f"ingest.py cita file che non esistono in data/ ne' in data/fonti/: {mancanti}")
 
     def test_il_canonico_e_la_sorgente_e_il_payload_un_derivato(self):
-        """`importa.py` e' stato rimosso con il DB: la FONTE di verita' e' ora
-        `data/canonico/` (versionata, curata a mano) e `data/catalogo.json` e' un derivato
+        """La FONTE di verita' e' `data/canonico/` (versionata, curata a mano) e
+        `data/catalogo.json` e' un derivato
         ricostruito da `scripts/esporta.py`. Questo test difende il contratto: il canonico
         deve esistere dove `canonico.py` lo cerca, o la build parte a vuoto."""
         import canonico

@@ -36,7 +36,7 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
 
     CHIAVE DEL CONFRONTO — scostamento dal piano, misurato e motivato.
     Il piano (Task 4.3) confronta i due file su `{g["id"]: g}`. Non e' possibile: l'`id` del file
-    vecchio era `f"{piattaforma}:{titolo_norm}"` (mappa JSON->DB: "id | gioco.uid | ricalcolato da
+    vecchio era `f"{piattaforma}:{titolo_norm}"` (mappa della vecchia importazione: "id | gioco.uid | ricalcolato da
     D1, non copiato (l'id vecchio e' titolo-derivato)"), mentre D1 impone che l'`uid` NON sia
     titolo-derivato: oggi e' codice / `ean:<ean13>` / `tmp:<titolo_norm>`. Sono quindi due SPAZI
     DI NOMI diversi (misurato: `set(oggi) != set(export)`), non righe perse. E' anche coerente con
@@ -255,9 +255,15 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         divergenza NUOVA (o una che sparisce) fa rumore invece di passare inosservata.
 
         1. etichette: il singolare corretto — 799 (verificato nell'altro test);
-        2. data_uscita ISO-izzata — **2272**, non 2271: 2271 `gg/mm/aaaa` -> `aaaa-mm-gg`
-           PIU' la riga `TBD` -> `''` (007 First Light). Il piano dichiara 2271 perche' conta
-           le sole `gg/mm/aaaa`, ma la sua stessa regola dice `TBD`/vuoto -> NULL: 2271 + 1 = 2272.
+        2. data_uscita ISO-izzata — **2272** al momento della migrazione, non 2271: 2271
+           `gg/mm/aaaa` -> `aaaa-mm-gg` PIU' la riga `TBD` -> `''` (007 First Light). Il piano
+           dichiara 2271 perche' conta le sole `gg/mm/aaaa`, ma la sua stessa regola dice
+           `TBD`/vuoto -> NULL: 2271 + 1 = 2272.
+           AGGIORNATO (arricchimento 2026-10-02): 7 delle 8 righe che il baseline aveva con
+           data VUOTA hanno ora una data (le 7 erano recuperabili dalle uscite regionali; la
+           ottava, `TBD`, resta `''`). Quindi le righe «vuoto -> NULL» sono 8, e i totali salgono:
+           2272 -> 2279. La riga `TBD` e' una sola ed e' 007 First Light; le altre 7 sono un
+           MIGLIORAMENTO (vedi `tests/test_arricchimento.py`).
         3. `statistiche[]`: il campo `titolo_norm` della chiave di join estranea — 15 righe
            (in `osservazione` non entra, per decisione del piano).
         """
@@ -271,9 +277,13 @@ class TestEquivalenzaColCatalogoDiOggi(unittest.TestCase):
         tbd = [k for k in diff_data if oggi[k]["data_uscita"] in ("TBD", "")]
         altre = [k for k in diff_data if k not in slash and k not in tbd]
         self.assertEqual(len(slash), 2271, f"`gg/mm/aaaa` -> ISO: {len(slash)} (atteso 2271)")
-        self.assertEqual(len(tbd), 1, f"`TBD`/vuoto -> NULL: {len(tbd)} (atteso 1, 007 First Light)")
+        # 8 = 1 `TBD` (007 First Light) + 7 righe che il baseline aveva VUOTE e che
+        # l'arricchimento 2026-10-02 ha riempito dalle uscite regionali. Il numero e' salito
+        # perche' la pipeline e' migliorata: non e' una divergenza nuova.
+
+        self.assertEqual(len(tbd), 8, f"`TBD`/vuoto -> NULL: {len(tbd)} (atteso 8: 1 TBD + 7 riempite)")
         self.assertEqual(altre, [], f"date cambiate non registrate: {[oggi[k]['data_uscita'] for k in altre]}")
-        self.assertEqual(len(diff_data), 2272, f"data_uscita diverse: {len(diff_data)} (atteso 2272)")
+        self.assertEqual(len(diff_data), 2279, f"data_uscita diverse: {len(diff_data)} (atteso 2279)")
 
         # 3. statistiche: oltre l'etichetta, l'unico campo che sparisce e' `titolo_norm`
         base = lambda x: (x["tipo"], x.get("valore"), x.get("fonte"), x.get("data_lettura"), x.get("n"))
