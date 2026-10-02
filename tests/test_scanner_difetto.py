@@ -124,17 +124,26 @@ class TestIlCodiceDellUtenteENelCatalogo(unittest.TestCase):
                       "l'EAN stampato sulla scatola IT non e' nella riga del gioco")
 
     @unittest.skipUnless(PRESENTE, "data/catalogo.json assente (dato non versionato)")
-    def test_smash_italiano_resta_fuori_e_il_file_lo_dichiara(self):
+    def test_smash_italiano_e_nel_catalogo_con_la_sua_fonte(self):
         """`0045496422882` e' il codice STAMPATO sulla scatola di Smash Ultimate IT
-        (foto dell'utente) e non e' in nessuna fonte in casa. Il test lo verifica
-        FALSO di proposito: se un domani comparisse senza una fonte nuova, sarebbe
-        stato scritto a mano da qualcuno, non misurato da una fonte."""
+        (`HAC-P-AAABA`, `TRA-HAC-AAABA-ITA`). Quando questo test e' nato NON era in
+        nessuna fonte in casa, e vincolava il codice a restare FUORI — perche' un
+        valore scritto a mano senza fonte e' il tipo di dato che questo repo ha gia'
+        pagato.
+
+        ORA C'E', e la fonte e' la FOTO dell'utente: la provenienza sta in
+        `data/modifiche/2026-10-02-ean-smash-italiano.md`. Il test e' RIBALTATO, non
+        cancellato: difende la PRESENZA, cosi' l'anagrafica (che si RIGENERA da
+        `arricchisci.py`) non lo perde in silenzio e la scatola italiana non torna
+        invisibile.
+        """
         with open(self.CATALOGO, encoding="utf-8") as f:
             righe = json.load(f)["righe"]
         g = [x for x in righe if x["id"] == "nsw1:AAABA"][0]
-        self.assertNotIn("0045496422882", g["barcode"],
-                         "la scatola IT di Smash non e' in nessuna fonte in casa: se "
-                         "compare, e' stata inventata — scrivila con la sua fonte, non a mano")
+        self.assertIn("0045496422882", g["barcode"],
+                      "l'EAN della scatola IT e' sparito: viene da una foto dell'utente "
+                      "(data/modifiche/2026-10-02-ean-smash-italiano.md), e l'anagrafica "
+                      "rigenerata non lo riporta")
 
 
 if __name__ == "__main__":

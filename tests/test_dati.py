@@ -125,21 +125,31 @@ class TestCasiDellUtente(unittest.TestCase):
         self.assertIsNotNone(g, "nsw1:AXN7A non e' piu' nel catalogo")
         self.assertIn("0045496478759", g["barcode"])
 
-    def test_super_smash_ultimate_ha_i_suoi_tre_ean(self):
+    def test_super_smash_ultimate_ha_i_quattro_ean(self):
         """PROVATO il 2026-10-02: sul catalogo c'erano `0045496422899` (UK), `0045496423872`
-        e `0045496592998`. `0045496422882` (la scatola IT) NON e' in nessuna fonte in casa:
-        la riga di rifiuto che l'utente legge e' corretta, e questo test fissa quel confine
-        perche' non venga «risolto» inventando un codice.
+        e `0045496592998`. `0045496422882` (la scatola IT) NON era in nessuna fonte in casa,
+        e questo test lo VINCOLAVA a restare fuori — perche' un codice scritto a mano senza
+        fonte e' il tipo di dato che questo repo ha gia' pagato.
 
-        Se un domani la fonte del Task 5 porta il codice, questo test va AGGIORNATO con la
-        sua fonte — non e' un test da cancellare.
+        ORA C'E', e non e' scritto a mano: viene da una FOTO DELL'UTENTE del retro della
+        scatola (`HAC-P-AAABA`, `TRA-HAC-AAABA-ITA`, «0 45496 42288 2»), ed e' l'EAN della
+        scatola italiana che l'utente ha in mano. La provenienza sta in `data/modifiche/`,
+        non nel canonico, di proposito: il canonico contiene il DATO, la storia sta altrove
+        (`AGENTS.md`: «data/canonico/ non legge quella cartella»).
+
+        Il test NON e' stato cancellato: e' stato RIBALTATO. Prima difendeva l'ASSENZA, ora
+        difende la PRESENZA. La ragione e' la stessa — che il valore non nasca e non sparisca
+        senza che nessuno se ne accorga. E l'anagrafica si RIGENERA da `arricchisci.py`:
+        senza questo test, un valore che non viene da una fonte in casa si perde in silenzio
+        alla prima passata, e la scatola italiana torna invisibile.
         """
         g = self.per_uid.get("nsw1:AAABA")
         self.assertIsNotNone(g, "nsw1:AAABA non e' piu' nel catalogo")
-        self.assertEqual(g["barcode"], ["0045496422899", "0045496423872", "0045496592998"])
-        self.assertNotIn("0045496422882", g["barcode"],
-                         "la scatola IT di Smash non e' in nessuna fonte in casa: se compare, "
-                         "qualcuno l'ha scritta a mano senza fonte")
+        self.assertEqual(g["barcode"], ["0045496422899", "0045496423872",
+                                        "0045496592998", "0045496422882"])
+        self.assertIn("0045496422882", g["barcode"],
+                      "l'EAN della scatola IT (foto dell'utente) e' sparito: l'anagrafica "
+                      "si rigenera, e un valore senza fonte in casa va difeso da un test")
 
     def test_un_ean_non_vive_su_due_righe_diverse(self):
         """Un codice agganciato a due righe e' un'identita' decisa a meta': la riga doppia
