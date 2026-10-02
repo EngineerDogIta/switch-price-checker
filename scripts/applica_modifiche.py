@@ -122,6 +122,10 @@ def applica(c, cartella=CARTELLA, solo=None):
                                      if k not in ("piattaforma", "titolo")})
             if "titolo" in mod["gioco"] or "piattaforma" in mod["gioco"]:
                 _aggiorna_titolo(c, uid, mod["gioco"])
+            if mod["gioco"].get("prova_fisico"):
+                _scrivi_prova_fisico(c, uid, mod["gioco"]["prova_fisico"])
+        if mod.get("dato"):
+            _scrivi_dato_fonte(c, uid, mod["dato"])
         for o in mod.get("osservazioni") or []:
             tipo = o["tipo"]
             fonte = o.get("fonte") or "manuale_prezzo"
@@ -163,6 +167,31 @@ def applica(c, cartella=CARTELLA, solo=None):
             stats["rimossi"] += 1
         stats["file"] += 1
     return stats
+
+
+def _scrivi_prova_fisico(c, uid, prova):
+    """`prova_fisico` non e' una colonna: vive in `gioco.extra_json`. Il merge conserva le altre
+    chiavi gia' presenti (cart_id_grezzo, fs_id, ...): un UPDATE che sovrascrivesse l'intero
+    extra_json le cancellerebbe in silenzio."""
+    r = c.execute("SELECT extra_json FROM gioco WHERE uid=?", (uid,)).fetchone()
+    ex = json.loads((r["extra_json"] if r else None) or "{}")
+    ex["prova_fisico"] = prova
+    c.execute("UPDATE gioco SET extra_json=? WHERE uid=?",
+              (json.dumps(ex, ensure_ascii=False), uid))
+
+
+def _scrivi_dato_fonte(c, uid, valori):
+    """La provenienza di un dato portato da un overlay, in `gioco.extra_json`.
+
+    `deku.json` non porta ne' codice ne' EAN: lo `slug` di Deku e' l'unico riferimento esterno,
+    e senza di esso il prezzo nel DB non e' verificabile risalendo alla fonte. E' un DATO, non
+    un'osservazione: in `osservazione` finirebbe in una media.
+    """
+    r = c.execute("SELECT extra_json FROM gioco WHERE uid=?", (uid,)).fetchone()
+    ex = json.loads((r["extra_json"] if r else None) or "{}")
+    ex["dato"] = valori
+    c.execute("UPDATE gioco SET extra_json=? WHERE uid=?",
+              (json.dumps(ex, ensure_ascii=False), uid))
 
 
 def _aggiorna_titolo(c, uid, gioco):

@@ -35,9 +35,15 @@ TIPI_LISTINO = ("listino_fisico", "listino_digitale")
 COLONNE_GIOCO = ("editore", "data_uscita", "supporto", "codice_nintendo", "cart_id",
                  "regione_cartuccia", "numero_catalogo", "edizione", "edizione_limitata",
                  "regione_edizione", "boxart", "url_nintendo", "stato_identita",
-                 "identita_chiave")
+                 "identita_chiave", "prova_fisico")
 COLONNE_GIOCO_NUOVO = ("piattaforma", "titolo") + COLONNE_GIOCO
 
+# Le PROVE di uscita fisica ammesse: le stesse che `join.uscita_fisica()` produce, piu'
+# `deku_deals:cartuccia` per le uscite la cui fonte dichiara il formato ma non porta ne' codice
+# ne' EAN. Un gioco `cartuccia` senza prova fa fallire `db.py health`, quindi un overlay che crea
+# un'uscita fisica DEVE poter dichiarare la sua prova: il vocabolario e' CHIUSO.
+PROVE_FISICO = ("nintendo_eu:gamecard", "censimento", "barcode", "listino_fisico",
+                "deku_deals:cartuccia", "codice")
 FORME_ISO = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
 FONTE_PREZZO_DEFAULT = "manuale_prezzo"
 FONTE_DATI_DEFAULT = "manuale"
@@ -109,7 +115,7 @@ def verifica_overlay(dati, uid_esistenti=None, fonti=None):
         _errore(p, "campo 'modifiche' mancante o non oggetto")
         return p
 
-    ammesse = ("gioco", "osservazioni", "barcode", "rimuovi_barcode", "rimuovi")
+    ammesse = ("gioco", "osservazioni", "barcode", "rimuovi_barcode", "rimuovi", "dato")
     ignote = set(mod) - set(ammesse)
     if ignote:
         _errore(p, f"chiavi di 'modifiche' non riconosciute: {sorted(ignote)}")
@@ -120,6 +126,22 @@ def verifica_overlay(dati, uid_esistenti=None, fonti=None):
     _verifica_gioco(p, mod.get("gioco"), nuovo)
     _verifica_osservazioni(p, mod.get("osservazioni"), fonti)
     _verifica_barcode(p, mod.get("barcode"), mod.get("rimuovi_barcode"), fonti)
+
+    # `dato`: la PROVENIENZA di un prezzo importato da un overlay (fonte + slug + quale campo
+    # della fonte). NON e' un'osservazione — in `osservazione` finirebbe in una media, e un
+    # prezzo di fonte non e' una media — e per questo vive come chiave di `modifiche` accanto a
+    # `gioco`, non dentro `osservazioni`. Un `dato` da solo NON e' una modifica sostanziale:
+    # e' la provenienza di un'altra modifica.
+    dato = mod.get("dato")
+    if dato is not None:
+        if not isinstance(dato, dict):
+            _errore(p, "'dato' deve essere un oggetto")
+        else:
+            fonte_d = dato.get("fonte")
+            if not isinstance(fonte_d, str) or not fonte_d.strip():
+                _errore(p, "'dato.fonte': mancante (un prezzo senza provenienza non e' un dato)")
+            elif fonti is not None and fonte_d not in fonti:
+                _errore(p, f"'dato.fonte' {fonte_d!r}: non registrata nella tabella 'fonte'")
 
     r = mod.get("rimuovi")
     if r is not None and not isinstance(r, bool):
@@ -160,6 +182,10 @@ def _verifica_gioco(p, gioco, nuovo):
     cart = gioco.get("cart_id")
     if cart is not None and not re.fullmatch(r"LA-H-[A-Z0-9]+-[A-Z0-9]+", str(cart).strip()):
         _errore(p, f"cart_id {cart!r}: atteso il dominio 'LA-H-<codice>-<regione>'")
+    prova = gioco.get("prova_fisico")
+    if prova is not None and prova not in PROVE_FISICO:
+        _errore(p, f"'prova_fisico' {prova!r}: fuori dal vocabolario {PROVE_FISICO} "
+                   f"(vedi join.uscita_fisica: la prova si dichiara, non si inventa)")
     data = gioco.get("data_uscita")
     if data is not None and not FORME_ISO.match(str(data).strip()):
         _errore(p, f"data_uscita {data!r}: atteso ISO aaaa[-mm[-gg]]")
