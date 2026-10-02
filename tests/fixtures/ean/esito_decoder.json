@@ -1,0 +1,64 @@
+{
+ "_nota": "MISURA, non ricostruzione. Ogni riga e' stata letta da un decoder reale sulle due foto fornite dall'utente il 2026-10-02. Chi rifa' la prova non deve fidarsi di questo file: lo rigeneri.",
+ "_procedura": "Chromium headless, pagina file:// che carica app/vendor/barcode-detector-polyfill.min.js (zxing-wasm locale, stesso pin dell'app), immagine passata come data: URL, poi BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','qr_code']}). Sono gli stessi tre livelli di «Da una foto» in app.js: 5a foto intera, 5b centro x3, 5c x3.",
+ "_perche_non_una_foto_di_fixture": "Le foto restano in data/incoming/ (gitignorata): sono 1,6 MB di scatole, non appartengono a un repo pubblico. Questo file e' la prova; il test la verifica e si salta se le foto non ci sono.",
+ "casi": [
+  {
+   "nome": "zelda_totk",
+   "gioco": "Legend of Zelda: Tears of the Kingdom, The",
+   "uid": "nsw1:AXN7A",
+   "scatola": {
+    "codice_stampato": "HAC-P-AXN7A",
+    "codice_regionale": "TRA-HAC-AXN7A-ITA",
+    "ean_stampato": "0045496478759"
+   },
+   "decoder": {
+    "esito": "letto",
+    "livello": "5a_foto_intera",
+    "rawValue": "0045496478759",
+    "format": "ean_13",
+    "codici_nella_foto": 1,
+    "ean_normalizzato": "0045496478759",
+    "normalizzazione_ha_cambiato_il_codice": false
+   },
+   "catalogo": {
+    "ean_nella_riga_prima_della_fix": [],
+    "ean_nella_riga_dopo_la_fix": ["0045496478728", "0045496478759"],
+    "esito_scansione_prima": "non in database",
+    "esito_scansione_dopo": "trovato"
+   },
+   "verdetto": "Il decoder restituisce ESATTAMENTE il codice stampato sulla scatola. Nessun padding, nessuna cifra aggiunta, nessuna inversione. Il «non e' nel database» era un buco di DATI (la riga nsw1:AXN7A aveva barcode vuoto mentre il codice viveva sulla riga gemella nsw1:ean:0045496905736), non un difetto di lettura."
+  },
+  {
+   "nome": "smash_ult",
+   "gioco": "Super Smash Bros. Ultimate",
+   "uid": "nsw1:AAABA",
+   "scatola": {
+    "codice_stampato": "HAC-P-AAABA",
+    "codice_regionale": "TRA-HAC-AAABA-ITA",
+    "ean_stampato": "0045496422882"
+   },
+   "decoder": {
+    "esito": "nessun codice",
+    "livello": null,
+    "rawValue": null,
+    "format": null,
+    "codici_nella_foto": 0,
+    "ean_normalizzato": null,
+    "normalizzazione_ha_cambiato_il_codice": false,
+    "tentativi": "108 ritagli: 6 posizioni verticali x 3 altezze x 3 scale (3x,4x,6x) x 2 polarita' (normale, invertita)"
+   },
+   "catalogo": {
+    "ean_nella_riga": ["0045496422899", "0045496423872", "0045496592998"],
+    "ean_stampato_presente": false
+   },
+   "verdetto": "Il decoder NON ha restituito un codice SBAGLIATO: non ne ha restituito nessuno. La banda del codice in questa foto e' piccola e morbida (fuori fuoco), e zxing non aggancia — e' un limite della FOTO, non del decoder. Quindi questa immagine non e' prova ne' di un difetto di lettura ne' della sua assenza: il sospetto «lo scanner sbaglia la lettura» resta NON PROVATO, e per smentirlo serve uno scatto piu' nitido e ravvicinato della sola banda. Quello che e' provato e' l'altro fatto: 0045496422882, il codice STAMPATO su questa scatola, non e' in nessuna fonte in casa, quindi la riga resta senza il suo EAN."
+  }
+ ],
+ "conclusione": {
+  "lo_scanner_aggiunge_uno_zero_a_ogni_scansione": false,
+  "prova": "Sul caso leggibile (Zelda) il codice restituito e' identico allo stampato, 13 cifre, senza alcuna trasformazione. Lo '0' che l'utente osserva e' la conversione UPC-A (12 cifre) -> EAN-13: la forma a 12 cifre e' valida e la conversione e' corretta (fissato da test_ean.TestScansioneEanDodiciETrediciCifre).",
+  "il_difetto_di_lettura_e_escluso": false,
+  "perche": "Un solo caso su due e' leggibile, e quello leggibile e' corretto. Sul secondo la foto non e' decodificabile, quindi il caso non e' stato messo alla prova: si esclude solo per il caso Zelda, non in generale."
+ }
+}
