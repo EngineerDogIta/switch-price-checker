@@ -30,5 +30,9 @@ data/incoming/
 # File di lavoro dell'agente (analisi temporanee, cache): non appartengono al repo.
 .hermes/
 .cache/
+# Cartella dei worktree di lavoro: `git worktree add` la crea qui, ma i suoi
+# contenuti non appartengono al repo (senza questa regola `git add -A` la prende
+# e registra i gitlink dei worktree). Vedi "Sviluppo" nel README.
+.worktrees/
 # Definizioni di agenti di altri strumenti.
 .opencode/
