@@ -100,20 +100,60 @@ def testo_vicino(src, marker, delimitatore):
 
 
 def senza_commenti(src):
-    """Toglie i commenti JS rispettando le stringhe.
+    """Toglie i commenti JS rispettando le stringhe e i template literal ANNIDATI.
 
-    Un regex sbaglia in due modi opposti: `//[^\n]*` mangia anche `https://` dentro una
+    Un regex sbaglia in due modi opposti: `//[^\\n]*` mangia anche `https://` dentro una
     stringa, e `findall` delle stringhe pesca quelle CITATE dentro i commenti. Qui si
     scorre il sorgente carattere per carattere: dentro una stringa non si cerca l'inizio
     di un commento, dentro un commento non si contano le stringhe.
 
-    Serve a distinguere cio' che l'app PUO' MOSTRARE da cio' che un commento DESCRIVE:
-    senza questa distinzione, il commento che documenta un difetto fa fallire il test
-    che sorveglia quel difetto.
+    TEMPLATE LITERAL ANNIDATI. La versione precedente trattava `` ` `` come una stringa
+    qualunque: con un template literal che ne CONTIENE un altro dentro un `${ }` (pattern
+    usato dal render, es. `` `${x ? `<b>${y}</b>` : ""}` ``) il conteggio dei backtick si
+    sfasava, un commento `` /* … */ `` successivo restava nel risultato e i test che
+    contano parole bandite nel CODICE fallivano su un lavoro corretto. Qui si tiene uno
+    stack: `tpl` per un template literal, `brace` per un `${ }` che puo' contenerne un
+    altro. Il difetto era latente (il file cresce e lo attiva): ora non puo' piu'.
     """
-    out, i, n = [], 0, len(src)
+    out = []
+    i, n = 0, len(src)
+    stack = []
     while i < n:
+        dentro_template = stack and stack[-1] == "tpl"
+        dentro_interp = stack and stack[-1] == "brace"
         c = src[i]
+        # dentro un template literal: l'unica uscita e' un backtick non escapato
+        if dentro_template:
+            if c == "\\" and i + 1 < n:
+                out.append(src[i]); out.append(src[i + 1]); i += 2; continue
+            if c == "`":
+                out.append(c); stack.pop(); i += 1; continue
+            if c == "$" and i + 1 < n and src[i + 1] == "{":
+                out.append("${"); stack.append("brace"); i += 2; continue
+            out.append(c); i += 1; continue
+        # dentro un commento non si cercano stringhe; l'interpolazione annidata segue
+        if dentro_interp:
+            if c == "{":
+                out.append(c); stack.append("brace"); i += 1; continue
+            if c == "}":
+                out.append(c); stack.pop(); i += 1; continue
+            if c == "`":
+                out.append(c); stack.append("tpl"); i += 1; continue
+            if c in "\"'":
+                q = c; out.append(c); i += 1
+                while i < n:
+                    if src[i] == "\\" and i + 1 < n:
+                        out.append(src[i]); out.append(src[i + 1]); i += 2; continue
+                    out.append(src[i]); i += 1
+                    if out[-1] == q:
+                        break
+                continue
+            if c == "/" and i + 1 < n and src[i + 1] == "/":
+                j = src.find("\n", i); i = n if j < 0 else j; continue
+            if c == "/" and i + 1 < n and src[i + 1] == "*":
+                j = src.find("*/", i + 2); i = n if j < 0 else j + 2; continue
+            out.append(c); i += 1; continue
+        # livello esterno
         if c == "/" and i + 1 < n and src[i + 1] == "*":
             j = src.find("*/", i + 2)
             i = n if j < 0 else j + 2
@@ -122,7 +162,7 @@ def senza_commenti(src):
             j = src.find("\n", i)
             i = n if j < 0 else j
             continue
-        if c in "\"'`":
+        if c in "\"'":
             q = c
             out.append(c)
             i += 1
@@ -135,6 +175,8 @@ def senza_commenti(src):
                 if out[-1] == q:
                     break
             continue
+        if c == "`":
+            out.append(c); stack.append("tpl"); i += 1; continue
         out.append(c)
         i += 1
     return "".join(out)

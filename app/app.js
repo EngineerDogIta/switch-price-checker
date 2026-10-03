@@ -212,6 +212,18 @@ function risolviCodice(codiceGrezzo, formato) {
    Un simbolo non e' una parola: non dice niente, che e' esattamente cio' che si sa. */
 function eur(v) { return v == null ? "\u2014" : v.toFixed(2).replace(".", ",") + " €"; }
 
+/* L'escape per i valori che NON sono numeri: `caratteristiche` porta testo che arriva
+   dall'integrazione esterna (editore, codici, valori liberi). Misurato sul payload: 3
+   valori delle caratteristiche contengono `<`, `>` o `&`, e una stringa come
+   «Super Mario & Luigi» senza escape si legge male; un valore con `<b>` verrebbe
+   interpretato come markup. I numeri non passano da qui: `eur()` produce solo cifre e
+   simboli. */
+function esc(v) {
+  return String(v == null ? "" : v)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/\u0022/g, "&quot;");
+}
+
 /* I tassi di cambio, con la loro data. L'app e' OFFLINE-FIRST: il tasso viaggia coi dati
    invece di essere chiesto a un servizio al momento della visualizzazione. In negozio, o
    in aereo, un fetch fallirebbe e il prezzo estero sparirebbe. */
@@ -223,7 +235,7 @@ const CAMBI = DATI.cambi || {};
    stesso numero di uno in euro, e l'utente deve poterlo vedere.
    Senza tasso l'importo RESTA nella sua valuta: un numero estero leggibile non inganna,
    mentre un numero in euro inventato non e' verificabile da nessuno. */
-function importo(x) {
+function importo(x, senzaNota) {
   const val = x.valore;
   if (val == null) return eur(null);
   const v = x.valuta || "EUR";
@@ -235,9 +247,23 @@ function importo(x) {
      30/09/2026», che e' la forma per la data di LETTURA di un prezzo: concatentata a
      «del» produce «del letto il 30/09/2026» — un testo che non vuol dire nulla, e che
      nessun test copriva (il percorso si attiva solo con un prezzo NON in euro, e i
-     prezzi in GBP sono arrivati con CeX UK il 2026-10-02). */
+     prezzi in GBP sono arrivati con CeX UK il 2026-10-02).
+     `senzaNota` (usato dal riepilogo, dove la stessa nota si ripeterebbe su ogni cella)
+     tiene l'importo estero leggibile ma lascia la dichiarazione del tasso UNA VOLTA per
+     blocco, invece di ripeterla in ogni cella. Il default resta la nota completa: ogni
+     altro consumatore (lista, fonti e date) non cambia. */
+  if (senzaNota) return `${eur(val * c.tasso)} <span class="cambio-importo">${numerico} ${v}</span>`;
   const nota = `${numerico} ${v} \u00b7 cambio ${c.tasso.toFixed(4).replace(".", ",")} del ${dataBreve(c.data)}`;
   return `${eur(val * c.tasso)} <span class="cambio-importo">${nota}</span>`;
+}
+
+/* La riga UNA per blocco che dichiara il tasso usato dalle celle. Dice la valuta, il
+   cambio e il giorno: un importo convertito con un tasso vecchio non e' lo stesso numero
+   di uno in euro, e l'utente deve poterlo vedere — senza ripeterlo in ogni cella. */
+function notaCambioBlocco(valuta) {
+  const c = CAMBI[valuta];
+  if (!c || !c.tasso) return "";
+  return `<p class="nota cambio-blocco">importi in ${valuta} \u00b7 cambio ${c.tasso.toFixed(4).replace(".", ",")} del ${dataBreve(c.data)}</p>`;
 }
 
 function bloccoListini(g) {
@@ -275,8 +301,8 @@ function bloccoScatola(g) {
      nella stessa scheda non aggiunge nulla. Questo blocco parla delle USCITE, non del
      gioco, e ogni riga porta la sua regione — quindi il lettore sa che sono cose diverse
      anche quando la parola e' la stessa.
-     `publisher` NON si mostra: l'editore e' gia' nella scheda (g.publisher) e qui sarebbe
-     una seconda volta.
+     `publisher` NON si mostra: l'editore e' gia' nella scheda, come caratteristica
+     «Editore» (vedi `caratteristiche_di`), e qui sarebbe una seconda volta.
      */
   const uscite = g.uscite_regionali || [];
   if (!uscite.length) return "";
@@ -309,14 +335,75 @@ function bloccoScatola(g) {
   </details>`;
 }
 
+/* ---------- caratteristiche per gioco: render DATA-DRIVEN ---------- */
+/* IL RENDER NON CONOSCE I NOMI DEI CAMPI. `DATI.categorie` e' il registro che associa
+   ogni chiave a un'etichetta e a una CATEGORIA (ordine incluso); `g.caratteristiche` e'
+   una lista di coppie `[chiave, valore]` con il valore GIA' testuale. Cosi' una
+   caratteristica nuova introdotta dall'integrazione esterna compare senza toccare questa
+   funzione: basta che il registro la classifichi, e se non lo fa finisce in coda sotto
+   «Altre informazioni», mai scartata in silenzio (il difetto di `build.py`).
+   L'ordine delle categorie e' quello del registro; una categoria sconosciuta va in coda. */
+function registroCaratteristiche() { return DATI.categorie || []; }
+function etichettaCaratteristica(k) {
+  for (const c of registroCaratteristiche()) if (c.chiavi && c.chiavi[k]) return c.chiavi[k];
+  /* Chiave sconosciuta: l'etichetta si ricava dalla chiave, in stile italiano — prima
+     lettera maiuscola, il resto come e' scritto, MAI abbassato. «peso_scatola» diventa
+     «Peso scatola», ma un acronimo nella chiave resta intero: non si può sapere se
+     «dlc» o «ITA» siano parole; abbassare tutto trasformerebbe «DLC» in «Dlc» e «EAN»
+     in «Ean», cioè distruggerebbe il dato. La minuscola si applica solo alla PRIMA
+     lettera delle parole che non sono già tutte maiuscole (acronimi). */
+  const t = String(k || "").replace(/_/g, " ").trim();
+  if (!t) return "";
+  /* Solo la PRIMA parola prende la maiuscola; le altre restano minuscole, SALVO gli
+     acronimi (tutte maiuscole, di qualunque lunghezza: «PEGI», «DLC», «A») che restano
+     interi. «peso_scatola» -> «Peso scatola», «Tipo A» -> «Tipo A» (non «Tipo a»). */
+  return t.split(" ").map((w, i) => {
+    if (w === w.toUpperCase() && w !== w.toLowerCase()) return w;
+    const basso = w.toLowerCase();
+    return i === 0 ? basso.charAt(0).toUpperCase() + basso.slice(1) : basso;
+  }).join(" ");
+}
+function categoriaCaratteristica(k) {
+  for (const c of registroCaratteristiche()) if (c.chiavi && c.chiavi[k]) return c.nome;
+  return "Altre informazioni";
+}
+function rigaCaratteristica(k, v) {
+  return `<li><span class="lato">${esc(etichettaCaratteristica(k))}</span>` +
+    `<strong>${esc(v)}</strong></li>`;
+}
+/* Raggruppa le voci per categoria, nell'ordine del registro, e le rende in un <details>
+   (le caratteristiche sono secondarie rispetto al prezzo: stanno richiudibili, e la
+   riga di sintesi dichiara quante sono). Un valore vuoto non entra: `caratteristiche_di`
+   a monte lo esclude, e qui si salta per sicurezza. */
+function bloccoCaratteristiche(g) {
+  const voci = g.caratteristiche || [];
+  if (!voci.length) return "";
+  const per = new Map();
+  for (const coppia of voci) {
+    if (!coppia || coppia.length < 2 || coppia[1] == null || coppia[1] === "") continue;
+    const cat = categoriaCaratteristica(coppia[0]);
+    if (!per.has(cat)) per.set(cat, []);
+    per.get(cat).push(coppia);
+  }
+  if (!per.size) return "";
+  const ordine = registroCaratteristiche().map((c) => c.nome).filter((n) => per.has(n));
+  for (const n of per.keys()) if (ordine.indexOf(n) < 0) ordine.push(n);
+  const sezioni = ordine.map((n) =>
+    `<h3>${esc(n)}</h3><ul class="prezzi">${per.get(n).map(
+      (c) => rigaCaratteristica(c[0], c[1])).join("")}</ul>`).join("");
+  return `<details class="caratteristiche">
+    <summary>Caratteristiche (${[...per.values()].reduce((a, v) => a + v.length, 0)})</summary>
+    ${sezioni}
+  </details>`;
+}
+
 /* Marca UNA sola riga della lista, quella del gioco aperto. `aria-current` e' il modo
    corretto (lo legge anche il lettore di schermo) e non e' una classe CSS nuova, che il
    test del CSS morto vieterebbe. La decisione e' per IDENTITA' (`id`), non per
    `titolo_norm`: due edizioni dello stesso gioco condividono il titolo normalizzato.
    Senza gioco aperto nessuna riga e' marcata: una riga marcata per un gioco chiuso
    sarebbe un secondo disallineamento. */
-function segna(gioco) {
-  const lista = document.getElementById("lista");
+function segna(gioco) {  const lista = document.getElementById("lista");
   if (!lista) return;
   lista.querySelectorAll('button[aria-current="true"]').forEach((x) => x.removeAttribute("aria-current"));
   if (!gioco) return;
@@ -365,9 +452,13 @@ function chiudiScheda() {
    asimmetrica: `Listino` nell'acquisto (chiude col prezzo di lancio), `Massimo` nel
    ritiro (chiude con quanto si puo' ottenere). */
 function cellaRiepilogo(etichetta, valore, valuta) {
+  /* Nel riepilogo la nota del cambio NON si ripete su ogni cella: la dichiara una volta
+     `notaCambioBlocco`. La cella tiene l'importo estero accanto all'euro, cosi' il numero
+     resta leggibile senza convertire. */
+  const senzaNota = !!(valuta && valuta !== "EUR");
   return `<li class="riepilogo-cella">
     <span class="riepilogo-etichetta">${etichetta}</span>
-    <strong class="riepilogo-valore">${importo({ valore: valore, valuta: valuta })}</strong>
+    <strong class="riepilogo-valore">${importo({ valore: valore, valuta: valuta }, senzaNota)}</strong>
   </li>`;
 }
 function bloccoRiepilogo(g, rie) {
@@ -381,13 +472,18 @@ function bloccoRiepilogo(g, rie) {
     const ultima = terza === "listino"
       ? cellaRiepilogo("Listino", blocco.listino, blocco.listino_valuta)
       : cellaRiepilogo("Massimo", blocco.massimo, blocco.valuta);
+    /* UNA sola dichiarazione del tasso per blocco, se le celle sono in valuta estera.
+       Le valute del blocco sono omogenee (la media mista non si calcola: `valute_miste`),
+       quindi basta la valuta del blocco; il listino ha la sua e si aggiunge se diversa. */
+    const valute = new Set([blocco.valuta, blocco.listino_valuta].filter((v) => v && v !== "EUR"));
+    const note = [...valute].map(notaCambioBlocco).join("");
     return `<div class="riepilogo-blocco">
       <h3 class="gruppo">${titolo}</h3>${date}
       <ul class="prezzi riepilogo-celle">
         ${cellaRiepilogo("Minimo", blocco.minimo, blocco.valuta)}
         ${cellaRiepilogo("media", blocco.media, blocco.valuta)}
         ${ultima}
-      </ul>
+      </ul>${note}
     </div>`;
   };
   const acq = costruisci("Chiesti in negozio", r.acquisto, "listino");
@@ -462,13 +558,16 @@ function renderRisultato(g, prezzo, registra) {
           const rie = bloccoRiepilogo(g);
           if (rie) return rie;
           /* Nessuna statistica e nessun listino: la frase di stato offre il passo
-             successivo, come prima. */
+             successivo senza PRESUMERE che l'utente non abbia cercato — chi apre questa
+             scheda ha gia' cercato o scansionato, quindi «prova a cercare» lo faceva
+             dubitare di essere nel posto giusto. Si dice il fatto e l'alternativa. */
           return `<p class="vuoto">Nessun prezzo di riferimento disponibile.${
             (g.barcode || []).length ? " Il codice a barre di questa scatola lo identifica." : ""
-          } Prova a cercare il titolo: l'edizione può avere un'altra riga.</p>`;
+          } Un'altra edizione dello stesso titolo può avere la sua riga di prezzo.</p>`;
         })()}
         ${note.map((n) => `<div class="avviso">⚠ ${n}</div>`).join("")}
       </div>
+      ${bloccoCaratteristiche(g)}
       ${(() => {
         /* «FONTI E DATE»: il dettaglio richiudibile UNICO. Conserva la tabella per
            fonte di prima (l'audit trail della media): ogni numero con fonte, data e,

@@ -17,8 +17,11 @@ def main():
     cat = json.load(open(PAYLOAD, encoding="utf-8"))
     # Le chiavi del payload servito sono ESPLICITE: una chiave nuova che non si aggiunge
     # qui viene scartata in silenzio (e' successo con `cambi`, i tassi per la conversione).
+    # `categorie` e' il registro delle caratteristiche: senza, il render data-driven non
+    # saprebbe come raggruppare `righe[].caratteristiche` (coppie [chiave, valore]).
     dati = json.dumps({"generato": cat["generato"], "ancore": cat["ancore"],
-                       "cambi": cat.get("cambi", {}), "righe": cat["righe"]},
+                       "cambi": cat.get("cambi", {}),
+                       "categorie": cat.get("categorie", []), "righe": cat["righe"]},
                       ensure_ascii=False, separators=(",", ":"))
     if "</script>" in dati:
         raise SystemExit("il payload contiene '</script>': romperebbe l'HTML incorporato")
