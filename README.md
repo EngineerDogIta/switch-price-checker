@@ -94,10 +94,15 @@ data/canonico/prezzi/prezzi_corrente.json  snapshot = fold(log), cache di lettur
 fetch_*.py          raccolgono le fonti            -> data/fonti/*.json
 ingest.py           unifica e filtra i fisici        -> data/catalogo-grezzo.json
 canonico.py         legge i domini, fonde i prezzi   (la logica condivisa)
+esporta_domini.py   rigenera le uscite regionali     -> data/canonico/releases.json
 esporta.py          ricostruisce il payload           -> data/catalogo.json
 build.py            incorpora i dati nel template     -> app/index.html       (artefatto pubblicato)
 verify.py           il gate: esce non-zero al primo problema
 ```
+
+`releases.json` ha **un solo scrittore**, `scripts/esporta_domini.py`: il dominio è versionato ma
+**non si edita a mano**, si rigenera dalla fonte (`data/fonti/nswitch_uscite.json`, prodotto da
+`fetch_nswitch.py`).
 
 ---
 
@@ -148,7 +153,8 @@ PY
 
 # 2. edita il dominio giusto:
 #    - anagrafica (editore, data, edizione, cart_id...)  -> data/canonico/giochi.json
-#    - una uscita regionale                              -> data/canonico/releases.json
+#    - una uscita regionale  -> NON a mano: python3 scripts/esporta_domini.py
+#      (regenera data/canonico/releases.json da data/fonti/nswitch_uscite.json)
 #    - un prezzo                                         -> appendi un evento a
 #      data/canonico/prezzi/prezzi-<anno>.ndjson, poi rigenera lo snapshot
 #    - soglie / tassi / fonti                            -> data/canonico/riferimenti.json

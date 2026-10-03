@@ -58,8 +58,19 @@ from normalize import ean13_valido                                 # noqa: E402
 
 FONTI = os.path.join(BASE, "data", "fonti")
 
-# Un cart_id valido per il canonico: `LA-H-<CODICE>-<REGIONE>` (il CHECK di forma).
-_CART_ID_VALIDO = re.compile(r"^LA-H-.+-.+$")
+# Un cart_id valido per il canonico: `LA-H-<CODICE>-<REGIONE>`. NON basta `^LA-H-.+-.+$`:
+# `.+` assorbe anche `" / "`, quindi una cella con DUE codici (`"LA-H-ATPDA-EUR / LA-H-ATPDC-EUR"`)
+# passava come «valida». La regola qui e' esplicita: nessun `" / "`, e la regione e' l'ultima
+# parte (`EUR`, `EUR1`, `USA1`). E' la stessa forma che valida `verify.cart_id_valido`.
+_CART_ID_VALIDO = re.compile(r"^LA-H-.+-[A-Z]{3}[0-9]?$")
+
+
+def cart_id_di_forma_valida(cart_id) -> bool:
+    """La forma di un `cart_id`, senza `" / "`. Vedi `verify.cart_id_valido` per il perche'."""
+    cid = (cart_id or "").strip()
+    if not cid or " / " in cid or "/" in cid:
+        return False
+    return bool(_CART_ID_VALIDO.match(cid))
 # I tre tipi di statistica di negozio e il campo CeX che li porta.
 TIPI_NEGOZIO = (("usato_negozio", "prezzo_vendita"),
                 ("acquisto_contanti", "prezzo_contanti"),
@@ -160,10 +171,30 @@ def arricchisci_anagrafica(giochi, nsc, releases, conta):
     for g in giochi:
         tn = g["titolo_norm"]
 
+        # 0. RIPARAZIONE: un cart_id che contiene DUE codici (`"LA-H-ATPDA-EUR / LA-H-ATPDC-EUR"`)
+        #    non e' un cart_id. Succedeva per due giochi, ed e' rimasto nel canonico perche' i
+        #    passi sotto non correggono mai un campo valorizzato. Il censimento ora ne produce due
+        #    righe separate (una per codice): si RIPARA dal censimento quando c'e', altrimenti si
+        #    tiene il PRIMO codice — quello del titolo, stando alla convenzione del foglio.
+        if g["cart_id"] and not cart_id_di_forma_valida(g["cart_id"]):
+            candidati = [r for r in nsc_per_titolo.get(tn, [])
+                         if cart_id_di_forma_valida(r.get("cart_id"))]
+            if candidati:
+                g["cart_id"] = candidati[0]["cart_id"]
+                g["codice_nintendo"] = candidati[0].get("codice_gioco") or g["codice_nintendo"]
+            else:
+                g["cart_id"] = g["cart_id"].split(" / ")[0].strip()
+            suffix = g["cart_id"].rsplit("-", 1)[-1]
+            if len(suffix) >= 3:
+                # Sempre allineato al NUOVO cart_id: se restasse `EUR1` accanto a un `...-EUR`
+                # i due campi si contraddirebbero (regione_cartuccia e' il suffisso del cart_id).
+                g["regione_cartuccia"] = suffix
+            conta["cart_id_riparato"] = conta.get("cart_id_riparato", 0) + 1
+
         # 1. cart_id + codice + regione: dal censimento, riga valida e senza ambiguita'
         if not g["cart_id"]:
             righe = [r for r in nsc_per_titolo.get(tn, [])
-                     if _CART_ID_VALIDO.match(r.get("cart_id") or "")]
+                     if cart_id_di_forma_valida(r.get("cart_id"))]
             codici = {r["codice_gioco"] for r in righe if r.get("codice_gioco")}
             if righe and len(codici) <= 1:
                 if not any(rivendicati.get(c) and rivendicati[c] != {tn} for c in codici):

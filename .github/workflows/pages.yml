@@ -15,7 +15,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Il gate PRIMA della pubblicazione. `verify.py` girava solo in `test.yml`, che e' un
+  # workflow SEPARATO: su `push` i due partono in parallelo, quindi un gate rosso lasciava
+  # `pages.yml` pubblicare lo stesso. La pubblicazione non deve dipendere da un altro workflow
+  # che gira: si controlla l'artefatto QUI, prima di caricarlo.
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      # `data/catalogo.json` NON e' versionato: si rigenera dal canonico (che lo e'), e
+      # `verify.py` confronta l'HTML COMMITTATO con quel payload. Se l'artefatto e' stantio
+      # o il canonico e' incoerente, qui si ferma tutto e non si pubblica.
+      - name: Il gate dell'artefatto (payload rigenerato dal canonico)
+        run: |
+          python scripts/esporta.py
+          python scripts/verify.py
+
   build:
+    needs: gate
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

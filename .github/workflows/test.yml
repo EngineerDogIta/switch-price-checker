@@ -34,3 +34,12 @@ jobs:
           # Nell'ambiente chiuso del runner il sandbox di Chrome impedisce l'avvio.
           SE_PREZZI_NO_SANDBOX: "1"
         run: python -m unittest discover -s tests -t . -v
+
+      # Il gate dell'artefatto. `data/catalogo.json` NON e' versionato: si rigenera dal
+      # canonico (che lo e'), e `verify.py` confronta l'HTML COMMITTATO con quel payload.
+      # Se l'artefatto e' stantio, `verifica_html` fallisce sulle ancore: e' il solo controllo
+      # che lega il blob pubblicato al canonico, e finora non girava da nessuna parte.
+      - name: Il gate dell'artefatto (payload rigenerato dal canonico)
+        run: |
+          python scripts/esporta.py
+          python scripts/verify.py

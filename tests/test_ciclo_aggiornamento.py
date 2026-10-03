@@ -12,7 +12,7 @@ da un elenco scritto a mano che invecchia. Il difetto che presidiano e' esattame
 quello del percorso sbagliato, che nessun altro test copre — il ciclo funziona, quindi
 nessun conteggio se ne accorge.
 """
-import os, re, sys, unittest
+import json, os, re, sys, unittest
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = os.path.join(BASE, "scripts")
@@ -54,6 +54,13 @@ def _percorsi_letti(nome):
         fuori.add(m.group(1))
     for m in re.finditer(r"""open\(\s*os\.path\.join\([^)]*?["']([^"']+\.json)["']""", t, re.S):
         fuori.add(m.group(1))
+    # `FONTE = os.path.join(BASE, "data", "fonti", "x.json")` — la costante e' l'idioma
+    # dominante per le fonti; senza questo ramo il percorso letto dallo script resta
+    # invisibile al test (symmetria con `_percorsi_scritti`).
+    for m in re.finditer(r"""os\.path\.join\((.*?)\)""", t, re.S):
+        pezzi = re.findall(r"""["']([^"']+\.json)["']""", m.group(1))
+        if pezzi:
+            fuori.add(os.path.basename(pezzi[-1]))
     return fuori
 
 
@@ -154,6 +161,20 @@ class TestContrattoDiAggiornamento(unittest.TestCase):
         self.assertEqual(colpevoli, [],
                          f"fetcher che scrivono in data/incoming/ mentre il resto usa data/fonti/: {colpevoli}")
 
+    def test_releases_ha_uno_scrittore_nel_repo(self):
+        """`releases.json` e' un dominio canonico VERSIONATO: deve essere rigenerabile dalla
+        fonte che `fetch_nswitch.py` produce. Il generatore (`esporta_domini.py`) e' stato
+        cancellato con la migrazione e non e' mai stato committato: restava solo il `.pyc`, e
+        `releases.json` era una copia una tantum che invecchiava in silenzio. Questo test
+        chiude il buco: senza scrittore, l'aggiornamento del catalogo non e' eseguibile."""
+        percorso = os.path.join(SCRIPT, "esporta_domini.py")
+        self.assertTrue(os.path.exists(percorso),
+                        "manca scripts/esporta_domini.py: `releases.json` non ha scrittore e "
+                        "la catena di aggiornamento e' interrotta fra la fonte e il canonico")
+        letto = _percorsi_letti("esporta_domini.py")
+        self.assertIn("nswitch_uscite.json", letto,
+                      f"esporta_domini.py non legge la fonte di nswitch-db: legge {letto}")
+
     def test_la_cartella_di_scambio_e_quella_che_import_legge(self):
         _salta_senza_dati('catalogo-grezzo.json')
         """Il contratto in una riga: `data/fonti/` e' scritta dai fetcher e letta da ingest."""
@@ -162,6 +183,36 @@ class TestContrattoDiAggiornamento(unittest.TestCase):
         self.assertIsNotNone(costante, "ingest.py non dichiara piu' la costante FONTI")
         self.assertEqual(costante.group(1), os.path.basename(FONTI))
         self.assertTrue(os.path.isdir(FONTI), f"{FONTI} non esiste")
+
+    def test_rigenerare_releases_non_perde_righe(self):
+        """La rigenerazione deve riprodurre l'INSIEME delle uscite (per PK). Le 6 righe con
+        `uid` cambiato sono un'incoerenza dell'export vecchio, dichiarata: si verifica che sia
+        QUELLA, non una perdita."""
+        fonte = os.path.join(FONTI, "nswitch_uscite.json")
+        if not os.path.exists(fonte):
+            self.skipTest("data/fonti/nswitch_uscite.json assente (dati di lavoro)")
+        import esporta_domini
+        righe, stat = esporta_domini.rigenera()
+        with open(os.path.join(BASE, "data", "canonico", "releases.json"), encoding="utf-8") as f:
+            attuali = json.load(f)
+        chiavi = lambda rs: {(r["cart_id"], r["regione"], r["chiave_naturale"]) for r in rs}
+        perse = chiavi(attuali) - chiavi(righe)
+        nuove = chiavi(righe) - chiavi(attuali)
+        self.assertEqual(perse, set(), f"la rigenerazione perde {len(perse)} uscite: {sorted(perse)[:3]}")
+        self.assertEqual(nuove, set(), f"la rigenerazione inventa {len(nuove)} uscite")
+        self.assertEqual(stat["totali"], len(attuali),
+                         "il numero di uscite e' cambiato: la fonte non e' allineata al canonico")
+
+    def test_la_rigenerazione_e_idempotente(self):
+        """Due rigenerazioni consecutive devono dare esattamente lo stesso file: e' la
+        condizione perche' `releases.json` resti diffabile in una PR."""
+        fonte = os.path.join(FONTI, "nswitch_uscite.json")
+        if not os.path.exists(fonte):
+            self.skipTest("data/fonti/nswitch_uscite.json assente (dati di lavoro)")
+        import esporta_domini
+        a, _ = esporta_domini.rigenera()
+        b, _ = esporta_domini.rigenera()
+        self.assertEqual(a, b)
 
 
 if __name__ == "__main__":

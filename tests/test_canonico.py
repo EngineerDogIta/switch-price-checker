@@ -153,5 +153,65 @@ class TestDominiCanonici(unittest.TestCase):
                          "la fonte nswitch-db ha (cart_id,regione,chiave_naturale) duplicate")
 
 
+class CartIdDominioTests(unittest.TestCase):
+    """Il `cart_id` e' il campo che LEGA i due domini. Il gate lo validava solo in
+    `giochi.json` (2.397 valori) e con un GLOB LASSO (`LA-H-.*-.*`) che accetta qualunque
+    cosa — persino `'LA-H-X-EUR / LA-H-X-EUR1'`, che e' due codici in una cella. In
+    `releases.json` (9.463 righe, 7.366 cart_id) non era validato AFFATTO."""
+
+    def test_un_campo_con_due_codici_e_invalido(self):
+        import verify
+        self.assertFalse(verify.cart_id_valido("LA-H-ATPDA-EUR / LA-H-ATPDC-EUR"),
+                         "un campo con due valori non e' un cart_id, e nessun GLOB lo distingue "
+                         "da uno legittimo: serve un parser")
+
+    def test_i_cart_id_reali_del_catalogo_sono_validi(self):
+        import verify
+        for cid in ("LA-H-AAABA-EUR", "LA-H-AFJWA-EUR", "LA-H-ATPDA-USA",
+                    "LB-H-BGX2A-JPN", "LC-H-BJEAA-JPN", "LD-H-BGX2A-JPN"):
+            self.assertTrue(verify.cart_id_valido(cid), f"{cid} dovrebbe essere valido")
+
+    def test_le_varianti_numerate_sono_valide(self):
+        """`EUR1`, `USA1`: la fonte le usa per distinguere le uscite. Il GLOB stretto le
+        respingeva (86 cart_id), ed e' il motivo per cui non bastava stringere il pattern."""
+        import verify
+        for cid in ("LA-H-AFJWA-EUR1", "LA-H-ATPDA-USA1", "LA-H-BGX2A-JPN1"):
+            self.assertTrue(verify.cart_id_valido(cid), f"{cid} dovrebbe essere valido")
+
+    def test_le_forme_anomale_sono_accettate_dalla_forma(self):
+        """`LA&H-BDWKB-USA` (Fitness Boxing 3) e `LA-BHKSA-USA` (SCHiM) sono titoli REALI con
+        un `cart_id` a TRE parti invece di quattro. Con la sola validazione di FORMA passano:
+        e' il costo accettato di non dichiarare l'insieme dei prefissi (una costante da
+        aggiornare respingerebbe un titolo legittimo finche' nessuno la tocca)."""
+        import verify
+        for cid in ("LA&H-BDWKB-USA", "LA-BHKSA-USA"):
+            self.assertTrue(verify.cart_id_valido(cid),
+                            f"{cid} e' un titolo reale: la forma a 3 parti va accettata")
+
+    def test_un_prefisso_storpiato_passa_ma_il_campo_a_due_valori_no(self):
+        """Il tradeoff di D3, scritto come test invece che come promessa: la forma non
+        distingue `LX-H-...` da `LA-H-...`, ma il campo con DUE codici si' — ed e' l'unico
+        errore di formato vero presente nei dati."""
+        import verify
+        self.assertTrue(verify.cart_id_valido("LX-H-AAAAA-EUR"),
+                        "accettato di proposito: i prefissi non sono un dominio dichiarato")
+        self.assertFalse(verify.cart_id_valido("LA-H-ATPDA-EUR / LA-H-ATPDC-EUR"),
+                         "un campo con due codici e' l'errore che il gate deve vedere")
+        self.assertFalse(verify.cart_id_valido("LA-H-AFJWA"),
+                         "tre parti senza regione non sono un cart_id")
+
+    def test_releases_del_canonico_hanno_cart_id_di_forma_valida(self):
+        import verify
+        import json as _j
+        p = os.path.join(BASE, "data", "canonico", "releases.json")
+        if not os.path.exists(p):
+            self.skipTest("canonico assente")
+        with open(p, encoding="utf-8") as f:
+            releases = _j.load(f)
+        fuori = sorted({r["cart_id"] for r in releases
+                        if not verify.cart_id_valido(r["cart_id"])})
+        self.assertEqual(fuori, [], f"cart_id di forma non valida: {fuori}")
+
+
 if __name__ == "__main__":
     unittest.main()

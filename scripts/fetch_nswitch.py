@@ -21,7 +21,7 @@ import time
 
 NSWITCH_DB = os.environ.get(
     "NSWITCH_DB",
-    os.path.expanduser("~/git/nswitch-db/data/catalogo.db"))
+    os.path.expanduser("~/hermes_workspace/projects/nswitch-db/data/catalogo.db"))
 
 # La colonna del supporto si chiama `tipo`, non `nome` (il piano diceva `nome`:
 # misurato, `tipologie_supporto` ha `id_supporto, tipo, descrizione`).
