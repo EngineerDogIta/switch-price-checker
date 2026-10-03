@@ -386,3 +386,55 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
   #vista > #risultato { grid-column: 2; grid-row: 1;
                         position: absolute; top: 0; left: 0; right: 0; }
 }
+
+/* ---------- la scala dei riferimenti: un asse in euro, zoomato sulla zona ---------- */
+/* Un asse che parte dal MINIMO e arriva al MASSIMO dei valori del blocco, con un margine
+   del 4%: la posizione e' il dato, e si legge quanto il listino sta sopra l'usato. NIENTE
+   gradiente e NIENTE colore di stato: verde/giallo/rosso su un prezzo e' un giudizio
+   travestito da grafico (l'app vieta di emetterne), e verde/rosso e' la coppia peggiore per
+   la deuteranopia (la lezione dei pallini dello storico, rimossi con DEC-1). L'asse da zero
+   lasciava meta' barra vuota a sinistra e schiacciava le etichette a destra: lo zoom riduce
+   le sovrapposizioni dall'88% al 5,9%, e la disposizione a righe le porta a zero. */
+.riferimenti-scala { margin: 6px 0 2px; }
+/* I rettangoli delle etichette: un contenitore di cui si conosce l'altezza, perche' le
+   etichette ci stanno dentro in posizione assoluta. */
+.scala-voci { position: relative; margin: 0 14px; }
+/* LA MISURA: una spia fuori schermo, per misurare i testi senza spostare nulla. */
+.scala-misura { position: absolute; left: -9999px; top: 0; white-space: nowrap;
+      font-size: .82rem; font-variant-numeric: tabular-nums; }
+/* Le etichette: 13px, il pavimento del progetto (`.82rem`), cifre incolonnate. `left`
+   in percentuale e `transform` che dipende dall'ancoraggio: centrata, o attaccata al
+   bordo sinistro/destro quando l'etichetta uscirebbe dal riquadro. */
+.scala-eti { position: absolute; bottom: 0; white-space: nowrap; color: var(--tenue);
+      font-size: .82rem; font-variant-numeric: tabular-nums; transform: translateX(-50%); }
+.scala-eti.sx { transform: translateX(0); }
+.scala-eti.dx { transform: translateX(-100%); }
+/* Il testo UNITO (due voci fuse) e' piu' chiaro delle singole: dice che sono due. */
+.scala-eti.unito { color: var(--testo); font-weight: 600; }
+.scala-barra { position: relative; height: 18px; margin: 0 14px; border-radius: 3px;
+      border: 1px solid var(--bordo-forte); background: var(--superficie); }
+/* La ZONA: dove cade davvero l'usato, in una tinta appena piu' chiara del fondo. Non
+   distingue «buono» da «caro»: dice soltanto QUALE tratto dell'asse e' popolato. */
+.scala-zona { position: absolute; top: 0; bottom: 0; background: var(--bordo);
+      border-radius: 2px; }
+/* `left` in percentuale e `transform: translateX(-50%)`: il segno cade SULLA posizione.
+   `transform` non entra nel layout, quindi la barra non dipende da quanti segni ci sono. */
+.scala-segno { position: absolute; top: 0; bottom: 0; width: 3px;
+      transform: translateX(-50%); background: var(--in-linea); border-radius: 1px; }
+/* Le tacche in euro sotto l'asse: gli ESTREMI in `--testo` (sono i riferimenti), le tacche
+   interne in `--tenue` (sono la griglia di lettura). */
+.scala-tacche { position: relative; height: 17px; margin: 2px 14px 0; }
+.scala-tacca, .scala-estremo { position: absolute; bottom: 0; white-space: nowrap;
+      font-size: .82rem; font-variant-numeric: tabular-nums; }
+.scala-tacca { transform: translateX(-50%); color: var(--tenue); }
+/* Il numero che si sovrapporrebbe al precedente sparisce, la TACCA resta: la scala continua
+   a dire dove cadono i valori, e i numeri vivono nelle celle sotto. */
+.scala-tacca.senza-numero { font-size: 0; }
+.scala-estremo { color: var(--testo); font-weight: 600; }
+/* L'ancoraggio degli estremi si dichiara nel markup: `first-of-type`/`last-of-type` NON
+   distinguono i figli quando hanno classi diverse ma lo stesso tipo di elemento. */
+.scala-estremo-sx { transform: translateX(0); }
+.scala-estremo-dx { transform: translateX(-100%); }
+/* La riga che un lettore di schermo legge: la parte grafica e' `aria-hidden`. */
+.visivamente-nascosto { position: absolute; width: 1px; height: 1px; margin: -1px;
+      padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
