@@ -161,6 +161,11 @@ Nuovi artefatti: `scripts/ricostruisci_da_domini.py` (ricostruttore + gate di pa
       rimossi (`db.py`, `stato_db.py`, `importa.py`, `applica_modifiche.py`, `conflitti.py`,
       `genera_modifica.py`, `da_issue.py`, `verifica_modifica.py`). `ingest.py`/`fetch_cambi.py`
       aggiornati nei commenti.
+- [x] **Lo scrittore di `releases.json` e' stato RICREATO** (`scripts/esporta_domini.py`): la
+      Fase 1 esportava dallo SQLite con uno script mai committato, quindi dal 2026-10-02
+      `releases.json` era una copia senza generatore. Lo script legge
+      `data/fonti/nswitch_uscite.json` (prodotto da `fetch_nswitch.py`) e aggancia l'`uid`
+      per codice base del `cart_id`.
 - [x] **`data/modifiche/` ritirata** (nessun lettore; la correzione BQRWA e' gia' nel log).
 - [x] **Test**: rimossi i DB-only (`test_db`, `test_migrazioni`, `test_db_tracciato`,
       `test_importa`, `test_modifiche`, `test_aggiornamento`, `test_nonperdita`); portati

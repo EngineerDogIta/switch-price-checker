@@ -88,32 +88,48 @@ def norm_titolo(s):
 def righe_da_foglio(righe):
     """Righe grezze (dizionari colonna->valore) -> righe normalizzate.
     Scarta cio' che non ha titolo o Cart ID: senza Cart ID non e' un'edizione
-    identificabile."""
+    identificabile.
+
+    DUE CODICI IN UNA CELLA. Due celle del foglio (Just Dance 2020, Dragon Quest Builders)
+    contengono la stringa `"LA-H-ATPDA-EUR / LA-H-ATPDC-EUR"`: sono due USCTE distinte
+    schiacciate in una cella. Una sola riga qui, con il campo a due valori, avvelena TUTTO
+    a valle: `scompone_cart_id` non riconosce il codice (regex ancorata a fine stringa),
+    quindi `codice_gioco`/`suffisso_regione` restano `null`, l'identita' cade sull'`:ean:`
+    (instabile), e il canonico porta un `cart_id` che il validatore di forma respinge.
+    Qui si DIVIDONO in due righe, come fa il progetto a monte (Task 1.7 di nswitch-db).
+    Non si sceglie quale tenere: le due uscite esistono, e scartarne una perderebbe un dato.
+    """
     fuori = []
     for c in righe:
         titolo = (c.get("titolo") or "").strip()
         cart_id = (c.get("cart_id") or "").strip()
         if not titolo or not cart_id:
             continue
-        codice, suffisso = scompone_cart_id(cart_id)
+        # Una cella con piu' codici separati da " / " diventa una riga per codice. Il primo
+        # candidato valido e' il codice del titolo; gli altri sono le sue varianti regionali.
+        codici = [p.strip() for p in cart_id.split(" / ") if p.strip()]
+        if not codici:
+            continue
         ed = c.get("edizione") or ""
-        fuori.append({
-            "titolo": titolo,
-            "titolo_norm": norm_titolo(titolo),
-            "regione": (c.get("regione") or REGIONE).strip(),
-            "data_uscita": da_seriale(c.get("data_seriale")),
-            "cart_id": cart_id,
-            "codice_gioco": codice,
-            "suffisso_regione": suffisso,
-            "editore": (c.get("editore") or "").strip(),
-            "numero_catalogo": (c.get("lp") or "").strip(),
-            "edizione": ed.strip(),
-            "edizione_limitata": edizione_limitata(ed),
-            "tirature": tirature(ed),
-            "piattaforma": PIATTAFORMA,
-            "fonte": "nscollectors",
-            "data_lettura": time.strftime("%Y-%m-%d"),
-        })
+        for codice_cella in codici:
+            codice, suffisso = scompone_cart_id(codice_cella)
+            fuori.append({
+                "titolo": titolo,
+                "titolo_norm": norm_titolo(titolo),
+                "regione": (c.get("regione") or REGIONE).strip(),
+                "data_uscita": da_seriale(c.get("data_seriale")),
+                "cart_id": codice_cella,
+                "codice_gioco": codice,
+                "suffisso_regione": suffisso,
+                "editore": (c.get("editore") or "").strip(),
+                "numero_catalogo": (c.get("lp") or "").strip(),
+                "edizione": ed.strip(),
+                "edizione_limitata": edizione_limitata(ed),
+                "tirature": tirature(ed),
+                "piattaforma": PIATTAFORMA,
+                "fonte": "nscollectors",
+                "data_lettura": time.strftime("%Y-%m-%d"),
+            })
     return fuori
 
 

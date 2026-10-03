@@ -1,5 +1,7 @@
 """template.html + data/catalogo.json -> app/index.html. Legge il TEMPLATE, mai il proprio output."""
 import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from canonico import scrivi_atomico  # noqa: E402
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(BASE, "app", "template.html")
 DEST = os.path.join(BASE, "app", "index.html")
@@ -27,7 +29,12 @@ def main():
         raise SystemExit("il payload contiene '</script>': romperebbe l'HTML incorporato")
     tpl = open(TEMPLATE, encoding="utf-8").read()
     out = sostituisci_obbligatorio(tpl, "__DATI__", dati, "payload dati")
-    open(DEST, "w", encoding="utf-8").write(out)
+    # ATOMICO: `index.html` e' il file che GitHub Pages PUBBLICA. Una scrittura interrotta
+    # lascerebbe un artefatto troncato nel working tree, e nessun gate lo vedrebbe (il gate
+    # dell'artefatto non girava in CI). `scrivi_atomico` e' gia' nel repo: non se ne aggiunge
+    # una seconda implementazione. Unico file scritto da build.py: la lista `pesoTOT` sotto
+    # calcola solo PESI, non apre nulla in scrittura.
+    scrivi_atomico(DEST, out)
     pesoTOT = len(out) + sum(os.path.getsize(os.path.join(DEST.rsplit("/", 1)[0], p))
                              for p in ("vendor/zxing_reader.wasm", "vendor/barcode-detector-polyfill.min.js",
                                        "app.js", "style.css") if os.path.exists(os.path.join(DEST.rsplit("/", 1)[0], p)))

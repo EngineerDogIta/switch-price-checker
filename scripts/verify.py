@@ -7,6 +7,36 @@ from normalize import ean13_valido, FORMATI_CODICE, normalizza_scansione
 from prezzo import media_listini_fisici
 MIN_NSW1, MIN_NSW2 = 500, 50
 SOGLIA_INCOERENZA_ANCORA = 0.011
+def cart_id_valido(cid: str) -> bool:
+    """La FORMA di un `cart_id`: `PREFISSO-CODICE-REGIONE`, con la regione a tre lettere e
+    l'eventuale numero (`EUR`, `EUR1`, `USA1`), e nessun `" / "` (due codici in una cella).
+
+    PERCHE' UN PARSER E NON UN GLOB, e perche' NON un elenco di prefissi.
+
+    Il gate usava `re.fullmatch(r"LA-H-.*-.*")`: `.*` accetta QUALUNQUE cosa, compreso
+    `'LA-H-ATPDA-EUR / LA-H-ATPDC-EUR'` — due codici in una cella, l'unico errore di FORMATO
+    vero presente nei dati. E stringere il pattern non funziona: `LA-H-[A-Z0-9]+-[A-Z]+`
+    respinge 86 `cart_id`, di cui 81 sono varianti legittime `...-EUR1`.
+
+    I PREFISSI NON SONO UN DOMINIO (decisione D3 dell'utente): sono un dettaglio di formato.
+    Il catalogo usa `LA-H` (7.358), `LB-H` (3), `LC-H` (2), `LD-H` (1) — tutti titoli reali,
+    e domani ne arrivera' un altro. Dichiarare l'insieme significherebbe respingere un titolo
+    legittimo finche' nessuno aggiorna una costante; NON dichiararlo costa che un prefisso
+    storpiato (`LX-H-...`) passi. Il costo scelto e' il secondo, ed e' il minore: il difetto
+    vero — il campo con due codici — e' di FORMA, e la forma si valida senza elenchi.
+
+    LE PARTI SONO TRE O QUATTRO. `LA-H-AAABA-EUR` ne ha quattro; `LA&H-BDWKB-USA` (Fitness
+    Boxing 3) e `LA-BHKSA-USA` (SCHiM) ne hanno TRE, e sono titoli reali: la prima parte e'
+    il prefisso di prodotto, quindi la regione e' sempre l'ULTIMA. Contare le parti rigide
+    respingerebbe quei due titoli.
+    """
+    if not cid or "/" in cid:
+        return False
+    parti = cid.split("-")
+    if len(parti) < 3:
+        return False
+    regione = parti[-1]
+    return bool(re.fullmatch(r"[A-Z]{3}[0-9]?", regione))
 def _fail(msg):
     print("GATE FAIL: " + msg)
     sys.exit(1)
@@ -172,8 +202,8 @@ def verifica_domini(dominio):
         if g["edizione_limitata"] not in (0, 1):
             _fail(f"{g['uid']}: edizione_limitata {g['edizione_limitata']!r} (atteso 0/1)")
         cid = g.get("cart_id")
-        if cid is not None and not re.fullmatch(r"LA-H-.*-.*", cid):
-            _fail(f"{g['uid']}: cart_id fuori dominio GLOB 'LA-H-*-*': {cid!r}")
+        if cid is not None and not cart_id_valido(cid):
+            _fail(f"{g['uid']}: cart_id di forma non valida: {cid!r}")
         d = g.get("data_uscita")
         if d is not None and not re.fullmatch(r"\d{4}(-\d{2})?(-\d{2})?", str(d)):
             _fail(f"{g['uid']}: data_uscita non ISO {d!r}")
@@ -191,11 +221,14 @@ def verifica_domini(dominio):
         if pk in visti_pk:
             _fail(f"releases: PK duplicata {pk!r}")
         visti_pk.add(pk)
-        # `uscita_regionale.cart_id` NON aveva il CHECK GLOB nello schema (solo `gioco`):
-        # la fonte contiene 9 cart_id malformati (`LA&H-...`, `LA-BHKSA`). Non si
-        # introducono vincoli che i dati reali violano: si richiede solo non-vuoto.
-        if not (r["cart_id"] or "").strip():
+        # Il campo che LEGA i due domini va validato QUI, dove e' denso (7.366 valori distinti
+        # contro i 2.397 di `giochi.json`), non solo dove e' raro. Prima si richiedeva solo
+        # "non vuoto", e un `cart_id` corrotto entrava in silenzio e restava per sempre.
+        cid_r = r["cart_id"]
+        if not (cid_r or "").strip():
             _fail("releases: cart_id vuoto")
+        if not cart_id_valido(cid_r):
+            _fail(f"releases: cart_id di forma non valida: {cid_r!r}")
         if r["stato"] not in ("rilasciata", "annunciata"):
             _fail(f"releases: stato fuori dominio {r['stato']!r}")
         if r.get("uid") is not None and r["uid"] not in uids:

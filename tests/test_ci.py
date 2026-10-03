@@ -6,7 +6,7 @@ devono combaciare combacino davvero.
 PyYAML e' una dipendenza SOLO di sviluppo (requirements-dev.txt). Senza, i test che lo
 usano si saltano: la suite normale resta a sola libreria standard.
 """
-import glob, os, unittest
+import glob, json, os, unittest
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORKFLOWS = sorted(glob.glob(os.path.join(BASE, ".github", "workflows", "*.yml")))
@@ -58,6 +58,38 @@ class TestWorkflowCoerenti(unittest.TestCase):
             with open(p, encoding="utf-8") as f:
                 d = yaml.safe_load(f)
             self.assertIn("permissions", d, f"{os.path.basename(p)} senza 'permissions'")
+
+    def test_la_pubblicazione_dipende_dal_gate(self):
+        """`pages.yml` PUBBLICA su GitHub Pages. Se il gate girasse solo in `test.yml`, i due
+        workflow partirebbero IN PARALLELO sullo stesso `push` e un gate rosso non fermerebbe
+        il deploy — e' esattamente quello che succedeva: `pages.yml` caricava `app/` senza
+        controllare nulla. Due cose da fissare, entrambe silenziose:
+
+        1. la dipendenza va dichiarata DENTRO `pages.yml`, perche' `needs` NON attraversa i
+           workflow (GitHub Actions non lo supporta): un `needs` verso un job di un altro file
+           non bloccherebbe niente, e sembrerebbe giusto leggendolo;
+        2. chi carica l'artefatto (`upload-pages-artifact`) deve dipendere dal gate.
+        """
+        d = self.carica("pages.yml")
+        jobs = d.get("jobs", {})
+        self.assertIn("gate", jobs, "pages.yml non ha un job `gate` che esegue il gate")
+        self.assertIn("verify.py", json.dumps(jobs["gate"]),
+                      "il job `gate` di pages.yml non esegue verify.py")
+        pubblicatori = [n for n, v in jobs.items()
+                        if any("upload-pages-artifact" in str(s.get("uses", ""))
+                               for s in (v.get("steps") or []))]
+        self.assertTrue(pubblicatori, "nessun job di pages.yml carica l'artefatto")
+        for n in pubblicatori:
+            self.assertEqual(jobs[n].get("needs"), "gate",
+                             f"`{n}` carica l'artefatto senza dipendere dal gate: "
+                             "la CI pubblicherebbe un artefatto non verificato")
+        # `needs` puo' puntare solo a job dello STESSO file.
+        for n, v in jobs.items():
+            b = v.get("needs")
+            for x in ([b] if isinstance(b, str) else (b or [])):
+                self.assertIn(x, jobs,
+                              f"`{n}` ha needs: {x}, che non e' un job di questo file "
+                              "(needs non attraversa i workflow)")
 
 
 if __name__ == "__main__":

@@ -30,6 +30,14 @@ python3 scripts/fetch_nintendo_eu.py && python3 scripts/fetch_nintendo_us.py \
   && python3 scripts/fetch_vinted.py && python3 scripts/ingest.py
 ```
 
+Solo se serve aggiornare le uscite regionali da nswitch-db (richiede il DB a monte):
+
+```bash
+NSWITCH_DB=~/hermes_workspace/projects/nswitch-db/data/catalogo.db \
+  python3 scripts/fetch_nswitch.py    # -> data/fonti/nswitch_uscite.json
+python3 scripts/esporta_domini.py     # -> data/canonico/releases.json (dominio versionato)
+```
+
 `scripts/ingest.py` è lo script che arricchisce le fonti grezze e scrive `data/catalogo-grezzo.json`
 (l'**ingresso** della pipeline); `esporta.py` produce invece `data/catalogo.json`, l'**uscita** che l'app
 consuma. I due file sono distinti di proposito: se fossero lo stesso, il primo export renderebbe l'import
@@ -91,6 +99,9 @@ facendoli fallire.
 - Il codice base del `cart_id` è `cart_id.rsplit("-", 1)[0]` (`codice_base_cart_id()` in
   `scripts/canonico.py`): il `cart_id` ha **quattro** parti (`LA-H-AEUCA-EUR`). Prendere le prime due da
   `LA-H` fa esplodere il payload.
+- **`releases.json` ha UNO scrittore e uno solo**: `scripts/esporta_domini.py`. Non si edita a
+  mano: si rigenera dalla fonte. Se lo script manca, la catena di aggiornamento e' interrotta —
+  `tests/test_ciclo_aggiornamento.py` lo verifica.
 
 ## Modificare il catalogo
 
