@@ -311,8 +311,11 @@ def verifica_html(path, righe_attese):
     # domani tornano utili, l'uso va ripristinato qui.
     # Se cambi questi numeri, aggiorna il commento: e' la sola difesa contro la
     # duplicazione silenziosa delle soglie.
+    # `SOGLIA_EUR` e' passata da 1 a 2 con la SCALA dei riferimenti (2026-10-03): la soglia
+    # della scala E' la stessa del progetto (`riferimenti.json`), quindi si riprende invece
+    # di duplicarla. Se qualcuno tornasse a un secondo `const SOGLIA_*`, questo lo intercetta.
     for cost, atteso in (("const ANCORE", 1), ("const TOLLERANZA", 1),
-                         ("TOLLERANZA", 1), ("SOGLIA_EUR", 1), ("const GIOCHI", 1)):
+                         ("TOLLERANZA", 1), ("SOGLIA_EUR", 2), ("const GIOCHI", 1)):
         n = js.count(cost)
         if n != atteso:
             _fail(f"app.js: '{cost}' compare {n} volte (attese {atteso})")
