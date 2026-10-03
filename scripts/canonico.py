@@ -87,6 +87,77 @@ def codice_base_cart_id(cart_id):
     return cart_id.rsplit("-", 1)[0]
 
 
+def _data_it(iso):
+    """`2021-09-17` -> `17/09/2021`. Resta perche' l'integrazione esterna puo' introdurre
+    una data tra le caratteristiche, e questa e' la forma con cui il valore deve arrivare
+    — GIA' testo, che il render non interpreta (la `data_uscita` del gioco, oggi, vive
+    nella «Scheda della scatola», per regione)."""
+    p = str(iso or "").split("-")
+    return f"{p[2]}/{p[1]}/{p[0]}" if len(p) == 3 else str(iso or "")
+
+
+def caratteristiche_di(g, uscite=None):
+    """Le caratteristiche per-gioco nella forma ESTENSIBILE: coppie `[chiave, valore]`.
+
+    PERCHE' UNA LISTA APERTA E NON CAMPI FISSI. La gestione delle informazioni per
+    cartuccia viene integrata dall'ESTERNO: un campo nuovo non deve richiedere una
+    modifica del render (`app.js`). L'app raggruppa per CATEGORIA (dal registro in
+    `riferimenti.json` -> `categorie` nel payload), non per nome di campo: una chiave
+    che il registro non conosce finisce in coda sotto «Altre informazioni». Nulla si
+    scarta in silenzio.
+
+    I VALORI SONO GIA' TESTO (date incluse): il render non interpreta. Un valore vuoto
+    o nullo NON entra: la voce sparisce invece di mostrare un'etichetta senza dato.
+
+    `data_uscita` ENTRA SOLO SE NESSUNA USCITA REGIONALE PORTA UNA DATA. La «Scheda
+    della scatola» mostra le uscite con la loro data, per regione; quando ci sono, quella
+    e' la data giusta (piu' precisa, con la regione) e aggiungere qui la data del gioco
+    darebbe DUE date diverse non qualificate che si contraddicono — misurato: 975 giochi
+    (ASTRONEER: 13/01/2022 a livello gioco, 18/02/2022 per l'uscita EU). Ma i giochi
+    senza uscite datate (oggi: le 512 senza alcuna uscita) perderebbero l'UNICA data
+    disponibile («Sonic Mania» 2017-08-15). La condizione guarda le DATE delle uscite,
+    non la loro presenza: se una uscita esiste ma non e' datata, la data del gioco e'
+    l'unica e va mostrata (caso oggi non raggiungibile — 0 uscite senza data — ma la
+    regola non deve dipendere da questo).
+    Un `data_uscita` di SOLO ANNO (3 giochi nella fonte) non e' una data: mostrarlo come
+    «Data di uscita 2026» prometterebbe una precisione che il dato non ha. Va sotto
+    «Anno di uscita», che dice cio' che si sa.
+    `edizione`/`tirature` sono gia' nell'intestazione della scheda.
+    """
+    voci = []
+    if g.get("editore"):
+        voci.append(["editore", g["editore"]])
+    if g.get("codice_nintendo"):
+        voci.append(["codice_nintendo", g["codice_nintendo"]])
+    data = g.get("data_uscita")
+    if data and not any(u.get("data_uscita") for u in (uscite or [])):
+        if len(str(data)) == 4 and str(data).isdigit():
+            voci.append(["anno_uscita", str(data)])
+        else:
+            voci.append(["data_uscita", _data_it(data)])
+    if g.get("edizione_limitata"):
+        voci.append(["edizione_limitata", "s\u00ec"])
+    return voci
+
+
+# IL REGISTRO DELLE CARATTERISTICHE: chiave -> etichetta italiana, con l'ordine delle
+# CATEGORIE. E' l'UNICO punto che nomina i campi: l'app raggruppa per categoria e non
+# conosce i nomi, quindi una chiave nuova qui (o arrivata dall'integrazione esterna)
+# compare senza toccare `app.js`; una chiave che il registro non copre finisce in coda
+# sotto «Altre informazioni».
+CATEGORIE_CARATTERISTICHE = [
+    {"nome": "Identit\u00e0", "chiavi": {
+        "editore": "Editore",
+        "codice_nintendo": "Codice Nintendo",
+        "data_uscita": "Data di uscita",
+        "anno_uscita": "Anno di uscita",
+    }},
+    {"nome": "Edizione", "chiavi": {
+        "edizione_limitata": "Edizione limitata",
+    }},
+]
+
+
 def fold_prezzi(eventi):
     """Regola unica: per (uid,tipo,fonte) vince l'evento con `seq` massimo; se e'
     `superato`, la chiave non e' corrente. Riproduce `prezzi_corrente.json`."""
@@ -153,6 +224,7 @@ def ricostruisci_riga(g, oss_correnti, per_base):
             for o in oss if not o["tipo"].startswith("listino_")]
     m = media_listini_fisici(listini)
     cart_id = g["cart_id"]
+    uscite = uscite_di(per_base, cart_id)
     return {
         "id": g["uid"], "titolo": g["titolo"], "titolo_norm": g["titolo_norm"],
         "piattaforma": g["piattaforma"], "cartuccia": g["supporto"] == "cartuccia",
@@ -168,7 +240,11 @@ def ricostruisci_riga(g, oss_correnti, per_base):
         "edizione_limitata": bool(g["edizione_limitata"]), "regione_edizione": g["regione_edizione"],
         "tirature": [[t, q] for t, q in g["tirature"]],
         "regione_cartuccia": (cart_id or "").rsplit("-", 1)[-1] if cart_id else None,
-        "uscite_regionali": uscite_di(per_base, cart_id),
+        "uscite_regionali": uscite,
+        # Il contenitore ESTENSIBILE: coppie [chiave, valore] gia' testuali. La chiave
+        # e' l'unico contratto; il registro delle categorie viaggia una volta per payload.
+        # `data_uscita` entra solo se non e' gia' fra le uscite (vedi `caratteristiche_di`).
+        "caratteristiche": caratteristiche_di(g, uscite),
     }
 
 
@@ -193,7 +269,8 @@ def ricostruisci(dominio=DOMINIO):
     per_base = indice_release(releases)
     righe = [ricostruisci_riga(g, corrente, per_base)
              for g in sorted(giochi, key=lambda g: g["uid"])]
-    return {"ancore": ancore, "cambi": cambi, "righe": righe}
+    return {"ancore": ancore, "cambi": cambi,
+            "categorie": CATEGORIE_CARATTERISTICHE, "righe": righe}
 
 
 def confronta(a, b):
