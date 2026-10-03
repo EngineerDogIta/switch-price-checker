@@ -479,6 +479,12 @@ function bloccoRiepilogo(g, rie) {
     const note = [...valute].map(notaCambioBlocco).join("");
     return `<div class="riepilogo-blocco">
       <h3 class="gruppo">${titolo}</h3>${date}
+      ${barraPrezzi([
+        { etichetta: "Minimo", valore: blocco.minimo, valuta: blocco.valuta },
+        { etichetta: "media", valore: blocco.media, valuta: blocco.valuta },
+        { etichetta: terza === "listino" ? "Listino" : "Massimo",
+          valore: terza === "listino" ? blocco.listino : blocco.massimo, valuta: blocco.valuta }],
+        SOGLIA_EUR)}
       <ul class="prezzi riepilogo-celle">
         ${cellaRiepilogo("Minimo", blocco.minimo, blocco.valuta)}
         ${cellaRiepilogo("media", blocco.media, blocco.valuta)}
