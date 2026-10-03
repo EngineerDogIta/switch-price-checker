@@ -399,10 +399,15 @@ class TestGiro3(unittest.TestCase):
         Il contenitore e' diventato «Fonti e date». Il difetto da impedire e' lo stesso:
         il <details> si disegna solo se ha almeno una riga o un listino. Il guard e'
         cambiato forma (ora `quante`), quindi la regex cerca il guard nuovo, non quello
-        vecchio: adeguare il test senza dichiararlo sarebbe stato un test aggiustato."""
+        vecchio: adeguare il test senza dichiararlo sarebbe stato un test aggiustato.
+
+        E IL CONFINE E' CAMBIATO con la ricomposizione della scheda: la vecchia
+        `bloccoScatola` — che delimitava il frammento — non esiste piu' (le uscite sono
+        una sezione dentro le Caratteristiche), quindi ora il confine e' la chiusura
+        dell'articolo."""
         js = _js()
         i = js.index('class="riferimenti"')
-        corpo = js[i:js.index("bloccoScatola", i)]
+        corpo = js[i:js.index("</article>", i)]
         self.assertRegex(corpo, r"if \(!quante\) return",
                          "il dettaglio «Fonti e date» si disegna anche quando e' vuoto")
         self.assertIn("const quante = righe.length", corpo,

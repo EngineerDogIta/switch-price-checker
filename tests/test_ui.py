@@ -212,22 +212,63 @@ class TestNessunVerdettoPrescrittivo(unittest.TestCase):
 
 
 class TestOrdineDellaScheda(unittest.TestCase):
-    """Ordine deciso nella revisione UI/UX: prima si sa QUALE gioco e', poi si legge
-    il prezzo. Il confronto e' stato rimosso (DEC-1), quindi l'ordine da difendere
-    resta uno: l'intestazione con il titolo precede i riferimenti di prezzo."""
+    """L'ORDINE DELLA SCHEDA, nella forma consolidata con l'utente:
+    intestazione (col badge di regione quando non e' europea) -> PREZZO -> Caratteristiche
+    (che contengono «Etichetta» e «Uscite regionali») -> Fonti e date.
+
+    Cosa e' cambiato e perche': la banda fissa «La scatola» stava FRA il titolo e il
+    prezzo (104px + 18px di margine) e il prezzo finiva 9px sotto la piega a 390px
+    (misurato: riepilogo a 853px su 844). Spostandola dentro le Caratteristiche il
+    prezzo risale di 122px e sta sopra la piega con 113px di margine. Il prezzo resta
+    l'unica fascia NON richiusa: e' il motivo per cui l'app esiste.
+
+    SI GUARDA IL CODICE SENZA COMMENTI, e solo il corpo di `renderRisultato`: i
+    commenti DEVONO poter nominare i frammenti per spiegarli, e cercarli sul file
+    intero pescherebbe la definizione della funzione invece del punto in cui e'
+    chiamata — un test che morde il commento o la definizione sbagliata non prova
+    nulla.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        js = _js()
+        i = js.index("function renderRisultato")
+        j = js.index("\nfunction ", i + 1)
+        cls.render = _senza_commenti(js[i:j])
 
     def test_titolo_prima_dei_riferimenti(self):
-        js = _js()
-        intest = js.index('class="intestazione')
-        rif = js.index('class="riferimenti"')
+        intest = self.render.index('class="intestazione')
+        rif = self.render.index('class="riferimenti"')
         self.assertLess(intest, rif, "il nome del gioco deve precedere i riferimenti di prezzo")
+
+    def test_il_prezzo_precede_le_caratteristiche(self):
+        """Il prezzo e' il PRIMO fatto dopo il titolo: le caratteristiche (e con esse
+        l'etichetta e le uscite regionali) vengono DOPO. Senza questo ordine il blocco
+        ricomposto tornerebbe davanti al numero."""
+        rif = self.render.index('class="riferimenti"')
+        car = self.render.index("bloccoCaratteristiche(g)")
+        self.assertLess(rif, car, "le caratteristiche non devono precedere il prezzo")
+
+    def test_le_caratteristiche_precedono_le_fonti(self):
+        """«Fonti e date» e' l'audit trail del numero letto per primo: sta in fondo,
+        dove l'app l'ha sempre messo."""
+        car = self.render.index("bloccoCaratteristiche(g)")
+        fonti = self.render.index("Fonti e date (")
+        self.assertLess(car, fonti, "le caratteristiche devono stare sopra «Fonti e date»")
+
+    def test_il_prezzo_non_e_dentro_un_dettaglio(self):
+        """Il vincolo che la ricomposizione non poteva rompere: i numeri che si leggono
+        in negozio non stanno dietro un tocco. Nel render, `bloccoRiepilogo` compare
+        PRIMA del primo `<details>`: il prezzo e' l'unica fascia sempre visibile."""
+        self.assertLess(self.render.index("bloccoRiepilogo(g)"), self.render.index("<details"),
+                        "il riepilogo e' finito dopo un <details>: sarebbe dietro un tocco")
 
     def test_il_confronto_non_ha_piu_un_posto_nella_scheda(self):
         """Il campo stava FRA l'intestazione e i riferimenti. Ora quel posto non esiste:
         se qualcuno lo reinserisse senza la nota, questo test cade."""
-        js = _js()
         for frammento in ('class="confronta"', 'id="esito-prezzo"', 'id="prezzo"'):
-            self.assertNotIn(frammento, js, f"il campo del confronto e' stato rimosso: {frammento!r}")
+            self.assertNotIn(frammento, self.render,
+                             f"il campo del confronto e' stato rimosso: {frammento!r}")
 
 
 class TestChiudiScheda(unittest.TestCase):

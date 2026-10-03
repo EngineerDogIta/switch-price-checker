@@ -285,10 +285,12 @@ function minimoNegozio(g) {
   return s ? { valore: s.valore, n: s.n || 0, fonte: s.fonte, data: s.data_lettura } : null;
 }
 
-function bloccoScatola(g) {
-  /* LA «SCHEDA DELLA SCATOLA»: cosa c'e' dentro la confezione, per REGIONE.
-     Sta in un <details> perche' e' un DETTAGLIO: l'utente ha chiesto di accorpare
-     cio' che non serve a prima vista e di lasciare un modo per leggerlo.
+function bloccoUscite(g) {
+  /* LE USCITE REGIONALI: le varianti della stessa cartuccia per REGIONE.
+     Stavano in un `<details>` a parte; l'utente ha chiesto che rientrino dentro le
+     Caratteristiche («sarebbe bene che rientrassero anche loro dentro Caratteristiche»).
+     Resta una SEZIONE — `<h3>` + lista — non un blocco: il contenitore richiudibile e'
+     uno solo, e la scheda passa da tre `<details>` a due.
 
      PERCHE' PER REGIONE E NON UNA RIGA PER GIOCO. L'`edizione` della fonte e' una
      LISTA separata da virgole («Standard, Collectors, Limited») e descrive le varianti
@@ -329,13 +331,53 @@ function bloccoScatola(g) {
       ${data}${lp}${stato}</span><strong>${ed}</strong></li>`;
   }).join("");
   const quante = uscite.length;
-  return `<details class="scatola">
-    <summary>Scheda della scatola (${quante} ${quante === 1 ? "uscita" : "uscite"})</summary>
-    <ul class="prezzi">${righe}</ul>
-  </details>`;
+  /* IL NUMERO NELL'INTESTAZIONE DICE QUANTO C'E' DENTRO: senza, un elenco lungo non
+     dichiara la propria estensione e il lettore non sa quanto materiale c'e' sotto. */
+  return `<h3>Uscite regionali (${quante})</h3><ul class="prezzi">${righe}</ul>`;
 }
 
-/* ---------- caratteristiche per gioco: render DATA-DRIVEN ---------- */
+
+/* LA SEZIONE «ETICHETTA»: la regione della confezione e il codice stampato su di essa.
+   Era una BANDA FISSA sopra il prezzo (104px + 18px di margine) e l'utente l'ha
+   spostata dentro le caratteristiche: «non ha senso averlo subito di fronte, se voglio
+   approfondire scorro, premo per espandere». Il guadagno misurato e' 122px, che
+   riportano il riepilogo SOPRA la piega (era a 853px su 844 di schermo).
+
+   PERCHE' E' UNA SEZIONE FISSA E NON UNA CARATTERISTICA DEL PAYLOAD. `regione_cartuccia`
+   e `cart_id` sono derivati dal `cart_id` sulla RIGA esportata, non campi di
+   `giochi.json`: metterli fra le caratteristiche significherebbe toccare
+   `canonico.caratteristiche_di` (che riceve il gioco, non la riga), il registro delle
+   categorie e la whitelist di `build.py`, per ~150 KB di payload. Qui si usano campi
+   che il payload porta GIA': nessuna modifica a monte, nessun byte in piu'.
+   Il resto delle caratteristiche resta DATA-DRIVEN: questa sezione non tocca quel
+   meccanismo, gli sta accanto.
+
+   IL NOME DELLA REGIONE RESTA UNO SOLO: `regioneNome()` (la mappa `REGIONI`), la stessa
+   che smentisce «italiana» — `EUR` e' l'UNIONE EUROPEA, che copre anche l'Australia, e
+   le uscite di regione IT nella fonte sono 0. La forma del valore e' quella di prima:
+   il CODICE a destra (la cosa stampata sulla scatola, verificabile) e il nome leggibile
+   sotto l'etichetta. */
+function bloccoEtichetta(g) {
+  const suff = g.regione_cartuccia || "";
+  const nome = regioneNome(suff);
+  const righe = [];
+  if (nome) {
+    righe.push(`<li><span class="lato">Regione dell'etichetta
+      <span class="meta">${nome}</span></span><strong>${suff}</strong></li>`);
+  } else {
+    righe.push(`<li><span class="lato">Regione dell'etichetta
+      <span class="meta">il codice stampato sulla confezione non è noto</span></span>
+      <strong>\u2014</strong></li>`);
+  }
+  /* Il `cart_id` INTERO, che e' quello stampato sulla scatola: prende il posto che
+     aveva nella banda. `codice_nintendo` NON si ripete qui: e' gia' fra le
+     caratteristiche del payload, sotto «Identità». */
+  if (g.cart_id) {
+    righe.push(rigaCaratteristica("cart_id", g.cart_id));
+  }
+  return `<h3>Etichetta</h3><ul class="prezzi">${righe.join("")}</ul>`;
+}
+
 /* IL RENDER NON CONOSCE I NOMI DEI CAMPI. `DATI.categorie` e' il registro che associa
    ogni chiave a un'etichetta e a una CATEGORIA (ordine incluso); `g.caratteristiche` e'
    una lista di coppie `[chiave, valore]` con il valore GIA' testuale. Cosi' una
@@ -374,10 +416,14 @@ function rigaCaratteristica(k, v) {
 /* Raggruppa le voci per categoria, nell'ordine del registro, e le rende in un <details>
    (le caratteristiche sono secondarie rispetto al prezzo: stanno richiudibili, e la
    riga di sintesi dichiara quante sono). Un valore vuoto non entra: `caratteristiche_di`
-   a monte lo esclude, e qui si salta per sicurezza. */
+   a monte lo esclude, e qui si salta per sicurezza.
+   IL CONTEGGIO COMPRENDE LE SEZIONI FISSE («Etichetta», «Uscite regionali»): il numero
+   dice quanto c'e' dentro PRIMA di aprire, e sotto ci sono anche quelle. Contarle
+   altrove — `renderRisultato` le aggiunge — significherebbe che il numero e' calcolato
+   in un posto e le voci in un altro: il primo che aggiunge una sezione se ne dimentica,
+   ed e' il difetto dell'intestazione che mente sul contenuto. */
 function bloccoCaratteristiche(g) {
   const voci = g.caratteristiche || [];
-  if (!voci.length) return "";
   const per = new Map();
   for (const coppia of voci) {
     if (!coppia || coppia.length < 2 || coppia[1] == null || coppia[1] === "") continue;
@@ -385,15 +431,35 @@ function bloccoCaratteristiche(g) {
     if (!per.has(cat)) per.set(cat, []);
     per.get(cat).push(coppia);
   }
-  if (!per.size) return "";
+  const nCaratt = [...per.values()].reduce((a, v) => a + v.length, 0);
+  /* IL BLOCCO SPARISCE SOLO SE NON C'E' DAVVERO NULLA: nessuna caratteristica, nessun
+     codice confezione, nessuna uscita. Se il `cart_id` manca ma le caratteristiche ci
+     sono, la sezione «Etichetta» resta e DICHIARA che il codice non e' noto — e' la
+     stessa scelta di prima (i 517 senza `cart_id` non hanno una regione da inventare),
+     non un guscio vuoto. */
+  if (!nCaratt && !g.cart_id && !(g.uscite_regionali || []).length) return "";
+  const etichetta = bloccoEtichetta(g);
+  const uscite = bloccoUscite(g);
   const ordine = registroCaratteristiche().map((c) => c.nome).filter((n) => per.has(n));
   for (const n of per.keys()) if (ordine.indexOf(n) < 0) ordine.push(n);
   const sezioni = ordine.map((n) =>
     `<h3>${esc(n)}</h3><ul class="prezzi">${per.get(n).map(
       (c) => rigaCaratteristica(c[0], c[1])).join("")}</ul>`).join("");
+  /* LE VOCI FISSE VANNO IN TESTA. «Etichetta» sono i codici stampati sulla confezione
+     che l'utente ha in mano — la verifica che la riga aperta sia LA SUA scatola: e' il
+     primo fatto da potere controllare, e sotto quattro gruppi di caratteristiche non si
+     troverebbe. «Uscite regionali» sono elenchi, e stanno in coda come ogni elenco:
+     il lettore che cerca un attributo lo incontra prima di doverli scorrere.
+     La `<ul>` delle uscite porta la classe `uscite`: distingue le sue righe da quelle
+     delle caratteristiche per il `white-space` (misurato: un'edizione fino a 166
+     caratteri sborda senza `normal`, e la regola globale `.prezzi li strong` impone
+     `nowrap`). */
+  const quante = nCaratt + 1 + (g.cart_id ? 1 : 0)          /* regione + eventuale cart_id */
+    + (g.uscite_regionali || []).length;
+  const usciteConClasse = uscite.replace('<ul class="prezzi">', '<ul class="prezzi uscite">');
   return `<details class="caratteristiche">
-    <summary>Caratteristiche (${[...per.values()].reduce((a, v) => a + v.length, 0)})</summary>
-    ${sezioni}
+    <summary>Caratteristiche (${quante})</summary>
+    ${etichetta}${sezioni}${usciteConClasse}
   </details>`;
 }
 
@@ -507,8 +573,12 @@ function renderRisultato(g, prezzo, registra) {
   }
   const note = [];
   if (g.ancora_incerta) note.push("i listini divergono molto: riferimento poco affidabile.");
-  /* Ordine deciso nella revisione UI/UX: prima QUALE gioco e', poi il prezzo,
-     poi il campo di confronto, e i dettagli restano richiudibili. */
+  /* L'ORDINE DELLA SCHEDA, in una riga: prima QUALE gioco e' (intestazione, col badge
+     di regione quando non e' europea), poi il PREZZO — che non e' dentro alcun
+     `<details>`, perche' l'app nasce per quello — poi le CARATTERISTICHE (che portano
+     dentro «Etichetta» e «Uscite regionali»), e infine «Fonti e date», l'audit trail
+     del numero letto per primo. Un blocco fisso «La scatola» stava FRA l'intestazione e
+     il prezzo: era l'informazione che l'utente ha chiesto di spostare. */
   box.innerHTML = `
     <article class="scheda">
       <button type="button" id="chiudi-scheda" class="torna">
@@ -520,6 +590,20 @@ function renderRisultato(g, prezzo, registra) {
         <div class="chi">
           <h2>${g.titolo}</h2>
           <p class="plat">${g.piattaforma === "nsw2" ? "Switch 2" : "Switch 1"}${g.cartuccia ? " · cartuccia" : ""}${
+            /* LA REGIONE DELL'ETICHETTA IN TESTA, quando NON e' quella europea.
+               Stessa regola del badge in lista: `EUR` e' il suffisso di 2.387 giochi su
+               2.397 (99,6%), un'aggiunta identica su ogni riga non distingue niente; i
+               non-EUR sono ESATTAMENTE 10, tutti `USA`, e sono quelli che cambiano
+               l'acquisto. Misurato: «Switch 1 · cartuccia · Stati Uniti» e' 180px in una
+               colonna da 292px a 320px, quindi ci sta anche il nome per intero.
+               Serve perche' lo spostamento della banda dentro le Caratteristiche toglie
+               alla regione l'unico posto FISSO che aveva: senza questo, per quei 10
+               giochi la regione vivrebbe solo dietro un tocco. Il `cart_id` intero
+               resta nella sezione «Etichetta», dove si legge per intero. */
+            (() => {
+              const r = g.regione_cartuccia || "";
+              return (r && !r.startsWith("EUR")) ? ` · ${regioneNome(r)}` : "";
+            })()}${
             /* Il conteggio e la decisione di mostrarlo devono guardare LO STESSO barcode:
                con `barcode[0]` per contare e `some()` per decidere, 3 giochi rendevano
                «lo stesso codice sta su 1 edizioni», che si contraddice da solo. */
@@ -534,27 +618,6 @@ function renderRisultato(g, prezzo, registra) {
                 (t) => `${t[0]} ${t[1]}`).join(", ")}</p>` : "")}
         </div>
       </div>
-
-      ${(() => {
-        /* LA REGIONE DELL'ETICHETTA, nella scheda, per intero. E' un FATTO della
-           scatola (dove e' stampata la confezione), e si dice come tale.
-           I 563 giochi senza `cart_id` non hanno il dato: si DICHIARA assente, non si
-           inventa — ed e' l'unico caso in cui la riga compare vuota di valore. */
-        const suff = g.regione_cartuccia || "";
-        const nome = regioneNome(suff);
-        const righe = [];
-        if (nome) {
-          righe.push(`<li><span class="lato">Regione dell'etichetta
-            <span class="meta">${nome} \u00b7 ${g.cart_id || ""}</span></span>
-            <strong>${suff}</strong></li>`);
-        } else {
-          righe.push(`<li><span class="lato">Regione dell'etichetta
-            <span class="meta">il codice stampato sulla confezione non è noto</span></span>
-            <strong>\u2014</strong></li>`);
-        }
-        return `<div class="riferimenti"><span class="etichetta">La scatola</span>
-          <ul class="prezzi">${righe.join("")}</ul></div>`;
-      })()}
 
       <div class="riferimenti">
         <span class="etichetta">Riferimenti di prezzo</span>
@@ -620,7 +683,6 @@ function renderRisultato(g, prezzo, registra) {
           ${g.note ? `<p class="nota">${g.note}</p>` : ""}
         </details>`;
       })()}
-      ${bloccoScatola(g)}
     </article>`;
   /* Aggancio diretto dopo il render (stesso pattern di mostraLista e renderStorico):
      non esiste un contenitore comune fra la lista e la scheda. */

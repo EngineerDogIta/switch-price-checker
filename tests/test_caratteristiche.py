@@ -38,13 +38,22 @@ def _corpo(src, nome):
     return _corpo_raw(src, nome)
 
 
-def _esegui(giochi):
-    """Esegue le funzioni VERE del render con Node su giochi finti."""
+def _esegui_caratt(giochi):
+    """Esegue le funzioni VERE del render con Node su giochi finti.
+
+    Da quando `bloccoCaratteristiche` compone anche le sezioni FISSE («Etichetta»,
+    «Uscite regionali»), servono le loro dipendenze: `bloccoEtichetta` usa
+    `regioneNome` (la mappa REGIONI), `bloccoUscite` usa `dataBreve`. Si estraggono dal
+    sorgente vero, non da una copia: una firma cambiata deve far fallire QUESTO test,
+    non produrre un finto verde.
+    """
     js = _js()
     pezzi = [_corpo(js, n) for n in (
         "esc", "registroCaratteristiche", "etichettaCaratteristica",
-        "categoriaCaratteristica", "rigaCaratteristica", "bloccoCaratteristiche")]
-    pre = ("const DATI = {categorie: JSON.parse(process.argv[1])};\nconst GIOCHI=[];\n")
+        "categoriaCaratteristica", "rigaCaratteristica", "dataBreve", "regioneNome",
+        "bloccoEtichetta", "bloccoUscite", "bloccoCaratteristiche")]
+    pre = ("const DATI = {categorie: JSON.parse(process.argv[1])};\nconst GIOCHI=[];\n"
+           "const REGIONI = {EUR: 'Unione Europea', USA: 'Stati Uniti', JPN: 'Giappone'};\n")
     script = (pre + "\n".join(pezzi)
               + "\nconst gs = JSON.parse(process.argv[2]);"
               + "\nconsole.log(JSON.stringify(gs.map(bloccoCaratteristiche)));")
@@ -55,6 +64,11 @@ def _esegui(giochi):
     if r.returncode != 0:
         raise AssertionError("node: " + r.stderr[-500:])
     return json.loads(r.stdout)
+
+
+def _esegui(giochi):
+    """Nome storico del file: delega all'unica implementazione."""
+    return _esegui_caratt(giochi)
 
 
 REGISTRO = [{"nome": "Identit\u00e0", "chiavi": {"editore": "Editore",
@@ -88,7 +102,10 @@ class TestRenderDataDriven(unittest.TestCase):
             {"caratteristiche": [["editore", "X"], ["peso", ""], ["lingue", None]]}]})
         self.assertIn("Editore", out[0])
         self.assertNotIn("Peso", out[0], "un valore vuoto non deve mostrare l'etichetta")
-        self.assertIn("Caratteristiche (1)", out[0])
+        # 1 caratteristica + 1 voce fissa («Regione dell'etichetta», che dichiara il
+        # codice non noto): il conteggio comprende le sezioni fisse, o il numero
+        # mentirebbe sul contenuto.
+        self.assertIn("Caratteristiche (2)", out[0])
 
     def test_i_valori_sono_escapati(self):
         """I valori arrivano dall'esterno: un `<b>` non deve diventare markup."""
@@ -98,9 +115,21 @@ class TestRenderDataDriven(unittest.TestCase):
         self.assertNotIn("<&>", out[0])
 
     def test_senza_caratteristiche_il_blocco_non_esiste(self):
+        """Il guscio vuoto e' un difetto: se il gioco non ha caratteristiche, ne'
+        codici confezione, ne' uscite, il blocco non si disegna. Ma la condizione NON e'
+        piu' «nessuna caratteristica»: la sezione «Etichetta» porta anche la regione
+        della confezione, che il gioco ha anche quando `caratteristiche` e' vuota —
+        quindi il criterio guarda TUTTE le fonti della sezione (caratteristiche,
+        `cart_id`, uscite regionali)."""
         out = _esegui({"categorie": REGISTRO, "giochi": [
             {"caratteristiche": []}, {"titolo": "x"}]})
-        self.assertEqual(out, ["", ""], "un guscio vuoto «Caratteristiche (0)» e' un difetto")
+        self.assertEqual(out, ["", ""], "un guscio vuoto e' un difetto")
+        # ...ma una riga CON il codice confezione disegna il blocco, anche senza caratteristiche
+        con_codice = _esegui({"categorie": REGISTRO, "giochi": [
+            {"caratteristiche": [], "cart_id": "LA-H-A224A-EUR", "regione_cartuccia": "EUR"}]})
+        self.assertIn("Caratteristiche", con_codice[0],
+                      "il codice della confezione e' un dato: il blocco deve esistere")
+        self.assertIn("LA-H-A224A-EUR", con_codice[0])
 
     def test_senza_registro_il_campo_va_in_coda(self):
         """Se il registro manca del tutto, non si perde nulla: tutto in coda."""
@@ -188,8 +217,10 @@ class TestMutazione(unittest.TestCase):
         mutato = js.replace(frammento, "")
         pezzi = [_corpo(mutato, n) for n in (
             "esc", "registroCaratteristiche", "etichettaCaratteristica",
-            "categoriaCaratteristica", "rigaCaratteristica", "bloccoCaratteristiche")]
-        script = ("const DATI = {categorie: []};\nconst GIOCHI=[];\n" + "\n".join(pezzi)
+            "categoriaCaratteristica", "rigaCaratteristica", "dataBreve", "regioneNome",
+            "bloccoEtichetta", "bloccoUscite", "bloccoCaratteristiche")]
+        script = ("const DATI = {categorie: []};\nconst GIOCHI=[];\n"
+                  "const REGIONI = {EUR: 'Unione Europea'};\n" + "\n".join(pezzi)
                   + "\nconsole.log(bloccoCaratteristiche({caratteristiche:[['peso','42 g']]}));")
         r = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
         self.assertEqual(r.returncode, 0, r.stderr[-300:])
@@ -244,14 +275,17 @@ class TestCssScheda(unittest.TestCase):
         self.assertIn("notaCambioBlocco", b,
                       "il blocco non dichiara il tasso una volta")
 
-    def test_i_valori_della_scatola_vanno_a_capo(self):
+    def test_i_valori_delle_uscite_regionali_vanno_a_capo(self):
         """`details { overflow: visible }` ha smesso di mascherare lo sbordamento dei
         valori: la regola globale `.prezzi li strong` impone `nowrap` anche nella
-        «Scheda della scatola», dove un'edizione regionale puo' superare 60 caratteri
-        (misurato: fino a 166). Va annullato anche li', o la pagina sborda."""
+        sezione «Uscite regionali», dove un'edizione puo' superare 60 caratteri
+        (misurato: fino a 166). Va annullato anche li', o la pagina sborda.
+        La sezione vive dentro `details.caratteristiche`: il selettore e' a due classi
+        (`.caratteristiche .uscite`) e i due test — questo e quello in
+        `test_scheda_scatola` — guardano la STESSA regola, perche' e' la stessa difesa."""
         css = _css_raw()
-        m = re.search(r"\.scatola\s+\.prezzi\s+li\s+strong\s*\{([^}]*)\}", css)
-        self.assertIsNotNone(m, "manca la regola dei valori della scatola")
+        m = re.search(r"\.caratteristiche\s+\.uscite\s+\.prezzi\s+li\s+strong\s*\{([^}]*)\}", css)
+        self.assertIsNotNone(m, "manca la regola dei valori delle uscite regionali")
         self.assertIn("white-space: normal", m.group(1))
         self.assertIn("overflow-wrap", m.group(1))
 

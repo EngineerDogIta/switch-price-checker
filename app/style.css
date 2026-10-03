@@ -319,22 +319,18 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 #conteggio:empty { display: none; }
 .nessun-risultato { list-style: none; color: var(--tenue); font-size: .9rem; margin: 14px 0; }
 
-/* ---------- la scheda della scatola (dettaglio, in <details>) ---------- */
+/* ---------- le uscite regionali: dentro le caratteristiche (erano un <details>) ---------- */
 /* Le righe riusano `.prezzi` dei riferimenti (stessa forma: etichetta a sinistra,
-   valore a destra), quindi il lettore ritrova lo stesso ritmo. Qui si aggiusta solo
-   cio' che e' diverso: la regione e' un codice corto in maiuscolo e va allineata. */
-.scatola { margin-top: 14px; }
-.scatola summary { cursor: pointer; color: var(--testo); font-size: .88rem; font-weight: 600;
-       padding: 10px 2px; min-height: var(--tocco); display: flex; align-items: center; }
-.scatola summary:hover { color: var(--testo); }
-.scatola .prezzi { margin: 0; }
-.scatola .prezzi li { padding: 9px 2px; }
-.scatola .prezzi li .lato { color: var(--testo); font-size: .84rem; font-weight: 600;
-       font-variant-numeric: tabular-nums; }
-.scatola .prezzi li .lato .meta { display: block; color: var(--tenue); font-size: .82rem;
-       font-weight: 400; }
-.scatola .prezzi li strong { font-size: .84rem; font-weight: 400; color: var(--testo);
-       text-align: right; max-width: 62%; white-space: normal; overflow-wrap: anywhere; }
+   valore a destra), quindi il lettore ritrova lo stesso ritmo. La sezione vive DENTRO
+   `details.caratteristiche` — l'utente ha chiesto che le uscite rientrino li' — quindi
+   non serve piu' un `margin-top` proprio: e' la `<h3>` a separarla, come le altre
+   categorie. Il valore va a capo: la regola globale `.prezzi li strong { white-space:
+   nowrap }` vale anche qui, e un'edizione lunga (misurato: fino a 166 caratteri)
+   sborderebbe la pagina. Il selettore e' a DUE classi per vincere sulla specificita'
+   di `.prezzi li strong` (0,1,2) senza `!important`. */
+.caratteristiche .uscite .prezzi li strong { text-align: right; max-width: 62%;
+       white-space: normal; overflow-wrap: anywhere; }
+.caratteristiche .uscite .prezzi li .lato { white-space: normal; }
 
 /* ---------- caratteristiche per gioco (render data-driven) ---------- */
 /* Riusa la stessa forma di `.prezzi` (etichetta a sinistra, valore a destra) e lo stesso
