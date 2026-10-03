@@ -128,8 +128,12 @@ header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; margin
 .rif strong { color: var(--testo); }
 
 /* ---------- dettagli ---------- */
+/* `overflow: hidden` era sul contenitore per arrotondare gli angoli dei figli, ma
+   TAGLIA l'anello di focus del <summary>: la misura con screenshot mostrava l'outline
+   assente sul summary (WCAG 2.4.7). I figli non hanno sfondo che sbordi gli angoli,
+   quindi `visible` non cambia la grafica e restituisce l'anello. */
 details { margin-top: 14px; border: 1px solid var(--bordo); border-radius: 14px;
-       background: var(--superficie); overflow: hidden; }
+       background: var(--superficie); overflow: visible; }
 summary { padding: 13px 14px; font-size: .88rem; font-weight: 600; cursor: pointer;
        list-style: none; display: flex; justify-content: space-between; }
 summary::-webkit-details-marker { display: none; }
@@ -152,7 +156,7 @@ h3 { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color:
    `white-space: nowrap`; senza questo `overflow-wrap` una nota lunga (~300px) non si
    spezza e allarga la pagina a 502px su un telefono da 320 (misurato: il difetto si
    attiva con i prezzi in GBP di CeX UK, il primo prezzo non-euro del catalogo). */
-.cambio-importo { display: block; font-weight: 400; color: var(--tenue); font-size: .78rem;
+.cambio-importo { display: block; font-weight: 400; color: var(--tenue); font-size: .82rem;
        font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
 .nota { color: var(--tenue); font-size: .84rem; margin: 8px 14px 14px; }
 .vuoto { color: var(--tenue); font-size: .9rem; margin: 14px 0; }
@@ -224,10 +228,15 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
   gap: 0 8px; padding: 0; margin: 0; }
 .riferimenti .riepilogo-celle li { display: block; padding: 8px 0; border-top: 0; }
 .riepilogo-etichetta { display: block; color: var(--tenue); font-size: .82rem; }
-.riepilogo-valore { display: block; font-size: 1rem; font-weight: 700;
-  font-variant-numeric: tabular-nums; white-space: nowrap; }
-/* Il caso «pari» e' il piu' frequente: non puo' essere il piu' debole. La sua
-   fascia sinistra era #26303a su #141b22 = 1,29:1, invisibile. */
+/* I VALORI POSSONO ANDARE A CAPO. `.prezzi li strong { white-space: nowrap }` (regola
+   globale per le cifre) ha specificita' (0,1,2), che BATTE `.riepilogo-valore` (0,1,0):
+   con quel solo selettore il `nowrap` restava computato. Serve un selettore a DUE classi
+   — `.riferimenti .riepilogo-valore` (0,2,0) — per vincere senza `!important`. Senza,
+   un valore lungo (nota del cambio, importo estero) NON va a capo e sborda la cella.
+   `overflow-wrap: anywhere` lo spezza anche in assenza di spazi, e regge a zoom 200%
+   (WCAG 1.4.4). La specificita' e' la trappola: il test la verifica col browser. */
+.riferimenti .riepilogo-valore { display: block; font-size: 1rem; font-weight: 700;
+  font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
 
 /* ---------- confronto col prezzo in mano: solo numeri ---------- */
 
@@ -325,7 +334,22 @@ dialog button { width: 100%; padding: 14px; font-size: 1rem; background: var(--s
 .scatola .prezzi li .lato .meta { display: block; color: var(--tenue); font-size: .82rem;
        font-weight: 400; }
 .scatola .prezzi li strong { font-size: .84rem; font-weight: 400; color: var(--testo);
-       text-align: right; max-width: 62%; }
+       text-align: right; max-width: 62%; white-space: normal; overflow-wrap: anywhere; }
+
+/* ---------- caratteristiche per gioco (render data-driven) ---------- */
+/* Riusa la stessa forma di `.prezzi` (etichetta a sinistra, valore a destra) e lo stesso
+   <details> della scatola: il lettore ritrova il ritmo, e il CSS non cresce di un
+   componente nuovo per ogni campo. `strong` NON ha `nowrap` (`max-width: 62%` + wrap):
+   un valore lungo va a capo dentro la sua cella invece di invadere l'etichetta. */
+.caratteristiche { margin-top: 14px; }
+.caratteristiche .prezzi { margin: 0; }
+.caratteristiche .prezzi li { padding: 9px 14px; }
+/* `white-space: normal` e' NECESSARIO: la regola globale `.prezzi li strong` impone
+   `nowrap` ed e' piu' specifica, quindi senza questa riga un valore lungo (fino a 166
+   caratteri sul campione) sborda la pagina. Misurato: 532 giochi con un valore lungo,
+   275 che fanno sbordare la pagina senza questa dichiarazione. */
+.caratteristiche .prezzi li strong { text-align: right; max-width: 62%;
+       white-space: normal; overflow-wrap: anywhere; }
 
 /* ---------- DESKTOP: la stessa interfaccia, lista a sinistra e dettaglio a destra ---------- */
 /* Il mobile e' il caso d'uso reale (in negozio, col telefono in mano) e non cambia di

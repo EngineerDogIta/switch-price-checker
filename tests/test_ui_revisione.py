@@ -379,10 +379,18 @@ class TestGiro3(unittest.TestCase):
 
     def test_lo_stato_senza_prezzo_offre_il_passo_successivo(self):
         """PROVATO: la scheda di un gioco senza riferimenti diceva solo «Nessun prezzo
-        di riferimento disponibile.» senza alcuna via d'uscita, su 1422 giochi (48,7%)."""
+        di riferimento disponibile.» senza alcuna via d'uscita, su 1422 giochi (48,7%).
+
+        Il numero era misurato su una base sbagliata: oggi i giochi senza blocco prezzo
+        sono **783 (26,9%)** (formula: `statistiche` senza valori E nessun
+        `listino_fisico` con valore). La frase non deve PRESUMERE che l'utente non abbia
+        cercato — chi apre la scheda ha gia' cercato o scansionato — e offre comunque il
+        passo successivo: un'altra edizione dello stesso titolo puo' avere la sua riga."""
         js = _js()
         corpo = _testo_vicino(js, "Nessun prezzo di riferimento disponibile", "</p>")
-        self.assertIn("cercare il titolo", corpo, "il vuoto non offre il passo successivo")
+        self.assertIn("edizione", corpo, "il vuoto non offre il passo successivo")
+        self.assertNotIn("Prova a cercare il titolo", corpo,
+                         "la frase non deve presupporre che l'utente non abbia cercato")
 
     def test_niente_guscio_vuoto_nello_stato_senza_dati(self):
         """PROVATO: la scheda disegnava «Listini e statistiche (0)», cioe' un contenitore
