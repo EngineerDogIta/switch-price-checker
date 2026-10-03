@@ -1354,19 +1354,37 @@ function barraPrezzi(voci, soglia) {
       + `;bottom:${g.riga * 21}px">${g.testo}</span>`;
   }).join("");
   const segni = s.voci.map((x) => `<span class="scala-segno" style="left:${pos(x.valore)}%"></span>`).join("");
-  const dentro = s.tacche.filter((t) => t > s.minimo && t < s.massimo)
-    .map((t) => `<span class="scala-tacca" style="left:${pos(t)}%">${eur(t)}</span>`).join("");
-  /* I DUE ESTREMI si valorizzano sempre: sono i numeri che delimitano la zona, e senza di
-     essi le tacche interne non direbbero a cosa corrispondono. Colore `--testo` (pieno),
-     perche' sono i riferimenti; le tacche interne restano `--tenue`. */
-  const estremi = s.voci.map((x) =>
-    `<span class="scala-estremo" style="left:${pos(x.valore)}%">${eur(x.valore)}</span>`).join("");
+  /* LE TACCHE INTERNE NON DEVONO TOCCARSI. Misurato sulla scala dell'app VERA: con minimo
+     38,00 e media 40,08 le due tacche interne distavano ~6px e i NUMERI si stampavano uno
+     sopra l'altro («38,0040,08 €»), e l'estremo destro «59,99 €» usciva dal riquadro. Regola:
+     una tacca il cui numero si sovrapporrebbe a quello PRECEDENTE perde il numero, non la
+     tacca — il segno sul grafico resta, e il numero vive comunque nelle celle sotto e nel
+     riassunto. Si conserva la tacca PIU' A SINISTRA (la prima), perche' e' quella che
+     ancora la lettura al margine. */
+  const interne = s.tacche.filter((t) => t > s.minimo && t < s.massimo);
+  const LARGA = 42;   /* px: «123,45 €» a 13px, misurato */
+  let ultimo = null;
+  const tacche = interne.map((t) => {
+    const px = pos(t) / 100 * larghezza;
+    const num = ultimo != null && Math.abs(px - ultimo) < LARGA;
+    if (!num) ultimo = px;
+    return { px: px, testo: t, num: num };
+  }).map((t) => `<span class="scala-tacca${t.num ? "" : " senza-numero"}"`
+    + ` style="left:${t.px / larghezza * 100}%">${t.num ? "" : eur(t.testo)}</span>`).join("");
+  /* GLI ESTREMI sono i due valori DELIMITANTI (minimo e massimo), non le due voci
+     estreme: `first-of-type`/`last-of-type` NON funzionano quando i figli hanno classi
+     diverse ma lo stesso tipo di elemento (è il difetto misurato), quindi l'ancoraggio si
+     dichiara nel markup. */
+  const estremi = [`<span class="scala-estremo scala-estremo-sx"`
+    + ` style="left:${pos(s.minimo)}%">${eur(s.minimo)}</span>`,
+    `<span class="scala-estremo scala-estremo-dx"`
+    + ` style="left:${pos(s.massimo)}%">${eur(s.massimo)}</span>`].join("");
   const riassunto = s.voci.map((x) => `${x.etichetta} ${eur(x.valore)}`).join(", ");
   return `<div class="riferimenti-scala">
     <div class="scala-voci" style="height:${18 + (d.righe - 1) * 21}px">${etichette}</div>
     <div class="scala-barra" aria-hidden="true"><span class="scala-zona"
       style="left:${PAD_SCALA}%;right:${PAD_SCALA}%"></span>${segni}</div>
-    <div class="scala-tacche" aria-hidden="true">${estremi}${dentro}</div>
+    <div class="scala-tacche" aria-hidden="true">${estremi}${tacche}</div>
     <span class="visivamente-nascosto">${riassunto}</span>
   </div>`;
 }

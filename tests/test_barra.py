@@ -217,6 +217,29 @@ class TestCssScala(unittest.TestCase):
         for cls in (".scala-eti.sx", ".scala-eti.dx"):
             self.assertIn(cls, c, "manca %s: le etichette d'estremo sbordano" % cls)
 
+    def test_gli_estremi_si_ancorano_per_classe_non_per_posizione(self):
+        """`first-of-type`/`last-of-type` NON distinguono i figli quando hanno classi diverse
+        ma lo stesso tipo di elemento: sugli estremi delle tacche non scattava mai, e il
+        numero «59,99 €» usciva dal riquadro (trovato guardando lo screenshot dell'app vera,
+        non dal probe — che ora lo controlla). L'ancoraggio si dichiara nel markup."""
+        c = _css_raw()
+        self.assertNotIn(".scala-estremo:first-of-type", c, "l'ancoraggio non usa first-of-type")
+        self.assertNotIn(".scala-estremo:last-of-type", c, "l'ancoraggio non usa last-of-type")
+        for cls in (".scala-estremo-sx", ".scala-estremo-dx"):
+            self.assertIn(cls, c, "manca %s" % cls)
+            # nel markup la classe compare SENZA il punto (`class="... scala-estremo-sx"`)
+            self.assertIn(cls[1:], _js(), "manca %s nel markup emesso da barraPrezzi" % cls)
+
+    def test_una_tacca_collidente_perde_il_numero_non_la_tacca(self):
+        """Due tacche interne vicine stampavano i numeri uno sopra l'altro. La regola:
+        chi collide perde il NUMERO (font-size 0 nell'elemento), non la tacca."""
+        js = _js()
+        self.assertIn("senza-numero", js, "manca la regola del numero collidente")
+        c = _css_raw()
+        m = re.search(r"\.scala-tacca\.senza-numero\s*\{([^}]*)\}", c)
+        self.assertIsNotNone(m, "manca la regola CSS .scala-tacca.senza-numero")
+        self.assertIn("font-size:0", m.group(1).replace(" ", ""))
+
 
 class TestScalaNelBrowser(unittest.TestCase):
     """Le regole CSS si ispezionano, il layout lo decide il browser: il probe apre

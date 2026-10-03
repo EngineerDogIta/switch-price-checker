@@ -19,6 +19,7 @@ const CONTROLLA = `(() => {
      pixel confondeva due righe diverse che si sfiorano (527 falsi allarmi misurati). */
   const scale = [...document.querySelectorAll(".riferimenti-scala")];
   let fuori = 0, intersezioni = 0, pxFuori = 0, righeMax = 1, nomi = [];
+  let taccheSovrapposte = 0, taccheTagliate = 0, taccheVisibili = 0;
   for (const sc of scale) {
     const barra = sc.querySelector(".scala-barra").getBoundingClientRect();
     const eti = [...sc.querySelectorAll(".scala-eti")];
@@ -34,9 +35,26 @@ const CONTROLLA = `(() => {
       if (eti[i].dataset.riga !== eti[j].dataset.riga) continue;
       if (z.left < a.right - 0.5 && a.left < z.right - 0.5) intersezioni++;
     }
+    /* LA RIGA DELLE TACCHE. Il difetto che il probe NON vedeva (trovato guardando lo
+       screenshot dell'app vera): due tacche interne vicine stampavano i numeri uno sopra
+       l'altro («38,0040,08 €»), e l'estremo destro usciva dal riquadro. Le tacche senza
+       numero hanno font-size 0: si misurano solo quelle CHE HANNO un numero. */
+    const riga = sc.querySelector(".scala-tacche").getBoundingClientRect();
+    const vis = [...sc.querySelectorAll(".scala-tacca, .scala-estremo")]
+      .filter((e) => e.getBoundingClientRect().width > 0);
+    taccheVisibili += vis.length;
+    for (const e of vis) {
+      const b = e.getBoundingClientRect();
+      if (b.left < riga.left - 0.5 || b.right > riga.right + 0.5) taccheTagliate++;
+    }
+    for (let i = 1; i < vis.length; i++) {
+      const a = vis[i - 1].getBoundingClientRect(), z = vis[i].getBoundingClientRect();
+      if (z.left < a.right - 0.5) taccheSovrapposte++;
+    }
   }
   const t = document.querySelector(".scala-eti");
   return { scale: scale.length, fuori, intersezioni, pxFuori: Math.round(pxFuori), righeMax,
+           taccheSovrapposte, taccheTagliate, taccheVisibili,
            overflow: document.documentElement.scrollWidth - innerWidth,
            fontPx: t ? parseFloat(getComputedStyle(t).fontSize) : 0,
            aria: document.querySelectorAll('.riferimenti-scala [aria-hidden="true"]').length,
@@ -106,12 +124,18 @@ async function misura(larghezza) {
          aperte nella stessa pagina, quindi si conta per scala, non in assoluto. */
       "due aree aria-hidden per scala": o.aria === 2 * o.scale,
       "il riassunto nascosto ha del testo": o.nascosto.length > 0,
+      /* Il difetto trovato guardando lo screenshot, non dal probe: i numeri delle tacche
+         stampati uno sopra l'altro. Ora è un controllo, così non può tornare. */
+      "nessun numero di tacca sovrapposto": o.taccheSovrapposte === 0,
+      "nessun numero di tacca tagliato dal bordo": o.taccheTagliate === 0,
+      "almeno due numeri di tacca": o.taccheVisibili >= 2,
     };
     for (const [k, v] of Object.entries(esiti)) {
       if (!v) ko++;
       console.log(`  ${v ? "OK  " : "NO  "} ${w}px: ${k}`);
     }
     console.log(`        scala=${o.scale} fuori=${o.fuori} intersezioni=${o.intersezioni} righe=${o.righeMax} pxFuori=${o.pxFuori} overflow=${o.overflow}`);
+    console.log(`        tacche: visibili=${o.taccheVisibili} sovrapposte=${o.taccheSovrapposte} tagliate=${o.taccheTagliate}`);
     console.log(`        etichette: ${JSON.stringify(o.nomi)}`);
   }
   console.log(ko === 0 ? "PROBE OK" : `PROBE: ${ko} problemi`);
