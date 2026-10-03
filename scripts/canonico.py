@@ -145,10 +145,18 @@ def caratteristiche_di(g, uscite=None):
 # conosce i nomi, quindi una chiave nuova qui (o arrivata dall'integrazione esterna)
 # compare senza toccare `app.js`; una chiave che il registro non copre finisce in coda
 # sotto «Altre informazioni».
+#
+# `cart_id` NON e' un campo di questo dominio: vive sulla RIGA del payload (derivato da
+# `giochi.json` in `ricostruisci_riga`), non in `giochi.json`, quindi `caratteristiche_di`
+# non lo emette mai. La voce e' qui per una ragione precisa: la sezione «Etichetta» della
+# scheda mostra il `cart_id` INTERO (il codice stampato sulla confezione) e prende
+# l'etichetta da QUESTO registro — l'unico punto che nomina i campi — invece di
+# scriverne una seconda copia nel render.
 CATEGORIE_CARATTERISTICHE = [
     {"nome": "Identit\u00e0", "chiavi": {
         "editore": "Editore",
         "codice_nintendo": "Codice Nintendo",
+        "cart_id": "Codice confezione",
         "data_uscita": "Data di uscita",
         "anno_uscita": "Anno di uscita",
     }},

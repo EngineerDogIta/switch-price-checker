@@ -97,10 +97,13 @@ class TestRegioneDellEtichetta(unittest.TestCase):
         self.assertIn("regione", corpo, "la lista deve parlare della regione")
 
     def test_la_scheda_dichiara_quando_il_codice_non_e_noto(self):
-        """I 563 giochi senza `cart_id` non hanno il dato: si dichiara assente.
+        """I 517 giochi senza `cart_id` non hanno il dato: si dichiara assente.
         Mai una riga vuota, mai una regione inventata (la fusione per titolo che
-        questo repo ha gia' pagato)."""
-        corpo = _corpo(self.js, "renderRisultato")
+        questo repo ha gia' pagato).
+        LA DICHIARAZIONE VIVE IN `bloccoEtichetta`: la banda fissa e' stata spostata
+        dentro le Caratteristiche (decisione dell'utente), e il testo si e' mosso con
+        lei. Il test segue il codice, non la posizione che aveva."""
+        corpo = _corpo(self.js, "bloccoEtichetta")
         self.assertIn("non è noto", corpo,
                       "senza cart_id la scheda deve dire che il codice non è noto")
         self.assertNotIn("non e' noto", corpo,
@@ -108,11 +111,14 @@ class TestRegioneDellEtichetta(unittest.TestCase):
 
     def test_la_scheda_non_scrive_una_nazionalita(self):
         """«Italiana» e «spagnola» sarebbero una SECONDA incomprensione mentre si
-        chiude la prima: le uscite IT nella fonte sono 0."""
-        corpo = _corpo(self.js, "renderRisultato").lower()
-        for parola in ("italian", "spagnol", "tedesc", "frances"):
-            self.assertNotIn(parola, corpo,
-                             f"l'app non deve scrivere una nazionalita' ({parola})")
+        chiude la prima: le uscite IT nella fonte sono 0.
+        Il controllo copre ENTRAMBI i posti dove la regione si nomina: l'intestazione
+        (il badge che torna per le regioni non europee) e la sezione «Etichetta»."""
+        for nome in ("renderRisultato", "bloccoEtichetta"):
+            corpo = _corpo(self.js, nome).lower()
+            for parola in ("italian", "spagnol", "tedesc", "frances"):
+                self.assertNotIn(parola, corpo,
+                                 f"{nome}: l'app non deve scrivere una nazionalita' ({parola})")
 
 
 class TestContrattoDatiRegione(unittest.TestCase):
