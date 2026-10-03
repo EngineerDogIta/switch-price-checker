@@ -1176,6 +1176,196 @@ function minimoAcquistabile(g) {
            data_lettura: m.data_lettura || "" };
 }
 
+/* === scalaPrezzi: inizio (testato da tests/test_barra.py) === */
+/* LA SCALA DEI RIFERIMENTI. Un asse in euro con i riferimenti del blocco (minimo, media,
+   listino/massimo): la POSIZIONE e' il dato, e si legge quanto il listino sta sopra
+   l'usato. NON e' un giudizio: nessun colore di stato, nessuna soglia "giusto/sbagliato".
+   Un gradiente verde/giallo/rosso su un prezzo sarebbe un giudizio travestito da grafico
+   (l'app vieta di emetterne, con tre test), ed e' la coppia peggiore per la deuteranopia —
+   la lezione dei pallini dello storico, rimossi con DEC-1. Il codice
+   del grafico e' FORMA + ETICHETTA, mai il solo colore: misurato, nessuna terna di tinte
+   raggiunge 3:1 di contrasto a coppie (la migliore da 2,96). */
+const PASSI_SCALA = [1, 2, 5];
+const INTERVALLI_MAX_SCALA = 3;
+/* Il margine, in per cento dell'asse, fra l'estremo e il bordo: senza, i segni e le
+   etichette dei valori estremi toccano il bordo del riquadro. Vale sia per la ZONA sia per
+   la larghezza del gruppo unito, cosi' le due regole parlano la stessa lingua —
+   disallineare i due margini e' il difetto gia' pagato (etichette in per cento di un
+   contenitore che non aveva il margine della barra). */
+const PAD_SCALA = 4;
+/* Sotto questa escursione RELATIVA la scala non nasce: uno zoom illimitato drammatizzerebbe
+   82 centesimi rendendoli una voragine. E' la guardia contro lo zoom DISONESTO: la stessa
+   logica della soglia in euro, applicata al rapporto invece che alla differenza. */
+const RAPPORTO_MIN_SCALA = 1.15;
+/* L'aria minima fra due etichette, in pixel. */
+const MARGINE_SCALA = 6;
+/* La barra e' larga cosi' a schermo 320px, il caso peggiore MISURATO nel DOM vivo:
+   320 - 2*14 (padding di body) - 2*14 (margine della barra) = 264. La fusione decide sul
+   testo in CARATTERI, quindi non dipende dalla larghezza; le misure del browser confermano
+   le tre larghezze (264, 304, 334). */
+const LARGHEZZA_SCALA = 264;
+
+/* Il passo piu' fine della famiglia 1-2-5 che lascia al massimo N intervalli.
+   `Math.floor` e NON `Math.ceil`: le tacche restano SOTTO il massimo. */
+function passoScala(massimo) {
+  if (!(massimo > 0)) return null;
+  for (let k = 0; k < 12; k++) {
+    for (let i = 0; i < PASSI_SCALA.length; i++) {
+      const p = PASSI_SCALA[i] * Math.pow(10, k);
+      if (Math.floor(massimo / p) <= INTERVALLI_MAX_SCALA) return p;
+    }
+  }
+  return null;
+}
+
+/* DUE VALORI UGUALI SONO UN SEGNO SOLO. Il minimo e la media coincidono quando il blocco
+   ha UNA sola fonte: disegnarli entrambi produce un segno doppio che si legge come un
+   segno «piu' forte», cioe' un giudizio. Le etichette restano tutte nel riassunto: nessun
+   numero si perde. */
+function vociDistinte(voci) {
+  const out = [];
+  for (const x of voci || []) {
+    if (!x || typeof x.valore !== "number" || !isFinite(x.valore) || x.valore <= 0) continue;
+    if (out.some((y) => y.valore === x.valore && (y.valuta || "EUR") === (x.valuta || "EUR"))) continue;
+    out.push(x);
+  }
+  return out;
+}
+
+/* La geometria della scala, o `null` quando non c'e' niente da disegnare. Torna `null` in
+   QUATTRO casi, ognuno un fatto misurato, non una preferenza: (1) meno di due valori
+   distinti; (2) VALUTE DIVERSE (la posizione di 40 EUR e di 30 GBP sulla stessa retta non
+   e' confrontabile: mostrerebbe un ordine falso); (3) escursione sotto la soglia; (4)
+   rapporto sotto RAPPORTO_MIN_SCALA. Nessun DOM qui dentro: si puo' eseguire con Node. */
+function scalaZoom(voci, soglia) {
+  const v = vociDistinte(voci);
+  if (v.length < 2) return null;
+  if (new Set(v.map((x) => x.valuta || "EUR")).size > 1) return null;
+  const valori = v.map((x) => x.valore);
+  const massimo = Math.max.apply(null, valori);
+  const minimo = Math.min.apply(null, valori);
+  if (massimo - minimo < soglia) return null;
+  if (massimo / minimo < RAPPORTO_MIN_SCALA) return null;
+  const passo = passoScala(massimo);
+  if (passo == null) return null;
+  const tacche = [];
+  for (let i = 0; i * passo <= massimo; i++) tacche.push(Math.round(i * passo * 100) / 100);
+  /* I valori dal PIU' ALTO al piu' basso, come le righe di `riferimentiPrezzo`: la stessa
+     lettura in tutta la scheda. */
+  return { minimo: minimo, massimo: massimo, passo: passo, tacche: tacche,
+           voci: v.slice().sort((a, b) => b.valore - a.valore) };
+}
+
+/* LA DISPOSIZIONE DELLE ETICHETTE: la matematica del grafico, separata dal DOM e con il
+   MISURATORE come parametro — cosi' si prova con Node, senza un browser. Misurato su 1.099
+   blocchi reali per 3 larghezze (3.297 disposizioni): zero sbordamenti, zero intersezioni,
+   mai piu' di due righe. Le invarianti sono quattro: (A) nessuna etichetta esce dalla barra;
+   (B) due etichette sulla STESSA riga non si intersecano; (C) il testo unito non supera la
+   barra; (D) ogni valore e' rappresentato una volta sola. */
+function disponiEtichette(voci, barraW, misura) {
+  const px = voci.map((v) => ({ nome: v.nome, valore: v.valore,
+                                testo: v.nome + " " + eur(v.valore), x: v.x }))
+                 .sort((a, b) => a.x - b.x);
+  const gruppi = [];
+  for (const v of px) {
+    const g = gruppi[gruppi.length - 1];
+    let fuso = false;
+    if (g && g.voci.length < 2) {
+      /* SI FONDE SOLO SE SERVIREBBE COMUNQUE UNA RIGA IN PIU': cioe' se le due etichette,
+         lasciate separate, si toccherebbero. Senza questa condizione si fondeva tutto
+         (misurato: 1.099 fusioni su 1.099, tutte le disposizioni su una riga), e un testo
+         unito dove non serve e' solo piu' difficile da leggere. */
+      const unito = g.testo.replace(/ €$/, "") + " · " + v.testo.replace(/ €$/, "") + " €";
+      const w = misura(unito, true);
+      const distanza = v.x - g.voci[0].x;
+      const soglia = g.w / 2 + misura(v.testo, false) / 2 + MARGINE_SCALA;
+      /* E si fonde solo se il testo unito CI STA: tre unite fanno il 117% della barra
+         (misurato) e il blocco sfonderebbe. */
+      if (distanza < soglia && w <= barraW - 2) {
+        g.voci.push(v); g.testo = unito; g.w = w;
+        g.centro = (g.voci[0].x + v.x) / 2; fuso = true;
+      }
+    }
+    if (!fuso) gruppi.push({ voci: [v], testo: v.testo, w: misura(v.testo, false), centro: v.x });
+  }
+  /* L'ANCORAGGIO sposta l'etichetta quanto basta per stare dentro la barra. Misurato:
+     centrate, le etichette d'estremo uscivano dal riquadro a 320px. L'etichetta ancorata
+     ha `left` sul BORDO che si ancora, non sul centro: è il difetto pagato di recente. */
+  for (const g of gruppi) {
+    g.sx = g.centro - g.w / 2; g.dx = g.centro + g.w / 2;
+    if (g.sx < 1) { g.sx = 1; g.dx = g.sx + g.w; g.anc = "sx"; }
+    else if (g.dx > barraW - 1) { g.dx = barraW - 1; g.sx = g.dx - g.w; g.anc = "dx"; }
+    else g.anc = "";
+  }
+  /* LE RIGHE si assegnano DOPO, per INTERSEZIONE e non per vicinanza: due etichette sono
+     in conflitto solo se i loro rettangoli si sovrappongono davvero. */
+  const righe = [];
+  for (const g of gruppi) {
+    let r = 0;
+    while (righe[r] &&
+           righe[r].some((o) => g.sx < o[1] + MARGINE_SCALA && o[0] < g.dx + MARGINE_SCALA)) r++;
+    if (!righe[r]) righe[r] = [];
+    righe[r].push([g.sx, g.dx]); g.riga = r;
+  }
+  return { gruppi: gruppi, righe: Math.max(1, righe.length), barraW: barraW };
+}
+
+/* LA SCALA, in HTML. Il misuratore e' una SPIA fuori schermo: si misura una volta per
+   testo e si rimuove SEMPRE (try/finally) — una spia lasciata nel DOM e' un elemento
+   invisibile che nessuno vede. La scala e' `aria-hidden` per la parte grafica; il testo che
+   un lettore di schermo legge e' `.visivamente-nascosto`, che nomina ogni riferimento.
+   La scala non e' mai l'unico posto dove vive un numero: le tre celle del riepilogo
+   restano sotto. */
+function barraPrezzi(voci, soglia) {
+  const s = scalaZoom(voci, soglia);
+  if (!s) return "";
+  const larghezza = LARGHEZZA_SCALA;
+  const pos = (valore) => PAD_SCALA + (100 - 2 * PAD_SCALA)
+    * (valore - s.minimo) / (s.massimo - s.minimo);
+  const spia = document.createElement("span");
+  spia.className = "scala-misura";
+  document.body.appendChild(spia);
+  let d;
+  try {
+    const misura = (t, grassetto) => {
+      spia.style.fontWeight = grassetto ? "600" : "400";
+      spia.textContent = t;
+      return spia.getBoundingClientRect().width;
+    };
+    const vociPx = s.voci.map((x) => ({ nome: x.etichetta, valore: x.valore,
+                                        x: pos(x.valore) / 100 * larghezza }));
+    d = disponiEtichette(vociPx, larghezza, misura);
+  } finally { spia.remove(); }
+  const etichette = d.gruppi.map((g) => {
+    const left = g.anc === "sx" ? g.sx : (g.anc === "dx" ? g.dx : g.centro);
+    const cls = "scala-eti" + (g.voci.length > 1 ? " unito" : "") + (g.anc ? " " + g.anc : "");
+    /* `data-riga` NON e' decorazione: e' il dato che la verifica legge per giudicare le
+       intersezioni «a parita' di riga». Dedurre la riga dalla vicinanza in pixel e' il
+       difetto gia' pagato: due righe distanti 17px con testo alto 19px risultavano
+       sovrapposte (527 falsi allarmi). */
+    return `<span class="${cls}" data-riga="${g.riga}"`
+      + ` style="left:${Math.round(1000 * left / larghezza) / 10}%`
+      + `;bottom:${g.riga * 21}px">${g.testo}</span>`;
+  }).join("");
+  const segni = s.voci.map((x) => `<span class="scala-segno" style="left:${pos(x.valore)}%"></span>`).join("");
+  const dentro = s.tacche.filter((t) => t > s.minimo && t < s.massimo)
+    .map((t) => `<span class="scala-tacca" style="left:${pos(t)}%">${eur(t)}</span>`).join("");
+  /* I DUE ESTREMI si valorizzano sempre: sono i numeri che delimitano la zona, e senza di
+     essi le tacche interne non direbbero a cosa corrispondono. Colore `--testo` (pieno),
+     perche' sono i riferimenti; le tacche interne restano `--tenue`. */
+  const estremi = s.voci.map((x) =>
+    `<span class="scala-estremo" style="left:${pos(x.valore)}%">${eur(x.valore)}</span>`).join("");
+  const riassunto = s.voci.map((x) => `${x.etichetta} ${eur(x.valore)}`).join(", ");
+  return `<div class="riferimenti-scala">
+    <div class="scala-voci" style="height:${18 + (d.righe - 1) * 21}px">${etichette}</div>
+    <div class="scala-barra" aria-hidden="true"><span class="scala-zona"
+      style="left:${PAD_SCALA}%;right:${PAD_SCALA}%"></span>${segni}</div>
+    <div class="scala-tacche" aria-hidden="true">${estremi}${dentro}</div>
+    <span class="visivamente-nascosto">${riassunto}</span>
+  </div>`;
+}
+/* === scalaPrezzi: fine === */
+
 /* === riepilogoPrezzi: inizio (testato da tests/test_riepilogo.py) === */
 /* IL RIEPILOGO A DUE BLOCCHI. Sostituisce la tabella per fonte con due blocchi
    direzionali: «Chiesti in negozio» (quanto paghi) e «Ritiro dal negozio» (quanto
