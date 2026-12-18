@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "grip",
+  "titolo": "GRIP",
+  "titolo_norm": "grip",
+  "titoli_alt": [],
+  "editore": "Wired Productions",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Airblades Vs. Rollers Ultimate",
+      "codice_nintendo": "ANCBA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Grip_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/GRIP-1452442.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-airblades-vs-rollers-ul",
+          "regione": "EU",
+          "cart_id": "LA-H-ANCBA-EUR",
+          "edizione": "Standard, Airblades Vs. Rollers Ultimate",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-11-06",
+          "editore": "Wired Productions",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-airblades-vs-rollers-ul",
+          "regione": "US",
+          "cart_id": "LA-H-ANCBA-USA",
+          "edizione": "Standard, Airblades Vs. Rollers Ultimate",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-11-06",
+          "editore": "Wired Productions",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

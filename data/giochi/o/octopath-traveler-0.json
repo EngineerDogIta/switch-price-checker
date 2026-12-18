@@ -1,0 +1,244 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "octopath-traveler-0",
+  "titolo": "OCTOPATH TRAVELER 0",
+  "titolo_norm": "octopath traveler 0",
+  "titoli_alt": [],
+  "editore": "SQUARE ENIX",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "BPRWA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/octopathtraveler0/1x1_OctopathTraveler0_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/OCTOPATH-TRAVELER-0-2914712.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 20,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 39.9,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 26,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 40,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-BPRWA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-05",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-BPRWA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-04",
+          "editore": "Square Enix",
+          "barcode": [
+            "0662248928302",
+            "5021290101449",
+            "5021290101470"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard",
+          "regione": "JP",
+          "cart_id": "LA-H-BPRWA-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-04",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-BPRWA-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-04",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "id": "nsw2-standard",
+      "piattaforma": "nsw2",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "BPRWA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/octopathtraveler0_1/1x1_OctopathTraveler0_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/OCTOPATH-TRAVELER-0-2914713.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 20,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 39.9,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 26,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 40,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-BPRWA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-05",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-BPRWA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-04",
+          "editore": "Square Enix",
+          "barcode": [
+            "0662248928302",
+            "0662248928319",
+            "5021290101449",
+            "5021290101470",
+            "5021290101524"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard",
+          "regione": "JP",
+          "cart_id": "LA-H-BPRWA-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-04",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-BPRWA-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-04",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

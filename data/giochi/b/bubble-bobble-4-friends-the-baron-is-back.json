@@ -1,0 +1,78 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "bubble-bobble-4-friends-the-baron-is-back",
+  "titolo": "Bubble Bobble 4 Friends: The Baron is Back!",
+  "titolo_norm": "bubble bobble 4 friends the baron is back",
+  "titoli_alt": [],
+  "editore": "Clear River Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Slg Upgrade",
+      "codice_nintendo": "AVC3B",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_BubbleBobble4Friends_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Bubble-Bobble-4-Friends-The-Baron-is-Back--1679668.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 14,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 11
+        },
+        {
+          "tipo": "permuta",
+          "valore": 20,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 11
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 30,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 11
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-slg-upgrade",
+          "regione": "EU",
+          "cart_id": "LA-H-AVC3B-EUR1",
+          "edizione": "Standard, Slg Upgrade",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-11-17",
+          "editore": "Strictly Limited Games / ININ",
+          "barcode": [
+            "4260650741159"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-AVC3B-USA1",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-11-25",
+          "editore": "ININ",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

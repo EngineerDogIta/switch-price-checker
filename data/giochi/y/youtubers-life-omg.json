@@ -1,0 +1,59 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "youtubers-life-omg",
+  "titolo": "YouTubers Life OMG",
+  "titolo_norm": "youtubers life omg",
+  "titoli_alt": [],
+  "editore": "Ravenscourt",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "ARX6B",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 6,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 8,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 12,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-ARX6B-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-04-05",
+          "editore": "Ravenscourt",
+          "barcode": [
+            "4020628753115",
+            "4020628753177"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

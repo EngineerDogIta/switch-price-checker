@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "dezatopia-mecha-ritz-steel-rondo",
+  "titolo": "Dezatopia & Mecha Ritz: Steel Rondo",
+  "titolo_norm": "dezatopia mecha ritz steel rondo",
+  "titoli_alt": [],
+  "editore": "Strictly Limited Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Limited (1998), Special Limited (1000)",
+      "codice_nintendo": "BBJHA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-limited-1998-special-limited-100",
+          "regione": "EU",
+          "cart_id": "LA-H-BBJHA-EUR",
+          "edizione": "Limited (1998), Special Limited (1000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-10-31",
+          "editore": "Strictly Limited Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

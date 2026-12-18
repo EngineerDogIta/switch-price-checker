@@ -1,0 +1,78 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "dusk-diver",
+  "titolo": "Dusk Diver",
+  "titolo_norm": "dusk diver",
+  "titoli_alt": [],
+  "editore": "PQube",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Day One, Limited",
+      "codice_nintendo": "AUKHB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_DuskDiver_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Dusk-Diver-1650238.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 5,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 6
+        },
+        {
+          "tipo": "permuta",
+          "valore": 8,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 6
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 12,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 6
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-day-one-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-AUKHB-EUR",
+          "edizione": "Day One, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-10-25",
+          "editore": "PQube",
+          "barcode": [
+            "5060690790655"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-day-one",
+          "regione": "US",
+          "cart_id": "LA-H-AUKHB-USA",
+          "edizione": "Day One",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-11-19",
+          "editore": "PQube",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

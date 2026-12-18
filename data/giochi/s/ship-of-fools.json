@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "ship-of-fools",
+  "titolo": "Ship of Fools",
+  "titolo_norm": "ship of fools",
+  "titoli_alt": [],
+  "editore": "Team17",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-4000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (4000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          4000
+        ]
+      ],
+      "numero_catalogo": "SuRG #104",
+      "codice_nintendo": "A8JCA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_ShipOfFools_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Ship-of-Fools-2304790.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-4000",
+          "regione": "EU",
+          "cart_id": "LA-H-A8JCA-EUR",
+          "edizione": "Standard (4000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-03-01",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #104",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

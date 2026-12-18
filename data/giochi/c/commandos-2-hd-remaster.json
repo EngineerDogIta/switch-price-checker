@@ -1,0 +1,78 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "commandos-2-hd-remaster",
+  "titolo": "Commandos 2 - HD Remaster",
+  "titolo_norm": "commandos 2 hd remaster",
+  "titoli_alt": [],
+  "editore": "KalypsoMediaGroup",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "AXNYA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Commandos2HDRemaster_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Commandos-2-HD-Remaster-1871902.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 9,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 12,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 18,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-AXNYA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-12-04",
+          "editore": "Kalypso",
+          "barcode": [
+            "4020628712556",
+            "4020628712570"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-AXNYA-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-12-08",
+          "editore": "Kalypso",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

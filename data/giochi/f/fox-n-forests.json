@@ -1,0 +1,72 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "fox-n-forests",
+  "titolo": "FOX n FORESTS",
+  "titolo_norm": "fox n forests",
+  "titoli_alt": [],
+  "editore": "astragon",
+  "edizioni": [
+    {
+      "id": "nsw1-collectors-1000-limited-3000",
+      "piattaforma": "nsw1",
+      "edizione": "Collectors (1000), Limited (3000)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          1000
+        ],
+        [
+          "Limited",
+          3000
+        ]
+      ],
+      "numero_catalogo": "SLG #1",
+      "codice_nintendo": "AN4PA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_FoxNForests_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/FOX-n-FORESTS-1379086.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 34,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 41,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 60,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-collectors-1000-limited-3000",
+          "regione": "EU",
+          "cart_id": "LA-H-AN4PA-EUR",
+          "edizione": "Collectors (1000), Limited (3000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-03-01",
+          "editore": "Strictly Limited Games",
+          "numero_lp": "SLG #1",
+          "barcode": [
+            "4260558696506"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

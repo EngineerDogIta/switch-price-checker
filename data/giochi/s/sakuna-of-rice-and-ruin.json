@@ -1,0 +1,78 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "sakuna-of-rice-and-ruin",
+  "titolo": "Sakuna: Of Rice and Ruin",
+  "titolo_norm": "sakuna of rice and ruin",
+  "titoli_alt": [],
+  "editore": "Marvelous Europe",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Golden Harvest",
+      "codice_nintendo": "AUSDB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SakunaOfRiceAndRuin_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Sakuna-Of-Rice-and-Ruin-1579448.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 15,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 20,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 30,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-AUSDB-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-11-20",
+          "editore": "Marvelous",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-golden-harvest",
+          "regione": "EU",
+          "cart_id": "LA-H-AUSDB-EUR",
+          "edizione": "Standard, Golden Harvest",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-11-20",
+          "editore": "Marvelous",
+          "barcode": [
+            "5060540770646"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

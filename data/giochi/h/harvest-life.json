@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "harvest-life",
+  "titolo": "Harvest Life",
+  "titolo_norm": "harvest life",
+  "titoli_alt": [],
+  "editore": "Rokaplay",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "APXZA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_HarvestLife_enGB_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Harvest-Life-1474950.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 24.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 24.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 22.62,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-APXZA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-11-30",
+          "editore": "Roka Publish",
+          "barcode": [
+            "5390102521240"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

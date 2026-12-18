@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "linn-path-of-orchids",
+  "titolo": "Linn: Path of Orchids",
+  "titolo_norm": "linn path of orchids",
+  "titoli_alt": [],
+  "editore": "Red Art Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-2900",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (2900)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          2900
+        ]
+      ],
+      "numero_catalogo": "RAG #25",
+      "codice_nintendo": "AYF6A",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-2900",
+          "regione": "EU",
+          "cart_id": "LA-H-AYF6A-EUR",
+          "edizione": "Standard (2900)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-03-26",
+          "editore": "Red Art Games",
+          "numero_lp": "RAG #25",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

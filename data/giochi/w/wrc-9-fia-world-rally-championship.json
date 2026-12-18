@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "wrc-9-fia-world-rally-championship",
+  "titolo": "WRC 9 FIA World Rally Championship",
+  "titolo_norm": "wrc 9 fia world rally championship",
+  "titoli_alt": [],
+  "editore": "Nacon",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Wrc9FiaWorldRallyChampionship_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/WRC-9-FIA-World-Rally-Championship-1933584.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-03-11",
+          "editore": "Nacon",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

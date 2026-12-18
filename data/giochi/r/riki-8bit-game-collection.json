@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "riki-8bit-game-collection",
+  "titolo": "RIKI 8Bit GAME Collection",
+  "titolo_norm": "riki 8bit game collection",
+  "titoli_alt": [],
+  "editore": "Clear River Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/riki8bitgamecollection/1x1_Riki8BitGameCollection_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/RIKI-8Bit-GAME-Collection-2722775.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-01-16",
+          "editore": "Clear River Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

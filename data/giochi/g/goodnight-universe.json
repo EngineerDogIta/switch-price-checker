@@ -1,0 +1,112 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "goodnight-universe",
+  "titolo": "Goodnight Universe",
+  "titolo_norm": "goodnight universe",
+  "titoli_alt": [],
+  "editore": "Skybound Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/goodnightuniverse/1x1_GoodnightUniverse_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Goodnight-Universe-2995004.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 8,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 3
+        },
+        {
+          "tipo": "permuta",
+          "valore": 11,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 3
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 18,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 3
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-22",
+          "editore": "Skybound Games",
+          "barcode": [
+            "0810161631377",
+            "0810161631407"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "id": "nsw2-standard",
+      "piattaforma": "nsw2",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/goodnightuniverse/1x1_GoodnightUniverse_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Goodnight-Universe-2941764.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 8,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 3
+        },
+        {
+          "tipo": "permuta",
+          "valore": 11,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 3
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 18,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 3
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-11-11",
+          "editore": "Skybound Games",
+          "barcode": [
+            "0810161631377",
+            "0810161631407"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

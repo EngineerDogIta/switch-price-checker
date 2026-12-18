@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "figment-1-2",
+  "titolo": "Figment 1 & 2",
+  "titolo_norm": "figment 1 2",
+  "titoli_alt": [],
+  "editore": "Tesura Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors",
+      "codice_nintendo": "BDWYA",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 14,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 20,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 30,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-collectors",
+          "regione": "EU",
+          "cart_id": "LA-H-BDWYA-EUR",
+          "edizione": "Standard, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-04-30",
+          "editore": "Tesura Games",
+          "barcode": [
+            "8436016711395"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

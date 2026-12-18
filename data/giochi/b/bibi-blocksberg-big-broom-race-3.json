@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "bibi-blocksberg-big-broom-race-3",
+  "titolo": "Bibi Blocksberg – Big Broom Race 3",
+  "titolo_norm": "bibi blocksberg big broom race 3",
+  "titoli_alt": [],
+  "editore": "TREVA",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_BibiBlocksbergBigBroomRace3_enGB_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Bibi-Blocksberg-Big-Broom-Race-3-1465329.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-11-01",
+          "editore": "TREVA",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

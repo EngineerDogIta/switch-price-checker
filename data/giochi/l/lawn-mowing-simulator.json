@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "lawn-mowing-simulator",
+  "titolo": "Lawn Mowing Simulator",
+  "titolo_norm": "lawn mowing simulator",
+  "titoli_alt": [],
+  "editore": "Astragon Entertainment",
+  "edizioni": [
+    {
+      "id": "nsw1-landmark-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Lawn Mowing Simulator - Landmark Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Landmark",
+      "codice_nintendo": "BD3RB",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-landmark",
+          "regione": "AUS",
+          "cart_id": "LA-H-BD3RB-EUR",
+          "edizione": "Landmark",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-03-14",
+          "editore": "Astragon Entertainment",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-landmark",
+          "regione": "EU",
+          "cart_id": "LA-H-BD3RB-EUR",
+          "edizione": "Landmark",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-03-14",
+          "editore": "Astragon Entertainment",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -16,30 +16,31 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Python
-        uses: actions/setup-python@v6
+      - name: Node.js
+        uses: actions/setup-node@v4
         with:
-          # Il progetto usa la sola libreria standard; la versione serve a fissare
-          # l'ambiente, non una dipendenza.
-          python-version: "3.13"
+          node-version: "22"
+          cache: "npm"
 
-      - name: Dipendenze di sviluppo (solo i test nel browser)
-        run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: Dipendenze
+        run: npm ci
 
-      # `unittest discover` e' il comando documentato nel README. Include i test nel
-      # browser: sul runner c'e' Chrome di sistema e Selenium Manager scarica il
-      # driver. Senza chrome i test Selenium si saltano da soli, non falliscono.
-      - name: Test
-        env:
-          # Nell'ambiente chiuso del runner il sandbox di Chrome impedisce l'avvio.
-          SE_PREZZI_NO_SANDBOX: "1"
-        run: python -m unittest discover -s tests -t . -v
+      - name: Typecheck
+        run: npm run typecheck
 
-      # Il gate dell'artefatto. `data/catalogo.json` NON e' versionato: si rigenera dal
-      # canonico (che lo e'), e `verify.py` confronta l'HTML COMMITTATO con quel payload.
-      # Se l'artefatto e' stantio, `verifica_html` fallisce sulle ancore: e' il solo controllo
-      # che lega il blob pubblicato al canonico, e finora non girava da nessuna parte.
-      - name: Il gate dell'artefatto (payload rigenerato dal canonico)
+      - name: Esporta, build e gate
         run: |
-          python scripts/esporta.py
-          python scripts/verify.py
+          npm run esporta
+          npm run build
+          npm run verifica
+
+      - name: Test unitari e contratti (Vitest)
+        run: npm test
+
+      - name: Browser Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Test E2E (Playwright)
+        env:
+          SE_PREZZI_NO_SANDBOX: "1"
+        run: npm run test:e2e

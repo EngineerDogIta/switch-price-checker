@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "bundle-demetrios-xenon-valkyrie",
+  "titolo": "Bundle Demetrios / Xenon Valkyrie",
+  "titolo_norm": "bundle demetrios xenon valkyrie",
+  "titoli_alt": [],
+  "editore": "Red Art Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-2800",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (2800)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          2800
+        ]
+      ],
+      "numero_catalogo": "RAG #8",
+      "codice_nintendo": "AVSPA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-2800",
+          "regione": "EU",
+          "cart_id": "LA-H-AVSPA-EUR",
+          "edizione": "Standard (2800)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-04-06",
+          "editore": "Red Art Games",
+          "numero_lp": "RAG #8",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

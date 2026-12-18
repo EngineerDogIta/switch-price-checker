@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "farm-together-deluxe-editon",
+  "titolo": "Farm Together Deluxe Editon",
+  "titolo_norm": "farm together deluxe editon",
+  "titoli_alt": [],
+  "editore": "Selecta Play",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Deluxe",
+      "codice_nintendo": "ARBZA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-ARBZA-EUR",
+          "edizione": "Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-08-06",
+          "editore": "Selecta Play",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "blue-reflection-second-light",
+  "titolo": "BLUE REFLECTION: Second Light",
+  "titolo_norm": "blue reflection second light",
+  "titoli_alt": [],
+  "editore": "KOEI TECMO EUROPE",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Special Collection Box, Premium Box",
+      "codice_nintendo": "AZ32B",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_BlueReflectionSecondLight_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/BLUE-REFLECTION-Second-Light-2051773.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 19,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 25,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 38,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-special-collection-box",
+          "regione": "EU",
+          "cart_id": "LA-H-AZ32B-EUR",
+          "edizione": "Standard, Special Collection Box, Premium Box",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-11-09",
+          "editore": "Koei Tecmo",
+          "barcode": [
+            "5060327536502",
+            "5060327536519"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-premium-box",
+          "regione": "US",
+          "cart_id": "LA-H-AZ32B-USA",
+          "edizione": "Standard, Premium Box",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-11-09",
+          "editore": "Koei Tecmo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

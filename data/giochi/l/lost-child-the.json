@@ -1,0 +1,88 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "lost-child-the",
+  "titolo": "Lost Child, The",
+  "titolo_norm": "lost child the",
+  "titoli_alt": [],
+  "editore": "NIS America",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Limited",
+      "codice_nintendo": "AN2VB",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 10,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 13,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 20,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-AN2VB-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-07-06",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-AN2VB-EUR",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-06-22",
+          "editore": "NIS America",
+          "barcode": [
+            "0810023031208",
+            "0810023031253"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-limited",
+          "regione": "US",
+          "cart_id": "LA-H-AN2VB-USA",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-06-19",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

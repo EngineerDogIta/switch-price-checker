@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "professor-layton-and-the-new-world-of-steam",
+  "titolo": "Professor Layton and the New World of Steam",
+  "titolo_norm": "professor layton and the new world of steam",
+  "titoli_alt": [],
+  "editore": "LEVEL5",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_ProfessorLaytonAndTheNewWorldOfSteam_enGB_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Professor-Layton-and-the-New-World-of-Steam-2339757.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-12-10",
+          "editore": "LEVEL5",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

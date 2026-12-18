@@ -1,0 +1,77 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "ganryu-2-hakuma-kojiro",
+  "titolo": "Ganryu 2 - Hakuma Kojiro",
+  "titolo_norm": "ganryu 2 hakuma kojiro",
+  "titoli_alt": [],
+  "editore": "MAXIMUM ENT FRANCE",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-limited-2000-px-mission",
+      "piattaforma": "nsw1",
+      "edizione": "Standard, Limited (2000), PX Mission Cover (1000), MVS (1000)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Limited",
+          2000
+        ],
+        [
+          "MVS",
+          1000
+        ],
+        [
+          "PX Mission Cover",
+          1000
+        ]
+      ],
+      "numero_catalogo": "PXH #13",
+      "codice_nintendo": "A7VWA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Ganyru2HakumaKojiro_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Ganryu-2-Hakuma-Kojiro-2175787.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 19.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 29.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 29.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-limited-2000-px-mission",
+          "regione": "EU",
+          "cart_id": "LA-H-A7VWA-EUR",
+          "edizione": "Standard, Limited (2000), PX Mission Cover (1000), MVS (1000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-04-29",
+          "editore": "Pixelheart",
+          "numero_lp": "PXH #13",
+          "barcode": [
+            "3700664530017"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

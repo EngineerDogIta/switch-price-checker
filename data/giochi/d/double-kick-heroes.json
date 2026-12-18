@@ -1,0 +1,71 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "double-kick-heroes",
+  "titolo": "Double Kick Heroes",
+  "titolo_norm": "double kick heroes",
+  "titoli_alt": [],
+  "editore": "Plug In Digital",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-2800-steelbook",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (2800), Steelbook",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Standard",
+          2800
+        ]
+      ],
+      "numero_catalogo": "RAG #22",
+      "codice_nintendo": "ARNMA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_DoubleKickHeroes_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Double-Kick-Heroes-1501104.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 13,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 18,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 28,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-2800-steelbook",
+          "regione": "EU",
+          "cart_id": "LA-H-ARNMA-EUR",
+          "edizione": "Standard (2800), Steelbook",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-01-14",
+          "editore": "Red Art Games",
+          "numero_lp": "RAG #22",
+          "barcode": [
+            "3760328370250"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

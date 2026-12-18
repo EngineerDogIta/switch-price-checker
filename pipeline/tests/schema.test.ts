@@ -95,7 +95,7 @@ describe("Contratti Zod a 3 livelli e JSON Schema esportati", () => {
 
   it("valida RiferimentiSchema, UsciteSenzaGiocoFileSchema e PayloadAppSchema", () => {
     const rif = JSON.parse(
-      fs.readFileSync(path.join(RADICE_REPO, "data", "v2", "riferimenti.json"), "utf8"),
+      fs.readFileSync(path.join(RADICE_REPO, "data", "riferimenti.json"), "utf8"),
     );
     expect(RiferimentiSchema.safeParse(rif).success).toBe(true);
 

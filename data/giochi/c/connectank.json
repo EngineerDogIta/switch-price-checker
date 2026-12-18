@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "connectank",
+  "titolo": "ConnecTank",
+  "titolo_norm": "connectank",
+  "titoli_alt": [],
+  "editore": "Natsume Inc.",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "titolo": "ConnecTank™",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Limited (2500), Noble Limited (1500)",
+      "codice_nintendo": "A25JD",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Connectank_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/ConnecTank--2043124.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-limited-2500-noble-limi",
+          "regione": "EU",
+          "cart_id": "LA-H-A25JD-EUR",
+          "edizione": "Standard, Limited (2500), Noble Limited (1500)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-12-31",
+          "editore": "Strictly Limited Games / ININ",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "avicii-invector",
+  "titolo": "AVICII Invector",
+  "titolo_norm": "avicii invector",
+  "titoli_alt": [],
+  "editore": "Wired Productions",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Encore",
+      "codice_nintendo": "AVYTB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_AviciiInvector_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/AVICII-Invector-1799482.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-AVYTB-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-09-17",
+          "editore": "Wired Productions",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-encore",
+          "regione": "EU",
+          "cart_id": "LA-H-AVYTB-EUR",
+          "edizione": "Standard, Encore",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-09-08",
+          "editore": "Wired Productions",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-encore",
+          "regione": "US",
+          "cart_id": "LA-H-AVYTB-USA",
+          "edizione": "Encore",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-10-20",
+          "editore": "Limited Run Games (Distro)",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

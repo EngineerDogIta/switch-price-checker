@@ -1,0 +1,75 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "sophstar",
+  "titolo": "Sophstar",
+  "titolo_norm": "sophstar",
+  "titoli_alt": [],
+  "editore": "RED ART GAMES",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-2800-arcade-99",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (2800), Arcade (99)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Arcade",
+          99
+        ],
+        [
+          "Standard",
+          2800
+        ]
+      ],
+      "numero_catalogo": "RAG #54",
+      "codice_nintendo": "A8ZPA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_Sophstar_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Sophstar-2286305.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 14,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 20,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 30,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-2800-arcade-99",
+          "regione": "EU",
+          "cart_id": "LA-H-A8ZPA-EUR",
+          "edizione": "Standard (2800), Arcade (99)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-12-30",
+          "editore": "Red Art Games",
+          "numero_lp": "RAG #54",
+          "barcode": [
+            "3760328371424"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

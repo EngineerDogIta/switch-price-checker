@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "akiba-s-trip-hellbound-debriefed",
+  "titolo": "AKIBA'S TRIP: Hellbound & Debriefed",
+  "titolo_norm": "akiba s trip hellbound debriefed",
+  "titoli_alt": [],
+  "editore": "Marvelous Europe",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, 10th Anniversary",
+      "codice_nintendo": "AY3TB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_AkibasTripHellboundAndDebriefed_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/AKIBA-S-TRIP-Hellbound-Debriefed-1976406.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 29.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 43.64,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 43.64,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-10th-anniversary",
+          "regione": "EU",
+          "cart_id": "LA-H-AY3TB-EUR",
+          "edizione": "Standard, 10th Anniversary",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-07-23",
+          "editore": "Marvelous",
+          "barcode": [
+            "5060540770974"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

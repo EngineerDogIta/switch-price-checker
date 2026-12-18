@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "snufkin-melody-of-moominvalley",
+  "titolo": "Snufkin: Melody of Moominvalley",
+  "titolo_norm": "snufkin melody of moominvalley",
+  "titoli_alt": [],
+  "editore": "Raw Fury",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Deluxe",
+      "codice_nintendo": "BBCHG",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_SnufkinMelodyfOfMoominvalley_GBen_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Snufkin-Melody-of-Moominvalley-2524676.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 18,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 5
+        },
+        {
+          "tipo": "permuta",
+          "valore": 25,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 5
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 38,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 5
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-BBCHG-EUR",
+          "edizione": "Standard, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-11-15",
+          "editore": "Clear River Games",
+          "barcode": [
+            "7350002935255"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

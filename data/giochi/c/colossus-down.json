@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "colossus-down",
+  "titolo": "Colossus Down",
+  "titolo_norm": "colossus down",
+  "titoli_alt": [],
+  "editore": "Mango Protocol",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Destoy'Em Up",
+      "codice_nintendo": "AY6UA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_ColossusDown_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Colossus-Down-1902769.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 5,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 3
+        },
+        {
+          "tipo": "permuta",
+          "valore": 8,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 3
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 12,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 3
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-destoy-em-up",
+          "regione": "EU",
+          "cart_id": "LA-H-AY6UA-EUR",
+          "edizione": "Standard, Destoy'Em Up",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-10-19",
+          "editore": "Tesura Games",
+          "barcode": [
+            "8436016711067"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

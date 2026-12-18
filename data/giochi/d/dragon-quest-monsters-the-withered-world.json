@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "dragon-quest-monsters-the-withered-world",
+  "titolo": "DRAGON QUEST MONSTERS: The Withered World",
+  "titolo_norm": "dragon quest monsters the withered world",
+  "titoli_alt": [],
+  "editore": "SQUARE ENIX",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/cljbmowybdltwzf4gdv9",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/DRAGON-QUEST-MONSTERS-The-Withered-World-3188000.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-12-01",
+          "editore": "SQUARE ENIX",
+          "barcode": [
+            "0662248928715"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "id": "nsw2-standard",
+      "piattaforma": "nsw2",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/lj0i4doah9ic7lvjved9",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/DRAGON-QUEST-MONSTERS-The-Withered-World-3187785.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-12-01",
+          "editore": "SQUARE ENIX",
+          "barcode": [
+            "0662248928715"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

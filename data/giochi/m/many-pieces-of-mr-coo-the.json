@@ -1,0 +1,59 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "many-pieces-of-mr-coo-the",
+  "titolo": "Many Pieces of Mr. Coo, The",
+  "titolo_norm": "many pieces of mr coo the",
+  "titoli_alt": [],
+  "editore": "Meridiem",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors",
+      "codice_nintendo": "BACTA",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 8,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 12,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 18,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-collectors",
+          "regione": "EU",
+          "cart_id": "LA-H-BACTA-EUR",
+          "edizione": "Standard, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-09-07",
+          "editore": "Meridiem",
+          "barcode": [
+            "8437024411215"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

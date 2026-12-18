@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "puyo-puyo-tetris-2s",
+  "titolo": "Puyo Puyo Tetris 2S",
+  "titolo_norm": "puyo puyo tetris 2s",
+  "titoli_alt": [],
+  "editore": "SEGA",
+  "edizioni": [
+    {
+      "id": "nsw2-standard",
+      "piattaforma": "nsw2",
+      "titolo": "Puyo Puyo™ Tetris® 2S",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/puyopuyotetris2s/1x1_PuyoPuyoTetris2S_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Puyo-Puyo-Tetris-2S-2807727.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-06-05",
+          "editore": "SEGA",
+          "barcode": [
+            "0010086770414"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

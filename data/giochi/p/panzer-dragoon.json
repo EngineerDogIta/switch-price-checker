@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "panzer-dragoon",
+  "titolo": "Panzer Dragoon",
+  "titolo_norm": "panzer dragoon",
+  "titoli_alt": [],
+  "editore": "Forever Limited",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-7000-limited-2500-exclu",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (7000), Limited (2500), Exclusive (500)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Exclusive",
+          500
+        ],
+        [
+          "Limited",
+          2500
+        ],
+        [
+          "Standard",
+          7000
+        ]
+      ],
+      "numero_catalogo": "FL #003",
+      "codice_nintendo": "AUS4A",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-7000-limited-2500-exclu",
+          "regione": "EU",
+          "cart_id": "LA-H-AUS4A-EUR",
+          "edizione": "Standard (7000), Limited (2500), Exclusive (500)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-08-30",
+          "editore": "Forever Limited",
+          "numero_lp": "FL #003",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-classic",
+          "regione": "US",
+          "cart_id": "LA-H-AUS4A-USA",
+          "edizione": "Standard, Classic",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-11-13",
+          "editore": "Limited Run Games",
+          "numero_lp": "LRG #067",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

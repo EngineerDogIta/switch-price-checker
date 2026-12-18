@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "cobra-kai-the-karate-kid-saga-continues",
+  "titolo": "Cobra Kai: The Karate Kid Saga Continues",
+  "titolo_norm": "cobra kai the karate kid saga continues",
+  "titoli_alt": [],
+  "editore": "Game Mill",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "AXD4B",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_CobraKaiTheKarateKidSagaContinues_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Cobra-Kai-The-Karate-Kid-Saga-Continues-1859374.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-AXD4B-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-12-04",
+          "editore": "Maximum Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-AXD4B-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-11-24",
+          "editore": "Maximum Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

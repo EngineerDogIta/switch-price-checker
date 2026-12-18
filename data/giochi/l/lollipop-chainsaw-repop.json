@@ -1,0 +1,83 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "lollipop-chainsaw-repop",
+  "titolo": "LOLLIPOP CHAINSAW RePOP",
+  "titolo_norm": "lollipop chainsaw repop",
+  "titoli_alt": [],
+  "editore": "Dragami Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "BBRCA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_LollipoChainsawRePop_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/LOLLIPOP-CHAINSAW-RePOP-2633256.html",
+      "prezzi": [
+        {
+          "tipo": "listino_fisico",
+          "valore": 45.03,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 45.03,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-BBRCA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-10-08",
+          "editore": "Clear River Games",
+          "barcode": [
+            "7350002938959"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard",
+          "regione": "JP",
+          "cart_id": "LA-H-BBRCA-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-09-26",
+          "editore": "Dragami Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-cheerleader",
+          "regione": "US",
+          "cart_id": "LA-H-BBRCA-USA",
+          "edizione": "Standard, Cheerleader",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-11-01",
+          "editore": "Limited Run Games",
+          "numero_lp": "LRG #248",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

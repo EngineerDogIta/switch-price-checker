@@ -1,0 +1,91 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "ninja-saviors-return-of-the-warriors-the",
+  "titolo": "Ninja Saviors - Return of the Warriors, The",
+  "titolo_norm": "ninja saviors return of the warriors the",
+  "titoli_alt": [],
+  "editore": "Strictly Limited Games / ININ",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-collectors-1200-limited",
+      "piattaforma": "nsw1",
+      "edizione": "Standard, Collectors (1200), Limited (2000), Tuned (800)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          1200
+        ],
+        [
+          "Limited",
+          2000
+        ],
+        [
+          "Tuned",
+          800
+        ]
+      ],
+      "numero_catalogo": "SLG #7",
+      "codice_nintendo": "ASQ4C",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 12,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 10
+        },
+        {
+          "tipo": "permuta",
+          "valore": 16,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 10
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 25,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 10
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-collectors-1200-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-ASQ4C-EUR",
+          "edizione": "Standard, Collectors (1200), Limited (2000), Tuned (800)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-09-27",
+          "editore": "Strictly Limited Games / ININ",
+          "numero_lp": "SLG #7",
+          "barcode": [
+            "4260558699170"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-ASQ4C-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-10-15",
+          "editore": "ININ",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

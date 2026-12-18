@@ -1,0 +1,90 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "shining-resonance-refrain",
+  "titolo": "Shining Resonance Refrain",
+  "titolo_norm": "shining resonance refrain",
+  "titoli_alt": [],
+  "editore": "SEGA",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Draconic Launch",
+      "codice_nintendo": "AM7TB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_ShiningResonanceRefrain_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Shining-Resonance-Refrain-1382636.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 12,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 16,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 25,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-AM7TB-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-07-12",
+          "editore": "Sega",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-draconic-launch",
+          "regione": "EU",
+          "cart_id": "LA-H-AM7TB-EUR",
+          "edizione": "Standard, Draconic Launch",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-07-10",
+          "editore": "Sega",
+          "barcode": [
+            "5055277031429",
+            "5055277031450"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-draconic-launch",
+          "regione": "US",
+          "cart_id": "LA-H-AM7TB-USA",
+          "edizione": "Standard, Draconic Launch",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-07-10",
+          "editore": "Sega",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

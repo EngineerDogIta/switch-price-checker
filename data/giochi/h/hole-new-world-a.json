@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "hole-new-world-a",
+  "titolo": "Hole New World, A",
+  "titolo_norm": "hole new world a",
+  "titoli_alt": [],
+  "editore": "First Press Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-3000-collectors-1500",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (3000), Collectors (1500)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          1500
+        ],
+        [
+          "Standard",
+          3000
+        ]
+      ],
+      "numero_catalogo": "FPG #1",
+      "codice_nintendo": "ALFZA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-3000-collectors-1500",
+          "regione": "EU",
+          "cart_id": "LA-H-ALFZA-EUR",
+          "edizione": "Standard (3000), Collectors (1500)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-11-28",
+          "editore": "First Press Games",
+          "numero_lp": "FPG #1",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "naheulbeuk-dungeon-master",
+  "titolo": "Naheulbeuk - Dungeon Master",
+  "titolo_norm": "naheulbeuk dungeon master",
+  "titoli_alt": [],
+  "editore": "Microids",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Limited",
+      "codice_nintendo": "BDH4B",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-BDH4B-EUR",
+          "edizione": "Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-09-27",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-BDH4B-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-10-11",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

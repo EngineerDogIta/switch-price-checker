@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "koa-and-the-five-pirates-of-mara",
+  "titolo": "Koa and the Five Pirates of Mara",
+  "titolo_norm": "koa and the five pirates of mara",
+  "titoli_alt": [],
+  "editore": "CHIBIG",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors, Bundle with figure",
+      "codice_nintendo": "BAV5A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_KoaAndTheFivePiratesOfMara_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Koa-and-the-Five-Pirates-of-Mara-2409989.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 15,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 21,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 32,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-collectors-bundle-with",
+          "regione": "EU",
+          "cart_id": "LA-H-BAV5A-EUR",
+          "edizione": "Standard, Collectors, Bundle with figure",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-10-27",
+          "editore": "Tesura Games",
+          "barcode": [
+            "8436016712019"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

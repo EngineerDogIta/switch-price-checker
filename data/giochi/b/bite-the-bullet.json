@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "bite-the-bullet",
+  "titolo": "Bite the Bullet",
+  "titolo_norm": "bite the bullet",
+  "titoli_alt": [],
+  "editore": "Graffiti Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Collectors (1500), Limited (2500)",
+      "codice_nintendo": "AUWFA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_BiteTheBullet_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Bite-the-Bullet-1819169.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-collectors-1500-limited-2500",
+          "regione": "EU",
+          "cart_id": "LA-H-AUWFA-EUR",
+          "edizione": "Collectors (1500), Limited (2500)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-05-19",
+          "editore": "Strictly Limited Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

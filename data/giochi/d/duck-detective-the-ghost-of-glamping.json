@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "duck-detective-the-ghost-of-glamping",
+  "titolo": "Duck Detective: The Ghost of Glamping",
+  "titolo_norm": "duck detective the ghost of glamping",
+  "titoli_alt": [],
+  "editore": "Happy Broccoli Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-3000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (3000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          3000
+        ]
+      ],
+      "numero_catalogo": "SuRG #151",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/duckdetectivetheghostofglamping/1x1_DuckDetectiveTheGhostOfGlamping_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Duck-Detective-The-Ghost-of-Glamping-2830094.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "edizione": "Standard (3000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-05-22",
+          "editore": "Happy Broccoli Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -15,28 +15,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Il gate PRIMA della pubblicazione. `verify.py` girava solo in `test.yml`, che e' un
-  # workflow SEPARATO: su `push` i due partono in parallelo, quindi un gate rosso lasciava
-  # `pages.yml` pubblicare lo stesso. La pubblicazione non deve dipendere da un altro workflow
-  # che gira: si controlla l'artefatto QUI, prima di caricarlo.
+  # Il gate PRIMA della pubblicazione: controlla domini, schema, payload, HTML costruito,
+  # WASM locale e vocabolario su `dist/` prima di preparare l'artefatto per Pages.
   gate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Python
-        uses: actions/setup-python@v6
+      - name: Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: "3.13"
+          node-version: "22"
+          cache: "npm"
 
-      # `data/catalogo.json` NON e' versionato: si rigenera dal canonico (che lo e'), e
-      # `verify.py` confronta l'HTML COMMITTATO con quel payload. Se l'artefatto e' stantio
-      # o il canonico e' incoerente, qui si ferma tutto e non si pubblica.
-      - name: Il gate dell'artefatto (payload rigenerato dal canonico)
+      - name: Dipendenze
+        run: npm ci
+
+      - name: Esporta, build e gate
         run: |
-          python scripts/esporta.py
-          python scripts/verify.py
+          npm run esporta
+          npm run build
+          npm run verifica
 
   build:
     needs: gate
@@ -45,16 +45,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Dipendenze
+        run: npm ci
+
+      - name: Costruisci e verifica dist/
+        run: |
+          npm run esporta
+          npm run build
+          npm run verifica
+
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          # app/ e' la radice pubblicata: deve contenere index.html al primo livello.
-          # .nojekyll sta dentro app/ perche' GitHub Pages usa Jekyll per default
-          # quando la sorgente e' un branch.
-          path: app
+          # dist/ contiene index.html, app.js, style.css, sw.js (hash automatico), .nojekyll e vendor/.
+          path: dist
 
   deploy:
     needs: build

@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "fatal-frame-ii-crimson-butterfly-remake",
+  "titolo": "FATAL FRAME II: Crimson Butterfly REMAKE",
+  "titolo_norm": "fatal frame ii crimson butterfly remake",
+  "titoli_alt": [],
+  "editore": "KOEI TECMO EUROPE",
+  "edizioni": [
+    {
+      "id": "nsw2-standard",
+      "piattaforma": "nsw2",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fatalframeiicrimsonbutterflyremake/1x1_FatalFrameIICrimsonButterflyRemake_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/FATAL-FRAME-II-Crimson-Butterfly-REMAKE--3014309.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-03-12",
+          "editore": "KOEI TECMO EUROPE",
+          "barcode": [
+            "0040198003643"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "indiecalypse",
+  "titolo": "Indiecalypse",
+  "titolo_norm": "indiecalypse",
+  "titoli_alt": [],
+  "editore": "JanduSoft",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-1000-collectors-2000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (1000), Collectors (2000)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          2000
+        ],
+        [
+          "Standard",
+          1000
+        ]
+      ],
+      "numero_catalogo": "UC #1",
+      "codice_nintendo": "ASLBA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Indiecalypse_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Indiecalypse-1780981.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 7,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 10,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 15,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-1000-collectors-2000",
+          "regione": "EU",
+          "cart_id": "LA-H-ASLBA-EUR",
+          "edizione": "Standard (1000), Collectors (2000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-05-28",
+          "editore": "Ultra Collectors",
+          "numero_lp": "UC #1",
+          "barcode": [
+            "8437021082012"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

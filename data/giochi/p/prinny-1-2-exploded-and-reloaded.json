@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "prinny-1-2-exploded-and-reloaded",
+  "titolo": "Prinny 1-2: Exploded and Reloaded",
+  "titolo_norm": "prinny 1 2 exploded and reloaded",
+  "titoli_alt": [],
+  "editore": "NIS America",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Just Desserts",
+      "codice_nintendo": "AY9QA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-just-desserts",
+          "regione": "EU",
+          "cart_id": "LA-H-AY9QA-EUR",
+          "edizione": "Standard, Just Desserts",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-10-10",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-just-desserts",
+          "regione": "US",
+          "cart_id": "LA-H-AY9QA-USA",
+          "edizione": "Just desserts",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-10-13",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "guns-gore-cannoli-1-2",
+  "titolo": "Guns, Gore & Cannoli 1 & 2",
+  "titolo_norm": "guns gore cannoli 1 2",
+  "titoli_alt": [],
+  "editore": "Strictly Limited Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Limited (2500), Capo Dei Capi (1500)",
+      "codice_nintendo": "AZRNA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-limited-2500-capo-dei-capi-1500",
+          "regione": "EU",
+          "cart_id": "LA-H-AZRNA-EUR",
+          "edizione": "Limited (2500), Capo Dei Capi (1500)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-01-11",
+          "editore": "Strictly Limited Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

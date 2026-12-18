@@ -1,0 +1,79 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "starlink-battle-for-atlas",
+  "titolo": "Starlink: Battle for Atlas",
+  "titolo_norm": "starlink battle for atlas",
+  "titoli_alt": [],
+  "editore": "Ubisoft",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Starter Pack",
+      "codice_nintendo": "AD8HA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_StarlinkBattleForAtlas_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Starlink-Battle-for-Atlas-1388917.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-starter-pack",
+          "regione": "AUS",
+          "cart_id": "LA-H-AD8HA-EUR",
+          "edizione": "Starter Pack",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-10-16",
+          "editore": "Ubisoft",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "cht-starter-pack",
+          "regione": "CHT",
+          "cart_id": "LA-H-AD8HA-EUR",
+          "edizione": "Starter Pack",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-06-06",
+          "editore": "Ubisoft",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-starter-pack",
+          "regione": "EU",
+          "cart_id": "LA-H-AD8HA-EUR",
+          "edizione": "Starter Pack",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-10-16",
+          "editore": "Ubisoft",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-starter-pack",
+          "regione": "US",
+          "cart_id": "LA-H-AD8HA-USA",
+          "edizione": "Starter Pack",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-10-16",
+          "editore": "Ubisoft",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

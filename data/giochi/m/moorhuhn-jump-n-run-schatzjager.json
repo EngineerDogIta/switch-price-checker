@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "moorhuhn-jump-n-run-schatzjager",
+  "titolo": "Moorhuhn Jump 'n' Run Schatzjäger",
+  "titolo_norm": "moorhuhn jump n run schatzjager",
+  "titoli_alt": [],
+  "editore": "Markt+Technik",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard (German)",
+      "codice_nintendo": "A353A",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-german",
+          "regione": "EU",
+          "cart_id": "LA-H-A353A-EUR",
+          "edizione": "Standard (German)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-05-20",
+          "editore": "Markt+Technik",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

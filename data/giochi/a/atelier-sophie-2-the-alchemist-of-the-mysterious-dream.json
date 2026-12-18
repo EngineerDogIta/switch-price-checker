@@ -1,0 +1,126 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "atelier-sophie-2-the-alchemist-of-the-mysterious-dream",
+  "titolo": "Atelier Sophie 2: The Alchemist of the Mysterious Dream",
+  "titolo_norm": "atelier sophie 2 the alchemist of the mysterious dream",
+  "titoli_alt": [],
+  "editore": "KOEI TECMO EUROPE",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Special Collection Box",
+      "codice_nintendo": "A25GB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_AtelierSophie2TheAlchemistOfTheMysteriousDream_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Atelier-Sophie-2-The-Alchemist-of-the-Mysterious-Dream-2163431.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 12,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 74.9,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 74.9,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 16,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 25,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "asi-standard-special-collection-box",
+          "regione": "ASI",
+          "cart_id": "LA-H-A25GB-ASI",
+          "edizione": "Standard, Special Collection Box, Premium",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-02-25",
+          "editore": "Koei Tecmo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-A25GB-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-03-03",
+          "editore": "Koei Tecmo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-special-collection-box",
+          "regione": "EU",
+          "cart_id": "LA-H-A25GB-EUR",
+          "edizione": "Standard, Special Collection Box",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-02-25",
+          "editore": "Koei Tecmo",
+          "barcode": [
+            "5060327536601",
+            "5060327536618"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-limited",
+          "regione": "US",
+          "cart_id": "LA-H-A25GB-USA",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-02-25",
+          "editore": "Koei Tecmo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

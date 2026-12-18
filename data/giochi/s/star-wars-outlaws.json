@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "star-wars-outlaws",
+  "titolo": "Star Wars Outlaws",
+  "titolo_norm": "star wars outlaws",
+  "titoli_alt": [],
+  "editore": "Ubisoft",
+  "edizioni": [
+    {
+      "id": "nsw2-gold-edition",
+      "piattaforma": "nsw2",
+      "titolo": "Star Wars Outlaws Gold Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/starwarsoutlawsgoldedition/1x1_StarWarsOutlawsGoldEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Star-Wars-Outlaws-Gold-Edition-2883415.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-09-04",
+          "editore": "Ubisoft",
+          "barcode": [
+            "0887256116910"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

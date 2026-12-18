@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "coma-1-2-deluxe-the",
+  "titolo": "Coma 1+2 Deluxe, The",
+  "titolo_norm": "coma 1 2 deluxe the",
+  "titoli_alt": [],
+  "editore": "Gamefairy",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "First Press, Limited (2000)",
+      "codice_nintendo": "BJ4ZA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-first-press-limited-2000",
+          "regione": "EU",
+          "cart_id": "LA-H-BJ4ZA-EUR",
+          "edizione": "First Press, Limited (2000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-02-10",
+          "editore": "Gamefairy",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

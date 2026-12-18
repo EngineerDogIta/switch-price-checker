@@ -1,0 +1,71 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "far-lone-sails",
+  "titolo": "FAR: Lone Sails",
+  "titolo_norm": "far lone sails",
+  "titoli_alt": [],
+  "editore": "Okomotive",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-limited-1000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard, Limited (1000)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Limited",
+          1000
+        ]
+      ],
+      "numero_catalogo": "GF #3",
+      "codice_nintendo": "AUQRC",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_FarLoneSails_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/FAR-Lone-Sails-1614981.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 18,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 25,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 38,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-limited-1000",
+          "regione": "EU",
+          "cart_id": "LA-H-AUQRC-EUR",
+          "edizione": "Standard, Limited (1000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-05-21",
+          "editore": "Gamefairy",
+          "numero_lp": "GF #3",
+          "barcode": [
+            "4018281684945"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

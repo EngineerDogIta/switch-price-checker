@@ -1,0 +1,114 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "my-universe-pet-clinic-cats-dogs",
+  "titolo": "My Universe - PET CLINIC CATS & DOGS",
+  "titolo_norm": "my universe pet clinic cats dogs",
+  "titoli_alt": [],
+  "editore": "Microids",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Panda",
+      "codice_nintendo": "AY2KA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MyUniversePetClinicCatsPlusDogs_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/My-Universe-PET-CLINIC-CATS-DOGS-1895824.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 14,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 5
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 24.96,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 3
+        },
+        {
+          "tipo": "permuta",
+          "valore": 18,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 5
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 28,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 5
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-panda",
+          "regione": "AUS",
+          "cart_id": "LA-H-AY2KA-EUR",
+          "edizione": "Standard, Panda",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-12-03",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-panda",
+          "regione": "EU",
+          "cart_id": "LA-H-AY2KA-EUR",
+          "edizione": "Standard, Panda",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-12-03",
+          "editore": "Microids",
+          "barcode": [
+            "3760156486413"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-AY2KA-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-02-09",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

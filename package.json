@@ -2,14 +2,13 @@
   "name": "switch-price-checker",
   "version": "2.0.0",
   "private": true,
-  "description": "Riferimenti di prezzo per giochi Nintendo Switch e Switch 2 in edizione fisica (pipeline TypeScript v2)",
+  "description": "Riferimenti di prezzo per giochi Nintendo Switch e Switch 2 in edizione fisica",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "schema": "tsx pipeline/src/esporta-json-schema.ts",
-    "migra-canonico": "tsx pipeline/src/cli.ts migra-canonico",
     "esporta": "tsx pipeline/src/cli.ts esporta",
     "build": "tsx pipeline/src/cli.ts build",
     "verifica": "tsx pipeline/src/cli.ts verifica",

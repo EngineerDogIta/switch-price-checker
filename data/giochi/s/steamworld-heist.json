@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "steamworld-heist",
+  "titolo": "SteamWorld Heist",
+  "titolo_norm": "steamworld heist",
+  "titoli_alt": [],
+  "editore": "Super Rare Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-3000-double-pack-with-s",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (3000), Double Pack with SteamWorld Dig: A Fistful of Dirt (3000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "A Fistful of Dirt",
+          3000
+        ],
+        [
+          "Standard",
+          3000
+        ]
+      ],
+      "numero_catalogo": "SuRG #035",
+      "codice_nintendo": "AK9NA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-3000-double-pack-with-s",
+          "regione": "EU",
+          "cart_id": "LA-H-AK9NA-EUR",
+          "edizione": "Standard (3000), Double Pack with SteamWorld Dig: A Fistful of Dirt (3000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-07-23",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #035",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

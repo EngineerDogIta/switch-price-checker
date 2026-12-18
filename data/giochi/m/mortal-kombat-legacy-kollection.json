@@ -1,0 +1,216 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "mortal-kombat-legacy-kollection",
+  "titolo": "Mortal Kombat: Legacy Kollection",
+  "titolo_norm": "mortal kombat legacy kollection",
+  "titoli_alt": [],
+  "editore": "Digital Eclipse",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Steelbook, Deluxe",
+      "codice_nintendo": "BNMGA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mortalkombatlegacykollection_1/1x1_MortalKombatLegacyKollection_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Mortal-Kombat-Legacy-Kollection-2925744.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 27,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 48.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 48.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 29.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 36,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 55,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-steelbook-deluxe",
+          "regione": "AUS",
+          "cart_id": "LA-H-BNMGA-EUR",
+          "edizione": "Standard, Steelbook, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-12",
+          "editore": "Atari",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-steelbook-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-BNMGA-EUR",
+          "edizione": "Standard, Steelbook, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-12",
+          "editore": "Atari",
+          "barcode": [
+            "0810136674071",
+            "5056635617828",
+            "5056635617910"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-steelbook-deluxe",
+          "regione": "US",
+          "cart_id": "LA-H-BNMGA-USA",
+          "edizione": "Standard, Steelbook, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-12",
+          "editore": "Atari",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "id": "nsw2-standard",
+      "piattaforma": "nsw2",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Steelbook, Deluxe",
+      "codice_nintendo": "BNMGA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mortalkombatlegacykollection/1x1_MortalKombatLegacyKollection_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Mortal-Kombat-Legacy-Kollection-2925743.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 27,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 48.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 48.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 29.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 36,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 55,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-steelbook-deluxe",
+          "regione": "AUS",
+          "cart_id": "LA-H-BNMGA-EUR",
+          "edizione": "Standard, Steelbook, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-12",
+          "editore": "Atari",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-steelbook-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-BNMGA-EUR",
+          "edizione": "Standard, Steelbook, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-12",
+          "editore": "Atari",
+          "barcode": [
+            "0810136674071",
+            "5056635617828",
+            "5056635617910"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-steelbook-deluxe",
+          "regione": "US",
+          "cart_id": "LA-H-BNMGA-USA",
+          "edizione": "Standard, Steelbook, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-12",
+          "editore": "Atari",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

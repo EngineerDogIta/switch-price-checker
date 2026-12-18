@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "dordogne",
+  "titolo": "Dordogne",
+  "titolo_norm": "dordogne",
+  "titoli_alt": [],
+  "editore": "Focus Entertainment",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Souvenirs Box",
+      "codice_nintendo": "A6P4A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_Dordogne_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Dordogne-2295582.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-souvenirs-box",
+          "regione": "EU",
+          "cart_id": "LA-H-A6P4A-EUR1",
+          "edizione": "Standard, Souvenirs Box",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-10-01",
+          "editore": "Pix'n Love",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

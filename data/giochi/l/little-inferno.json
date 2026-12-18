@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "little-inferno",
+  "titolo": "Little Inferno",
+  "titolo_norm": "little inferno",
+  "titoli_alt": [],
+  "editore": "Tomorrow Corporation",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-3000-steelbook-2000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (3000), Steelbook (2000)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Standard",
+          3000
+        ],
+        [
+          "Steelbook",
+          2000
+        ]
+      ],
+      "numero_catalogo": "SuRG #031",
+      "codice_nintendo": "AB2DA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_LittleInferno_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Little-Inferno-1207886.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-3000-steelbook-2000",
+          "regione": "EU",
+          "cart_id": "LA-H-AB2DA-EUR",
+          "edizione": "Standard (3000), Steelbook (2000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-05-11",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #031",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

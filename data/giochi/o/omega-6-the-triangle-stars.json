@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "omega-6-the-triangle-stars",
+  "titolo": "Omega 6 The Triangle Stars",
+  "titolo_norm": "omega 6 the triangle stars",
+  "titoli_alt": [],
+  "editore": "Clear River Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Limited Deluxe",
+      "codice_nintendo": "BESJB",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/omega6thetrianglestars/1x1_Omega6TheTriangleStars_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Omega-6-The-Triangle-Stars-2744432.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 24.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 31.27,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 31.27,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-limited-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-BESJB-EUR",
+          "edizione": "Standard, Limited Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-02-28",
+          "editore": "Clear River Games",
+          "barcode": [
+            "7350002935132"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-deluxe-signature-300",
+          "regione": "US",
+          "cart_id": "LA-H-BESJB-USA",
+          "edizione": "Standard, Deluxe, Signature (300)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-02-28",
+          "editore": "Limited Run Games (Distro)",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

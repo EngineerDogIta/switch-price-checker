@@ -1,0 +1,79 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "chef-life-a-restaurant-simulator",
+  "titolo": "Chef Life: A Restaurant Simulator",
+  "titolo_norm": "chef life a restaurant simulator",
+  "titoli_alt": [],
+  "editore": "Nacon",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Al Forno",
+      "codice_nintendo": "A3FPA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_ChefLifeARestaurantSimulator_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Chef-Life-A-Restaurant-Simulator-2327197.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 7,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 10,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 15,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-al-forno",
+          "regione": "EU",
+          "cart_id": "LA-H-A3FPA-EUR",
+          "edizione": "Al Forno",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-02-23",
+          "editore": "Nacon",
+          "barcode": [
+            "3665962014938",
+            "3665962014945"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-al-forno",
+          "regione": "US",
+          "cart_id": "LA-H-A3FPA-USA",
+          "edizione": "Al Forno",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-02-23",
+          "editore": "Nacon",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

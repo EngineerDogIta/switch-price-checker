@@ -1,0 +1,116 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "sword-art-online",
+  "titolo": "SWORD ART ONLINE",
+  "titolo_norm": "sword art online",
+  "titoli_alt": [],
+  "editore": "BANDAI NAMCO Entertainment",
+  "edizioni": [
+    {
+      "id": "nsw1-fatal-bullet-complete-edition",
+      "piattaforma": "nsw1",
+      "titolo": "SWORD ART ONLINE: FATAL BULLET Complete Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "AR2PB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SwordArtOnlineFatalBulletCompleteEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/SWORD-ART-ONLINE-FATAL-BULLET-Complete-Edition-1616386.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 12,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 16,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 25,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-AR2PB-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-08-09",
+          "editore": "Bandai Namco",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-AR2PB-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-08-09",
+          "editore": "Bandai Namco",
+          "barcode": [
+            "3391892003819"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "id": "nsw1-hollow-realization-deluxe-edition",
+      "piattaforma": "nsw1",
+      "titolo": "SWORD ART ONLINE: Hollow Realization Deluxe Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "AQTHB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SwordArtOnlineHollowRealizationDeluxeEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/SWORD-ART-ONLINE-Hollow-Realization-Deluxe-Edition-1565442.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-AQTHB-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-05-24",
+          "editore": "Bandai Namco",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-AQTHB-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-05-24",
+          "editore": "Bandai Namco",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

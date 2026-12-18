@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "monster-prom-xxl",
+  "titolo": "Monster Prom: XXL",
+  "titolo_norm": "monster prom xxl",
+  "titoli_alt": [],
+  "editore": "TAG Publishing",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-7000-steelbook-500-coll",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (7000), Steelbook (500), Collectors (1500), Deluxe",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          1500
+        ],
+        [
+          "Standard",
+          7000
+        ],
+        [
+          "Steelbook",
+          500
+        ]
+      ],
+      "numero_catalogo": "SuRG #041, CE #005, DE#001",
+      "codice_nintendo": "ASYQA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_MonsterPromXXL_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Monster-Prom-XXL-1770714.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-7000-steelbook-500-coll",
+          "regione": "EU",
+          "cart_id": "LA-H-ASYQA-EUR",
+          "edizione": "Standard (7000), Steelbook (500), Collectors (1500), Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-12-02",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #041, CE #005, DE#001",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

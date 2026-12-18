@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "re-zero-starting-life-in-another-world-the-prophecy-of-the-throne",
+  "titolo": "Re:ZERO -Starting Life in Another World- The Prophecy of the Throne",
+  "titolo_norm": "re zero starting life in another world the prophecy of the throne",
+  "titoli_alt": [],
+  "editore": "Spike Chunsoft US",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Day One, Steelbook, Collectors",
+      "codice_nintendo": "AW3JC",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_ReZeroStartingLifeInAnotherWorldTheProphecyOfTheThrone_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Re-ZERO-Starting-Life-in-Another-World-The-Prophecy-of-the-Throne-1888930.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 61.57,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 61.57,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-day-one-steelbook-collectors",
+          "regione": "EU",
+          "cart_id": "LA-H-AW3JC-EUR",
+          "edizione": "Day One, Steelbook, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-02-19",
+          "editore": "Numskull Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "cytus-alpha",
+  "titolo": "Cytus Alpha",
+  "titolo_norm": "cytus alpha",
+  "titoli_alt": [],
+  "editore": "PM Studios",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Launch",
+      "codice_nintendo": "AQENB",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-launch",
+          "regione": "EU",
+          "cart_id": "LA-H-AQENB-EUR",
+          "edizione": "Launch",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-07-12",
+          "editore": "PM Studios",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-launch",
+          "regione": "US",
+          "cart_id": "LA-H-AQENB-USA",
+          "edizione": "Launch",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-05-14",
+          "editore": "PM Studios",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

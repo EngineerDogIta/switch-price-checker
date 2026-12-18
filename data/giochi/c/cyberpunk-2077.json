@@ -1,0 +1,63 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "cyberpunk-2077",
+  "titolo": "Cyberpunk 2077",
+  "titolo_norm": "cyberpunk 2077",
+  "titoli_alt": [],
+  "editore": "CD PROJEKT RED",
+  "edizioni": [
+    {
+      "id": "nsw2-ultimate-edition",
+      "piattaforma": "nsw2",
+      "titolo": "Cyberpunk 2077: Ultimate Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/cyberpunk2077ultimateedition/1x1_NSwitch2_Cyberpunk2077UE_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Cyberpunk-2077-Ultimate-Edition-2791954.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 32,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 4
+        },
+        {
+          "tipo": "permuta",
+          "valore": 43,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 4
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 65,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 4
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-06-05",
+          "editore": "CD PROJEKT RED",
+          "barcode": [
+            "0810136673364",
+            "5902367640019",
+            "5902367649968"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

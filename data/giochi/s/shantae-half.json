@@ -1,0 +1,89 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "shantae-half",
+  "titolo": "Shantae: Half",
+  "titolo_norm": "shantae half",
+  "titoli_alt": [],
+  "editore": "WayForward",
+  "edizioni": [
+    {
+      "id": "nsw1-genie-hero-ultimate-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Shantae: Half- Genie Hero Ultimate Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Day One",
+      "codice_nintendo": "AMSGA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_ShantaeHalfGenieHeroUltimateEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Shantae-Half-Genie-Hero-Ultimate-Edition-1369385.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 24.29,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 24.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 24.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-day-one",
+          "regione": "AUS",
+          "cart_id": "LA-H-AMSGA-EUR",
+          "edizione": "Standard, Day One",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-04-27",
+          "editore": "PQube",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-day-one",
+          "regione": "EU",
+          "cart_id": "LA-H-AMSGA-EUR",
+          "edizione": "Standard, Day One",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-04-27",
+          "editore": "PQube",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-day-one",
+          "regione": "US",
+          "cart_id": "LA-H-AMSGA-USA",
+          "edizione": "Standard, Day One",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-05-08",
+          "editore": "Xseed Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

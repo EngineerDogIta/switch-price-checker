@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "gothic-ii-complete-classic",
+  "titolo": "Gothic II Complete Classic",
+  "titolo_norm": "gothic ii complete classic",
+  "titoli_alt": [],
+  "editore": "THQ Nordic",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Exclusive Set (999)",
+      "codice_nintendo": "BBZAA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_GothicIICompleteClassic_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Gothic-II-Complete-Classic-2458968.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-exclusive-set-999",
+          "regione": "EU",
+          "cart_id": "LA-H-BBZAA-EUR",
+          "edizione": "Standard, Exclusive Set (999)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-11-23",
+          "editore": "THQ Nordic",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

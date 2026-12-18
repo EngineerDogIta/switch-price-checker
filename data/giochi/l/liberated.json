@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "liberated",
+  "titolo": "Liberated",
+  "titolo_norm": "liberated",
+  "titoli_alt": [],
+  "editore": "Walkabout Games",
+  "edizioni": [
+    {
+      "id": "nsw1-enhanced-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Liberated: Enhanced Edition",
+      "edizione": "Standard (5000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          5000
+        ]
+      ],
+      "numero_catalogo": "PXH #6",
+      "codice_nintendo": "AZ63C",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_LiberatedEnhancedEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Liberated-Enhanced-Edition-1880094.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 12,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 16,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 25,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-5000",
+          "regione": "EU",
+          "cart_id": "LA-H-AZ63C-EUR",
+          "edizione": "Standard (5000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-04-30",
+          "editore": "Pixelheart",
+          "numero_lp": "PXH #6",
+          "barcode": [
+            "0789993810383"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

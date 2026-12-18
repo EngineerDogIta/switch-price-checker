@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "gryphon-knight-epic",
+  "titolo": "Gryphon Knight Epic",
+  "titolo_norm": "gryphon knight epic",
+  "titoli_alt": [],
+  "editore": "Cyber Rhino Studios",
+  "edizioni": [
+    {
+      "id": "nsw1-definitive-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Gryphon Knight Epic: Definitive Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard (2400), Definitive Soundtrack Bundle (600)",
+      "codice_nintendo": "AY4HA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_GryphonKnightEpicDefenitiveEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Gryphon-Knight-Epic-Definitive-Edition-1829546.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-2400-definitive-soundtr",
+          "regione": "EU",
+          "cart_id": "LA-H-AY4HA-EUR",
+          "edizione": "Standard (2400), Definitive Soundtrack Bundle (600)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-12-11",
+          "editore": "Strictly Limited Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

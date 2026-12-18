@@ -1,0 +1,91 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "neverwinter-nights",
+  "titolo": "Neverwinter Nights",
+  "titolo_norm": "neverwinter nights",
+  "titoli_alt": [],
+  "editore": "Beamdog",
+  "edizioni": [
+    {
+      "id": "nsw1-enhanced-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Neverwinter Nights: Enhanced Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collector's Pack, Beamdog Ultimate Collector's Pack",
+      "codice_nintendo": "ATNQA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_NeverwinterNightsEnhancedEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Neverwinter-Nights-Enhanced-Edition-1691174.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 9,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 12,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 18,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-ATNQA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-12-03",
+          "editore": "Skybound Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-collector-s-pack-beamdo",
+          "regione": "EU",
+          "cart_id": "LA-H-ATNQA-EUR",
+          "edizione": "Standard, Collector's Pack, Beamdog Ultimate Collector's Pack",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-12-06",
+          "editore": "Skybound Games",
+          "barcode": [
+            "0811949031266",
+            "0811949031303"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-collector-s-pack-beamdo",
+          "regione": "US",
+          "cart_id": "LA-H-ATNQA-USA",
+          "edizione": "Standard, Collector's Pack, Beamdog Ultimate Collector's Pack",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-12-03",
+          "editore": "Skybound Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

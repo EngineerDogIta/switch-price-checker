@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "nordic-ashes-the-complete-saga",
+  "titolo": "Nordic Ashes: The Complete Saga",
+  "titolo_norm": "nordic ashes the complete saga",
+  "titoli_alt": [],
+  "editore": "Noxfall Studios",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors",
+      "codice_nintendo": "BGKWA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/nordicashesthecompletesaga/1x1_NordicAshesTheCompleteSaga_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Nordic-Ashes-The-Complete-Saga-2971414.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-collectors",
+          "regione": "EU",
+          "cart_id": "LA-H-BGKWA-EUR",
+          "edizione": "Standard, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-19",
+          "editore": "Selecta Play",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-collectors",
+          "regione": "US",
+          "cart_id": "LA-H-BGKWA-USA",
+          "edizione": "Standard, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-19",
+          "editore": "Selecta Play",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -19,7 +19,7 @@ import {
   type VoceStatisticaPayload,
 } from "./schema/index.js";
 
-/** Etichetta italiana di un'osservazione (unica implementazione v2). */
+/** Etichetta italiana di un'osservazione. */
 export function etichettaPrezzo(tipo: Prezzo["tipo"], n?: number): string {
   if (tipo === "listino_fisico") return "listino cartuccia";
   if (tipo === "listino_digitale") return "listino eShop (edizione digitale)";
@@ -254,15 +254,15 @@ export function costruisciPayload(
   });
 }
 
-/** Legge `data/v2/giochi/` e `riferimenti.json` e scrive `data/v2/catalogo.json`. */
+/** Legge `data/giochi/` e `data/riferimenti.json` e scrive `data/catalogo.json`. */
 export function esportaCatalogoSuDisco(
-  dirV2: string,
-  percorsoOut = path.join(dirV2, "catalogo.json"),
+  dirDati: string,
+  percorsoOut = path.join(dirDati, "catalogo.json"),
 ): PayloadApp {
   const riferimenti = RiferimentiSchema.parse(
-    leggiJson(path.join(dirV2, "riferimenti.json")),
+    leggiJson(path.join(dirDati, "riferimenti.json")),
   );
-  const giochi = leggiGiochiShardedGrezzi(path.join(dirV2, "giochi")).map((f) =>
+  const giochi = leggiGiochiShardedGrezzi(path.join(dirDati, "giochi")).map((f) =>
     GiocoSchema.parse(f.dato),
   );
   const payload = costruisciPayload(giochi, riferimenti);

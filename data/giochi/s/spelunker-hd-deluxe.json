@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "spelunker-hd-deluxe",
+  "titolo": "Spelunker HD Deluxe",
+  "titolo_norm": "spelunker hd deluxe",
+  "titoli_alt": [],
+  "editore": "ININ Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Collectors (1300), Limited (2700)",
+      "codice_nintendo": "A2J6B",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_SpelunkerHDDeluxe_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Spelunker-HD-Deluxe-2017973.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-collectors-1300-limited-2700",
+          "regione": "EU",
+          "cart_id": "LA-H-A2J6B-EUR",
+          "edizione": "Collectors (1300), Limited (2700)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-01-18",
+          "editore": "Strictly Limited Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

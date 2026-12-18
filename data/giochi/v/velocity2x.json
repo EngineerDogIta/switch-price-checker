@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "velocity2x",
+  "titolo": "Velocity2X",
+  "titolo_norm": "velocity2x",
+  "titoli_alt": [],
+  "editore": "Curve Digital",
+  "edizioni": [
+    {
+      "id": "nsw1-collectors-1500-limited-2500",
+      "piattaforma": "nsw1",
+      "titolo": "Velocity®2X",
+      "edizione": "Collectors (1500), Limited (2500)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          1500
+        ],
+        [
+          "Limited",
+          2500
+        ]
+      ],
+      "numero_catalogo": "SLG #2",
+      "codice_nintendo": "ANB6B",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Velocity2X_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Velocity-2X-1446185.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-collectors-1500-limited-2500",
+          "regione": "EU",
+          "cart_id": "LA-H-ANB6B-EUR",
+          "edizione": "Collectors (1500), Limited (2500)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-05-15",
+          "editore": "Strictly Limited Games",
+          "numero_lp": "SLG #2",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

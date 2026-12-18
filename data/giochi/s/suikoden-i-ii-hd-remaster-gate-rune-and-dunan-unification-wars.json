@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "suikoden-i-ii-hd-remaster-gate-rune-and-dunan-unification-wars",
+  "titolo": "Suikoden I&II HD Remaster Gate Rune and Dunan Unification Wars",
+  "titolo_norm": "suikoden i ii hd remaster gate rune and dunan unification wars",
+  "titoli_alt": [],
+  "editore": "KONAMI",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_SuikodenIAndIIHDRemasterGateRuneAndDunan_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Suikoden-I-II-HD-Remaster-Gate-Rune-and-Dunan-Unification-Wars-2640266.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-03-06",
+          "editore": "KONAMI",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

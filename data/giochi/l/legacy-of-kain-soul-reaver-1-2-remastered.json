@@ -1,0 +1,91 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "legacy-of-kain-soul-reaver-1-2-remastered",
+  "titolo": "Legacy of Kain Soul Reaver 1&2 Remastered",
+  "titolo_norm": "legacy of kain soul reaver 1 2 remastered",
+  "titoli_alt": [],
+  "editore": "Aspyr",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "titolo": "Legacy of Kain™ Soul Reaver 1&2 Remastered",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Steelbook, Deluxe",
+      "codice_nintendo": "BELFA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/legacyofkainsoulreaver1_2remastered/1x1_LegacyOfKainSoulReaver1_2Remastered_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Legacy-of-Kain-Soul-Reaver-1-2-Remastered-2713819.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 29.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 29.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 29.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-steelbook-deluxe",
+          "regione": "AUS",
+          "cart_id": "LA-H-BELFA-EUR",
+          "edizione": "Standard, Steelbook, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-07-11",
+          "editore": "Aspyr",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-steelbook-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-BELFA-EUR",
+          "edizione": "Standard, Steelbook, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-07-11",
+          "editore": "Aspyr",
+          "barcode": [
+            "5056635613677"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-deluxe-collectors",
+          "regione": "US",
+          "cart_id": "LA-H-BELFA-USA",
+          "edizione": "Standard, Deluxe, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-07-11",
+          "editore": "Limited Run Games (Distro)",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

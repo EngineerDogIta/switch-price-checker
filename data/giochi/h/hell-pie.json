@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "hell-pie",
+  "titolo": "Hell Pie",
+  "titolo_norm": "hell pie",
+  "titoli_alt": [],
+  "editore": "Headup Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-2000-steelbook-2000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (2000), Steelbook (2000)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Standard",
+          2000
+        ],
+        [
+          "Steelbook",
+          2000
+        ]
+      ],
+      "numero_catalogo": "SuRG #085",
+      "codice_nintendo": "A8BQA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_HellPie_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Hell-Pie-2263844.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-2000-steelbook-2000",
+          "regione": "EU",
+          "cart_id": "LA-H-A8BQA-EUR",
+          "edizione": "Standard (2000), Steelbook (2000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-02-23",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #085",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

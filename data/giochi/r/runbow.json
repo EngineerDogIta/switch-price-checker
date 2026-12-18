@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "runbow",
+  "titolo": "Runbow",
+  "titolo_norm": "runbow",
+  "titoli_alt": [],
+  "editore": "Headup",
+  "edizioni": [
+    {
+      "id": "nsw1-deluxe-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Runbow - Deluxe Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Gamefairy",
+      "codice_nintendo": "AH86E",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-AH86E-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-08-10",
+          "editore": "Headup",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-gamefairy",
+          "regione": "EU",
+          "cart_id": "LA-H-AH86E-EUR",
+          "edizione": "Standard, Gamefairy",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-08-10",
+          "editore": "Headup",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

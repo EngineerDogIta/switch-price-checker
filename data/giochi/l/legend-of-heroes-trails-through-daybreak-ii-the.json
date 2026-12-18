@@ -1,0 +1,63 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "legend-of-heroes-trails-through-daybreak-ii-the",
+  "titolo": "Legend of Heroes: Trails Through Daybreak II, The",
+  "titolo_norm": "legend of heroes trails through daybreak ii the",
+  "titoli_alt": [],
+  "editore": "NIS America",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Deluxe",
+      "codice_nintendo": "BHPXD",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 20,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 8
+        },
+        {
+          "tipo": "permuta",
+          "valore": 28,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 8
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 42,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 8
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-BHPXD-EUR",
+          "edizione": "Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-02-14",
+          "editore": "NIS America",
+          "barcode": [
+            "0810100864439",
+            "0810100864484"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}
