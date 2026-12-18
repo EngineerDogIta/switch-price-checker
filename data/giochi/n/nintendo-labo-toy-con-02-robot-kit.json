@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "nintendo-labo-toy-con-02-robot-kit",
+  "titolo": "Nintendo Labo Toy-Con 02: Robot Kit",
+  "titolo_norm": "nintendo labo toy con 02 robot kit",
+  "titoli_alt": [],
+  "editore": "Nintendo",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "ADFVA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-ADFVA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-04-20",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-ADFVA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-04-27",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard",
+          "regione": "JP",
+          "cart_id": "LA-H-ADFVA-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-04-20",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-ADFVA-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-04-20",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

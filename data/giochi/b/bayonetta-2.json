@@ -1,0 +1,121 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "bayonetta-2",
+  "titolo": "Bayonetta 2",
+  "titolo_norm": "bayonetta 2",
+  "titoli_alt": [],
+  "editore": "Nintendo",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Special",
+      "codice_nintendo": "AE98A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Bayonetta2_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Bayonetta-2-1313750.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "asi-standard",
+          "regione": "ASI",
+          "cart_id": "LA-H-AE98A-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-02-16",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "aus-standard-special",
+          "regione": "AUS",
+          "cart_id": "LA-H-AE98A-EUR",
+          "edizione": "Standard, Special",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-02-16",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "cht-standard",
+          "regione": "CHT",
+          "cart_id": "LA-H-AE98A-CHT",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-02-16",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-special",
+          "regione": "EU",
+          "cart_id": "LA-H-AE98A-EUR",
+          "edizione": "Standard, Special",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-02-16",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard",
+          "regione": "JP",
+          "cart_id": "LA-H-AE98A-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-02-17",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "kor-standard",
+          "regione": "KOR",
+          "cart_id": "LA-H-AE98A-KOR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-02-17",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-AE98A-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-02-16",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

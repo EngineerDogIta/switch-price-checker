@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "overwatch",
+  "titolo": "Overwatch",
+  "titolo_norm": "overwatch",
+  "titoli_alt": [],
+  "editore": "Blizzard Entertainment",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "titolo": "Overwatch®",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/overwatch2/1x1_Overwatch2_S21_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Overwatch--2229263.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-10-04",
+          "editore": "Blizzard Entertainment",
+          "barcode": [
+            "0047875884465"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "id": "nsw2-standard",
+      "piattaforma": "nsw2",
+      "titolo": "Overwatch®",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/overwatch_/1x1_Overwatch_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Overwatch--3072425.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-04-14",
+          "editore": "Blizzard Entertainment",
+          "barcode": [
+            "0047875884465"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

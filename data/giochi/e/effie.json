@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "effie",
+  "titolo": "Effie",
+  "titolo_norm": "effie",
+  "titoli_alt": [],
+  "editore": "Meridiem",
+  "edizioni": [
+    {
+      "id": "nsw1-galand-s-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Effie: Galand's Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "AY94A",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-AY94A-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-10-01",
+          "editore": "Meridiem",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

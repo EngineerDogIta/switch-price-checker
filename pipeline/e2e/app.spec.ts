@@ -277,9 +277,9 @@ function creaCatalogoFixture(): Gioco[] {
 }
 
 test.beforeAll(() => {
-  dirTmp = fs.mkdtempSync(path.join(os.tmpdir(), "spc-v2-e2e-"));
+  dirTmp = fs.mkdtempSync(path.join(os.tmpdir(), "spc-e2e-"));
   const rif = RiferimentiSchema.parse(
-    leggiJson(path.join(RADICE_REPO, "data", "v2", "riferimenti.json")),
+    leggiJson(path.join(RADICE_REPO, "data", "riferimenti.json")),
   );
   const payload = costruisciPayload(
     creaCatalogoFixture(),

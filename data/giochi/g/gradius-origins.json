@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "gradius-origins",
+  "titolo": "GRADIUS ORIGINS",
+  "titolo_norm": "gradius origins",
+  "titoli_alt": [],
+  "editore": "KONAMI",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gradiusorigins/1x1_GradiusOrigins_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/GRADIUS-ORIGINS-2777813.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-08-07",
+          "editore": "KONAMI",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

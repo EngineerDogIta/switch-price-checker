@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "crazy-chicken-kart-2",
+  "titolo": "Crazy Chicken Kart 2",
+  "titolo_norm": "crazy chicken kart 2",
+  "titoli_alt": [],
+  "editore": "Mindscape",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Wheel Bundle",
+      "codice_nintendo": "AVHKA",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 6,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 8,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 12,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-wheel-bundle",
+          "regione": "EU",
+          "cart_id": "LA-H-AVHKA-EUR1",
+          "edizione": "Standard, Wheel Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-06-24",
+          "editore": "Mindscape",
+          "barcode": [
+            "8720256139720"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

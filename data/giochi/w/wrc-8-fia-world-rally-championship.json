@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "wrc-8-fia-world-rally-championship",
+  "titolo": "WRC 8 FIA World Rally Championship",
+  "titolo_norm": "wrc 8 fia world rally championship",
+  "titoli_alt": [],
+  "editore": "Nacon",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_WRC8FIAWorldRallyChampionship_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/WRC-8-FIA-World-Rally-Championship-1651321.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-11-14",
+          "editore": "Nacon",
+          "barcode": [
+            "0814290015084"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

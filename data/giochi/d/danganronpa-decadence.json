@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "danganronpa-decadence",
+  "titolo": "Danganronpa Decadence",
+  "titolo_norm": "danganronpa decadence",
+  "titoli_alt": [],
+  "editore": "Numskull Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors",
+      "codice_nintendo": "A3TUD",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 25,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 33,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 50,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-collectors",
+          "regione": "EU",
+          "cart_id": "LA-H-A3TUD-EUR",
+          "edizione": "Standard, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-12-03",
+          "editore": "Numskull Games",
+          "barcode": [
+            "5056280435914",
+            "5056280435921"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

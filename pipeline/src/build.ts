@@ -59,11 +59,11 @@ export function calcolaHashAsset(contenutiOrdinati: Array<[string, Buffer]>): st
 export function costruisciApp(opz: OpzioniBuild): RisultatoBuild {
   const radice = opz.radiceRepo;
   const percorsoPayload =
-    opz.percorsoPayload ?? path.join(radice, "data", "v2", "catalogo.json");
+    opz.percorsoPayload ?? path.join(radice, "data", "catalogo.json");
   const dirApp = opz.dirAppSorgente ?? path.join(radice, "app");
   const percorsoTemplate = path.join(dirApp, "template.html");
   const percorsoAppJs =
-    opz.percorsoAppJs ?? path.join(radice, "pipeline", "app", "app.js");
+    opz.percorsoAppJs ?? path.join(dirApp, "app.js");
   const dirOut = opz.dirOut ?? path.join(radice, "dist");
 
   if (!fs.existsSync(percorsoPayload)) {
@@ -148,7 +148,7 @@ export function costruisciApp(opz: OpzioniBuild): RisultatoBuild {
   scriviAtomico(percorsoSw, swOut);
 
   console.log(
-    `build v2 ok: ${Buffer.byteLength(htmlOut, "utf8").toLocaleString("en-US")} byte HTML, ` +
+    `build ok: ${Buffer.byteLength(htmlOut, "utf8").toLocaleString("en-US")} byte HTML, ` +
       `${cat.righe.length} righe, cache=${cacheName} (${(byteTotali / 1048576).toFixed(2)} MB) -> ${dirOut}`,
   );
   return {

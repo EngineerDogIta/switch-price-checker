@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "madison",
+  "titolo": "MADiSON",
+  "titolo_norm": "madison",
+  "titoli_alt": [],
+  "editore": "Perpetual Europe",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Collectors, Possessed",
+      "codice_nintendo": "A8N6A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_Madison_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/MADiSON-2242670.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 7,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 10,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 15,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-collectors-possessed",
+          "regione": "EU",
+          "cart_id": "LA-H-A8N6A-EUR",
+          "edizione": "Collectors, Possessed",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-08-26",
+          "editore": "Perp Games",
+          "barcode": [
+            "5060522099147",
+            "5060522099178"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-possessed",
+          "regione": "US",
+          "cart_id": "LA-H-A8N6A-USA",
+          "edizione": "Possessed",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-11-04",
+          "editore": "Perp Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

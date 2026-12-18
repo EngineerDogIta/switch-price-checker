@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "my-universe",
+  "titolo": "My Universe",
+  "titolo_norm": "my universe",
+  "titoli_alt": [],
+  "editore": "Microids",
+  "edizioni": [
+    {
+      "id": "nsw1-pets-edition",
+      "piattaforma": "nsw1",
+      "titolo": "My Universe - Pets Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Bundle With Travel Case",
+      "codice_nintendo": "A855A",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-A855A-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-11-08",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-bundle-with-travel-case",
+          "regione": "EU",
+          "cart_id": "LA-H-A855A-EUR",
+          "edizione": "Standard, Bundle With Travel Case",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-11-08",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-A855A-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-10-14",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "voice-of-germany-the",
+  "titolo": "Voice of Germany, The",
+  "titolo_norm": "voice of germany the",
+  "titoli_alt": [],
+  "editore": "Ravenscourt",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, 2 Mic Bundle",
+      "codice_nintendo": "ANQZB",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-2-mic-bundle",
+          "regione": "EU",
+          "cart_id": "LA-H-ANQZB-EUR",
+          "edizione": "Standard, 2 Mic Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-03-15",
+          "editore": "Ravenscourt",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

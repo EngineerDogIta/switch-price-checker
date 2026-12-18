@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "007-first-light",
+  "titolo": "007 First Light",
+  "titolo_norm": "007 first light",
+  "titoli_alt": [],
+  "editore": "IO Interactive",
+  "edizioni": [
+    {
+      "id": "nsw2-standard",
+      "piattaforma": "nsw2",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/project007/1x1_007FirstLight_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/007-First-Light-2792136.html",
+      "prezzi": [
+        {
+          "tipo": "usato_negozio",
+          "valore": 55,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "editore": "IO Interactive",
+          "barcode": [
+            "0884095225025",
+            "0884095225247"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

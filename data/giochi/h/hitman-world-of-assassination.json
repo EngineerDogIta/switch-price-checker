@@ -1,0 +1,63 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "hitman-world-of-assassination",
+  "titolo": "HITMAN World of Assassination",
+  "titolo_norm": "hitman world of assassination",
+  "titoli_alt": [],
+  "editore": "IO Interactive",
+  "edizioni": [
+    {
+      "id": "nsw2-signature-edition",
+      "piattaforma": "nsw2",
+      "titolo": "HITMAN World of Assassination – Signature Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hitmanworldofassassinationsignatureedition/1x1_NSwitch2_HitmanWolrdOfAssass_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/HITMAN-World-of-Assassination-Signature-Edition-2792849.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 19,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 25,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 2
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 38,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-06-05",
+          "editore": "IO Interactive",
+          "barcode": [
+            "0884095223328",
+            "0884095223335",
+            "0884095223359"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

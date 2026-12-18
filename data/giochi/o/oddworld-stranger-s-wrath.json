@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "oddworld-stranger-s-wrath",
+  "titolo": "Oddworld: Stranger's Wrath",
+  "titolo_norm": "oddworld stranger s wrath",
+  "titoli_alt": [],
+  "editore": "Oddworld Inhabitants",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_OddworldStrangersWrath_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Oddworld-Stranger-s-Wrath-1695267.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 29.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 29.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 19.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-01-23",
+          "editore": "Oddworld Inhabitants",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

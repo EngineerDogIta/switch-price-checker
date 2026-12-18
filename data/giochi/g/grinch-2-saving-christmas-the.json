@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "grinch-2-saving-christmas-the",
+  "titolo": "Grinch 2: Saving Christmas, The",
+  "titolo_norm": "grinch 2 saving christmas the",
+  "titoli_alt": [],
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 13,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 19,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 30,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-09-18",
+          "barcode": [
+            "5061005357778"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

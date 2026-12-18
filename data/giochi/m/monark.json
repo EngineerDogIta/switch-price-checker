@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "monark",
+  "titolo": "MONARK",
+  "titolo_norm": "monark",
+  "titoli_alt": [],
+  "editore": "NIS America",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Limited, Deluxe",
+      "codice_nintendo": "A3HCB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Monark_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/MONARK-2164203.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-deluxe",
+          "regione": "AUS",
+          "cart_id": "LA-H-A3HCB-EUR",
+          "edizione": "Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-03-25",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-limited-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-A3HCB-EUR",
+          "edizione": "Standard, Limited, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-02-22",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-limited-deluxe",
+          "regione": "US",
+          "cart_id": "LA-H-A3HCB-USA",
+          "edizione": "Limited, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-02-22",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

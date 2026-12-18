@@ -1,0 +1,78 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "deathsmiles-i-ii",
+  "titolo": "Deathsmiles I･II",
+  "titolo_norm": "deathsmiles i ii",
+  "titoli_alt": [],
+  "editore": "City Connection",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Collectors (2200), Limited (2800)",
+      "codice_nintendo": "AXX2E",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Deathsmiles1And2_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Deathsmiles-I-II-2094619.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 20,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 28,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 42,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-collectors-2200-limited-2800",
+          "regione": "EU",
+          "cart_id": "LA-H-AXX2E-EUR",
+          "edizione": "Collectors (2200), Limited (2800)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-05-25",
+          "editore": "Strictly Limited Games",
+          "barcode": [
+            "7350002931455"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-AXX2E-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-05-25",
+          "editore": "Clear River Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

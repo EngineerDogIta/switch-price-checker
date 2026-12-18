@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "rival-megagun",
+  "titolo": "Rival Megagun",
+  "titolo_norm": "rival megagun",
+  "titoli_alt": [],
+  "editore": "KOMODO",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-3500-collectors-1000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (3500), Collectors (1000)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          1000
+        ],
+        [
+          "Standard",
+          3500
+        ]
+      ],
+      "numero_catalogo": "FPG #4",
+      "codice_nintendo": "ALKPA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_RivalMegagun_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Rival-Megagun-1477658.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-3500-collectors-1000",
+          "regione": "EU",
+          "cart_id": "LA-H-ALKPA-EUR",
+          "edizione": "Standard (3500), Collectors (1000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-05-29",
+          "editore": "First Press Games",
+          "numero_lp": "FPG #4",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

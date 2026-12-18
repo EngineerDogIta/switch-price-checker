@@ -1,0 +1,71 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "old-man-s-journey",
+  "titolo": "Old Man's Journey",
+  "titolo_norm": "old man s journey",
+  "titoli_alt": [],
+  "editore": "Broken Rules",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-2800",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (2800)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          2800
+        ]
+      ],
+      "numero_catalogo": "RAG #1",
+      "codice_nintendo": "AK4WB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_OldMansJourney_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Old-Man-s-Journey-1337462.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 14,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 4
+        },
+        {
+          "tipo": "permuta",
+          "valore": 20,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 4
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 30,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 4
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-2800",
+          "regione": "EU",
+          "cart_id": "LA-H-AK4WB-EUR",
+          "edizione": "Standard (2800)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-05-10",
+          "editore": "Red Art Games",
+          "numero_lp": "RAG #1",
+          "barcode": [
+            "3770011615186"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

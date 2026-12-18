@@ -1,0 +1,88 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "ys-x-nordics",
+  "titolo": "Ys X: Nordics",
+  "titolo_norm": "ys x nordics",
+  "titoli_alt": [],
+  "editore": "NIS America",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Limited, Deluxe",
+      "codice_nintendo": "BBCEH",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_YsXNordics_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Ys-X-Nordics-2635720.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 53.81,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-deluxe",
+          "regione": "AUS",
+          "cart_id": "LA-H-BBCEH-EUR",
+          "edizione": "Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-11-01",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-limited-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-BBCEH-EUR",
+          "edizione": "Limited, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-10-25",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-limited-deluxe",
+          "regione": "US",
+          "cart_id": "LA-H-BBCEH-USA",
+          "edizione": "Limited, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-10-25",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

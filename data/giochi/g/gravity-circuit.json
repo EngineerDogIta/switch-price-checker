@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "gravity-circuit",
+  "titolo": "Gravity Circuit",
+  "titolo_norm": "gravity circuit",
+  "titoli_alt": [],
+  "editore": "Plug In Digital",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard (2000), Collectors (1000), Deluxe (250)",
+      "codice_nintendo": "A9W5A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_GravityCircuit_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Gravity-Circuit-2418444.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 21.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-2000-collectors-1000-de",
+          "regione": "EU",
+          "cart_id": "LA-H-A9W5A-EUR",
+          "edizione": "Standard (2000), Collectors (1000), Deluxe (250)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-12-08",
+          "editore": "Pix'n Love",
+          "barcode": [
+            "3770017623680"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

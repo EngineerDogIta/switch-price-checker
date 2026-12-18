@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "graceful-explosion-machine",
+  "titolo": "Graceful Explosion Machine",
+  "titolo_norm": "graceful explosion machine",
+  "titoli_alt": [],
+  "editore": "Vertex Pop Inc.",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-4000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (4000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          4000
+        ]
+      ],
+      "numero_catalogo": "SuRG #033",
+      "codice_nintendo": "AB46A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_GracefulExplosionMachine_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Graceful-Explosion-Machine-1212045.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-4000",
+          "regione": "EU",
+          "cart_id": "LA-H-AB46A-EUR",
+          "edizione": "Standard (4000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-06-25",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #033",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

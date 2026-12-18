@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "mountain-rescue-simulator",
+  "titolo": "Mountain Rescue Simulator",
+  "titolo_norm": "mountain rescue simulator",
+  "titoli_alt": [],
+  "editore": "UIG Entertainment",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "ATBRA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MountainRescueSimulator_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Mountain-Rescue-Simulator-1669408.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 29.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-ATBRA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-12-17",
+          "editore": "UIG Entertainment",
+          "barcode": [
+            "4020636153273"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "aokana-four-rhythms-across-the-blue",
+  "titolo": "Aokana - Four Rhythms Across the Blue",
+  "titolo_norm": "aokana four rhythms across the blue",
+  "titoli_alt": [],
+  "editore": "PQube",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Limited",
+      "codice_nintendo": "AXUPA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_AokanaFourRhythmsAcrossTheBlue_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Aokana-Four-Rhythms-Across-the-Blue-1816771.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 15,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 20,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 30,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-AXUPA-EUR",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-08-19",
+          "editore": "PQube",
+          "barcode": [
+            "5060690791447"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-limited",
+          "regione": "US",
+          "cart_id": "LA-H-AXUPA-USA",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-08-21",
+          "editore": "PQube",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

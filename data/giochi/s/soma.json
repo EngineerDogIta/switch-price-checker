@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "soma",
+  "titolo": "SOMA",
+  "titolo_norm": "soma",
+  "titoli_alt": [],
+  "editore": "Abylight",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors",
+      "codice_nintendo": "BQBXA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/soma/1x1_Soma_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/SOMA-2869311.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 21,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 30,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 45,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-collectors",
+          "regione": "EU",
+          "cart_id": "LA-H-BQBXA-EUR",
+          "edizione": "Standard, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-07-13",
+          "editore": "Abylight Studios",
+          "barcode": [
+            "0742832204347"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

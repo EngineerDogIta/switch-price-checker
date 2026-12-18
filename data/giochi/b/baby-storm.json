@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "baby-storm",
+  "titolo": "Baby Storm",
+  "titolo_norm": "baby storm",
+  "titoli_alt": [],
+  "editore": "Forever Entertainment",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-limited-1000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard, Limited (1000)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Limited",
+          1000
+        ]
+      ],
+      "numero_catalogo": "FL #006",
+      "codice_nintendo": "A6RCA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_BabyStorm_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Baby-Storm-2090476.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-limited-1000",
+          "regione": "EU",
+          "cart_id": "LA-H-A6RCA-EUR",
+          "edizione": "Standard, Limited (1000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-04-12",
+          "editore": "Forever Limited",
+          "numero_lp": "FL #006",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

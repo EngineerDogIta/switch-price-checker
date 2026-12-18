@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "nefasto-s-misadventure-meeting-noeroze",
+  "titolo": "Nefasto's Misadventure: Meeting Noeroze",
+  "titolo_norm": "nefasto s misadventure meeting noeroze",
+  "titoli_alt": [],
+  "editore": "Pix'n Love Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Retrollector's",
+      "codice_nintendo": "A7LPA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_NefastosMisadventureMeetingNoeroze_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Nefasto-s-Misadventure-Meeting-Noeroze-2319239.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-retrollector-s",
+          "regione": "EU",
+          "cart_id": "LA-H-A7LPA-EUR",
+          "edizione": "Standard, Retrollector's",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-03-24",
+          "editore": "Pix'n Love",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

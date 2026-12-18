@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "waifu-discovered-2-medieval-fantasy",
+  "titolo": "Waifu Discovered 2: Medieval Fantasy",
+  "titolo_norm": "waifu discovered 2 medieval fantasy",
+  "titoli_alt": [],
+  "editore": "eastasiasoft",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "A4XVD",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_WaifuDiscovered2MedievalFantasy_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Waifu-Discovered-2-Medieval-Fantasy-2054665.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 17,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 23,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 35,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-A4XVD-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-05-12",
+          "editore": "Funbox Media",
+          "barcode": [
+            "5055377604950"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

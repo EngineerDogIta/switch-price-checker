@@ -1,0 +1,77 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "sword-of-the-vagrant",
+  "titolo": "Sword of the Vagrant",
+  "titolo_norm": "sword of the vagrant",
+  "titoli_alt": [],
+  "editore": "Rainy Frog",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione": "Standard",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "RAG #60",
+      "codice_nintendo": "ASEAA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_SwordOfTheVagrant_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Sword-of-the-Vagrant-2303587.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 15,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 20,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 30,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-ASEAA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-08-04",
+          "editore": "Red Art Games",
+          "numero_lp": "RAG #60",
+          "barcode": [
+            "3760328372100"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-ASEAA-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-12-15",
+          "editore": "Limited Run Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "golden-force",
+  "titolo": "Golden Force",
+  "titolo_norm": "golden force",
+  "titoli_alt": [],
+  "editore": "PixelHeart",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-20000-limited-4000-merc",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (20000), Limited (4000), Mercenary (1000)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Limited",
+          4000
+        ],
+        [
+          "Mercenary",
+          1000
+        ],
+        [
+          "Standard",
+          20000
+        ]
+      ],
+      "numero_catalogo": "PXH #7",
+      "codice_nintendo": "A2QKA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_GoldenForce_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Golden-Force-1900792.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 12,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 16,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 25,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-20000-limited-4000-merc",
+          "regione": "EU",
+          "cart_id": "LA-H-A2QKA-EUR",
+          "edizione": "Standard (20000), Limited (4000), Mercenary (1000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-03-26",
+          "editore": "Pixelheart",
+          "numero_lp": "PXH #7",
+          "barcode": [
+            "0800265939943"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-limited-2000",
+          "regione": "US",
+          "cart_id": "LA-H-A2QKA-USA",
+          "edizione": "Standard, Limited (2000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-06-23",
+          "editore": "Pixelheart",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

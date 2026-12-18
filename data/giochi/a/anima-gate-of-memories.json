@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "anima-gate-of-memories",
+  "titolo": "Anima: Gate of Memories",
+  "titolo_norm": "anima gate of memories",
+  "titoli_alt": [],
+  "editore": "Anima Game Studio",
+  "edizioni": [
+    {
+      "id": "nsw1-arcane-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Anima: Gate of Memories - Arcane Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "AQH8A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_AnimaGateOfMemoriesArcaneEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Anima-Gate-of-Memories-Arcane-Edition-1396272.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 13,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 18,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 28,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-AQH8A-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-01-08",
+          "editore": "BadLand Games",
+          "barcode": [
+            "8436566141567"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

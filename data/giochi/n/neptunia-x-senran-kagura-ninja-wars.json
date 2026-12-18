@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "neptunia-x-senran-kagura-ninja-wars",
+  "titolo": "Neptunia x SENRAN KAGURA: Ninja Wars",
+  "titolo_norm": "neptunia x senran kagura ninja wars",
+  "titoli_alt": [],
+  "editore": "Reef Entertainment",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Day One, Limited",
+      "codice_nintendo": "A6HVC",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_NeptuniaXSenranKaguraNinjaWars_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Neptunia-x-SENRAN-KAGURA-Ninja-Wars-2179486.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 49.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 87.48,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 87.48,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-day-one-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-A6HVC-EUR",
+          "edizione": "Standard, Day One, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-04-08",
+          "editore": "Idea Factory",
+          "barcode": [
+            "5060941710081"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "terminator-2d-no-fate",
+  "titolo": "Terminator 2D: NO FATE",
+  "titolo_norm": "terminator 2d no fate",
+  "titoli_alt": [],
+  "editore": "Reef Entertainment",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Day One, Steelbook, Online Exclusive, Collectors",
+      "codice_nintendo": "BLS8A",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/terminator2dnofate/1x1_Terminator2DNoFate_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Terminator-2D-NO-FATE-2873493.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 29.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 41.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 41.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-day-one-steelbook-online-exclusi",
+          "regione": "AUS",
+          "cart_id": "LA-H-BLS8A-EUR",
+          "edizione": "Day One, Steelbook, Online Exclusive, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-12",
+          "editore": "Reef Entertainment",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-day-one-steelbook-onlin",
+          "regione": "EU",
+          "cart_id": "LA-H-BLS8A-EUR",
+          "edizione": "Standard, Day One, Steelbook, Online Exclusive, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-12",
+          "editore": "Reef Entertainment",
+          "barcode": [
+            "5061077020167"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-day-one-steelbook-online-exclusi",
+          "regione": "US",
+          "cart_id": "LA-H-BLS8A-USA",
+          "edizione": "Day One, Steelbook, Online Exclusive, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-12",
+          "editore": "Reef Entertainment",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

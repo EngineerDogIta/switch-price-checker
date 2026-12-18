@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "yoshi-and-the-mysterious-book",
+  "titolo": "Yoshi and the Mysterious Book",
+  "titolo_norm": "yoshi and the mysterious book",
+  "titoli_alt": [],
+  "editore": "Nintendo",
+  "edizioni": [
+    {
+      "id": "nsw2-standard",
+      "piattaforma": "nsw2",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/1x1_NSwitch2_YoshiATMB_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Yoshi-and-the-Mysterious-Book-2915259.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 31,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 6
+        },
+        {
+          "tipo": "permuta",
+          "valore": 38,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 6
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 55,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 6
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-05-21",
+          "editore": "Nintendo",
+          "barcode": [
+            "0045496314149"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

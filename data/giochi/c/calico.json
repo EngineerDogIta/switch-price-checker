@@ -1,0 +1,71 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "calico",
+  "titolo": "Calico",
+  "titolo_norm": "calico",
+  "titoli_alt": [],
+  "editore": "Whitethorn Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-2800",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (2800)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          2800
+        ]
+      ],
+      "numero_catalogo": "RAG #36",
+      "codice_nintendo": "A2HKA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Calico_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Calico-1883172.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 15,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 21,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 32,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-2800",
+          "regione": "EU",
+          "cart_id": "LA-H-A2HKA-EUR",
+          "edizione": "Standard (2800)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-06-30",
+          "editore": "Red Art Games",
+          "numero_lp": "RAG #36",
+          "barcode": [
+            "3760328370632"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

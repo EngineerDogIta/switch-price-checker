@@ -1,0 +1,68 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "heidelberg-1693",
+  "titolo": "Heidelberg 1693",
+  "titolo_norm": "heidelberg 1693",
+  "titoli_alt": [],
+  "editore": "RED ART GAMES",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-2900",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (2900)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          2900
+        ]
+      ],
+      "numero_catalogo": "RAG #50",
+      "codice_nintendo": "A7T3A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_Heidelberg1693_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Heidelberg-1693-2300395.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 26,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 36,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 55,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-2900",
+          "regione": "EU",
+          "cart_id": "LA-H-A7T3A-EUR",
+          "edizione": "Standard (2900)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-11-18",
+          "editore": "Red Art Games",
+          "numero_lp": "RAG #50",
+          "barcode": [
+            "3760328371752"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

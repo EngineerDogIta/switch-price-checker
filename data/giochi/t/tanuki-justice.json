@@ -1,0 +1,104 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "tanuki-justice",
+  "titolo": "Tanuki Justice",
+  "titolo_norm": "tanuki justice",
+  "titoli_alt": [],
+  "editore": "PixelHeart",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-20000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (20000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          20000
+        ]
+      ],
+      "numero_catalogo": "PXH #8",
+      "codice_nintendo": "AZX3A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TanukiJustice_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Tanuki-Justice-1888004.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 11,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 14.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 41.51,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 41.51,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 14,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 22,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-20000",
+          "regione": "EU",
+          "cart_id": "LA-H-AZX3A-EUR",
+          "edizione": "Standard (20000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-02-26",
+          "editore": "Pixelheart",
+          "numero_lp": "PXH #8",
+          "barcode": [
+            "0800265939974"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-AZX3A-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-04-20",
+          "editore": "Pixelheart",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "moorhuhn-kart-4",
+  "titolo": "Moorhuhn Kart 4",
+  "titolo_norm": "moorhuhn kart 4",
+  "titoli_alt": [],
+  "editore": "TREVA",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "BJSRA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/moorhuhnkart4/1x1_MoorhuhnKart4_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Moorhuhn-Kart-4-2753958.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-BJSRA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-03-09",
+          "editore": "Markt+Technik",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

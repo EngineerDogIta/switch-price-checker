@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "sturmwind-ex",
+  "titolo": "STURMWIND EX",
+  "titolo_norm": "sturmwind ex",
+  "titoli_alt": [],
+  "editore": "b-alive",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard (3000), Collectors (2000)",
+      "codice_nintendo": "AUNMA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_SturmwindEx_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/STURMWIND-EX-1667601.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 23,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 28,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 42,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-3000-collectors-2000",
+          "regione": "EU",
+          "cart_id": "LA-H-AUNMA-EUR",
+          "edizione": "Standard (3000), Collectors (2000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-12-28",
+          "editore": "Pix'n Love",
+          "barcode": [
+            "3770017623123"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

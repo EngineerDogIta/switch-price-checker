@@ -1,0 +1,111 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "death-s-gambit-afterlife",
+  "titolo": "Death's Gambit: Afterlife",
+  "titolo_norm": "death s gambit afterlife",
+  "titoli_alt": [],
+  "editore": "Serenity Forge",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Definitive",
+      "codice_nintendo": "A5BVA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_DeathsGambitAfterlife_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Death-s-Gambit-Afterlife-2042925.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 12,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 19.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 69.04,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 69.04,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 16,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 25,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "cht-standard",
+          "regione": "CHT",
+          "cart_id": "LA-H-A5BVA-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-05-19",
+          "editore": "Serenity Forge",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-definitive",
+          "regione": "EU",
+          "cart_id": "LA-H-A5BVA-EUR",
+          "edizione": "Standard, Definitive",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-03-15",
+          "editore": "Serenity Forge",
+          "barcode": [
+            "8437020062770"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-definitive",
+          "regione": "US",
+          "cart_id": "LA-H-A5BVA-USA",
+          "edizione": "Standard, Definitive",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-01-25",
+          "editore": "Serenity Forge",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

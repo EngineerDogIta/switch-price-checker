@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "the-lego-ninjago-movie-videogame",
+  "titolo": "The LEGO NINJAGO Movie Videogame",
+  "titolo_norm": "the lego ninjago movie videogame",
+  "titoli_alt": [],
+  "editore": "WB Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "titolo": "The LEGO® NINJAGO® Movie Videogame",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_LegoNinjagoMovieVideoGame_enGB_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-LEGO-NINJAGO-Movie-Videogame-1282923.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2017-10-20",
+          "editore": "WB Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

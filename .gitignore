@@ -1,45 +1,15 @@
 # ---------- sistema ----------
-__pycache__/
-*.pyc
 .DS_Store
 
-# ---------- ambienti virtuali ----------
-.venv/
-venv/
-
-# ---------- dati di lavoro ----------
-# Si rigenerano con la pipeline (vedi "Sviluppo" nel README). Contengono listini e
-# prezzi raccolti localmente: non si pubblicano.
-data/*.json
-data/fonti/*.json
-
-# Il foglio r/NSCollectors (7 MB) si scarica dalla community: non si versiona.
-data/*.xlsx
-data/fonti/*.xlsx
-data/incoming/
-
-# IL CANONICO E' LA FONTE DI VERITA': si versiona. La negazione deve venire DOPO il
-# glob `data/*.json` (git applica l'ultima regola che combacia) e copre i tre file +
-# il log dei prezzi. Le modifiche sono manuali: ogni cambiamento passa da una pull request.
-!data/canonico/
-!data/canonico/**
-
-# app/index.html NON e' ignorato: l'artefatto costruito viene pubblicato cosi' com'e'.
-
-# ---------- strumenti locali ----------
-# File di lavoro dell'agente (analisi temporanee, cache): non appartengono al repo.
-.hermes/
-.cache/
-# Cartella dei worktree di lavoro: `git worktree add` la crea qui, ma i suoi
-# contenuti non appartengono al repo (senza questa regola `git add -A` la prende
-# e registra i gitlink dei worktree). Vedi "Sviluppo" nel README.
-.worktrees/
-# Definizioni di agenti di altri strumenti.
-.opencode/
-
-# ---------- pipeline v2 (TypeScript / Node) ----------
+# ---------- artefatti e derivati ----------
 node_modules/
 dist/
-data/v2/catalogo.json
+data/catalogo.json
 playwright-report/
 test-results/
+
+# ---------- strumenti locali ----------
+.hermes/
+.cache/
+.worktrees/
+.opencode/

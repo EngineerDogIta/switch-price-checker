@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "flaklypa-grand-prix-jubileumsutgave",
+  "titolo": "Flåklypa Grand Prix Jubileumsutgave",
+  "titolo_norm": "flaklypa grand prix jubileumsutgave",
+  "titoli_alt": [],
+  "editore": "Pan Vision",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Special, Collectors",
+      "codice_nintendo": "BM9BA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/flaklypagrandprixjubileumsutgave/1x1_FlaklypaGrandPrixJubileumsutgave_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Fl-klypa-Grand-Prix-Jubileumsutgave-2796661.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-special-collectors",
+          "regione": "EU",
+          "cart_id": "LA-H-BM9BA-EUR",
+          "edizione": "Special, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-04-02",
+          "editore": "Pan Vision",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -72,7 +72,7 @@ export interface FileGiocoCaricato {
   dato: unknown;
 }
 
-/** Legge tutti i file gioco sharded sotto `data/v2/giochi/<bucket>/<id>.json`. */
+/** Legge tutti i file gioco sharded sotto `data/giochi/<bucket>/<id>.json`. */
 export function leggiGiochiShardedGrezzi(dirGiochi: string): FileGiocoCaricato[] {
   return elencaFileJsonRicorsivo(dirGiochi).map((percorso) => {
     const rel = path.relative(dirGiochi, percorso);

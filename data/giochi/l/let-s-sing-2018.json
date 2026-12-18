@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "let-s-sing-2018",
+  "titolo": "Let's Sing 2018",
+  "titolo_norm": "let s sing 2018",
+  "titoli_alt": [],
+  "editore": "THQ Nordic",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, 1 Mic Bundle",
+      "codice_nintendo": "AELYA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_LetsSing2018_enGB_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Let-s-Sing-2018-1308160.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 4,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 5,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 8,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-1-mic-bundle",
+          "regione": "EU",
+          "cart_id": "LA-H-AELYA-EUR",
+          "edizione": "Standard, 1 Mic Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2017-11-24",
+          "editore": "Ravenscourt",
+          "barcode": [
+            "4020628780746"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

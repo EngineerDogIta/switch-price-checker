@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "daemon-x-machina-titanic-scion",
+  "titolo": "Daemon X Machina: Titanic Scion",
+  "titolo_norm": "daemon x machina titanic scion",
+  "titoli_alt": [],
+  "editore": "Marvelous Europe",
+  "edizioni": [
+    {
+      "id": "nsw2-standard",
+      "piattaforma": "nsw2",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/daemonxmachinatitanicscion/1x1_DaemonXMachinaTitanicScion_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Daemon-X-Machina-Titanic-Scion-2849025.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 24,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 32,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 48,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-09-05",
+          "editore": "Marvelous Europe",
+          "barcode": [
+            "5060540773258",
+            "5060540773289"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

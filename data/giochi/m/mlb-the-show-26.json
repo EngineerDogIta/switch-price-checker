@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "mlb-the-show-26",
+  "titolo": "MLB The Show 26",
+  "titolo_norm": "mlb the show 26",
+  "titoli_alt": [],
+  "editore": "MLBAM",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "titolo": "MLB® The Show™ 26",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mlbtheshow26/1x1_MlbTheShow26_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/MLB-The-Show-26-3020124.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-03-13",
+          "editore": "MLBAM",
+          "barcode": [
+            "0884095229306"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

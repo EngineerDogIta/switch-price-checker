@@ -1,0 +1,73 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "bitmap-bureau-collection",
+  "titolo": "Bitmap Bureau Collection",
+  "titolo_norm": "bitmap bureau collection",
+  "titoli_alt": [],
+  "editore": "Numskull Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Deluxe",
+      "codice_nintendo": "BJSNA",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 12,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 16,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 25,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-BJSNA-EUR",
+          "edizione": "Standard, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-07-26",
+          "editore": "Numskull Games",
+          "barcode": [
+            "5060997481522"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-deluxe",
+          "regione": "US",
+          "cart_id": "LA-H-BJSNA-USA",
+          "edizione": "Standard, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-07-23",
+          "editore": "Numskull Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

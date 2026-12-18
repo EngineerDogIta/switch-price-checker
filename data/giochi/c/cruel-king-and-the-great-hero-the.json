@@ -1,0 +1,74 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "cruel-king-and-the-great-hero-the",
+  "titolo": "Cruel King and the Great Hero, The",
+  "titolo_norm": "cruel king and the great hero the",
+  "titoli_alt": [],
+  "editore": "NIS America",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Storybook",
+      "codice_nintendo": "AX4QB",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 15,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 20,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 30,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-storybook",
+          "regione": "EU",
+          "cart_id": "LA-H-AX4QB-EUR",
+          "edizione": "Storybook",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-03-01",
+          "editore": "NIS America",
+          "barcode": [
+            "0810023038535",
+            "0810023038580"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-storybook",
+          "regione": "US",
+          "cart_id": "LA-H-AX4QB-USA",
+          "edizione": "Storybook",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-03-01",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

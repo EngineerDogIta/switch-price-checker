@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "shelter-generations",
+  "titolo": "Shelter Generations",
+  "titolo_norm": "shelter generations",
+  "titoli_alt": [],
+  "editore": "CIRCLE Ent.",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-3000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (3000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          3000
+        ]
+      ],
+      "numero_catalogo": "SuRG #003",
+      "codice_nintendo": "AFFBB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_ShelterGenerations_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Shelter-Generations-1363649.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-3000",
+          "regione": "EU",
+          "cart_id": "LA-H-AFFBB-EUR",
+          "edizione": "Standard (3000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-07-12",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #003",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

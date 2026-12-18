@@ -1,0 +1,112 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "hello-neighbor-2",
+  "titolo": "Hello Neighbor 2",
+  "titolo_norm": "hello neighbor 2",
+  "titoli_alt": [],
+  "editore": "tinyBuild Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Deluxe, Imbir",
+      "codice_nintendo": "A4T3A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_HelloNeighbor2_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Hello-Neighbor-2-2310922.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 11,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 39,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 39,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 14,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 22,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-imbir",
+          "regione": "AUS",
+          "cart_id": "LA-H-A4T3A-EUR",
+          "edizione": "Standard, Imbir",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-04-04",
+          "editore": "Gearbox",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-deluxe-imbir",
+          "regione": "EU",
+          "cart_id": "LA-H-A4T3A-EUR",
+          "edizione": "Standard, Deluxe, Imbir",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-04-04",
+          "editore": "Gearbox",
+          "barcode": [
+            "5060760887223",
+            "5060760887261"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-deluxe-imbir",
+          "regione": "US",
+          "cart_id": "LA-H-A4T3A-USA",
+          "edizione": "Standard, Deluxe, Imbir",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-04-04",
+          "editore": "Gearbox",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "monster-camp-xxl",
+  "titolo": "Monster Camp XXL",
+  "titolo_norm": "monster camp xxl",
+  "titoli_alt": [],
+  "editore": "Super Rare Games",
+  "edizioni": [
+    {
+      "id": "nsw1-double-pack-3200-deluxe-800",
+      "piattaforma": "nsw1",
+      "edizione": "Double Pack (3200), Deluxe (800)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Deluxe",
+          800
+        ],
+        [
+          "Double Pack",
+          3200
+        ]
+      ],
+      "numero_catalogo": "SuRG #107, DE#001",
+      "codice_nintendo": "A3HHB",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-double-pack-3200-deluxe-800",
+          "regione": "EU",
+          "cart_id": "LA-H-A3HHB-EUR",
+          "edizione": "Double Pack (3200), Deluxe (800)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-05-10",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #107, DE#001",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

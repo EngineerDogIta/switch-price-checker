@@ -1,0 +1,77 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "bass-pro-shops-the-strike",
+  "titolo": "Bass Pro Shops: The Strike",
+  "titolo_norm": "bass pro shops the strike",
+  "titoli_alt": [],
+  "editore": "Planet Entertainment",
+  "edizioni": [
+    {
+      "id": "nsw1-championship-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Bass Pro Shops: The Strike - Championship Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Bundle",
+      "codice_nintendo": "AMU5B",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 5,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 6,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 10,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-AMU5B-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-11-09",
+          "editore": "Planet Entertainment",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-bundle",
+          "regione": "EU",
+          "cart_id": "LA-H-AMU5B-EUR",
+          "edizione": "Standard, Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-12-14",
+          "editore": "Planet Entertainment",
+          "barcode": [
+            "0860777002689"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "the-last-kids-on-earth-and-the-staff-of-doom",
+  "titolo": "The Last Kids on Earth and the Staff of Doom",
+  "titolo_norm": "the last kids on earth and the staff of doom",
+  "titoli_alt": [],
+  "editore": "Outright Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "titolo": "The Last Kids on Earth and the Staff of Doom",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TheLastKidsOnEarthAndTheStaffOfDoom_enGB_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Last-Kids-on-Earth-and-the-Staff-of-Doom-1968443.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 7,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 27
+        },
+        {
+          "tipo": "permuta",
+          "valore": 10,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 27
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 15,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 27
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-06-04",
+          "editore": "Outright Games",
+          "barcode": [
+            "5060528034272"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

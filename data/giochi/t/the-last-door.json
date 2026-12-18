@@ -1,0 +1,58 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "the-last-door",
+  "titolo": "The Last Door",
+  "titolo_norm": "the last door",
+  "titoli_alt": [],
+  "editore": "Plug In Digital",
+  "edizioni": [
+    {
+      "id": "nsw1-complete-edition",
+      "piattaforma": "nsw1",
+      "titolo": "The Last Door - Complete Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_TheLastDoorCompleteEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-Last-Door-Complete-Edition-1559976.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 8,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 12,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 18,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-05-22",
+          "editore": "Plug In Digital",
+          "barcode": [
+            "8436016711111"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

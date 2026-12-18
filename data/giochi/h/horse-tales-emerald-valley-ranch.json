@@ -1,0 +1,92 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "horse-tales-emerald-valley-ranch",
+  "titolo": "Horse Tales: Emerald Valley Ranch",
+  "titolo_norm": "horse tales emerald valley ranch",
+  "titoli_alt": [],
+  "editore": "Microids",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Limited",
+      "codice_nintendo": "A22VA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_HorseTalesEmeraldValleyRanch_enGB_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Horse-Tales-Emerald-Valley-Ranch-2258794.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 8,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 13
+        },
+        {
+          "tipo": "permuta",
+          "valore": 12,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 13
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 18,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 13
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-limited",
+          "regione": "AUS",
+          "cart_id": "LA-H-A22VA-EUR",
+          "edizione": "Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-11-17",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-A22VA-EUR",
+          "edizione": "Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-11-10",
+          "editore": "Microids",
+          "barcode": [
+            "3760156489858"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-limited",
+          "regione": "US",
+          "cart_id": "LA-H-A22VA-USA",
+          "edizione": "Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-11-15",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

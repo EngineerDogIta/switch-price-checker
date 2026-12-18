@@ -1,0 +1,120 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "among-us",
+  "titolo": "Among Us",
+  "titolo_norm": "among us",
+  "titoli_alt": [],
+  "editore": "Maximum Games",
+  "edizioni": [
+    {
+      "id": "nsw1-crewmate-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Among Us: Crewmate Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Imposter, Ejected",
+      "codice_nintendo": "A2NAB",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 15,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 20,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 2
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 30,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-A2NAB-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-12-14",
+          "editore": "Maximum Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-imposter-ejected",
+          "regione": "EU",
+          "cart_id": "LA-H-A2NAB-EUR",
+          "edizione": "Standard, Imposter, Ejected",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-12-14",
+          "editore": "Maximum Games",
+          "barcode": [
+            "0814290017354",
+            "5016488138192"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard",
+          "regione": "JP",
+          "cart_id": "LA-H-A2NAB-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-12-16",
+          "editore": "H2 Interactive",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "kor-standard",
+          "regione": "KOR",
+          "cart_id": "LA-H-A2NAB-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-12-16",
+          "editore": "H2 Interactive",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-ejected",
+          "regione": "US",
+          "cart_id": "LA-H-A2NAB-USA",
+          "edizione": "Standard, Ejected",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-12-21",
+          "editore": "Maximum Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

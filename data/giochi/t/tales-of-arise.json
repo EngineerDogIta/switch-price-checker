@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "tales-of-arise",
+  "titolo": "Tales of ARISE",
+  "titolo_norm": "tales of arise",
+  "titoli_alt": [],
+  "editore": "Bandai Namco Entertainment",
+  "edizioni": [
+    {
+      "id": "nsw2-beyond-the-dawn-edition",
+      "piattaforma": "nsw2",
+      "titolo": "Tales of ARISE - Beyond the Dawn Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/talesofarisebeyondthedawnedition/1x1_TalesOfAriseBeyondTheDawnEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Tales-of-ARISE-Beyond-the-Dawn-Edition-3083326.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 20,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 26,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 2
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 40,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-05-22",
+          "editore": "Bandai Namco Entertainment",
+          "barcode": [
+            "3391892041460",
+            "3391892041477"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

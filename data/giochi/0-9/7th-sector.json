@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "7th-sector",
+  "titolo": "7th Sector",
+  "titolo_norm": "7th sector",
+  "titoli_alt": [],
+  "editore": "Sometimes You",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Limited (2500), Special Limited (1500)",
+      "codice_nintendo": "ATZCB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_7thSector_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/7th-Sector-1710929.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 15,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 21,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 32,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-limited-2500-special-limited-150",
+          "regione": "EU",
+          "cart_id": "LA-H-ATZCB-EUR",
+          "edizione": "Limited (2500), Special Limited (1500)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-01-31",
+          "editore": "Strictly Limited Games",
+          "barcode": [
+            "4260650743993"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

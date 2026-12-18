@@ -1,0 +1,115 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "farming-simulator",
+  "titolo": "Farming Simulator",
+  "titolo_norm": "farming simulator",
+  "titoli_alt": [],
+  "editore": "Focus Home Interactive",
+  "edizioni": [
+    {
+      "id": "nsw1-nintendo-switch-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Farming Simulator - Nintendo Switch Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "AESEA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-AESEA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2017-11-07",
+          "editore": "Focus Home Interactive",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-AESEA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2017-11-07",
+          "editore": "Focus Home Interactive",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-AESEA-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2017-11-07",
+          "editore": "Focus Home Interactive",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "id": "nsw2-signature-edition",
+      "piattaforma": "nsw2",
+      "titolo": "Farming Simulator: Signature Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/farmingsimulatorsignatureedition/1x1_FarmingSimulatorSignatureEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Farming-Simulator-Signature-Edition-2933918.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 22,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 30,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 45,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-09",
+          "editore": "GIANTS Software",
+          "barcode": [
+            "4064635430041",
+            "4064635430058"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

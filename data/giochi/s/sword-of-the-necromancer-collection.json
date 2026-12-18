@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "sword-of-the-necromancer-collection",
+  "titolo": "Sword of the Necromancer Collection",
+  "titolo_norm": "sword of the necromancer collection",
+  "titoli_alt": [],
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Special",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-02-27",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

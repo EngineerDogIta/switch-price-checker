@@ -1,0 +1,63 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "new-n-tasty-oddword-abe-s-oddysee",
+  "titolo": "New ‘N’ Tasty! Oddword: Abe's Oddysee",
+  "titolo_norm": "new n tasty oddword abe s oddysee",
+  "titoli_alt": [],
+  "editore": "Microids",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Limited",
+      "codice_nintendo": "AVSYA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-standard-limited",
+          "regione": "AUS",
+          "cart_id": "LA-H-AVSYA-EUR",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-10-27",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-AVSYA-EUR",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-10-27",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-limited",
+          "regione": "US",
+          "cart_id": "LA-H-AVSYA-USA",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-10-27",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

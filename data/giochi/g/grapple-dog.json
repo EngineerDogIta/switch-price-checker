@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "grapple-dog",
+  "titolo": "Grapple Dog",
+  "titolo_norm": "grapple dog",
+  "titoli_alt": [],
+  "editore": "Super Rare Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-3750-collectors-1250",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (3750), Collectors (1250)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          1250
+        ],
+        [
+          "Standard",
+          3750
+        ]
+      ],
+      "numero_catalogo": "SuRG #079, CE #010",
+      "codice_nintendo": "A45KA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_GrappleDog_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Grapple-Dog-2164828.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-3750-collectors-1250",
+          "regione": "EU",
+          "cart_id": "LA-H-A45KA-EUR",
+          "edizione": "Standard (3750), Collectors (1250)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-10-27",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #079, CE #010",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

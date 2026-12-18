@@ -1,0 +1,59 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "saviors-of-sapphire-wings-stranger-of-sword-city-revisited",
+  "titolo": "Saviors of Sapphire Wings Stranger of Sword City Revisited",
+  "titolo_norm": "saviors of sapphire wings stranger of sword city revisited",
+  "titoli_alt": [],
+  "editore": "NIS America",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "titolo": "Saviors of Sapphire Wings  Stranger of Sword City Revisited",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SaviorsOfSapphireWingsStrangerOfSwordCityRevisited_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Saviors-of-Sapphire-Wings-Stranger-of-Sword-City-Revisited-1933149.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 49.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 71.19,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 71.19,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-03-19",
+          "editore": "NIS America",
+          "barcode": [
+            "0810023036555"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

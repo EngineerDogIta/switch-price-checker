@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "superliminal",
+  "titolo": "Superliminal",
+  "titolo_norm": "superliminal",
+  "titoli_alt": [],
+  "editore": "Pillow Castle",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-3000-steelbook-350-coll",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (3000), Steelbook (350), Collectors (850)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          850
+        ],
+        [
+          "Standard",
+          3000
+        ],
+        [
+          "Steelbook",
+          350
+        ]
+      ],
+      "numero_catalogo": "SuRG #068, CE #008",
+      "codice_nintendo": "AXNQA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Superliminal_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Superliminal-1742946.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-3000-steelbook-350-coll",
+          "regione": "EU",
+          "cart_id": "LA-H-AXNQA-EUR",
+          "edizione": "Standard (3000), Steelbook (350), Collectors (850)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-05-05",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #068, CE #008",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

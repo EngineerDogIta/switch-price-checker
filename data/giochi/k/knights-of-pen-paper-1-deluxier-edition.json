@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "knights-of-pen-paper-1-deluxier-edition",
+  "titolo": "Knights of Pen & Paper +1 Deluxier Edition",
+  "titolo_norm": "knights of pen paper 1 deluxier edition",
+  "titoli_alt": [],
+  "editore": "Super Rare Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-4000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (4000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          4000
+        ]
+      ],
+      "numero_catalogo": "SuRG #011",
+      "codice_nintendo": "ALH4A",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-4000",
+          "regione": "EU",
+          "cart_id": "LA-H-ALH4A-EUR",
+          "edizione": "Standard (4000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-01-31",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #011",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

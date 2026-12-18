@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "prinny-presents-nis-classics-volume-3",
+  "titolo": "Prinny Presents NIS Classics Volume 3",
+  "titolo_norm": "prinny presents nis classics volume 3",
+  "titoli_alt": [],
+  "editore": "NIS America",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Limited, Deluxe",
+      "codice_nintendo": "A69FA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-limited-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-A69FA-EUR",
+          "edizione": "Standard, Limited, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-09-02",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-limited-deluxe",
+          "regione": "US",
+          "cart_id": "LA-H-A69FA-USA",
+          "edizione": "Limited, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-08-30",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

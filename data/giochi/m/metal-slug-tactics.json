@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "metal-slug-tactics",
+  "titolo": "Metal Slug Tactics",
+  "titolo_norm": "metal slug tactics",
+  "titoli_alt": [],
+  "editore": "Dotemu",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Deluxe (600), Limited Collectors (1500)",
+      "codice_nintendo": "A499A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_MetalSlugTactics_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Metal-Slug-Tactics-2018254.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 24.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 36.53,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 36.53,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-deluxe-600-limited-coll",
+          "regione": "EU",
+          "cart_id": "LA-H-A499A-EUR",
+          "edizione": "Standard, Deluxe (600), Limited Collectors (1500)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-02-28",
+          "editore": "Pix'n Love",
+          "barcode": [
+            "3760415190075"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-commanding-offier",
+          "regione": "US",
+          "cart_id": "LA-H-A499A-USA",
+          "edizione": "Standard, Commanding Offier",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-04-30",
+          "editore": "Limited Run Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "reussir-code-de-la-route",
+  "titolo": "Réussir : Code de la Route",
+  "titolo_norm": "reussir code de la route",
+  "titoli_alt": [],
+  "editore": "Microids",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard (French), Nouvelle",
+      "codice_nintendo": "ATWNA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-french-nouvelle",
+          "regione": "EU",
+          "cart_id": "LA-H-ATWNA-EUR",
+          "edizione": "Standard (French), Nouvelle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-10-24",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

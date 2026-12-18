@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "renzo-racer",
+  "titolo": "Renzo Racer",
+  "titolo_norm": "renzo racer",
+  "titoli_alt": [],
+  "editore": "Joindots",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard (German)",
+      "codice_nintendo": "AZVZA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_RenzoRacer_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Renzo-Racer-1885537.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-german",
+          "regione": "EU",
+          "cart_id": "LA-H-AZVZA-EUR",
+          "edizione": "Standard (German)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-11-09",
+          "editore": "Markt+Technik",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

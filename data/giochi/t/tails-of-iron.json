@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "tails-of-iron",
+  "titolo": "Tails Of Iron",
+  "titolo_norm": "tails of iron",
+  "titoli_alt": [],
+  "editore": "CI Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TailsOfIron_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Tails-Of-Iron-2029347.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 16,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 9
+        },
+        {
+          "tipo": "permuta",
+          "valore": 23,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 9
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 35,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 9
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-09-17",
+          "editore": "CI Games",
+          "barcode": [
+            "5906961190949"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

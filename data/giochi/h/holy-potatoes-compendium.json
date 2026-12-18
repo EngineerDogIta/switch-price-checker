@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "holy-potatoes-compendium",
+  "titolo": "Holy Potatoes! Compendium",
+  "titolo_norm": "holy potatoes compendium",
+  "titoli_alt": [],
+  "editore": "Numskull Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Badge",
+      "codice_nintendo": "AXTAA",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 7,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 5
+        },
+        {
+          "tipo": "permuta",
+          "valore": 10,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 5
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 15,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 5
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-badge",
+          "regione": "EU",
+          "cart_id": "LA-H-AXTAA-EUR",
+          "edizione": "Standard, Badge",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-09-11",
+          "editore": "Numskull Games",
+          "barcode": [
+            "5056280417064"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

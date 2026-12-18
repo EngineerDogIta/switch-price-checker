@@ -96,7 +96,7 @@ export const EdizioneSchema = z
 
 export type Edizione = z.infer<typeof EdizioneSchema>;
 
-/** Livello 1: opera/gioco (`data/v2/giochi/<bucket>/<id>.json`). */
+/** Livello 1: opera/gioco (`data/giochi/<bucket>/<id>.json`). */
 export const GiocoSchema = z
   .object({
     $schema: z.string().optional(),
@@ -124,7 +124,7 @@ export const GiocoSchema = z
 
 export type Gioco = z.infer<typeof GiocoSchema>;
 
-/** Uscita regionale non ancora agganciata a nessun gioco (`data/v2/uscite_senza_gioco/`). */
+/** Uscita regionale non ancora agganciata a nessun gioco (`data/uscite_senza_gioco/`). */
 export const UscitaSenzaGiocoSchema = UscitaSchema.extend({
   titolo_origine: z.string().min(1).optional(),
   piattaforma_origine: PiattaformaSchema.optional(),

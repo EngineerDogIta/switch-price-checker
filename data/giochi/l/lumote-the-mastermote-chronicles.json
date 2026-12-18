@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "lumote-the-mastermote-chronicles",
+  "titolo": "Lumote: The Mastermote Chronicles",
+  "titolo_norm": "lumote the mastermote chronicles",
+  "titoli_alt": [],
+  "editore": "Wired Productions",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Wired Holiday Bundle",
+      "codice_nintendo": "AZNBA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_LumoteTheMastermoteChronicles_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Lumote-The-Mastermote-Chronicles-2194149.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 4,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 6,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 10,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-wired-holiday-bundle",
+          "regione": "EU",
+          "cart_id": "LA-H-AZNBA-EUR",
+          "edizione": "Standard, Wired Holiday Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-04-21",
+          "editore": "Wired Productions",
+          "barcode": [
+            "5060188673118"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

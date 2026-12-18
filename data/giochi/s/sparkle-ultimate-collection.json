@@ -1,0 +1,66 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "sparkle-ultimate-collection",
+  "titolo": "Sparkle Ultimate Collection",
+  "titolo_norm": "sparkle ultimate collection",
+  "titoli_alt": [],
+  "editore": "Forever Limited",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-limited-3000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard, Limited (3000)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Limited",
+          3000
+        ]
+      ],
+      "numero_catalogo": "FL #001",
+      "codice_nintendo": "A4BWA",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 10,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 14,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 22,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-limited-3000",
+          "regione": "EU",
+          "cart_id": "LA-H-A4BWA-EUR",
+          "edizione": "Standard, Limited (3000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-08-27",
+          "editore": "Forever Limited",
+          "numero_lp": "FL #001",
+          "barcode": [
+            "5903981698028"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

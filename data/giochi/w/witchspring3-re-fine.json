@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "witchspring3-re-fine",
+  "titolo": "WitchSpring3 [Re:Fine]",
+  "titolo_norm": "witchspring3 re fine",
+  "titoli_alt": [],
+  "editore": "Strictly Limited Games / ININ",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors (1300), Limited (2200), LE Plushie Bundle (300), CE Plushie Bundle (200)",
+      "codice_nintendo": "AZN8D",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-collectors-1300-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-AZN8D-EUR",
+          "edizione": "Standard, Collectors (1300), Limited (2200), LE Plushie Bundle (300), CE Plushie Bundle (200)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-08-13",
+          "editore": "Strictly Limited Games / ININ",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-AZN8D-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-08-13",
+          "editore": "ININ",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

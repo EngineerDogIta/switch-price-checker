@@ -22,7 +22,7 @@ import {
 
 export interface OpzioniVerifica {
   radiceRepo: string;
-  dirV2?: string;
+  dirDati?: string;
   dirOut?: string;
   percorsoAppJs?: string;
   percorsoTemplate?: string;
@@ -41,24 +41,27 @@ export function eseguiVerifica(opz: OpzioniVerifica): {
   righePayload: number;
 } {
   const radice = opz.radiceRepo;
-  const dirV2 = opz.dirV2 ?? path.join(radice, "data", "v2");
+  const dirDati = opz.dirDati ?? path.join(radice, "data");
   const dirOut = opz.dirOut ?? path.join(radice, "dist");
   const percorsoAppJs =
-    opz.percorsoAppJs ?? path.join(radice, "pipeline", "app", "app.js");
+    opz.percorsoAppJs ?? path.join(radice, "app", "app.js");
   const percorsoTemplate =
     opz.percorsoTemplate ?? path.join(radice, "app", "template.html");
   const dirSchema = opz.dirSchema ?? path.join(radice, "schema");
 
   // 1. Verifica riferimenti.json
-  const pathRif = path.join(dirV2, "riferimenti.json");
+  const pathRif = path.join(dirDati, "riferimenti.json");
   if (!fs.existsSync(pathRif)) fallisci(`manca ${pathRif}`);
   const rifParsed = RiferimentiSchema.safeParse(leggiJson(pathRif));
   if (!rifParsed.success) fallisci(`riferimenti.json non valido: ${rifParsed.error.message}`);
   const rif = rifParsed.data;
+  if (rif.$schema !== undefined && rif.$schema !== "../schema/riferimenti.schema.json") {
+    fallisci(`riferimenti.json: $schema '${rif.$schema}' atteso '../schema/riferimenti.schema.json'`);
+  }
   const fontiValide = new Set(Object.keys(rif.fonti));
 
-  // 2. Verifica giochi sharded (data/v2/giochi/<bucket>/<id>.json)
-  const dirGiochi = path.join(dirV2, "giochi");
+  // 2. Verifica giochi sharded (data/giochi/<bucket>/<id>.json)
+  const dirGiochi = path.join(dirDati, "giochi");
   const filesGiochi = leggiGiochiShardedGrezzi(dirGiochi);
   const giochiValidi: Gioco[] = [];
   const idGiochi = new Set<string>();
@@ -70,6 +73,9 @@ export function eseguiVerifica(opz: OpzioniVerifica): {
       fallisci(`${f.percorso}: schema gioco non valido: ${parsed.error.message}`);
     }
     const g = parsed.data;
+    if (g.$schema !== undefined && g.$schema !== "../../../schema/gioco.schema.json") {
+      fallisci(`${f.percorso}: $schema '${g.$schema}' atteso '../../../schema/gioco.schema.json'`);
+    }
     if (f.nomeFileSenzaEst !== g.id) {
       fallisci(`${f.percorso}: nome file '${f.nomeFileSenzaEst}' diverso da id '${g.id}'`);
     }
@@ -103,10 +109,18 @@ export function eseguiVerifica(opz: OpzioniVerifica): {
   }
 
   // 3. Verifica uscite_senza_gioco
-  for (const p of elencaFileJsonRicorsivo(path.join(dirV2, "uscite_senza_gioco"))) {
+  for (const p of elencaFileJsonRicorsivo(path.join(dirDati, "uscite_senza_gioco"))) {
     const parsed = UsciteSenzaGiocoFileSchema.safeParse(leggiJson(p));
     if (!parsed.success) {
       fallisci(`${p}: schema uscite_senza_gioco non valido: ${parsed.error.message}`);
+    }
+    if (
+      parsed.data.$schema !== undefined &&
+      parsed.data.$schema !== "../../schema/uscite-senza-gioco.schema.json"
+    ) {
+      fallisci(
+        `${p}: $schema '${parsed.data.$schema}' atteso '../../schema/uscite-senza-gioco.schema.json'`,
+      );
     }
     const idUscite = new Set<string>();
     for (const u of parsed.data.uscite) {
@@ -141,8 +155,8 @@ export function eseguiVerifica(opz: OpzioniVerifica): {
     }
   }
 
-  // 5. Verifica payload data/v2/catalogo.json
-  const pathCatalogo = path.join(dirV2, "catalogo.json");
+  // 5. Verifica payload data/catalogo.json
+  const pathCatalogo = path.join(dirDati, "catalogo.json");
   if (!fs.existsSync(pathCatalogo)) fallisci(`manca ${pathCatalogo}: esegui 'npm run esporta'`);
   const catParsed = PayloadAppSchema.safeParse(leggiJson(pathCatalogo));
   if (!catParsed.success) fallisci(`catalogo.json non valido: ${catParsed.error.message}`);
@@ -229,7 +243,7 @@ export function eseguiVerifica(opz: OpzioniVerifica): {
   const appJsSrc = fs.readFileSync(percorsoAppJs, "utf8");
   const vietateApp = trovaParoleVietateNelSorgente(appJsSrc);
   if (vietateApp.length > 0) {
-    fallisci(`pipeline/app/app.js contiene parole vietate: ${vietateApp.join(", ")}`);
+    fallisci(`app/app.js contiene parole vietate: ${vietateApp.join(", ")}`);
   }
   if (fs.existsSync(percorsoTemplate)) {
     const tplSrc = fs.readFileSync(percorsoTemplate, "utf8");

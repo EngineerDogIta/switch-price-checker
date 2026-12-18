@@ -1,0 +1,77 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "suikoden-i-ii-remaster-gate-rune-and-dunan-unification-wars",
+  "titolo": "Suikoden I & II Remaster Gate Rune and Dunan Unification Wars",
+  "titolo_norm": "suikoden i ii remaster gate rune and dunan unification wars",
+  "titoli_alt": [],
+  "editore": "Konami",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Day One",
+      "codice_nintendo": "A7A5A",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-day-one",
+          "regione": "AUS",
+          "cart_id": "LA-H-A7A5A-EUR",
+          "edizione": "Day One",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-03-06",
+          "editore": "Konami",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-day-one",
+          "regione": "EU",
+          "cart_id": "LA-H-A7A5A-EUR",
+          "edizione": "Day One",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-03-06",
+          "editore": "Konami",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard",
+          "regione": "JP",
+          "cart_id": "LA-H-A7A5A-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-03-06",
+          "editore": "Konami",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-day-one",
+          "regione": "US",
+          "cart_id": "LA-H-A7A5A-USA",
+          "edizione": "Day One",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-03-06",
+          "editore": "Konami",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

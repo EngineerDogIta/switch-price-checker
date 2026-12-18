@@ -1,0 +1,68 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "grapple-dogs-cosmic-canines",
+  "titolo": "Grapple Dogs: Cosmic Canines",
+  "titolo_norm": "grapple dogs cosmic canines",
+  "titoli_alt": [],
+  "editore": "Super Rare Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-3000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (3000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          3000
+        ]
+      ],
+      "numero_catalogo": "SuRG #149",
+      "codice_nintendo": "BHKUA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_GrappleDogsCosmicCanines_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Grapple-Dogs-Cosmic-Canines-2651391.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 16,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 23,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 35,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-3000",
+          "regione": "EU",
+          "cart_id": "LA-H-BHKUA-EUR",
+          "edizione": "Standard (3000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-05-06",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #149",
+          "barcode": [
+            "0659048990875"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

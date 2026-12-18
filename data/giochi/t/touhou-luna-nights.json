@@ -1,0 +1,90 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "touhou-luna-nights",
+  "titolo": "Touhou Luna Nights",
+  "titolo_norm": "touhou luna nights",
+  "titoli_alt": [],
+  "editore": "Alliance Arts",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Steelbook, 5-Year Anniversary Limited",
+      "codice_nintendo": "AZYKA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_TouhouLunaNights_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Touhou-Luna-Nights-1894644.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 14.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 39.27,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 39.27,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-steelbook-5-year-annive",
+          "regione": "EU",
+          "cart_id": "LA-H-AZYKA-EUR",
+          "edizione": "Standard, Steelbook, 5-Year Anniversary Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-07-25",
+          "editore": "Selecta Play",
+          "barcode": [
+            "8424365727150"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard",
+          "regione": "JP",
+          "cart_id": "LA-H-AZYKA-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-01-25",
+          "editore": "Playism",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-steelbook-5-year-annive",
+          "regione": "US",
+          "cart_id": "LA-H-AZYKA-USA",
+          "edizione": "Standard, Steelbook, 5-Year Anniversary Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-08-15",
+          "editore": "Selecta Play",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

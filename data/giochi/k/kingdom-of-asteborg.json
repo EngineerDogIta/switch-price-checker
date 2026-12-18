@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "kingdom-of-asteborg",
+  "titolo": "Kingdom of Asteborg",
+  "titolo_norm": "kingdom of asteborg",
+  "titoli_alt": [],
+  "editore": "PixelHeart",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-3000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (3000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          3000
+        ]
+      ],
+      "numero_catalogo": "PXH #15",
+      "codice_nintendo": "BHXEA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kingdomofasteborg/1x1_KingdomOfAsteborg_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Kingdom-of-Asteborg-2738876.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-3000",
+          "regione": "EU",
+          "cart_id": "LA-H-BHXEA-EUR",
+          "edizione": "Standard (3000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-12-20",
+          "editore": "Pixelheart",
+          "numero_lp": "PXH #15",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

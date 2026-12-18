@@ -1,8 +1,7 @@
 const DATI = JSON.parse(document.getElementById("dati").textContent);
 const GIOCHI = DATI.righe;
-const ANCORE = DATI.ancore || {};
-const TOLLERANZA = ANCORE.tolleranza != null ? ANCORE.tolleranza : 0.15;
-const SOGLIA_EUR = ANCORE.soglia_eur != null ? ANCORE.soglia_eur : 5.0;
+const SOGLIE = DATI.soglie || {};
+const SOGLIA_EUR = SOGLIE.soglia_eur != null ? SOGLIE.soglia_eur : 5.0;
 const FORMATI = ["ean_13", "ean_8", "upc_a", "upc_e", "qr_code"];
 /* Il confronto col prezzo che si ha in mano e' stato RIMOSSO — campo, blocco dello
    scarto e salvataggio nello storico. Tornera' in una forma DIVERSa: un prezzo
@@ -33,7 +32,7 @@ function giocoDaBarcode(ean) {
   const punteggio = (g) => ((g.cart_id || g.codice_gioco) ? 8 : 0)
     + ((g.listini || []).length ? 4 : 0)
     + ((g.statistiche || []).length ? 2 : 0)
-    + (g.ancora != null ? 2 : 0);
+    + ((g.listini || []).some((l) => l.tipo === "listino_fisico") ? 2 : 0);
   return righe.slice().sort((a, b) => punteggio(b) - punteggio(a)
     || (a.piattaforma === "nsw1" ? -1 : 1) - (b.piattaforma === "nsw1" ? -1 : 1))[0];
 }
@@ -100,14 +99,22 @@ function scriviStorico(voci) {
 }
 function registraStorico(g) {
   /* La voce e' la CARTUCCIA VISTA: identita', titolo, piattaforma, cifra di
-     riferimento (il listino della cartuccia, un dato del catalogo) e la data. Il
-     prezzo digitato e lo scarto non esistono piu': il confronto e' stato rimosso. */
+     riferimento (listino cartuccia o minimo acquistabile) e la data. */
   if (!CON_MEMORIA || !g) return leggiStorico();
+  const fisico = (g.listini || []).find((l) => l.tipo === "listino_fisico");
+  const minAcq = fisico ? null : minimoAcquistabile(g);
+  const valutaRif = fisico ? (fisico.valuta || "EUR") : (minAcq ? minAcq.valuta : "EUR");
+  let riferimento = fisico ? fisico.valore : (minAcq ? minAcq.valore : null);
+  if (riferimento != null && valutaRif !== "EUR") {
+    riferimento = CAMBI[valutaRif] && CAMBI[valutaRif].tasso
+      ? Math.round(riferimento * CAMBI[valutaRif].tasso * 100) / 100
+      : null;
+  }
   const voce = {
     id: g.id,
     titolo: g.titolo,
     piattaforma: g.piattaforma,
-    ancora: g.ancora,
+    ancora: riferimento,
     quando: new Date().toISOString().slice(0, 10),
   };
   const voci = [voce].concat(leggiStorico().filter((x) => x.id !== g.id)).slice(0, MAX_STORICO);
@@ -572,7 +579,7 @@ function renderRisultato(g, prezzo, registra) {
     return;
   }
   const note = [];
-  if (g.ancora_incerta) note.push("i listini divergono molto: riferimento poco affidabile.");
+  if (g.listino_incerto || g.ancora_incerta) note.push("i listini divergono molto: riferimento poco affidabile.");
   /* L'ORDINE DELLA SCHEDA, in una riga: prima QUALE gioco e' (intestazione, col badge
      di regione quando non e' europea), poi il PREZZO — che non e' dentro alcun
      `<details>`, perche' l'app nasce per quello — poi le CARATTERISTICHE (che portano
@@ -903,7 +910,9 @@ function mostraLista(q) {
       : "";
     const coda = listino
       ? `<span class="cifra">${importo(listino)}<span class="fonte-mini">${listino.natura}</span>${codaMin}</span>`
-      : `<span class="cifra vuota">—</span>`;
+      : (minAcq
+        ? `<span class="cifra">${importo(minAcq)}<span class="fonte-mini">${minAcq.etichetta}</span></span>`
+        : `<span class="cifra vuota">—</span>`);
     /* La parte che distingue resta in coda al titolo e prende un peso diverso:
        cosi' l'occhio cade sulla parola che cambia, non sul prefisso ripetuto. */
     /* Il suffisso che distingue le edizioni NON deve essere troncabile: stava dentro
@@ -1163,6 +1172,11 @@ const ETICHETTE_FONTE = {
   cex_it: "CeX Italia",
   cex_uk: "CeX Regno Unito",
   vinted_switch_deals: "Vinted",
+  manuale_prezzo: "Prezzo segnalato",
+  manuale: "Correzione manuale",
+  nswitch_db: "nswitch-db",
+  cataloghi: "Cataloghi",
+  nscollectors: "r/NSCollectors",
   "media dei listini": "media dei listini",
 };
 function fonteLeggibile(f) {
@@ -1565,23 +1579,14 @@ function riferimentiPrezzo(g) {
      basso. Solo giochi con almeno un riferimento producono righe: se non c'e'
      nulla, si restituisce un elenco vuoto e la scheda lo dice in una riga. */
   const righe = [];
-  if (g.ancora != null) {
-    /* L'etichetta e la fonte della riga del listino: con un listino FISICO la riga
-       e' quella della cartuccia (l'app e' solo versioni fisiche). Il campo che
-       distingue e' `tipo`, non `fisico`. */
-    const fisici = (g.listini || []).filter((l) => l.tipo === "listino_fisico");
-    const date = (g.listini || []).map((l) => l.data_lettura).filter(Boolean).sort();
+  const fisici = (g.listini || []).filter((l) => l.tipo === "listino_fisico");
+  if (fisici.length) {
+    const date = fisici.map((l) => l.data_lettura).filter(Boolean).sort();
     righe.push({
-      /* L'etichetta dice la NATURA del numero, mai il nome dello strumento che l'ha
-         raccolto: «Listino cartuccia» per il prezzo della scatola, «Listino digitale»
-         per quello dell'eShop. Un listino senza fisico e senza digitale e' un listino
-         generico, e si dice «Listino». */
-      etichetta: fisici.length ? "Listino cartuccia"
-        : ((g.listini || []).some((l) => l.tipo === "listino_digitale") ? "Listino digitale" : "Listino"),
-      valore: fisici.length ? fisici[0].valore : g.ancora,
-      valuta: fisici.length ? (fisici[0].valuta || "EUR") : (g.ancora_valuta || "EUR"),
-      fonte: fisici.length ? fonteLeggibile(fisici[0].fonte)
-        : ((g.listini || []).length === 1 ? fonteLeggibile(g.listini[0].fonte) : "media dei listini"),
+      etichetta: "Listino cartuccia",
+      valore: fisici[0].valore,
+      valuta: fisici[0].valuta || "EUR",
+      fonte: fonteLeggibile(fisici[0].fonte),
       data: date.length ? date[date.length - 1] : "",
       tipo: "listino",
     });

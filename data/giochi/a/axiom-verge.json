@@ -1,0 +1,92 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "axiom-verge",
+  "titolo": "Axiom Verge",
+  "titolo_norm": "axiom verge",
+  "titoli_alt": [],
+  "editore": "Thomas Happ Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Multiverse",
+      "codice_nintendo": "AEJQB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/wii_u_download_software_3/SQ_WiiUDS_AxiomVerge_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Axiom-Verge-1288505.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 8,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 8
+        },
+        {
+          "tipo": "permuta",
+          "valore": 12,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 8
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 18,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 8
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-multiverse",
+          "regione": "AUS",
+          "cart_id": "LA-H-AEJQB-EUR",
+          "edizione": "Standard, Multiverse",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-01-26",
+          "editore": "BadLand Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-multiverse",
+          "regione": "EU",
+          "cart_id": "LA-H-AEJQB-EUR",
+          "edizione": "Standard, Multiverse",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-01-26",
+          "editore": "BadLand Games",
+          "barcode": [
+            "8436566140966"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-multiverse",
+          "regione": "US",
+          "cart_id": "LA-H-AEJQB-USA",
+          "edizione": "Standard, Multiverse",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2017-11-21",
+          "editore": "BadLand Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

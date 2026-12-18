@@ -13,12 +13,13 @@ import { eseguiVerifica } from "../src/verifica.js";
 
 function caricaRiferimentiBase(): Riferimenti {
   return RiferimentiSchema.parse(
-    leggiJson(path.join(RADICE_REPO, "data", "v2", "riferimenti.json")),
+    leggiJson(path.join(RADICE_REPO, "data", "riferimenti.json")),
   );
 }
 
 function giocoMultiValuta(): Gioco {
   return {
+    $schema: "../../../schema/gioco.schema.json",
     id: "metroid-prime-remastered",
     titolo: "Metroid Prime Remastered",
     titolo_norm: "metroid prime remastered",
@@ -108,25 +109,26 @@ describe("Esportazione, build idempotente, gate e vocabolario", () => {
     expect(contanti?.valore).toBe(15);
   });
 
-  it("build e' idempotente e supera eseguiVerifica completo in sandbox temporanea", () => {
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "spc-v2-build-"));
+  it("build e' idempotente, supera eseguiVerifica e rifiuta $schema o SW manomessi", () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "spc-build-"));
     try {
-      const dirV2 = path.join(tmp, "data", "v2");
+      const dirDati = path.join(tmp, "data");
       const dirOut = path.join(tmp, "dist");
       const rif = caricaRiferimentiBase();
       const gioco = giocoMultiValuta();
-      scriviJsonCanonico(path.join(dirV2, "riferimenti.json"), rif);
-      scriviJsonCanonico(path.join(dirV2, "giochi", "m", `${gioco.id}.json`), gioco);
-      scriviJsonCanonico(path.join(dirV2, "uscite_senza_gioco", "uscite.json"), {
+      scriviJsonCanonico(path.join(dirDati, "riferimenti.json"), rif);
+      scriviJsonCanonico(path.join(dirDati, "giochi", "m", `${gioco.id}.json`), gioco);
+      scriviJsonCanonico(path.join(dirDati, "uscite_senza_gioco", "uscite.json"), {
+        $schema: "../../schema/uscite-senza-gioco.schema.json",
         uscite: [],
       });
 
       const payload = costruisciPayload([gioco], rif, new Date("2026-12-18T10:00:00Z"));
-      scriviJsonCanonico(path.join(dirV2, "catalogo.json"), payload, 1);
+      scriviJsonCanonico(path.join(dirDati, "catalogo.json"), payload, 1);
 
       const b1 = costruisciApp({
         radiceRepo: RADICE_REPO,
-        percorsoPayload: path.join(dirV2, "catalogo.json"),
+        percorsoPayload: path.join(dirDati, "catalogo.json"),
         dirOut,
       });
       const h1Html = createHash("sha256").update(fs.readFileSync(b1.percorsoHtml)).digest("hex");
@@ -134,7 +136,7 @@ describe("Esportazione, build idempotente, gate e vocabolario", () => {
 
       const b2 = costruisciApp({
         radiceRepo: RADICE_REPO,
-        percorsoPayload: path.join(dirV2, "catalogo.json"),
+        percorsoPayload: path.join(dirDati, "catalogo.json"),
         dirOut,
       });
       const h2Html = createHash("sha256").update(fs.readFileSync(b2.percorsoHtml)).digest("hex");
@@ -143,20 +145,27 @@ describe("Esportazione, build idempotente, gate e vocabolario", () => {
       expect(h1Html).toBe(h2Html);
       expect(h1Sw).toBe(h2Sw);
 
-      const esito = eseguiVerifica({ radiceRepo: RADICE_REPO, dirV2, dirOut });
+      const esito = eseguiVerifica({ radiceRepo: RADICE_REPO, dirDati, dirOut });
       expect(esito.giochi).toBe(1);
       expect(esito.righePayload).toBe(1);
 
       // Verifica che una manomissione di dist/sw.js faccia fallire il gate
+      const swOriginale = fs.readFileSync(b2.percorsoSw, "utf8");
       fs.writeFileSync(b2.percorsoSw, 'const CACHE = "switch-prezzi-00000000";\n', "utf8");
-      expect(() => eseguiVerifica({ radiceRepo: RADICE_REPO, dirV2, dirOut })).toThrow(/GATE FAIL/);
+      expect(() => eseguiVerifica({ radiceRepo: RADICE_REPO, dirDati, dirOut })).toThrow(/GATE FAIL/);
+      fs.writeFileSync(b2.percorsoSw, swOriginale, "utf8");
+
+      // Verifica che un percorso $schema errato faccia fallire il gate
+      const giocoSchemaErrato = { ...gioco, $schema: "../../../../schema/gioco.schema.json" };
+      scriviJsonCanonico(path.join(dirDati, "giochi", "m", `${gioco.id}.json`), giocoSchemaErrato);
+      expect(() => eseguiVerifica({ radiceRepo: RADICE_REPO, dirDati, dirOut })).toThrow(/GATE FAIL/);
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }
   });
 
   it("rifiuta payload contenenti '</script>'", () => {
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "spc-v2-xss-"));
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "spc-xss-"));
     try {
       const cat = {
         generato: "2026-12-18T10:00:00",
@@ -208,8 +217,8 @@ describe("Esportazione, build idempotente, gate e vocabolario", () => {
     }
   });
 
-  it("pipeline/app/app.js rispetta il vocabolario non giudicante e senzaCommenti preserva template annidati", () => {
-    const js = fs.readFileSync(path.join(RADICE_REPO, "pipeline", "app", "app.js"), "utf8");
+  it("app/app.js rispetta il vocabolario non giudicante e senzaCommenti preserva template annidati", () => {
+    const js = fs.readFileSync(path.join(RADICE_REPO, "app", "app.js"), "utf8");
     expect(trovaParoleVietateNelSorgente(js)).toEqual([]);
     const campione = "const a = `ciao ${x ? `<b>// non commento</b>` : ''}`;\n// commento con conviene\nconst b = 1;";
     const pulito = senzaCommenti(campione);

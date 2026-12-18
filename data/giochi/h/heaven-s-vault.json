@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "heaven-s-vault",
+  "titolo": "Heaven's Vault",
+  "titolo_norm": "heaven s vault",
+  "titoli_alt": [],
+  "editore": "inkle",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Limited (1900), Special Limited (900), Limited Book Bundle (100), Special Limited Book Bundle (100)",
+      "codice_nintendo": "AWCPA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_HeavensVault_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Heaven-s-Vault-1892235.html",
+      "prezzi": [
+        {
+          "tipo": "usato_negozio",
+          "valore": 15,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-limited-1900-special-limited-900",
+          "regione": "EU",
+          "cart_id": "LA-H-AWCPA-EUR",
+          "edizione": "Limited (1900), Special Limited (900), Limited Book Bundle (100), Special Limited Book Bundle (100)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-12-14",
+          "editore": "Strictly Limited Games",
+          "barcode": [
+            "4260650744693"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

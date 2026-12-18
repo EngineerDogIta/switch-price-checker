@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "heaven-s-machine",
+  "titolo": "Heaven's Machine",
+  "titolo_norm": "heaven s machine",
+  "titoli_alt": [],
+  "editore": "Super Rare Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione": "Standard",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Shorts #001",
+      "codice_nintendo": "A45JA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-A45JA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-11-11",
+          "editore": "Super Rare Games",
+          "numero_lp": "Shorts #001",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

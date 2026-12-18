@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "breaker-s-collection",
+  "titolo": "Breaker's Collection",
+  "titolo_norm": "breaker s collection",
+  "titoli_alt": [],
+  "editore": "Strictly Limited Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Collectors (3000), Limited (4000)",
+      "codice_nintendo": "ABYNA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-collectors-3000-limited-4000",
+          "regione": "EU",
+          "cart_id": "LA-H-ABYNA-EUR",
+          "edizione": "Collectors (3000), Limited (4000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-03-21",
+          "editore": "Strictly Limited Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

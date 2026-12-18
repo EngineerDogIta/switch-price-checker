@@ -1,0 +1,78 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "space-invaders-forever",
+  "titolo": "Space Invaders Forever",
+  "titolo_norm": "space invaders forever",
+  "titoli_alt": [],
+  "editore": "ININ Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Special",
+      "codice_nintendo": "AZHCA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SpaceInvadersForever_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Space-Invaders-Forever-1890458.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 9,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 22
+        },
+        {
+          "tipo": "permuta",
+          "valore": 13,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 22
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 20,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 22
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-special",
+          "regione": "EU",
+          "cart_id": "LA-H-AZHCA-EUR",
+          "edizione": "Standard, Special",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-12-11",
+          "editore": "ININ",
+          "barcode": [
+            "4260650740824"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-special",
+          "regione": "US",
+          "cart_id": "LA-H-AZHCA-USA",
+          "edizione": "Standard, Special",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-12-16",
+          "editore": "ININ",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

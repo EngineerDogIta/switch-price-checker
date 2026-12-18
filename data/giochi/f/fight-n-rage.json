@@ -1,0 +1,66 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "fight-n-rage",
+  "titolo": "Fight'N Rage",
+  "titolo_norm": "fight n rage",
+  "titoli_alt": [],
+  "editore": "BlitWorks",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, 5Th Anniversary Limited",
+      "codice_nintendo": "AUMJA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_FightNRage_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Fight-N-Rage-1647851.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-5th-anniversary-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-AUMJA-EUR",
+          "edizione": "Standard, 5Th Anniversary Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-07-28",
+          "editore": "Selecta Play",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-AUMJA-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-04-20",
+          "editore": "Limited Run Games",
+          "numero_lp": "LRG #093",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-usa1",
+          "regione": "US",
+          "cart_id": "LA-H-AUMJA-USA1",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-07-28",
+          "editore": "Selecta Play",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

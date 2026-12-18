@@ -1,0 +1,68 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "blazing-beaks",
+  "titolo": "Blazing Beaks",
+  "titolo_norm": "blazing beaks",
+  "titoli_alt": [],
+  "editore": "Untold Tales",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-2900",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (2900)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          2900
+        ]
+      ],
+      "numero_catalogo": "RAG #033",
+      "codice_nintendo": "ATXQB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_BlazingBeaks_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Blazing-Beaks-1549773.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 9,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 13,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 20,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-2900",
+          "regione": "EU",
+          "cart_id": "LA-H-ATXQB-EUR",
+          "edizione": "Standard (2900)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-04-13",
+          "editore": "Red Art Games",
+          "numero_lp": "RAG #033",
+          "barcode": [
+            "3760328370304"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

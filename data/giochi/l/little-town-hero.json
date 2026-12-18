@@ -1,0 +1,90 @@
+{
+  "$schema": "../../../schema/gioco.schema.json",
+  "id": "little-town-hero",
+  "titolo": "Little Town Hero",
+  "titolo_norm": "little town hero",
+  "titoli_alt": [],
+  "editore": "GAME FREAK",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Big Idea",
+      "codice_nintendo": "AVDLC",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_LittleTownHero_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Little-Town-Hero-1497086.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 7,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 10,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 15,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-big-idea",
+          "regione": "AUS",
+          "cart_id": "LA-H-AVDLC-EUR",
+          "edizione": "Standard, Big Idea",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-07-10",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-big-idea",
+          "regione": "EU",
+          "cart_id": "LA-H-AVDLC-EUR",
+          "edizione": "Standard, Big Idea",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-06-26",
+          "editore": "NIS America",
+          "barcode": [
+            "0810023035220",
+            "0810023035275"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-big-idea",
+          "regione": "US",
+          "cart_id": "LA-H-AVDLC-USA",
+          "edizione": "Standard, Big Idea",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-06-23",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}
