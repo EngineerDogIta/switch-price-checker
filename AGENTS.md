@@ -45,8 +45,10 @@ giudicante.
 - `data/modifiche/` è **archivio storico**: la pipeline non legge quella cartella e il suo
   contenuto non entra nel catalogo.
 - `data/catalogo.json` e `dist/` **non sono versionati**: vengono costruiti in locale per
-  verifiche o apertura da `file://`, e in CI da `.github/workflows/pages.yml` per GitHub Pages.
-  `dist/sw.js` riceve automaticamente un nome `CACHE` basato sull'hash SHA-256 degli asset.
+  verifiche o apertura da `file://`, e in CI da `.github/workflows/pages.yml` (`enablement: true`)
+  per GitHub Pages. `dist/sw.js` riceve automaticamente un nome `CACHE` basato sull'hash SHA-256
+  degli asset e adotta una strategia opzionale *network-first* sull'HTML e *cache-first* resiliente
+  sugli asset statici.
 
 ## Convenzioni
 

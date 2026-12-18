@@ -41,8 +41,10 @@ dichiara con un trattino lungo — `—` — invece di inventare una cifra.
 ## Come si usa
 
 1. **Apri l'app**: <https://EngineerDogIta.github.io/switch-price-checker/>
-   Dopo la prima apertura funziona in modalità aereo. Si può aggiungere alla schermata Home
-   (Safari: *Condividi → Aggiungi a Home*) e si comporta come un'app a sé.
+   Quando sei online scarica sempre l'ultima versione pubblicata su GitHub Pages (*network-first*
+   sull'HTML); dopo la prima apertura il Service Worker rende disponibile anche la consultazione
+   offline in negozio o in modalità aereo. Si può aggiungere alla schermata Home (Safari:
+   *Condividi → Aggiungi a Home*) e si comporta come un'app a sé.
 2. **Cerca un gioco** scrivendo una parte del titolo nel campo in alto: la lista si aggiorna mentre
    digiti e ogni riga mostra la cifra di testa e, se presente, il minimo in negozio.
 3. **Oppure scansiona**: *Scansiona* apre la fotocamera e legge l'EAN dal retro della scatola. Se il
@@ -81,7 +83,8 @@ dichiara con un trattino lungo — `—` — invece di inventare una cifra.
   Schema** in `schema/*.schema.json` per la verifica automatica anche nell'editor web di GitHub.
 - **Pipeline TypeScript / Node.js 22 (100% offline)**: genera il payload (`data/catalogo.json`),
   costruisce l'artefatto in `dist/` (con invalidazione automatica della cache del Service Worker
-  `dist/sw.js` tramite hash SHA-256 degli asset) ed esegue il gate di verifica (`verifica`).
+  `dist/sw.js` tramite hash SHA-256 degli asset, strategia *network-first* sull'HTML e *cache-first*
+  resiliente sugli asset statici) ed esegue il gate di verifica (`verifica`).
 - **Qualità e deploy**: suite **Vitest** (unit, schema, gate, contratti CI) + **Playwright** E2E su
   Chromium (`test.yml`). L'artefatto finale `dist/` viene costruito e pubblicato direttamente su
   GitHub Pages da `.github/workflows/pages.yml` — nessun HTML precompilato da 4,5 MB viene
