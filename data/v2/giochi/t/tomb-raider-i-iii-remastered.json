@@ -1,0 +1,170 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "tomb-raider-i-iii-remastered",
+  "titolo": "Tomb Raider I-III Remastered",
+  "titolo_norm": "tomb raider i iii remastered",
+  "titoli_alt": [],
+  "editore": "Aspyr",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Deluxe",
+      "codice_nintendo": "BDHRA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_TombRaider13Remastered_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Tomb-Raider-I-III-Remastered-2441188.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 17,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 23,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 35,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-deluxe",
+          "regione": "AUS",
+          "cart_id": "LA-H-BDHRA-EUR",
+          "edizione": "Standard, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-10-18",
+          "editore": "Aspyr",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-BDHRA-EUR",
+          "edizione": "Standard, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-10-18",
+          "editore": "Aspyr",
+          "barcode": [
+            "5056635609595",
+            "5056635609618"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-steelbook-collectors-de",
+          "regione": "US",
+          "cart_id": "LA-H-BDHRA-USA",
+          "edizione": "Standard, Steelbook, Collectors, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-10-18",
+          "editore": "Aspyr",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "id": "nsw2-standard",
+      "piattaforma": "nsw2",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Deluxe",
+      "codice_nintendo": "BDHRA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tombraideriiiiremastered/1x1_TombRaiderIIiiRemastered_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Tomb-Raider-I-III-Remastered-3049577.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 17,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 23,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 35,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-deluxe",
+          "regione": "AUS",
+          "cart_id": "LA-H-BDHRA-EUR",
+          "edizione": "Standard, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-10-18",
+          "editore": "Aspyr",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-BDHRA-EUR",
+          "edizione": "Standard, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-10-18",
+          "editore": "Aspyr",
+          "barcode": [
+            "5056635609595",
+            "5056635609618"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-steelbook-collectors-de",
+          "regione": "US",
+          "cart_id": "LA-H-BDHRA-USA",
+          "edizione": "Standard, Steelbook, Collectors, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-10-18",
+          "editore": "Aspyr",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

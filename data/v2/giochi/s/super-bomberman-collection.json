@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "super-bomberman-collection",
+  "titolo": "SUPER BOMBERMAN COLLECTION",
+  "titolo_norm": "super bomberman collection",
+  "titoli_alt": [],
+  "editore": "KONAMI",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/superbombermancollection/1x1_SuperBombermanCollection_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/SUPER-BOMBERMAN-COLLECTION-3016670.html",
+      "prezzi": [
+        {
+          "tipo": "listino_fisico",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-02-05",
+          "editore": "KONAMI",
+          "barcode": [
+            "0810156370090",
+            "3760328375187"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

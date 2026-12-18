@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "deponia-collection",
+  "titolo": "Deponia Collection",
+  "titolo_norm": "deponia collection",
+  "titoli_alt": [],
+  "editore": "Daedalic Entertainment",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-3000-collectors-1000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (3000), Collectors (1000)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          1000
+        ],
+        [
+          "Standard",
+          3000
+        ]
+      ],
+      "numero_catalogo": "SuRG #057, CE #006",
+      "codice_nintendo": "A5UPA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_DeponiaCollectionBundle_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Deponia-Collection-2199405.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-3000-collectors-1000",
+          "regione": "EU",
+          "cart_id": "LA-H-A5UPA-EUR",
+          "edizione": "Standard (3000), Collectors (1000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-09-16",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #057, CE #006",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

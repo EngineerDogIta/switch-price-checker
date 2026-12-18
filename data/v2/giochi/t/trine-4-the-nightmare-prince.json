@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "trine-4-the-nightmare-prince",
+  "titolo": "Trine 4: The Nightmare Prince",
+  "titolo_norm": "trine 4 the nightmare prince",
+  "titoli_alt": [],
+  "editore": "Frozenbyte",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Ultimate Collection",
+      "codice_nintendo": "ASCKA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Trine4TheNightmarePrince_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Trine-4-The-Nightmare-Prince-1628483.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 6,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 8,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 12,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-ultimate-collection",
+          "regione": "AUS",
+          "cart_id": "LA-H-ASCKA-EUR",
+          "edizione": "Standard, Ultimate Collection",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-10-08",
+          "editore": "Modus",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-ultimate-collection",
+          "regione": "EU",
+          "cart_id": "LA-H-ASCKA-EUR",
+          "edizione": "Standard, Ultimate Collection",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-10-08",
+          "editore": "Modus",
+          "barcode": [
+            "0814290014810",
+            "5016488133197"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-ultimate-collection",
+          "regione": "US",
+          "cart_id": "LA-H-ASCKA-USA",
+          "edizione": "Standard, Ultimate Collection",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-10-08",
+          "editore": "Modus",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

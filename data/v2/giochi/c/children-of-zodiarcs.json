@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "children-of-zodiarcs",
+  "titolo": "Children of Zodiarcs",
+  "titolo_norm": "children of zodiarcs",
+  "titoli_alt": [],
+  "editore": "Plug In Digital",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-2800",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (2800)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          2800
+        ]
+      ],
+      "numero_catalogo": "RAG #14",
+      "codice_nintendo": "APTNA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_ChildrenOfZodiarcs_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Children-of-Zodiarcs-1741383.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 9,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 12,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 18,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-2800",
+          "regione": "EU",
+          "cart_id": "LA-H-APTNA-EUR",
+          "edizione": "Standard (2800)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-12-23",
+          "editore": "Red Art Games",
+          "numero_lp": "RAG #14",
+          "barcode": [
+            "3760328370052",
+            "3770011615681"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

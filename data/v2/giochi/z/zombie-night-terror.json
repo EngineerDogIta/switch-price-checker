@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "zombie-night-terror",
+  "titolo": "Zombie Night Terror",
+  "titolo_norm": "zombie night terror",
+  "titoli_alt": [],
+  "editore": "Plug In Digital",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Deluxe",
+      "codice_nintendo": "AQYZA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_ZombieNightTerror_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Zombie-Night-Terror-1499719.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 9,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 13,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 20,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-AQYZA-EUR",
+          "edizione": "Standard, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-06-10",
+          "editore": "Tesura Games",
+          "barcode": [
+            "8436016711098"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

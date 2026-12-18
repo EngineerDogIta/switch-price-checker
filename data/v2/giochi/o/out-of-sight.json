@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "out-of-sight",
+  "titolo": "Out of Sight",
+  "titolo_norm": "out of sight",
+  "titoli_alt": [],
+  "editore": "The Gang Studio",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-2500-deluxe-1500",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (2500), Deluxe (1500)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Deluxe",
+          1500
+        ],
+        [
+          "Standard",
+          2500
+        ]
+      ],
+      "numero_catalogo": "SuRG #152",
+      "codice_nintendo": "BN2GB",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/outofsight/1x1_OutOfSight_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Out-of-Sight-2854744.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-2500-deluxe-1500",
+          "regione": "EU",
+          "cart_id": "LA-H-BN2GB-EUR",
+          "edizione": "Standard (2500), Deluxe (1500)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-07-13",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #152",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

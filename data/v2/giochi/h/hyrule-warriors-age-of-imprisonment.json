@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "hyrule-warriors-age-of-imprisonment",
+  "titolo": "Hyrule Warriors: Age of Imprisonment",
+  "titolo_norm": "hyrule warriors age of imprisonment",
+  "titoli_alt": [],
+  "editore": "Nintendo",
+  "edizioni": [
+    {
+      "id": "nsw2-standard",
+      "piattaforma": "nsw2",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hyrulewarriorsageofimprisonment/1x1_NSwitch2_HWAoI_GB_en_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Hyrule-Warriors-Age-of-Imprisonment-2789659.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 25,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 128
+        },
+        {
+          "tipo": "permuta",
+          "valore": 35,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 128
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 55,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 128
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-11-06",
+          "editore": "Nintendo",
+          "barcode": [
+            "0045496313500",
+            "0045496905934"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

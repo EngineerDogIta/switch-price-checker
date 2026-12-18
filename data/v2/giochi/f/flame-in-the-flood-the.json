@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "flame-in-the-flood-the",
+  "titolo": "Flame in the Flood, The",
+  "titolo_norm": "flame in the flood the",
+  "titoli_alt": [],
+  "editore": "Super Rare Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-5000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (5000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          5000
+        ]
+      ],
+      "numero_catalogo": "SuRG #002",
+      "codice_nintendo": "AFJVA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-5000",
+          "regione": "EU",
+          "cart_id": "LA-H-AFJVA-EUR",
+          "edizione": "Standard (5000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-04-27",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #002",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

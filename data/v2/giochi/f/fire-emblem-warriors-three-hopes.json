@@ -1,0 +1,144 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "fire-emblem-warriors-three-hopes",
+  "titolo": "Fire Emblem Warriors: Three Hopes",
+  "titolo_norm": "fire emblem warriors three hopes",
+  "titoli_alt": [],
+  "editore": "Nintendo",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Limited",
+      "codice_nintendo": "A3JMB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_FireEmblemWarriorsThreeHopes_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Fire-Emblem-Warriors-Three-Hopes-2169456.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 17,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 2
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 41.09,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 23,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 2
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 35,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "asi-standard",
+          "regione": "ASI",
+          "cart_id": "LA-H-A3JMB-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-06-24",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "aus-standard-limited",
+          "regione": "AUS",
+          "cart_id": "LA-H-A3JMB-EUR",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-06-24",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-A3JMB-EUR",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-06-24",
+          "editore": "Nintendo",
+          "barcode": [
+            "0045496429942",
+            "0045496429973",
+            "0045496597924"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "kor-standard",
+          "regione": "KOR",
+          "cart_id": "LA-H-A3JMB-KOR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-06-24",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-A3JMB-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-06-24",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

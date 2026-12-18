@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "highland-song-a",
+  "titolo": "Highland Song, A",
+  "titolo_norm": "highland song a",
+  "titoli_alt": [],
+  "editore": "Super Rare Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-3000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (3000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          3000
+        ]
+      ],
+      "numero_catalogo": "SuRG #130",
+      "codice_nintendo": "BATBA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-3000",
+          "regione": "EU",
+          "cart_id": "LA-H-BATBA-EUR",
+          "edizione": "Standard (3000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-06-10",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #130",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

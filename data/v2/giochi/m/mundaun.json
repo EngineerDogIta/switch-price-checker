@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "mundaun",
+  "titolo": "Mundaun",
+  "titolo_norm": "mundaun",
+  "titoli_alt": [],
+  "editore": "Annapurna Interactive",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-4000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (4000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          4000
+        ]
+      ],
+      "numero_catalogo": "SuRG #060",
+      "codice_nintendo": "AYYKA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Mundaun_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Mundaun-1977703.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-4000",
+          "regione": "EU",
+          "cart_id": "LA-H-AYYKA-EUR",
+          "edizione": "Standard (4000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-11-25",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #060",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

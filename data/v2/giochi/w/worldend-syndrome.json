@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "worldend-syndrome",
+  "titolo": "WORLDEND SYNDROME",
+  "titolo_norm": "worldend syndrome",
+  "titoli_alt": [],
+  "editore": "PQube",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Day One",
+      "codice_nintendo": "AK7RD",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_WorldendSyndrome_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/WORLDEND-SYNDROME-1565439.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 16,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 21,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 32,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-day-one",
+          "regione": "EU",
+          "cart_id": "LA-H-AK7RD-EUR",
+          "edizione": "Standard, Day One",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-06-14",
+          "editore": "PQube",
+          "barcode": [
+            "5060201659457"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

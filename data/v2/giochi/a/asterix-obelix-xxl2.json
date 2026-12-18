@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "asterix-obelix-xxl2",
+  "titolo": "Asterix & Obelix XXL2",
+  "titolo_norm": "asterix obelix xxl2",
+  "titoli_alt": [],
+  "editore": "Microids",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors, Limited",
+      "codice_nintendo": "ARA5A",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-collectors-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-ARA5A-EUR",
+          "edizione": "Standard, Collectors, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-11-29",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-ARA5A-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-10-01",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

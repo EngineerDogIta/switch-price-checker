@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "tokoyo-the-tower-of-perpetuity",
+  "titolo": "TOKOYO: The Tower of Perpetuity",
+  "titolo_norm": "tokoyo the tower of perpetuity",
+  "titoli_alt": [],
+  "editore": "PLAYISM",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Deluxe",
+      "codice_nintendo": "A4JYA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_TokoyoTheTowerOfPerpetuity_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/TOKOYO-The-Tower-of-Perpetuity-2215245.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 9.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 27.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 27.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-A4JYA-EUR",
+          "edizione": "Standard, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-02-16",
+          "editore": "Red Art Games",
+          "barcode": [
+            "3760328372544"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-deluxe",
+          "regione": "US",
+          "cart_id": "LA-H-A4JYA-USA",
+          "edizione": "Standard, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-03-08",
+          "editore": "Red Art Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

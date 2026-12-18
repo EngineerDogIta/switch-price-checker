@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "tricky-towers",
+  "titolo": "Tricky Towers",
+  "titolo_norm": "tricky towers",
+  "titoli_alt": [],
+  "editore": "Super Rare Games",
+  "edizioni": [
+    {
+      "id": "nsw1-collectors-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Tricky Towers: Collectors Edition",
+      "edizione": "Standard (4000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          4000
+        ]
+      ],
+      "numero_catalogo": "SuRG #032",
+      "codice_nintendo": "AK75B",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-4000",
+          "regione": "EU",
+          "cart_id": "LA-H-AK75B-EUR",
+          "edizione": "Standard (4000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-06-04",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #032",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

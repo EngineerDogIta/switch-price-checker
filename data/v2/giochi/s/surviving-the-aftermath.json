@@ -1,0 +1,115 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "surviving-the-aftermath",
+  "titolo": "Surviving the Aftermath",
+  "titolo_norm": "surviving the aftermath",
+  "titoli_alt": [],
+  "editore": "ParadoxInteractive",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Day One",
+      "codice_nintendo": "AZ8RA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SurvivingTheAftermath_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Surviving-the-Aftermath-1864802.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 5,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 3
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 29.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 33.75,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 33.75,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 6,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 3
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 10,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 3
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-day-one",
+          "regione": "AUS",
+          "cart_id": "LA-H-AZ8RA-EUR",
+          "edizione": "Day One",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-01-18",
+          "editore": "Paradox Interactive",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-day-one",
+          "regione": "EU",
+          "cart_id": "LA-H-AZ8RA-EUR",
+          "edizione": "Day One",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-01-18",
+          "editore": "Paradox Interactive",
+          "barcode": [
+            "4020628698645",
+            "4020628698713"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-day-one",
+          "regione": "US",
+          "cart_id": "LA-H-AZ8RA-USA",
+          "edizione": "Day One",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-01-18",
+          "editore": "Paradox Interactive",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

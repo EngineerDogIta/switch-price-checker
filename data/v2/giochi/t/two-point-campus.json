@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "two-point-campus",
+  "titolo": "Two Point Campus",
+  "titolo_norm": "two point campus",
+  "titoli_alt": [],
+  "editore": "SEGA",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Enrolment",
+      "codice_nintendo": "AZTYA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TwoPointCampus_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Two-Point-Campus-1987423.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-enrolment",
+          "regione": "AUS",
+          "cart_id": "LA-H-AZTYA-EUR",
+          "edizione": "Enrolment",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-08-09",
+          "editore": "Sega",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "cht-standard-enrolment",
+          "regione": "CHT",
+          "cart_id": "LA-H-AZTYA-CHT",
+          "edizione": "Standard, Enrolment",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-08-10",
+          "editore": "Sega",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-enrolment",
+          "regione": "EU",
+          "cart_id": "LA-H-AZTYA-EUR",
+          "edizione": "Enrolment",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-08-09",
+          "editore": "Sega",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "kor-standard",
+          "regione": "KOR",
+          "cart_id": "LA-H-AZTYA-CHT",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-08-10",
+          "editore": "Sega",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-enrolment",
+          "regione": "US",
+          "cart_id": "LA-H-AZTYA-USA",
+          "edizione": "Enrolment",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-08-09",
+          "editore": "Sega",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

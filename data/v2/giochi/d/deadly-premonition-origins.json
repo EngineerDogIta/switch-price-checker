@@ -1,0 +1,75 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "deadly-premonition-origins",
+  "titolo": "Deadly Premonition Origins",
+  "titolo_norm": "deadly premonition origins",
+  "titoli_alt": [],
+  "editore": "TOYBOX",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors",
+      "codice_nintendo": "AVGWB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_DeadlyPremonitionOrigins_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Deadly-Premonition-Origins-1633058.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 17,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 23,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 35,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-collectors",
+          "regione": "AUS",
+          "cart_id": "LA-H-AVGWB-EUR",
+          "edizione": "Standard, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-11-22",
+          "editore": "Numskull Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-collectors",
+          "regione": "EU",
+          "cart_id": "LA-H-AVGWB-EUR",
+          "edizione": "Standard, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-11-22",
+          "editore": "Numskull Games",
+          "barcode": [
+            "5056280414568"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

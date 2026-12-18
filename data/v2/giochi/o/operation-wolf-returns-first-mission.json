@@ -1,0 +1,114 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "operation-wolf-returns-first-mission",
+  "titolo": "Operation Wolf Returns: First Mission",
+  "titolo_norm": "operation wolf returns first mission",
+  "titoli_alt": [],
+  "editore": "Microids",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Rescue",
+      "codice_nintendo": "A7NVA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_OperationWolfReturnsFirstMission_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Operation-Wolf-Returns-First-Mission-2436358.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 11,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 7
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 29.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 29.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 25.9,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 14,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 7
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 22,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 7
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-rescue",
+          "regione": "AUS",
+          "cart_id": "LA-H-A7NVA-EUR",
+          "edizione": "Rescue",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-10-24",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-rescue",
+          "regione": "EU",
+          "cart_id": "LA-H-A7NVA-EUR",
+          "edizione": "Rescue",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-10-24",
+          "editore": "Microids",
+          "barcode": [
+            "3701529504495"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-rescue",
+          "regione": "US",
+          "cart_id": "LA-H-A7NVA-USA",
+          "edizione": "Rescue",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-10-24",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

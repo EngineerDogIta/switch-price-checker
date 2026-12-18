@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "strange-brigade",
+  "titolo": "Strange Brigade",
+  "titolo_norm": "strange brigade",
+  "titoli_alt": [],
+  "editore": "RebellionInteract",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-3000-steelbook-2000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (3000), Steelbook (2000)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Standard",
+          3000
+        ],
+        [
+          "Steelbook",
+          2000
+        ]
+      ],
+      "numero_catalogo": "SuRG #071",
+      "codice_nintendo": "AZP4A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_StrangeBrigade_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Strange-Brigade-1987420.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-3000-steelbook-2000",
+          "regione": "EU",
+          "cart_id": "LA-H-AZP4A-EUR",
+          "edizione": "Standard (3000), Steelbook (2000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-06-30",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #071",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

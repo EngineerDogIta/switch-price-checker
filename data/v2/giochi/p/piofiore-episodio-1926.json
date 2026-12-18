@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "piofiore-episodio-1926",
+  "titolo": "Piofiore: Episodio 1926",
+  "titolo_norm": "piofiore episodio 1926",
+  "titoli_alt": [],
+  "editore": "Aksys Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Limited",
+      "codice_nintendo": "AYEVD",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_PiofioreEpisodio1926_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Piofiore-Episodio-1926-2256954.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 49.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 66.59,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 66.59,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-AYEVD-EUR",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-09-23",
+          "editore": "Aksys Games",
+          "barcode": [
+            "5060112438974"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

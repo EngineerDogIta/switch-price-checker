@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "warplanes-wwi-sky-aces-ww2-dogfight",
+  "titolo": "Warplanes: WWI Sky Aces + WW2 Dogfight",
+  "titolo_norm": "warplanes wwi sky aces ww2 dogfight",
+  "titoli_alt": [],
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 15,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 21,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 32,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-03-20",
+          "barcode": [
+            "5055377607050"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

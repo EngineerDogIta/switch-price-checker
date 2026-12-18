@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "yes-your-grace",
+  "titolo": "Yes, Your Grace",
+  "titolo_norm": "yes your grace",
+  "titoli_alt": [],
+  "editore": "No More Robots",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-4000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (4000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          4000
+        ]
+      ],
+      "numero_catalogo": "SuRG #042",
+      "codice_nintendo": "AXDMA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_YesYourGrace_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Yes-Your-Grace-1797885.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-4000",
+          "regione": "EU",
+          "cart_id": "LA-H-AXDMA-EUR",
+          "edizione": "Standard (4000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-11-16",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #042",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

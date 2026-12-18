@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "lil-guardsman",
+  "titolo": "Lil' Guardsman",
+  "titolo_norm": "lil guardsman",
+  "titoli_alt": [],
+  "editore": "Versus Evil",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-3000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (3000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          3000
+        ]
+      ],
+      "numero_catalogo": "SuRG #117",
+      "codice_nintendo": "A8EZA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_LilGuardsman_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Lil-Guardsman-2504967.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-3000",
+          "regione": "EU",
+          "cart_id": "LA-H-A8EZA-EUR",
+          "edizione": "Standard (3000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-10-07",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #117",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

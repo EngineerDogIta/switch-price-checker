@@ -1,0 +1,105 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "minecraft-legends",
+  "titolo": "Minecraft Legends",
+  "titolo_norm": "minecraft legends",
+  "titoli_alt": [],
+  "editore": "Mojang Studios",
+  "edizioni": [
+    {
+      "id": "nsw1-deluxe-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Minecraft Legends Deluxe Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Deluxe",
+      "codice_nintendo": "AZJ4A",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-deluxe",
+          "regione": "AUS",
+          "cart_id": "LA-H-AZJ4A-EUR",
+          "edizione": "Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-04-19",
+          "editore": "Mojang Studios",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-AZJ4A-EUR",
+          "edizione": "Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-04-18",
+          "editore": "Mojang Studios",
+          "barcode": [
+            "0045496599027"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard",
+          "regione": "JP",
+          "cart_id": "LA-H-AZJ4A-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-04-19",
+          "editore": "Mojang Studios",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-deluxe",
+          "regione": "US",
+          "cart_id": "LA-H-AZJ4A-USA1",
+          "edizione": "Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-04-18",
+          "editore": "Mojang Studios",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_MinecraftLegends_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Minecraft-Legends-2233613.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-04-18",
+          "editore": "Mojang",
+          "barcode": [
+            "0045496479039"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

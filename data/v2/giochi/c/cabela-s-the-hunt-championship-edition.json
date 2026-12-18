@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "cabela-s-the-hunt-championship-edition",
+  "titolo": "Cabela's The Hunt Championship Edition",
+  "titolo_norm": "cabela s the hunt championship edition",
+  "titoli_alt": [],
+  "editore": "Planet Entertainment",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Bundle",
+      "codice_nintendo": "AMU4B",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-standard-bundle",
+          "regione": "AUS",
+          "cart_id": "LA-H-AMU4B-EUR",
+          "edizione": "Standard, Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-11-09",
+          "editore": "Planet Entertainment",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-bundle",
+          "regione": "EU",
+          "cart_id": "LA-H-AMU4B-EUR",
+          "edizione": "Standard, Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-12-14",
+          "editore": "Planet Entertainment",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

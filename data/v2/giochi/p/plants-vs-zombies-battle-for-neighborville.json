@@ -1,0 +1,101 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "plants-vs-zombies-battle-for-neighborville",
+  "titolo": "Plants vs. Zombies: Battle for Neighborville",
+  "titolo_norm": "plants vs zombies battle for neighborville",
+  "titoli_alt": [],
+  "editore": "Electronic Arts",
+  "edizioni": [
+    {
+      "id": "nsw1-complete-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Plants vs. Zombies: Battle for Neighborville™ Complete Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "AXB3A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_PlantsVsZombiesBattleForNeighborvilleCompleteEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Plants-vs-Zombies-Battle-for-Neighborville-Complete-Edition-1923918.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 9,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 3
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 28.14,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 4
+        },
+        {
+          "tipo": "permuta",
+          "valore": 12,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 3
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 18,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 3
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-AXB3A-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-03-19",
+          "editore": "EA",
+          "barcode": [
+            "5030932123831",
+            "5030934123839"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-AXB3A-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-03-19",
+          "editore": "EA",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

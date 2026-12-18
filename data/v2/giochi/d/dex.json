@@ -1,0 +1,71 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "dex",
+  "titolo": "Dex",
+  "titolo_norm": "dex",
+  "titoli_alt": [],
+  "editore": "QubicGames",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-2800",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (2800)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          2800
+        ]
+      ],
+      "numero_catalogo": "RAG #17",
+      "codice_nintendo": "AWHMB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Dex_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Dex-1803806.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 13,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 5
+        },
+        {
+          "tipo": "permuta",
+          "valore": 18,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 5
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 28,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 5
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-2800",
+          "regione": "EU",
+          "cart_id": "LA-H-AWHMB-EUR",
+          "edizione": "Standard (2800)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-03-05",
+          "editore": "Red Art Games",
+          "numero_lp": "RAG #17",
+          "barcode": [
+            "3760328370106"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

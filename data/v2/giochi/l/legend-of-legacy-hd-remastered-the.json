@@ -1,0 +1,91 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "legend-of-legacy-hd-remastered-the",
+  "titolo": "Legend of Legacy HD Remastered, The",
+  "titolo_norm": "legend of legacy hd remastered the",
+  "titoli_alt": [],
+  "editore": "NIS America",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Limited, Deluxe",
+      "codice_nintendo": "BD4MC",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 17,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 23,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 35,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-limited-deluxe",
+          "regione": "AUS",
+          "cart_id": "LA-H-BD4MC-EUR",
+          "edizione": "Limited, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-03-22",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-limited-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-BD4MC-EUR",
+          "edizione": "Limited, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-03-22",
+          "editore": "NIS America",
+          "barcode": [
+            "0810100863388",
+            "0810100863432"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-limited-deluxe",
+          "regione": "US",
+          "cart_id": "LA-H-BD4MC-USA",
+          "edizione": "Limited, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-03-22",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

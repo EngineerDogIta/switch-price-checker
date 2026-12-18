@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "penguin-wars",
+  "titolo": "Penguin Wars",
+  "titolo_norm": "penguin wars",
+  "titoli_alt": [],
+  "editore": "Dispatch Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_PenguinWars_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Penguin-Wars-1587933.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-06-27",
+          "editore": "Dispatch Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

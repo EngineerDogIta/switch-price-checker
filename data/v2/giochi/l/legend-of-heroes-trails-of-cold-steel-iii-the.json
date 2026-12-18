@@ -1,0 +1,88 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "legend-of-heroes-trails-of-cold-steel-iii-the",
+  "titolo": "Legend of Heroes: Trails of Cold Steel III, The",
+  "titolo_norm": "legend of heroes trails of cold steel iii the",
+  "titoli_alt": [],
+  "editore": "NIS America",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Extracurricular, Thors Academy",
+      "codice_nintendo": "AWFSA",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 17,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 23,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 35,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-extracurricular-thors-a",
+          "regione": "AUS",
+          "cart_id": "LA-H-AWFSA-EUR",
+          "edizione": "Standard, Extracurricular, Thors Academy",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-07-10",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-extracurricular-thors-a",
+          "regione": "EU",
+          "cart_id": "LA-H-AWFSA-EUR",
+          "edizione": "Standard, Extracurricular, Thors Academy",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-06-30",
+          "editore": "NIS America",
+          "barcode": [
+            "0810023035107",
+            "0810023035152"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-extracurricular-thors-a",
+          "regione": "US",
+          "cart_id": "LA-H-AWFSA-USA",
+          "edizione": "Standard, Extracurricular, Thors Academy",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-06-30",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

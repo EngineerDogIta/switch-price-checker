@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "samurai-shodown",
+  "titolo": "SAMURAI SHODOWN",
+  "titolo_norm": "samurai shodown",
+  "titoli_alt": [],
+  "editore": "PLAION",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Shockbox Gold",
+      "codice_nintendo": "ATJFL",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SamuraiShodown_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/SAMURAI-SHODOWN-1715806.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 9,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 12,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 18,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-ATJFL-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-02-25",
+          "editore": "SNK",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-shockbox-gold",
+          "regione": "EU",
+          "cart_id": "LA-H-ATJFL-EUR",
+          "edizione": "Standard, Shockbox Gold",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-02-25",
+          "editore": "Pix'n Love",
+          "barcode": [
+            "4020628726270",
+            "4020628726294"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

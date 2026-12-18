@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "walking-dead-streets-of-survival-deluxe-edition-the",
+  "titolo": "Walking Dead: Streets of Survival - Deluxe Edition, The",
+  "titolo_norm": "walking dead streets of survival deluxe edition the",
+  "titoli_alt": [],
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-09-18",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "life-is-strange-double-exposure",
+  "titolo": "Life is Strange: Double Exposure",
+  "titolo_norm": "life is strange double exposure",
+  "titoli_alt": [],
+  "editore": "Square Enix Europe LTD",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Steelbook",
+      "codice_nintendo": "BJNLA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lifeisstrangedoubleexposure/1x1_LifeIsStrangeDoubleExposure_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Life-is-Strange-Double-Exposure-2700796.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 21,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 3
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 37.94,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 28,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 3
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 42,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 3
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-BJNLA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-01-28",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-steelbook",
+          "regione": "EU",
+          "cart_id": "LA-H-BJNLA-EUR",
+          "edizione": "Standard, Steelbook",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-01-28",
+          "editore": "Square Enix",
+          "barcode": [
+            "0662248927947",
+            "5021290099241",
+            "5021290099289"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-steelbook",
+          "regione": "US",
+          "cart_id": "LA-H-BJNLA-USA",
+          "edizione": "Standard, Steelbook",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-01-28",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

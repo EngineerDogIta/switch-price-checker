@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "code-realize-guardian-of-rebirth",
+  "titolo": "Code: Realize ~Guardian of Rebirth~",
+  "titolo_norm": "code realize guardian of rebirth",
+  "titoli_alt": [],
+  "editore": "Aksys Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors",
+      "codice_nintendo": "AVMEB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_CodeRealizeGuardianOfRebirth_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Code-Realize-Guardian-of-Rebirth--1708176.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 14,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 20,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 30,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-collectors",
+          "regione": "EU",
+          "cart_id": "LA-H-AVMEB-EUR",
+          "edizione": "Standard, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-03-06",
+          "editore": "Aksys Games",
+          "barcode": [
+            "5060112432972"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "apollo-justice-ace-attorney-trilogy",
+  "titolo": "Apollo Justice: Ace Attorney Trilogy",
+  "titolo_norm": "apollo justice ace attorney trilogy",
+  "titoli_alt": [],
+  "editore": "CAPCOM",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_ApolloJusticeAceAttorneyTrilogy_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Apollo-Justice-Ace-Attorney-Trilogy-2489387.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-01-25",
+          "editore": "CAPCOM",
+          "barcode": [
+            "0013388410408"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

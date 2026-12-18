@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "season-match-1-2-hd",
+  "titolo": "Season Match 1 + 2 HD",
+  "titolo_norm": "season match 1 2 hd",
+  "titoli_alt": [],
+  "editore": "Markt+Technik",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard (German)",
+      "codice_nintendo": "ASCMA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-german",
+          "regione": "EU",
+          "cart_id": "LA-H-ASCMA-EUR",
+          "edizione": "Standard (German)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-03-28",
+          "editore": "Markt+Technik",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

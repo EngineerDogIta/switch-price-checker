@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "80-days-overboard",
+  "titolo": "80 Days & Overboard!",
+  "titolo_norm": "80 days overboard",
+  "titoli_alt": [],
+  "editore": "ININ",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Special Limited",
+      "codice_nintendo": "A889A",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 7,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 5
+        },
+        {
+          "tipo": "permuta",
+          "valore": 10,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 5
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 15,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 5
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-special-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-A889A-EUR",
+          "edizione": "Standard, Special Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-10-28",
+          "editore": "ININ",
+          "barcode": [
+            "4260650744761"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-A889A-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-10-28",
+          "editore": "ININ",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

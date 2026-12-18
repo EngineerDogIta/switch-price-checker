@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "neogeo-pocket-color-selection-vol-1",
+  "titolo": "NEOGEO POCKET COLOR SELECTION Vol.1",
+  "titolo_norm": "neogeo pocket color selection vol 1",
+  "titoli_alt": [],
+  "editore": "SNK",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors (1500), Capcom Deluxe (300)",
+      "codice_nintendo": "AYZGC",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_NeogeoPocketColorSelectionVol1_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/NEOGEO-POCKET-COLOR-SELECTION-Vol-1-1941381.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 11,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 14,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 22,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-collectors-1500-capcom",
+          "regione": "EU",
+          "cart_id": "LA-H-AYZGC-EUR",
+          "edizione": "Standard, Collectors (1500), Capcom Deluxe (300)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-08-27",
+          "editore": "Pix'n Love",
+          "barcode": [
+            "3770017623154"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

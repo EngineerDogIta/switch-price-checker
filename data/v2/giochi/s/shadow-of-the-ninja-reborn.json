@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "shadow-of-the-ninja-reborn",
+  "titolo": "Shadow of the Ninja Reborn",
+  "titolo_norm": "shadow of the ninja reborn",
+  "titoli_alt": [],
+  "editore": "ININ Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors, Limited",
+      "codice_nintendo": "BGAAB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_ShadowOfTheNinjaReborn_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Shadow-of-the-Ninja-Reborn-2601171.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 7,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 10,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 15,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-collectors-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-BGAAB-EUR",
+          "edizione": "Standard, Collectors, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-08-31",
+          "editore": "Strictly Limited Games / ININ",
+          "barcode": [
+            "4262460629955",
+            "4262460629962"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-BGAAB-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-08-31",
+          "editore": "ININ",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

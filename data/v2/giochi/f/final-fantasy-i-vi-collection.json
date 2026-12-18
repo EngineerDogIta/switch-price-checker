@@ -1,0 +1,119 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "final-fantasy-i-vi-collection",
+  "titolo": "Final Fantasy I-VI Collection",
+  "titolo_norm": "final fantasy i vi collection",
+  "titoli_alt": [],
+  "editore": "Square Enix",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors, Anniversary",
+      "codice_nintendo": "BAQ7A",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "asi-standard",
+          "regione": "ASI",
+          "cart_id": "LA-H-BAQ7A-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-04-20",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "aus-anniversary",
+          "regione": "AUS",
+          "cart_id": "LA-H-BAQ7A-EUR",
+          "edizione": "Anniversary",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-10-08",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "cht-standard",
+          "regione": "CHT",
+          "cart_id": "LA-H-BAQ7A-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-04-20",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-collectors-anniversary",
+          "regione": "EU",
+          "cart_id": "LA-H-BAQ7A-EUR",
+          "edizione": "Standard, Collectors, Anniversary",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-04-20",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard-limited-special",
+          "regione": "JP",
+          "cart_id": "LA-H-BAQ7A-JPN",
+          "edizione": "Standard, Limited Special",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-04-20",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "kor-standard",
+          "regione": "KOR",
+          "cart_id": "LA-H-BAQ7A-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-04-20",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-collectors-anniversary",
+          "regione": "US",
+          "cart_id": "LA-H-BAQ7A-USA",
+          "edizione": "Standard, Collectors, Anniversary",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-04-19",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

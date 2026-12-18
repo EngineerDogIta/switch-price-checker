@@ -1,0 +1,90 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "tintin-reporter-cigars-of-the-pharaoh",
+  "titolo": "Tintin Reporter - Cigars of the Pharaoh",
+  "titolo_norm": "tintin reporter cigars of the pharaoh",
+  "titoli_alt": [],
+  "editore": "Microids",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Limited, Collectors",
+      "codice_nintendo": "BBYYA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_TintinReporterCigarsOfThePharaoh_GBen_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Tintin-Reporter-Cigars-of-the-Pharaoh-2635405.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 33.48,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-limited-collectors",
+          "regione": "AUS",
+          "cart_id": "LA-H-BBYYA-EUR",
+          "edizione": "Limited, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-10-17",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-limited-collectors",
+          "regione": "EU",
+          "cart_id": "LA-H-BBYYA-EUR",
+          "edizione": "Limited, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-10-17",
+          "editore": "Microids",
+          "barcode": [
+            "3701529504150"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-limited",
+          "regione": "US",
+          "cart_id": "LA-H-BBYYA-USA",
+          "edizione": "Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-10-17",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

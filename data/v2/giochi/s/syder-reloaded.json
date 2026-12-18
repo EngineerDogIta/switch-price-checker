@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "syder-reloaded",
+  "titolo": "Syder Reloaded",
+  "titolo_norm": "syder reloaded",
+  "titoli_alt": [],
+  "editore": "STUDIO EVIL",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Limited (3000)",
+      "codice_nintendo": "AT83A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_SyderReloaded_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Syder-Reloaded-1707209.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 11.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 34.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 34.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-limited-3000",
+          "regione": "EU",
+          "cart_id": "LA-H-AT83A-EUR",
+          "edizione": "Limited (3000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-03-19",
+          "editore": "Strictly Limited Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

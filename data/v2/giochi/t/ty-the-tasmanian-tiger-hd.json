@@ -1,0 +1,92 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "ty-the-tasmanian-tiger-hd",
+  "titolo": "TY the Tasmanian Tiger HD",
+  "titolo_norm": "ty the tasmanian tiger hd",
+  "titoli_alt": [],
+  "editore": "Krome Studios",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Bundle",
+      "codice_nintendo": "AVPSA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_TyTheTasmanianTigerHD_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/TY-the-Tasmanian-Tiger-HD-1757745.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 7,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 10,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 2
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 15,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-bundle",
+          "regione": "AUS",
+          "cart_id": "LA-H-AVPSA-EUR",
+          "edizione": "Standard, Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-11-05",
+          "editore": "Krome Studios",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-bundle",
+          "regione": "EU",
+          "cart_id": "LA-H-AVPSA-EUR",
+          "edizione": "Standard, Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-10-29",
+          "editore": "Krome Studios",
+          "barcode": [
+            "5060760883997"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-bundle",
+          "regione": "US",
+          "cart_id": "LA-H-AVPSA-USA",
+          "edizione": "Standard, Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-11-19",
+          "editore": "Krome Studios",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

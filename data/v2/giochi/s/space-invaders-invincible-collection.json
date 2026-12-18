@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "space-invaders-invincible-collection",
+  "titolo": "Space Invaders Invincible Collection",
+  "titolo_norm": "space invaders invincible collection",
+  "titoli_alt": [],
+  "editore": "ININ Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Collectors (2500), Limited (3500), Ultra Collectors (999)",
+      "codice_nintendo": "AZHBA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_SpaceInvadersInvincibleCollection_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Space-Invaders-Invincible-Collection-2023970.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-collectors-2500-limited-3500-ult",
+          "regione": "EU",
+          "cart_id": "LA-H-AZHBA-EUR",
+          "edizione": "Collectors (2500), Limited (3500), Ultra Collectors (999)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-05-10",
+          "editore": "Strictly Limited Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

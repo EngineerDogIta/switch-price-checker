@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "yuppie-psycho",
+  "titolo": "Yuppie Psycho",
+  "titolo_norm": "yuppie psycho",
+  "titoli_alt": [],
+  "editore": "Neon Doctrine",
+  "edizioni": [
+    {
+      "id": "nsw1-executive-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Yuppie Psycho: Executive Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors",
+      "codice_nintendo": "AX48A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_YuppiePsychoExecutiveEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Yuppie-Psycho-Executive-Edition-1853832.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-collectors",
+          "regione": "EU",
+          "cart_id": "LA-H-AX48A-EUR",
+          "edizione": "Standard, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-12-30",
+          "editore": "Tesura Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

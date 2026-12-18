@@ -1,0 +1,71 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "rigid-force-redux",
+  "titolo": "Rigid Force Redux",
+  "titolo_norm": "rigid force redux",
+  "titoli_alt": [],
+  "editore": "Headup Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-limited-1000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard, Limited (1000)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Limited",
+          1000
+        ]
+      ],
+      "numero_catalogo": "GF #4",
+      "codice_nintendo": "AW57B",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_RigidForceRedux_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Rigid-Force-Redux-1794147.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 12,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 16,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 25,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-limited-1000",
+          "regione": "EU",
+          "cart_id": "LA-H-AW57B-EUR",
+          "edizione": "Standard, Limited (1000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-04-12",
+          "editore": "Gamefairy",
+          "numero_lp": "GF #4",
+          "barcode": [
+            "4018281684952"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

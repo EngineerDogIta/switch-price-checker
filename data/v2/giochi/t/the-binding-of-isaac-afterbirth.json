@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "the-binding-of-isaac-afterbirth",
+  "titolo": "The Binding of Isaac: Afterbirth+",
+  "titolo_norm": "the binding of isaac afterbirth",
+  "titoli_alt": [],
+  "editore": "Nicalis",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TheBindingOfIsaacAfterbirthPlus_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Binding-of-Isaac-Afterbirth-1250262.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 37,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 45,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 65,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2017-09-07",
+          "editore": "Nicalis",
+          "barcode": [
+            "5060264371280"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

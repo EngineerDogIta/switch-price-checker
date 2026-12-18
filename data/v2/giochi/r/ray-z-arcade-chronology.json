@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "ray-z-arcade-chronology",
+  "titolo": "Ray’z Arcade Chronology",
+  "titolo_norm": "ray z arcade chronology",
+  "titoli_alt": [],
+  "editore": "ININ Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Collectors (1000), Limited (3000), Pixel Frame Special (2000)",
+      "codice_nintendo": "BAFDA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_RayzArcadeChronology_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Ray-z-Arcade-Chronology-2394207.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-collectors-1000-limited-3000-pix",
+          "regione": "EU",
+          "cart_id": "LA-H-BAFDA-EUR",
+          "edizione": "Collectors (1000), Limited (3000), Pixel Frame Special (2000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-06-08",
+          "editore": "Strictly Limited Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

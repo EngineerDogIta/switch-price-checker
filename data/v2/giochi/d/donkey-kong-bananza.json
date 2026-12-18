@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "donkey-kong-bananza",
+  "titolo": "Donkey Kong Bananza",
+  "titolo_norm": "donkey kong bananza",
+  "titoli_alt": [],
+  "editore": "Nintendo",
+  "edizioni": [
+    {
+      "id": "nsw2-standard",
+      "piattaforma": "nsw2",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/donkey_kong_bananza/1x1_NSwitch2_DonkeyKongBananza_Launch_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Donkey-Kong-Bananza-2785804.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 37,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 7
+        },
+        {
+          "tipo": "permuta",
+          "valore": 45,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 7
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 65,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 7
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-07-17",
+          "editore": "Nintendo",
+          "barcode": [
+            "0045496312763",
+            "0045496312794",
+            "0045496905576"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

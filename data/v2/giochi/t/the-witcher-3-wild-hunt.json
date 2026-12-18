@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "the-witcher-3-wild-hunt",
+  "titolo": "The Witcher 3: Wild Hunt",
+  "titolo_norm": "the witcher 3 wild hunt",
+  "titoli_alt": [],
+  "editore": "CD PROJEKT",
+  "edizioni": [
+    {
+      "id": "nsw1-complete-edition",
+      "piattaforma": "nsw1",
+      "titolo": "The Witcher 3: Wild Hunt – Complete Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TheWitcher3WildHuntCompleteEdition_enGB_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Witcher-3-Wild-Hunt-Complete-Edition-1575086.html",
+      "prezzi": [
+        {
+          "tipo": "usato_negozio",
+          "valore": 45,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-10-15",
+          "editore": "CD PROJEKT",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

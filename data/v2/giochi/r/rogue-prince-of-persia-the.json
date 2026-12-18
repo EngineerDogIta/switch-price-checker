@@ -1,0 +1,105 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "rogue-prince-of-persia-the",
+  "titolo": "Rogue Prince of Persia, The",
+  "titolo_norm": "rogue prince of persia the",
+  "titoli_alt": [],
+  "editore": "Ubisoft",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Immortal",
+      "codice_nintendo": "BNQRA",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 11,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 14,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 22,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-immortal",
+          "regione": "AUS",
+          "cart_id": "LA-H-BNQRA-EUR",
+          "edizione": "Standard, Immortal",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-04-10",
+          "editore": "Ubisoft",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-immortal",
+          "regione": "EU",
+          "cart_id": "LA-H-BNQRA-EUR",
+          "edizione": "Standard, Immortal",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-04-10",
+          "editore": "Ubisoft",
+          "barcode": [
+            "5056635622044",
+            "5056635622068"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard",
+          "regione": "JP",
+          "cart_id": "LA-H-BNQRA-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-04-10",
+          "editore": "Ubisoft",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-immortal",
+          "regione": "US",
+          "cart_id": "LA-H-BNQRA-USA",
+          "edizione": "Standard, Immortal",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-04-10",
+          "editore": "Ubisoft",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

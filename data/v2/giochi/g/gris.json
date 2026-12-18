@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "gris",
+  "titolo": "GRIS",
+  "titolo_norm": "gris",
+  "titoli_alt": [],
+  "editore": "Devolver Digital",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors, Steelbook, Gris/Neva Collectors",
+      "codice_nintendo": "ARSKA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Gris_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/GRIS-1483920.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 11,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 14,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 22,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-collectors",
+          "regione": "AUS",
+          "cart_id": "LA-H-ARSKA-EUR",
+          "edizione": "Standard, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-11-08",
+          "editore": "Devolver Digital",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-collectors-steelbook-gr",
+          "regione": "EU",
+          "cart_id": "LA-H-ARSKA-EUR",
+          "edizione": "Standard, Collectors, Steelbook, Gris/Neva Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-10-22",
+          "editore": "Devolver Digital",
+          "barcode": [
+            "5060760883690",
+            "5060760883737"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-steelbook-gris-neva-col",
+          "regione": "US",
+          "cart_id": "LA-H-ARSKA-USA",
+          "edizione": "Standard, Steelbook, Gris/Neva Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-11-15",
+          "editore": "Devolver Digital",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

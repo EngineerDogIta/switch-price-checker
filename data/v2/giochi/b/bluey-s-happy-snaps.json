@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "bluey-s-happy-snaps",
+  "titolo": "Bluey's Happy Snaps",
+  "titolo_norm": "bluey s happy snaps",
+  "titoli_alt": [],
+  "editore": "Gameloft",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/sgqxnt0tpkt5kszyjpng",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Bluey-s-Happy-Snaps-3147278.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-10-15",
+          "editore": "Gameloft",
+          "barcode": [
+            "0722674551274"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "id": "nsw2-standard",
+      "piattaforma": "nsw2",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/ry2e59kgtwecgnw93ycr",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Bluey-s-Happy-Snaps-3148289.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-10-15",
+          "editore": "Gameloft",
+          "barcode": [
+            "0722674551274",
+            "0722674551281"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

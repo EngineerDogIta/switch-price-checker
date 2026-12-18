@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "sisters-royale",
+  "titolo": "Sisters Royale",
+  "titolo_norm": "sisters royale",
+  "titoli_alt": [],
+  "editore": "Strictly Limited Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Collectors (1500), Limited (2500)",
+      "codice_nintendo": "APR3E",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-collectors-1500-limited-2500",
+          "regione": "EU",
+          "cart_id": "LA-H-APR3E-EUR",
+          "edizione": "Collectors (1500), Limited (2500)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-10-19",
+          "editore": "Strictly Limited Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

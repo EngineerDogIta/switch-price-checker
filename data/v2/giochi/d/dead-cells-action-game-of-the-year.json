@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "dead-cells-action-game-of-the-year",
+  "titolo": "Dead Cells [Action Game of the Year]",
+  "titolo_norm": "dead cells action game of the year",
+  "titoli_alt": [],
+  "editore": "Merge Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Prisoner's",
+      "codice_nintendo": "ANXTN",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-prisoner-s",
+          "regione": "EU",
+          "cart_id": "LA-H-ANXTN-EUR",
+          "edizione": "Standard, Prisoner's",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-10-30",
+          "editore": "Merge Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-prisoner-s",
+          "regione": "US",
+          "cart_id": "LA-H-ANXTN-USA",
+          "edizione": "Standard, Prisoner's",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-10-30",
+          "editore": "Merge Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

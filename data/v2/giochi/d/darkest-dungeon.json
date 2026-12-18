@@ -1,0 +1,77 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "darkest-dungeon",
+  "titolo": "Darkest Dungeon",
+  "titolo_norm": "darkest dungeon",
+  "titoli_alt": [],
+  "editore": "Merge Games",
+  "edizioni": [
+    {
+      "id": "nsw1-collector-s-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Darkest Dungeon - Collector's Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Ancestral, Signature",
+      "codice_nintendo": "AMAGD",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 15,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 4
+        },
+        {
+          "tipo": "permuta",
+          "valore": 21,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 4
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 32,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 4
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-ancestral",
+          "regione": "AUS",
+          "cart_id": "LA-H-AMAGD-EUR",
+          "edizione": "Standard, Ancestral",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-04-13",
+          "editore": "Merge Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-ancestral-signature",
+          "regione": "EU",
+          "cart_id": "LA-H-AMAGD-EUR",
+          "edizione": "Standard, Ancestral, Signature",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-04-13",
+          "editore": "Merge Games",
+          "barcode": [
+            "5060264373345"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "r-type-delta-hd-boosted",
+  "titolo": "R-Type Delta: HD Boosted",
+  "titolo_norm": "r type delta hd boosted",
+  "titoli_alt": [],
+  "editore": "Clear River Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Full Force",
+      "codice_nintendo": "BG9MC",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rtypedeltahdboosted/1x1_RTypeDeltaHDBoosted_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/R-Type-Delta-HD-Boosted-2957853.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 16,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 22.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 33.94,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 33.94,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 21,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 32,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-full-force",
+          "regione": "EU",
+          "cart_id": "LA-H-BG9MC-EUR",
+          "edizione": "Standard, Full Force",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-12-04",
+          "editore": "Clear River Games",
+          "barcode": [
+            "7350002938355"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

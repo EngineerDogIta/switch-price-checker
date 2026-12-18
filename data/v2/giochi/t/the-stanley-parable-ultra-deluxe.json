@@ -1,0 +1,58 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "the-stanley-parable-ultra-deluxe",
+  "titolo": "The Stanley Parable: Ultra Deluxe",
+  "titolo_norm": "the stanley parable ultra deluxe",
+  "titoli_alt": [],
+  "editore": "Crows Crows Crows",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_TheStanleyParableUltraDeluxe_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-Stanley-Parable-Ultra-Deluxe-2192570.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 21.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 23.65,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 23.65,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-04-27",
+          "editore": "Crows Crows Crows",
+          "barcode": [
+            "5056635608284"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

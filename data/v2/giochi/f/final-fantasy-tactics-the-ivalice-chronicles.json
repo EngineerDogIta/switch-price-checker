@@ -1,0 +1,104 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "final-fantasy-tactics-the-ivalice-chronicles",
+  "titolo": "FINAL FANTASY TACTICS - The Ivalice Chronicles",
+  "titolo_norm": "final fantasy tactics the ivalice chronicles",
+  "titoli_alt": [],
+  "editore": "SQUARE ENIX",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors Box (no game)",
+      "codice_nintendo": "A43UA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/finalfantasytacticstheivalicechronicles/1x1_FinalFantasyTacticsTheIvaliceChronicles_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/FINAL-FANTASY-TACTICS-The-Ivalice-Chronicles-2881422.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 54.79,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-collectors-box-no-game",
+          "regione": "AUS",
+          "cart_id": "LA-H-A43UA-EUR",
+          "edizione": "Standard, Collectors Box (no game)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-09-30",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-collectors-box-no-game",
+          "regione": "EU",
+          "cart_id": "LA-H-A43UA-EUR",
+          "edizione": "Standard, Collectors Box (no game)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-09-30",
+          "editore": "Square Enix",
+          "barcode": [
+            "0662248928227"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard",
+          "regione": "JP",
+          "cart_id": "LA-H-A43UA-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-09-30",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-collectors-box-no-game",
+          "regione": "US",
+          "cart_id": "LA-H-A43UA-USA",
+          "edizione": "Standard, Collectors Box (no game)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-09-30",
+          "editore": "Square Enix",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

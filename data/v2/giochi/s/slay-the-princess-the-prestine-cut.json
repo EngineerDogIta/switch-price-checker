@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "slay-the-princess-the-prestine-cut",
+  "titolo": "Slay the Princess - The Prestine Cut",
+  "titolo_norm": "slay the princess the prestine cut",
+  "titoli_alt": [],
+  "editore": "Tesura Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Special",
+      "codice_nintendo": "BHEUA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-special",
+          "regione": "EU",
+          "cart_id": "LA-H-BHEUA-EUR",
+          "edizione": "Special",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-08-22",
+          "editore": "Tesura Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-collectors",
+          "regione": "US",
+          "cart_id": "LA-H-BHEUA-USA",
+          "edizione": "Standard, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-08-15",
+          "editore": "Serenity Forge",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

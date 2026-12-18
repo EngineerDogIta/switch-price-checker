@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "towa-and-the-guardians-of-the-sacred-tree",
+  "titolo": "Towa and the Guardians of the Sacred Tree",
+  "titolo_norm": "towa and the guardians of the sacred tree",
+  "titoli_alt": [],
+  "editore": "Bandai Namco Entertainment",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Limited",
+      "codice_nintendo": "A9TPA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/towaandtheguardiansofthesacredtree/1x1_TowaAndTheGuardiansOfTheSacredTree_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Towa-and-the-Guardians-of-the-Sacred-Tree-2851451.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 12,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 16,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 25,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-limited",
+          "regione": "AUS",
+          "cart_id": "LA-H-A9TPA-EUR",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-09-19",
+          "editore": "Bandai Namco",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-A9TPA-EUR",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-09-19",
+          "editore": "Bandai Namco",
+          "barcode": [
+            "3391892036763",
+            "3391892036916"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-A9TPA-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-09-19",
+          "editore": "Bandai Namco",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

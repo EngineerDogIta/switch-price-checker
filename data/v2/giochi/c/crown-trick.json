@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "crown-trick",
+  "titolo": "Crown Trick",
+  "titolo_norm": "crown trick",
+  "titoli_alt": [],
+  "editore": "Team17",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Special",
+      "codice_nintendo": "AZFXA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_CrownTrick_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Crown-Trick-1856431.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 13,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 18,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 28,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-special",
+          "regione": "EU",
+          "cart_id": "LA-H-AZFXA-EUR",
+          "edizione": "Standard, Special",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-01-07",
+          "editore": "Selecta Play",
+          "barcode": [
+            "8424365722209"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

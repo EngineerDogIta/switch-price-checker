@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "epics-of-hammerwatch",
+  "titolo": "Epics of Hammerwatch",
+  "titolo_norm": "epics of hammerwatch",
+  "titoli_alt": [],
+  "editore": "Strictly Limited Games",
+  "edizioni": [
+    {
+      "id": "nsw1-heroes-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Epics of Hammerwatch: Heroes' Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Limited (2500), Special limited heroes' (1500)",
+      "codice_nintendo": "A8QTA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-limited-2500-special-limited-her",
+          "regione": "EU",
+          "cart_id": "LA-H-A8QTA-EUR",
+          "edizione": "Limited (2500), Special limited heroes' (1500)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-08-01",
+          "editore": "Strictly Limited Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

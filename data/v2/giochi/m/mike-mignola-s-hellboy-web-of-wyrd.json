@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "mike-mignola-s-hellboy-web-of-wyrd",
+  "titolo": "Mike Mignola's Hellboy: Web of Wyrd",
+  "titolo_norm": "mike mignola s hellboy web of wyrd",
+  "titoli_alt": [],
+  "editore": "Devolver Digital",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Collectors",
+      "codice_nintendo": "BAV9A",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-collectors",
+          "regione": "AUS",
+          "cart_id": "LA-H-BAV9A-EUR",
+          "edizione": "Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-05-03",
+          "editore": "Devolver Digital",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-collectors",
+          "regione": "EU",
+          "cart_id": "LA-H-BAV9A-EUR",
+          "edizione": "Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-05-03",
+          "editore": "Devolver Digital",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

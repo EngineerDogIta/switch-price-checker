@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "let-s-sing-2018-hits-francais-et-internationaux",
+  "titolo": "Let's Sing 2018 - Hits Français et Internationaux",
+  "titolo_norm": "let s sing 2018 hits francais et internationaux",
+  "titoli_alt": [],
+  "editore": "Ravenscourt",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard (French), 2 Mic Bundle",
+      "codice_nintendo": "AELYB",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-french-2-mic-bundle",
+          "regione": "EU",
+          "cart_id": "LA-H-AELYB-EUR",
+          "edizione": "Standard (French), 2 Mic Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2017-11-24",
+          "editore": "Ravenscourt",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

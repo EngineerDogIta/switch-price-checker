@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "bard-s-gold",
+  "titolo": "Bard's Gold",
+  "titolo_norm": "bard s gold",
+  "titoli_alt": [],
+  "editore": "Red Art Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-2900",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (2900)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          2900
+        ]
+      ],
+      "numero_catalogo": "RAG #032",
+      "codice_nintendo": "ATDND",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-2900",
+          "regione": "EU",
+          "cart_id": "LA-H-ATDND-EUR",
+          "edizione": "Standard (2900)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-09-16",
+          "editore": "Red Art Games",
+          "numero_lp": "RAG #032",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

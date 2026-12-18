@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "speed-limit",
+  "titolo": "Speed Limit",
+  "titolo_norm": "speed limit",
+  "titoli_alt": [],
+  "editore": "Gamechuck",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Limited (3300), Soundtrack bundle (700)",
+      "codice_nintendo": "A2PRA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_SpeedLimit_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Speed-Limit-1914624.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-limited-3300-soundtrack-bundle-7",
+          "regione": "EU",
+          "cart_id": "LA-H-A2PRA-EUR",
+          "edizione": "Limited (3300), Soundtrack bundle (700)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-08-03",
+          "editore": "Strictly Limited Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

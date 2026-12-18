@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "anonymous-code",
+  "titolo": "ANONYMOUS;CODE",
+  "titolo_norm": "anonymous code",
+  "titoli_alt": [],
+  "editore": "Spike Chunsoft US",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Steelbook",
+      "codice_nintendo": "A5RNC",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_AnonymousCode_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/ANONYMOUS-CODE-2427392.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 59.9,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 59.9,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-steelbook",
+          "regione": "EU",
+          "cart_id": "LA-H-A5RNC-EUR",
+          "edizione": "Steelbook",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-09-08",
+          "editore": "Numskull Games",
+          "barcode": [
+            "5056280450504"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

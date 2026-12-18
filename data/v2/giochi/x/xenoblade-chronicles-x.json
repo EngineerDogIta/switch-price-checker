@@ -1,0 +1,173 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "xenoblade-chronicles-x",
+  "titolo": "Xenoblade Chronicles X",
+  "titolo_norm": "xenoblade chronicles x",
+  "titoli_alt": [],
+  "editore": "Nintendo",
+  "edizioni": [
+    {
+      "id": "nsw1-definitive-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Xenoblade Chronicles X: Definitive Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Definitive",
+      "codice_nintendo": "BAS6A",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/xenobladechroniclesxdefinitiveedition/1x1_XenobladeChroniclesXDefinitiveEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Xenoblade-Chronicles-X-Definitive-Edition-2687393.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 21,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 4
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 47.4,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 28,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 4
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 42,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 4
+        }
+      ],
+      "uscite": [
+        {
+          "id": "asi-definitive",
+          "regione": "ASI",
+          "cart_id": "LA-H-BAS6A-USA",
+          "edizione": "Definitive",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-03-20",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "aus-definitive",
+          "regione": "AUS",
+          "cart_id": "LA-H-BAS6A-EUR",
+          "edizione": "Definitive",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-03-20",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "cht-definitive",
+          "regione": "CHT",
+          "cart_id": "LA-H-BAS6A-CHT",
+          "edizione": "Definitive",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-03-20",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-definitive",
+          "regione": "EU",
+          "cart_id": "LA-H-BAS6A-EUR",
+          "edizione": "Definitive",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-03-20",
+          "editore": "Nintendo",
+          "barcode": [
+            "0045496512880",
+            "0045496512910",
+            "0045496905392"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-definitive",
+          "regione": "JP",
+          "cart_id": "LA-H-BAS6A-JPN",
+          "edizione": "Definitive",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-03-20",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "kor-definitive",
+          "regione": "KOR",
+          "cart_id": "LA-H-BAS6A-KOR",
+          "edizione": "Definitive",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-03-20",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-definitive",
+          "regione": "US",
+          "cart_id": "LA-H-BAS6A-USA",
+          "edizione": "Definitive",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-03-20",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

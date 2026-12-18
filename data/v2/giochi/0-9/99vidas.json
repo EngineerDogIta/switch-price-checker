@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "99vidas",
+  "titolo": "99Vidas",
+  "titolo_norm": "99vidas",
+  "titoli_alt": [],
+  "editore": "Strictly Limited Games",
+  "edizioni": [
+    {
+      "id": "nsw1-collectors-800-limited-2200",
+      "piattaforma": "nsw1",
+      "edizione": "Collectors (800), Limited (2200)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          800
+        ],
+        [
+          "Limited",
+          2200
+        ]
+      ],
+      "numero_catalogo": "SLG #006",
+      "codice_nintendo": "AHESA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-collectors-800-limited-2200",
+          "regione": "EU",
+          "cart_id": "LA-H-AHESA-EUR",
+          "edizione": "Collectors (800), Limited (2200)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-09-18",
+          "editore": "Strictly Limited Games",
+          "numero_lp": "SLG #006",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

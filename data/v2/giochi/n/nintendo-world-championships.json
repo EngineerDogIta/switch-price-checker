@@ -1,0 +1,94 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "nintendo-world-championships",
+  "titolo": "Nintendo World Championships",
+  "titolo_norm": "nintendo world championships",
+  "titoli_alt": [],
+  "editore": "Nintendo",
+  "edizioni": [
+    {
+      "id": "nsw1-nes-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Nintendo World Championships: NES Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Deluxe",
+      "codice_nintendo": "A82CA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_NintendoWorldChampionshipsNESEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Nintendo-World-Championships-NES-Edition-2569575.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "asi-standard-deluxe",
+          "regione": "ASI",
+          "cart_id": "LA-H-A82CA-USA",
+          "edizione": "Standard, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-07-18",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "aus-deluxe",
+          "regione": "AUS",
+          "cart_id": "LA-H-A82CA-EUR",
+          "edizione": "Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-07-18",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-A82CA-EUR",
+          "edizione": "Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-07-18",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard-special",
+          "regione": "JP",
+          "cart_id": "LA-H-A82CA-JPN",
+          "edizione": "Standard, Special",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-07-17",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-deluxe",
+          "regione": "US",
+          "cart_id": "LA-H-A82CA-USA",
+          "edizione": "Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-07-18",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

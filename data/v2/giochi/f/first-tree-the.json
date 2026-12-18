@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "first-tree-the",
+  "titolo": "First Tree, The",
+  "titolo_norm": "first tree the",
+  "titoli_alt": [],
+  "editore": "Strictly Limited Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Limited (2200), Special limited (1800)",
+      "codice_nintendo": "AN4MA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-limited-2200-special-limited-180",
+          "regione": "EU",
+          "cart_id": "LA-H-AN4MA-EUR",
+          "edizione": "Limited (2200), Special limited (1800)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-04-12",
+          "editore": "Strictly Limited Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

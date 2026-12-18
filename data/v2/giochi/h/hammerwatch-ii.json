@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "hammerwatch-ii",
+  "titolo": "Hammerwatch II",
+  "titolo_norm": "hammerwatch ii",
+  "titoli_alt": [],
+  "editore": "Modus",
+  "edizioni": [
+    {
+      "id": "nsw1-the-chronicles-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Hammerwatch II: The Chronicles Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "The Chronicles",
+      "codice_nintendo": "BCZUA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-the-chronicles",
+          "regione": "EU",
+          "cart_id": "LA-H-BCZUA-EUR",
+          "edizione": "The Chronicles",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-12-12",
+          "editore": "Modus",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-the-chronicles",
+          "regione": "US",
+          "cart_id": "LA-H-BCZUA-USA",
+          "edizione": "The Chronicles",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-12-12",
+          "editore": "Modus",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

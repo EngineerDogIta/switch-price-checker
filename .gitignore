@@ -36,3 +36,10 @@ data/incoming/
 .worktrees/
 # Definizioni di agenti di altri strumenti.
 .opencode/
+
+# ---------- pipeline v2 (TypeScript / Node) ----------
+node_modules/
+dist/
+data/v2/catalogo.json
+playwright-report/
+test-results/
