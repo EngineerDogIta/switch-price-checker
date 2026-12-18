@@ -225,4 +225,43 @@ describe("Esportazione, build idempotente, gate e vocabolario", () => {
     expect(pulito).toContain("// non commento");
     expect(pulito).not.toContain("conviene");
   });
+
+  it("dist/sw.js dichiara asset esistenti, strategia network-first su HTML e cache resiliente", () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "spc-sw-"));
+    try {
+      const dirDati = path.join(tmp, "data");
+      const dirOut = path.join(tmp, "dist");
+      const rif = caricaRiferimentiBase();
+      const gioco = giocoMultiValuta();
+      const payload = costruisciPayload([gioco], rif, new Date("2026-12-18T10:00:00Z"));
+      scriviJsonCanonico(path.join(dirDati, "catalogo.json"), payload, 1);
+
+      const built = costruisciApp({
+        radiceRepo: RADICE_REPO,
+        percorsoPayload: path.join(dirDati, "catalogo.json"),
+        dirOut,
+      });
+
+      const swSrc = fs.readFileSync(built.percorsoSw, "utf8");
+      expect(trovaParoleVietateNelSorgente(swSrc)).toEqual([]);
+      expect(swSrc).toContain("./vendor/icona-512.png");
+      expect(swSrc).toContain("Promise.allSettled");
+      expect(swSrc).toContain('e.request.mode === "navigate"');
+      expect(swSrc).toContain("fetch(e.request)");
+      expect(swSrc).toContain(".catch(() =>");
+
+      const dichiarati = [...new Set(swSrc.match(/"\.\/[^"]*"/g) ?? [])].map((lit) =>
+        lit.slice(1, -1),
+      );
+      expect(dichiarati.length).toBeGreaterThanOrEqual(8);
+      for (const entry of dichiarati) {
+        const rel = entry === "./" ? "index.html" : entry.slice(2);
+        expect(fs.existsSync(path.join(dirOut, rel)), `asset SW mancante in dist/: ${entry}`).toBe(
+          true,
+        );
+      }
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
 });

@@ -49,6 +49,7 @@ describe("Contratti dei workflow GitHub e Issue Template", () => {
 
     expect(gate).toContain("npm run verifica");
     expect(build).toMatch(/needs:\s*gate\b/);
+    expect(build).toMatch(/actions\/configure-pages@v\d+[\s\S]*enablement:\s*true/);
     expect(build).toContain("actions/upload-pages-artifact");
     expect(build).toMatch(/path:\s*dist\b/);
     expect(deploy).toMatch(/needs:\s*build\b/);

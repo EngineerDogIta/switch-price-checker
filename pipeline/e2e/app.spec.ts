@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
@@ -554,5 +555,69 @@ test.describe("Layout responsive, segni visivi e accessibilita'", () => {
     await page.locator("#lista button").first().click();
     await expect(page.locator("#risultato .scheda")).toBeVisible();
     expect(errori).toEqual([]);
+  });
+});
+
+test.describe("PWA e offline opzionale su HTTP (GitHub Pages)", () => {
+  test("registra il service worker su HTTP e continua a funzionare dopo reload offline", async ({
+    page,
+  }) => {
+    const dirDist = path.join(RADICE_REPO, "dist");
+    const MIME: Record<string, string> = {
+      ".html": "text/html; charset=utf-8",
+      ".js": "application/javascript; charset=utf-8",
+      ".css": "text/css; charset=utf-8",
+      ".wasm": "application/wasm",
+      ".webmanifest": "application/manifest+json; charset=utf-8",
+      ".png": "image/png",
+    };
+
+    const server = http.createServer((req, res) => {
+      const reqPath = new URL(req.url ?? "/", "http://127.0.0.1").pathname;
+      const rel = reqPath === "/" ? "index.html" : path.posix.normalize(reqPath).replace(/^\/+/, "");
+      const filePath = path.resolve(dirDist, rel);
+      if (!filePath.startsWith(dirDist) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+        res.writeHead(404);
+        res.end("Not Found");
+        return;
+      }
+      const ext = path.extname(filePath);
+      res.writeHead(200, {
+        "Content-Type": MIME[ext] ?? "application/octet-stream",
+        "Cache-Control": "no-store",
+      });
+      fs.createReadStream(filePath).pipe(res);
+    });
+
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", () => resolve()));
+    const address = server.address();
+    const port = typeof address === "object" && address ? address.port : 0;
+    const baseUrl = `http://127.0.0.1:${port}/`;
+
+    const errori: string[] = [];
+    page.on("pageerror", (e) => errori.push(e.message));
+
+    try {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(baseUrl, { waitUntil: "load" });
+      await page.evaluate(() => navigator.serviceWorker.ready);
+      await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+
+      await page.context().setOffline(true);
+      await page.reload({ waitUntil: "load" });
+
+      await expect(page.locator("h1")).toHaveText("Prezzi Switch");
+      // @ts-expect-error variabile globale in app.js
+      const numRighe = await page.evaluate(() => GIOCHI.length);
+      expect(numRighe).toBe(2914);
+      await cerca(page, "mario kart");
+      expect(await page.locator("#lista button").count()).toBeGreaterThan(0);
+      await page.locator("#lista button").first().click();
+      await expect(page.locator("#risultato .scheda")).toBeVisible();
+      expect(errori).toEqual([]);
+    } finally {
+      await page.context().setOffline(false).catch(() => {});
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
   });
 });
