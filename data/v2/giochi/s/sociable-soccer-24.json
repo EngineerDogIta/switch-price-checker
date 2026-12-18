@@ -1,0 +1,75 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "sociable-soccer-24",
+  "titolo": "Sociable Soccer 24",
+  "titolo_norm": "sociable soccer 24",
+  "titoli_alt": [],
+  "editore": "Tower Studios",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "AMSXA",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 4,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 4
+        },
+        {
+          "tipo": "permuta",
+          "valore": 5,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 4
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 8,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 4
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-AMSXA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-06-07",
+          "editore": "Tower Studios",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-AMSXA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-06-07",
+          "editore": "Tower Studios",
+          "barcode": [
+            "5055957704940"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

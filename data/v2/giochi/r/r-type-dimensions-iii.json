@@ -1,0 +1,102 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "r-type-dimensions-iii",
+  "titolo": "R-Type Dimensions III",
+  "titolo_norm": "r type dimensions iii",
+  "titoli_alt": [],
+  "editore": "ININ Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rtypedimensions3/1x1_RTypeDimensions3_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/R-Type-Dimensions-III-3082769.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 34.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-05-19",
+          "editore": "ININ Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "id": "nsw2-standard",
+      "piattaforma": "nsw2",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/rtypedimensions3_1/1x1_RTypeDimensions3_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/R-Type-Dimensions-III-3082761.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 34.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-05-19",
+          "editore": "ININ Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

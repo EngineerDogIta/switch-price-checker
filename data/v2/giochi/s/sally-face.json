@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "sally-face",
+  "titolo": "Sally Face",
+  "titolo_norm": "sally face",
+  "titoli_alt": [],
+  "editore": "Portable Moose",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-3000-steelbook-500-coll",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (3000), Steelbook (500), Collectors (2000)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          2000
+        ],
+        [
+          "Standard",
+          3000
+        ],
+        [
+          "Steelbook",
+          500
+        ]
+      ],
+      "numero_catalogo": "SuRG #065, CE #007",
+      "codice_nintendo": "AYJ4A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_SallyFace_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Sally-Face-1900834.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-3000-steelbook-500-coll",
+          "regione": "EU",
+          "cart_id": "LA-H-AYJ4A-EUR",
+          "edizione": "Standard (3000), Steelbook (500), Collectors (2000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-03-10",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #065, CE #007",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

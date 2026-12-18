@@ -1,0 +1,104 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "kings-bounty-ii",
+  "titolo": "Kings Bounty II",
+  "titolo_norm": "kings bounty ii",
+  "titoli_alt": [],
+  "editore": "1C Entertainment",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, King Collector's",
+      "codice_nintendo": "A2TKA",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 7,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 8
+        },
+        {
+          "tipo": "permuta",
+          "valore": 10,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 8
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 15,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 8
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-king-collector-s",
+          "regione": "AUS",
+          "cart_id": "LA-H-A2TKA-EUR",
+          "edizione": "Standard, King Collector's",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-08-24",
+          "editore": "1C Entertainment",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-king-collector-s",
+          "regione": "EU",
+          "cart_id": "LA-H-A2TKA-EUR",
+          "edizione": "Standard, King Collector's",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-08-24",
+          "editore": "1C Entertainment",
+          "barcode": [
+            "4020628692346"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard",
+          "regione": "JP",
+          "cart_id": "LA-H-A2TKA-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-08-24",
+          "editore": "Koch Media",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-A2TKA-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-08-31",
+          "editore": "1C Entertainment",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

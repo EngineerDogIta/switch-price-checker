@@ -1,11 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { calcolaHashAsset } from "./build.js";
-import { applicaCorrezioni } from "./correzioni.js";
 import { generaJsonSchema } from "./esporta-json-schema.js";
 import {
   elencaFileJsonRicorsivo,
-  leggiCorrezioniGrezze,
   leggiGiochiShardedGrezzi,
   leggiJson,
 } from "./lib/io.js";
@@ -15,7 +13,6 @@ import {
   trovaParoleVietateNelSorgente,
 } from "./lib/vocabolario.js";
 import {
-  CorrezioneGiocoSchema,
   type Gioco,
   GiocoSchema,
   PayloadAppSchema,
@@ -42,7 +39,6 @@ export function eseguiVerifica(opz: OpzioniVerifica): {
   giochi: number;
   edizioni: number;
   righePayload: number;
-  correzioni: number;
 } {
   const radice = opz.radiceRepo;
   const dirV2 = opz.dirV2 ?? path.join(radice, "data", "v2");
@@ -112,30 +108,23 @@ export function eseguiVerifica(opz: OpzioniVerifica): {
     if (!parsed.success) {
       fallisci(`${p}: schema uscite_senza_gioco non valido: ${parsed.error.message}`);
     }
+    const idUscite = new Set<string>();
     for (const u of parsed.data.uscite) {
+      if (idUscite.has(u.id)) {
+        fallisci(`${p}: id uscita duplicato '${u.id}'`);
+      }
+      idUscite.add(u.id);
       if (!fontiValide.has(u.fonte)) {
         fallisci(`${p}: fonte sconosciuta '${u.fonte}'`);
       }
     }
   }
 
-  // 4. Verifica correzioni manuali + fusione con giochi base
-  const correzioni = leggiCorrezioniGrezze(path.join(dirV2, "correzioni"));
-  for (const c of correzioni) {
-    const parsed = CorrezioneGiocoSchema.safeParse(c.dato);
-    if (!parsed.success) {
-      fallisci(`${c.percorso}: schema correzione non valido: ${parsed.error.message}`);
-    }
-  }
-  const giochiFusi = applicaCorrezioni(
-    giochiValidi,
-    correzioni.map((c) => c.dato),
-  );
-  const edizioniAttese = giochiFusi.reduce((acc, g) => acc + g.edizioni.length, 0);
-
-  // 5. Verifica allineamento schema/*.schema.json
+  // 4. Verifica allineamento schema/*.schema.json e assenza di schema obsoleti
   if (opz.verificaSchemaSync !== false) {
-    for (const def of generaJsonSchema()) {
+    const definiti = generaJsonSchema();
+    const attesi = new Set(definiti.map((d) => d.nomeFile));
+    for (const def of definiti) {
       const p = path.join(dirSchema, def.nomeFile);
       if (!fs.existsSync(p)) fallisci(`manca ${p}: esegui 'npm run schema'`);
       const attuale = fs.readFileSync(p, "utf8");
@@ -143,17 +132,24 @@ export function eseguiVerifica(opz: OpzioniVerifica): {
         fallisci(`${p} non allineato con gli schema Zod: esegui 'npm run schema'`);
       }
     }
+    if (fs.existsSync(dirSchema)) {
+      for (const file of fs.readdirSync(dirSchema)) {
+        if (file.endsWith(".schema.json") && !attesi.has(file)) {
+          fallisci(`${path.join(dirSchema, file)}: file schema obsoleto non previsto da Zod`);
+        }
+      }
+    }
   }
 
-  // 6. Verifica payload data/v2/catalogo.json
+  // 5. Verifica payload data/v2/catalogo.json
   const pathCatalogo = path.join(dirV2, "catalogo.json");
   if (!fs.existsSync(pathCatalogo)) fallisci(`manca ${pathCatalogo}: esegui 'npm run esporta'`);
   const catParsed = PayloadAppSchema.safeParse(leggiJson(pathCatalogo));
   if (!catParsed.success) fallisci(`catalogo.json non valido: ${catParsed.error.message}`);
   const cat = catParsed.data;
-  if (cat.righe.length !== edizioniAttese) {
+  if (cat.righe.length !== totEdizioni) {
     fallisci(
-      `catalogo.json ha ${cat.righe.length} righe, ma dai domini fusi risultano ${edizioniAttese} edizioni`,
+      `catalogo.json ha ${cat.righe.length} righe, ma dai domini canonici risultano ${totEdizioni} edizioni`,
     );
   }
   for (const r of cat.righe) {
@@ -245,12 +241,11 @@ export function eseguiVerifica(opz: OpzioniVerifica): {
 
   console.log(
     `GATE OK (${giochiValidi.length} giochi · ${totEdizioni} edizioni · ` +
-      `${correzioni.length} correzioni · ${cat.righe.length} righe payload)`,
+      `${cat.righe.length} righe payload)`,
   );
   return {
     giochi: giochiValidi.length,
     edizioni: totEdizioni,
     righePayload: cat.righe.length,
-    correzioni: correzioni.length,
   };
 }

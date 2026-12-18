@@ -1,0 +1,129 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "bioshock-the-collection",
+  "titolo": "BioShock: The Collection",
+  "titolo_norm": "bioshock the collection",
+  "titoli_alt": [],
+  "editore": "2K",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "AXX7A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_BioShockTheCollection_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/BioShock-The-Collection-1748087.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 17,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 49.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 49.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 43.21,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 23,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 35,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-AXX7A-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-05-29",
+          "editore": "2K",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-AXX7A-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-05-29",
+          "editore": "2K",
+          "barcode": [
+            "0710425556463",
+            "5026555067928",
+            "5026555067973"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard",
+          "regione": "JP",
+          "cart_id": "LA-H-AXX7A-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-05-29",
+          "editore": "2K",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-AXX7A-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-05-29",
+          "editore": "2K",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

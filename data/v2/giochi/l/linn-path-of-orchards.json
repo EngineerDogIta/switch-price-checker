@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "linn-path-of-orchards",
+  "titolo": "Linn: Path of Orchards",
+  "titolo_norm": "linn path of orchards",
+  "titoli_alt": [],
+  "editore": "CarbonFire Studio",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_LinnPathOfOrchards_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Linn-Path-of-Orchards-1822064.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-08-14",
+          "editore": "CarbonFire Studio",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

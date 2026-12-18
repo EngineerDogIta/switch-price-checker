@@ -1,0 +1,90 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "slaycation-paradise",
+  "titolo": "Slaycation Paradise",
+  "titolo_norm": "slaycation paradise",
+  "titoli_alt": [],
+  "editore": "Silver Lining",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Signature",
+      "codice_nintendo": "A77RA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_SlaycationParadise_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Slaycation-Paradise-2247474.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 19.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 27.13,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 27.13,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-A77RA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-09-23",
+          "editore": "Merge Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-signature",
+          "regione": "EU",
+          "cart_id": "LA-H-A77RA-EUR",
+          "edizione": "Standard, Signature",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-09-23",
+          "editore": "Merge Games",
+          "barcode": [
+            "5060264377763"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-A77RA-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-09-30",
+          "editore": "Merge Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

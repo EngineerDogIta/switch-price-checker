@@ -1,0 +1,63 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "harvest-moon-the-lost-valley-and-skytree-village",
+  "titolo": "Harvest Moon: The Lost Valley and Skytree Village",
+  "titolo_norm": "harvest moon the lost valley and skytree village",
+  "titoli_alt": [],
+  "editore": "Numskull Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors",
+      "codice_nintendo": "BN3MA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-standard-collectors",
+          "regione": "AUS",
+          "cart_id": "LA-H-BN3MA-EUR",
+          "edizione": "Standard, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-08-01",
+          "editore": "Numskull Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-collectors",
+          "regione": "EU",
+          "cart_id": "LA-H-BN3MA-EUR",
+          "edizione": "Standard, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-08-01",
+          "editore": "Numskull Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-BN3MA-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-07-31",
+          "editore": "Natsume",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "metal-gear-solid-master-collection-vol-2",
+  "titolo": "METAL GEAR SOLID: MASTER COLLECTION Vol.2",
+  "titolo_norm": "metal gear solid master collection vol 2",
+  "titoli_alt": [],
+  "editore": "KONAMI",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Day One",
+      "codice_nintendo": "BT64B",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/metalgearsolidmastercollectionvo2/1x1_MetalGearSolidMasterCollectionVo2_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/METAL-GEAR-SOLID-MASTER-COLLECTION-Vol-2-3027903.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 25,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 31,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 45,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "asi-standard",
+          "regione": "ASI",
+          "cart_id": "LA-H-BT64B-CHT",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-08-27",
+          "editore": "Konami",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "cht-standard",
+          "regione": "CHT",
+          "cart_id": "LA-H-BT64B-CHT",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-08-27",
+          "editore": "Konami",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-day-one",
+          "regione": "EU",
+          "cart_id": "LA-H-BT64B-EUR",
+          "edizione": "Day One",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-08-27",
+          "editore": "Konami",
+          "barcode": [
+            "0083717271154",
+            "4012927087206"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-day-one",
+          "regione": "US",
+          "cart_id": "LA-H-BT64B-USA",
+          "edizione": "Day One",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-08-27",
+          "editore": "Konami",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "id": "nsw2-standard",
+      "piattaforma": "nsw2",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Day One",
+      "codice_nintendo": "BT64B",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/metalgearsolidmastercollectionvol2/1x1_MetalGearSolidMasterCollectionVol2_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/METAL-GEAR-SOLID-MASTER-COLLECTION-Vol-2-3027918.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 25,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 31,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 45,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "asi-standard",
+          "regione": "ASI",
+          "cart_id": "LA-H-BT64B-CHT",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-08-27",
+          "editore": "Konami",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "cht-standard",
+          "regione": "CHT",
+          "cart_id": "LA-H-BT64B-CHT",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-08-27",
+          "editore": "Konami",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-day-one",
+          "regione": "EU",
+          "cart_id": "LA-H-BT64B-EUR",
+          "edizione": "Day One",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-08-27",
+          "editore": "Konami",
+          "barcode": [
+            "0083717271154",
+            "0083717271161",
+            "4012927087206"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-day-one",
+          "regione": "US",
+          "cart_id": "LA-H-BT64B-USA",
+          "edizione": "Day One",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-08-27",
+          "editore": "Konami",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

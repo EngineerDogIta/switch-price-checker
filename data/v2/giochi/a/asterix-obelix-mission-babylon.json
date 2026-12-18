@@ -1,0 +1,75 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "asterix-obelix-mission-babylon",
+  "titolo": "Asterix & Obelix - Mission Babylon",
+  "titolo_norm": "asterix obelix mission babylon",
+  "titoli_alt": [],
+  "editore": "Microids",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "BNVRA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/asterixandobelixmissionbabylon/1x1_AsterixAndObelixMissionBabylon_GBen_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Asterix-Obelix-Mission-Babylon-2904592.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 34.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 34.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 28.6,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-day-one",
+          "regione": "AUS",
+          "cart_id": "LA-H-BNVRA-EUR",
+          "edizione": "Standard, Day One",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-10-30",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-BNVRA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-10-31",
+          "editore": "Microids",
+          "barcode": [
+            "3701529519116"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

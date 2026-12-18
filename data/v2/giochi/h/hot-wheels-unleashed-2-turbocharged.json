@@ -1,0 +1,116 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "hot-wheels-unleashed-2-turbocharged",
+  "titolo": "HOT WHEELS UNLEASHED 2 - Turbocharged",
+  "titolo_norm": "hot wheels unleashed 2 turbocharged",
+  "titoli_alt": [],
+  "editore": "Milestone",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "titolo": "HOT WHEELS UNLEASHED™ 2 - Turbocharged",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Day One, Purefire",
+      "codice_nintendo": "A9VPA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_HotWheelsUnleashed2Turbocharged_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/HOT-WHEELS-UNLEASHED-2-Turbocharged-2401554.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 11,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 3
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 37.94,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 14,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 3
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 22,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 3
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-day-one-purefire",
+          "regione": "AUS",
+          "cart_id": "LA-H-A9VPA-EUR",
+          "edizione": "Standard, Day One, Purefire",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-10-19",
+          "editore": "Milestone",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-day-one-purefire",
+          "regione": "EU",
+          "cart_id": "LA-H-A9VPA-EUR",
+          "edizione": "Standard, Day One, Purefire",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-10-19",
+          "editore": "Milestone",
+          "barcode": [
+            "8057168507362",
+            "8057168508055"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-day-one",
+          "regione": "US",
+          "cart_id": "LA-H-A9VPA-USA",
+          "edizione": "Standard, Day One",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-10-19",
+          "editore": "Milestone",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

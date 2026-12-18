@@ -1,0 +1,98 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "yurukill-the-calumniation-games",
+  "titolo": "Yurukill: The Calumniation Games",
+  "titolo_norm": "yurukill the calumniation games",
+  "titoli_alt": [],
+  "editore": "NIS America",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Limited",
+      "codice_nintendo": "A5BWB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_YurukillTheCalumniationGames_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Yurukill-The-Calumniation-Games-2223159.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 6,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 26.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 8,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 12,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-A5BWB-EUR",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-07-08",
+          "editore": "NIS America",
+          "barcode": [
+            "0810023038856",
+            "0810023038900"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-deluxe",
+          "regione": "US",
+          "cart_id": "LA-H-A5BWB-USA",
+          "edizione": "Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-07-05",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

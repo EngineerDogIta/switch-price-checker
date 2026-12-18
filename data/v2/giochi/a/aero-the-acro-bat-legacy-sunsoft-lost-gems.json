@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "aero-the-acro-bat-legacy-sunsoft-lost-gems",
+  "titolo": "Aero The Acro-Bat Legacy + Sunsoft Lost Gems",
+  "titolo_norm": "aero the acro bat legacy sunsoft lost gems",
+  "titoli_alt": [],
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-09-18",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

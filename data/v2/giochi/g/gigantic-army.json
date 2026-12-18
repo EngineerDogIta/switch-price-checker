@@ -1,0 +1,68 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "gigantic-army",
+  "titolo": "GIGANTIC ARMY",
+  "titolo_norm": "gigantic army",
+  "titoli_alt": [],
+  "editore": "PixelHeart",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-3000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (3000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          3000
+        ]
+      ],
+      "numero_catalogo": "PXH #1",
+      "codice_nintendo": "AS26A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_GiganticArmy_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/GIGANTIC-ARMY-1516421.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 25,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 31,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 45,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-3000",
+          "regione": "EU",
+          "cart_id": "LA-H-AS26A-EUR",
+          "edizione": "Standard (3000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-11-30",
+          "editore": "Pixelheart",
+          "numero_lp": "PXH #1",
+          "barcode": [
+            "0800265939790"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

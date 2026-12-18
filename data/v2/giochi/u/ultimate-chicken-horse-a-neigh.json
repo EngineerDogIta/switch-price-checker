@@ -1,0 +1,63 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "ultimate-chicken-horse-a-neigh",
+  "titolo": "Ultimate Chicken Horse - A-Neigh",
+  "titolo_norm": "ultimate chicken horse a neigh",
+  "titoli_alt": [],
+  "editore": "Merge Games",
+  "edizioni": [
+    {
+      "id": "nsw1-versary-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Ultimate Chicken Horse - A-Neigh-Versary Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "AH3YA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-AH3YA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-10-15",
+          "editore": "Merge Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-AH3YA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-10-15",
+          "editore": "Merge Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-AH3YA-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-10-15",
+          "editore": "Merge Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

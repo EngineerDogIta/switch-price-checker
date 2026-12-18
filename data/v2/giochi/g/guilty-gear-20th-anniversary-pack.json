@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "guilty-gear-20th-anniversary-pack",
+  "titolo": "Guilty Gear 20th Anniversary Pack",
+  "titolo_norm": "guilty gear 20th anniversary pack",
+  "titoli_alt": [],
+  "editore": "PQube",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Day One, Limited",
+      "codice_nintendo": "ATQXA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-day-one-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-ATQXA-EUR",
+          "edizione": "Day One, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-05-17",
+          "editore": "PQube",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

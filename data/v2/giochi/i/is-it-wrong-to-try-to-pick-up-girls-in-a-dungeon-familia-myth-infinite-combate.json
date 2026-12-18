@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "is-it-wrong-to-try-to-pick-up-girls-in-a-dungeon-familia-myth-infinite-combate",
+  "titolo": "Is It Wrong to Try to Pick Up Girls in a Dungeon? Familia Myth Infinite Combate",
+  "titolo_norm": "is it wrong to try to pick up girls in a dungeon familia myth infinite combate",
+  "titoli_alt": [],
+  "editore": "PQube",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_FamiliaMythInfiniteCombate_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Is-It-Wrong-to-Try-to-Pick-Up-Girls-in-a-Dungeon-Familia-Myth-Infinite-Combate-1816065.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-08-07",
+          "editore": "PQube",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

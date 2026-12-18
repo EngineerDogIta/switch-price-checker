@@ -1,0 +1,200 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "monopoly",
+  "titolo": "Monopoly",
+  "titolo_norm": "monopoly",
+  "titoli_alt": [],
+  "editore": "Ubisoft",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "titolo": "Monopoly for Nintendo Switch",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "ADQPA",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 7,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 4
+        },
+        {
+          "tipo": "permuta",
+          "valore": 10,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 4
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 15,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 4
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-ADQPA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2017-10-31",
+          "editore": "Ubisoft",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-ADQPA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2017-10-31",
+          "editore": "Ubisoft",
+          "barcode": [
+            "3307216026815"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard",
+          "regione": "JP",
+          "cart_id": "LA-H-ADQPA-JPN",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2017-11-09",
+          "editore": "Ubisoft",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-ADQPA-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2017-10-31",
+          "editore": "Ubisoft",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "id": "nsw1-standard-bdlna",
+      "piattaforma": "nsw1",
+      "titolo": "MONOPOLY®",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "BDLNA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monopoly/1x1_Monopoly_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/MONOPOLY--2660027.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 7,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 4
+        },
+        {
+          "tipo": "permuta",
+          "valore": 10,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 4
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 15,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 4
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-BDLNA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-09-26",
+          "editore": "Ubisoft",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-BDLNA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-09-26",
+          "editore": "Ubisoft",
+          "barcode": [
+            "3307216026815"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard",
+          "regione": "JP",
+          "cart_id": "LA-H-BDLNA-ASI",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-09-26",
+          "editore": "Ubisoft",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-BDLNA-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-09-26",
+          "editore": "Ubisoft",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

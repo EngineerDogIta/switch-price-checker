@@ -3,7 +3,6 @@ import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { scriviAtomico } from "./lib/io.js";
 import {
-  CorrezioneGiocoSchema,
   GiocoSchema,
   RiferimentiSchema,
   UsciteSenzaGiocoFileSchema,
@@ -17,11 +16,10 @@ export interface DefinizioneJsonSchema {
   contenuto: string;
 }
 
-/** Genera i 4 JSON Schema canonici dalle definizioni Zod (deterministico). */
+/** Genera i 3 JSON Schema canonici dalle definizioni Zod (deterministico). */
 export function generaJsonSchema(): DefinizioneJsonSchema[] {
   const voci: Array<[string, z.ZodType]> = [
     ["gioco.schema.json", GiocoSchema],
-    ["correzione.schema.json", CorrezioneGiocoSchema],
     ["riferimenti.schema.json", RiferimentiSchema],
     ["uscite-senza-gioco.schema.json", UsciteSenzaGiocoFileSchema],
   ];

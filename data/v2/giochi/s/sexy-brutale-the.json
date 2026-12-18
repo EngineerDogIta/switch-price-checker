@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "sexy-brutale-the",
+  "titolo": "Sexy Brutale, The",
+  "titolo_norm": "sexy brutale the",
+  "titoli_alt": [],
+  "editore": "Super Rare Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-4000-collectors-1000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (4000), Collectors (1000)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          1000
+        ],
+        [
+          "Standard",
+          4000
+        ]
+      ],
+      "numero_catalogo": "SuRG #030, CE #003",
+      "codice_nintendo": "AET9A",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-4000-collectors-1000",
+          "regione": "EU",
+          "cart_id": "LA-H-AET9A-EUR",
+          "edizione": "Standard (4000), Collectors (1000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-05-11",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #030, CE #003",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

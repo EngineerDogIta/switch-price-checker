@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "turrican-anthology-vol-1",
+  "titolo": "Turrican Anthology Vol. 1",
+  "titolo_norm": "turrican anthology vol 1",
+  "titoli_alt": [],
+  "editore": "Strictly Limited Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Collectors, Limited, Ultra Collectors",
+      "codice_nintendo": "AZV4A",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-collectors-limited-ultra-collect",
+          "regione": "EU",
+          "cart_id": "LA-H-AZV4A-EUR",
+          "edizione": "Collectors, Limited, Ultra Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-07-01",
+          "editore": "Strictly Limited Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

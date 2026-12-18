@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "cotton-guardian-force-saturn-tribute",
+  "titolo": "Cotton Guardian Force Saturn Tribute",
+  "titolo_norm": "cotton guardian force saturn tribute",
+  "titoli_alt": [],
+  "editore": "Strictly Limited Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Collectors (2500), Limited (2500)",
+      "codice_nintendo": "A39TB",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-collectors-2500-limited-2500",
+          "regione": "EU",
+          "cart_id": "LA-H-A39TB-EUR",
+          "edizione": "Collectors (2500), Limited (2500)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-05-12",
+          "editore": "Strictly Limited Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

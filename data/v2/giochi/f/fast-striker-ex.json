@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "fast-striker-ex",
+  "titolo": "Fast Striker EX",
+  "titolo_norm": "fast striker ex",
+  "titoli_alt": [],
+  "editore": "NGDEV",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Limited",
+      "codice_nintendo": "BCQBA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/faststrikerex/1x1_FastStrikerEX_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Fast-Striker-EX-2856858.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-BCQBA-EUR",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-07-13",
+          "editore": "NG Dev",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

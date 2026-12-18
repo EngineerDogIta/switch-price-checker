@@ -1,0 +1,66 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "police-simulator-patrol-officers",
+  "titolo": "Police Simulator: Patrol Officers",
+  "titolo_norm": "police simulator patrol officers",
+  "titoli_alt": [],
+  "editore": "Astragon Entertainment",
+  "edizioni": [
+    {
+      "id": "nsw1-nintendo-switch-extended-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Police Simulator: Patrol Officers: Nintendo Switch Extended Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Extended",
+      "codice_nintendo": "BG4YB",
+      "prezzi": [
+        {
+          "tipo": "listino_fisico",
+          "valore": 47.61,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 47.61,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-extended",
+          "regione": "EU",
+          "cart_id": "LA-H-BG4YB-EUR",
+          "edizione": "Extended",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-10-29",
+          "editore": "Astragon Entertainment",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-extended",
+          "regione": "US",
+          "cart_id": "LA-H-BG4YB-USA",
+          "edizione": "Extended",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-10-29",
+          "editore": "Astragon Entertainment",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

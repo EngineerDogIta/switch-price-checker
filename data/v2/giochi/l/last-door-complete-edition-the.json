@@ -1,0 +1,59 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "last-door-complete-edition-the",
+  "titolo": "Last Door - Complete Edition, The",
+  "titolo_norm": "last door complete edition the",
+  "titoli_alt": [],
+  "editore": "Tesura Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Legacy",
+      "codice_nintendo": "AR4WA",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 8,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 12,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 18,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-legacy",
+          "regione": "EU",
+          "cart_id": "LA-H-AR4WA-EUR",
+          "edizione": "Standard, Legacy",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-11-11",
+          "editore": "Tesura Games",
+          "barcode": [
+            "8436016711111"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

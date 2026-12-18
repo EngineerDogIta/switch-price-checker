@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "bad-end-theatre",
+  "titolo": "Bad End Theatre",
+  "titolo_norm": "bad end theatre",
+  "titoli_alt": [],
+  "editore": "Super Rare Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-5000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (5000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          5000
+        ]
+      ],
+      "numero_catalogo": "SuRG #148",
+      "codice_nintendo": "BLJFA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-5000",
+          "regione": "EU",
+          "cart_id": "LA-H-BLJFA-EUR",
+          "edizione": "Standard (5000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-04-30",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #148",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

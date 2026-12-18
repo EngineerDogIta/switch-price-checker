@@ -6,11 +6,16 @@ import { describe, expect, it } from "vitest";
 import { costruisciApp } from "../src/build.js";
 import { costruisciPayload } from "../src/esporta.js";
 import { RADICE_REPO } from "../src/esporta-json-schema.js";
-import { scriviJsonCanonico } from "../src/lib/io.js";
+import { leggiJson, scriviJsonCanonico } from "../src/lib/io.js";
 import { senzaCommenti, trovaParoleVietateNelSorgente } from "../src/lib/vocabolario.js";
-import { riferimentiPredefiniti } from "../src/riconcilia.js";
-import type { Gioco } from "../src/schema/index.js";
+import { type Gioco, type Riferimenti, RiferimentiSchema } from "../src/schema/index.js";
 import { eseguiVerifica } from "../src/verifica.js";
+
+function caricaRiferimentiBase(): Riferimenti {
+  return RiferimentiSchema.parse(
+    leggiJson(path.join(RADICE_REPO, "data", "v2", "riferimenti.json")),
+  );
+}
 
 function giocoMultiValuta(): Gioco {
   return {
@@ -37,7 +42,7 @@ function giocoMultiValuta(): Gioco {
         ],
         uscite: [
           {
-            id: "it-cex",
+            id: "eu-standard",
             regione: "EU",
             cart_id: "LA-H-A8PUA-EUR",
             stato: "rilasciata",
@@ -52,12 +57,12 @@ function giocoMultiValuta(): Gioco {
                 data_lettura: "2026-12-18",
               },
             ],
-            fonte: "cex_it",
+            fonte: "nswitch_db",
             data_lettura: "2026-12-18",
           },
           {
-            id: "uk-cex",
-            regione: "EU",
+            id: "uk-standard",
+            regione: "UK",
             stato: "rilasciata",
             supporto: "cartuccia",
             barcode: ["0045496478759"],
@@ -88,7 +93,7 @@ function giocoMultiValuta(): Gioco {
 
 describe("Esportazione, build idempotente, gate e vocabolario", () => {
   it("esporta roll-up prezzi dando precedenza EUR su GBP per lo stesso tipo", () => {
-    const rif = riferimentiPredefiniti("2026-12-18");
+    const rif = caricaRiferimentiBase();
     const payload = costruisciPayload([giocoMultiValuta()], rif, new Date("2026-12-18T10:00:00Z"));
     expect(payload.righe).toHaveLength(1);
     const r = payload.righe[0]!;
@@ -108,11 +113,10 @@ describe("Esportazione, build idempotente, gate e vocabolario", () => {
     try {
       const dirV2 = path.join(tmp, "data", "v2");
       const dirOut = path.join(tmp, "dist");
-      const rif = riferimentiPredefiniti("2026-12-18");
+      const rif = caricaRiferimentiBase();
       const gioco = giocoMultiValuta();
       scriviJsonCanonico(path.join(dirV2, "riferimenti.json"), rif);
       scriviJsonCanonico(path.join(dirV2, "giochi", "m", `${gioco.id}.json`), gioco);
-      fs.mkdirSync(path.join(dirV2, "correzioni"), { recursive: true });
       scriviJsonCanonico(path.join(dirV2, "uscite_senza_gioco", "uscite.json"), {
         uscite: [],
       });

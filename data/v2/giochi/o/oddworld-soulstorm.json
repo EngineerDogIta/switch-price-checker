@@ -1,0 +1,104 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "oddworld-soulstorm",
+  "titolo": "ODDWORLD: SOULSTORM",
+  "titolo_norm": "oddworld soulstorm",
+  "titoli_alt": [],
+  "editore": "Microids",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Oddtimized Odition, Limited Odition, Collector's Odition",
+      "codice_nintendo": "A7RAA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_OddworldSoulstorm_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/ODDWORLD-SOULSTORM-2283581.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 12,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 16,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 25,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-oddtimized-odition-limited-oditi",
+          "regione": "AUS",
+          "cart_id": "LA-H-A7RAA-EUR1",
+          "edizione": "Oddtimized Odition, Limited Odition",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-11-03",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-A7RAA-EUR1",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-06-19",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-oddtimized-odition-limited-oditi",
+          "regione": "EU",
+          "cart_id": "LA-H-A7RAA-EUR1",
+          "edizione": "Oddtimized Odition, Limited Odition, Collector's Odition",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-11-03",
+          "editore": "Microids",
+          "barcode": [
+            "3701529502323",
+            "3701529502446"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-oddtimized-odition-collector-s-o",
+          "regione": "US",
+          "cart_id": "LA-H-A7RAA-USA1",
+          "edizione": "Oddtimized Odition, Collector's Odition",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-11-18",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

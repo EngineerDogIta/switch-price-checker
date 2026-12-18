@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "fia-european-truck-racing-championship",
+  "titolo": "FIA European Truck Racing Championship",
+  "titolo_norm": "fia european truck racing championship",
+  "titoli_alt": [],
+  "editore": "Nacon",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "ASXBA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_FIAEuropeanTruckRacingChampionship_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/FIA-European-Truck-Racing-Championship-1595200.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 9,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 12,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 18,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-ASXBA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-07-30",
+          "editore": "BigBen Interactive",
+          "barcode": [
+            "3499550374735",
+            "3499550374759"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

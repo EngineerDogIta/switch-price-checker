@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "evoland-legendary-edition",
+  "titolo": "Evoland Legendary Edition",
+  "titolo_norm": "evoland legendary edition",
+  "titoli_alt": [],
+  "editore": "Shiro Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-5000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (5000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          5000
+        ]
+      ],
+      "numero_catalogo": "SuRG #022",
+      "codice_nintendo": "AQBNA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_EvolandLegendaryEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Evoland-Legendary-Edition-1503397.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-5000",
+          "regione": "EU",
+          "cart_id": "LA-H-AQBNA-EUR",
+          "edizione": "Standard (5000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-10-17",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #022",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "game-watch-the-legend-of-zelda",
+  "titolo": "Game & Watch: The Legend of Zelda",
+  "titolo_norm": "game watch the legend of zelda",
+  "titoli_alt": [],
+  "editore": "Nintendo",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "titolo": "Game & Watch™: The Legend of Zelda™",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://assets.nintendo.com/image/upload/E3/2021/Products/znwxBYWj7Bd3/game-and-watch/header",
+      "prezzi": [
+        {
+          "tipo": "listino_fisico",
+          "valore": 69,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 69,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

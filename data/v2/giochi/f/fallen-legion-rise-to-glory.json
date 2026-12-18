@@ -1,0 +1,115 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "fallen-legion-rise-to-glory",
+  "titolo": "Fallen Legion: Rise to Glory",
+  "titolo_norm": "fallen legion rise to glory",
+  "titoli_alt": [],
+  "editore": "NIS America",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Exemplary",
+      "codice_nintendo": "AMUSA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_FallenLegionRiseToGlory_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Fallen-Legion-Rise-to-Glory-1383086.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 4,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 34.9,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        },
+        {
+          "tipo": "permuta",
+          "valore": 5,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 8,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard",
+          "regione": "AUS",
+          "cart_id": "LA-H-AMUSA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-06-08",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-exemplary",
+          "regione": "EU",
+          "cart_id": "LA-H-AMUSA-EUR",
+          "edizione": "Standard, Exemplary",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-06-01",
+          "editore": "NIS America",
+          "barcode": [
+            "0810023030560",
+            "0810023030614"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-exemplary",
+          "regione": "US",
+          "cart_id": "LA-H-AMUSA-USA",
+          "edizione": "Standard, Exemplary",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-05-29",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "silver-case-2425-the",
+  "titolo": "Silver Case 2425, The",
+  "titolo_norm": "silver case 2425 the",
+  "titoli_alt": [],
+  "editore": "NIS America",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Limited, Deluxe",
+      "codice_nintendo": "A2R4B",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 26,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 36,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 55,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-limited-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-A2R4B-EUR",
+          "edizione": "Limited, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-07-09",
+          "editore": "NIS America",
+          "barcode": [
+            "0810023037491"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-limited-deluxe",
+          "regione": "US",
+          "cart_id": "LA-H-A2R4B-USA",
+          "edizione": "Limited, Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-07-06",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

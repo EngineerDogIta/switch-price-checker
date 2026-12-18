@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "pumuckl-und-die-krone-des-piratenkonigs",
+  "titolo": "Pumuckl und die Krone des Piratenkönigs",
+  "titolo_norm": "pumuckl und die krone des piratenkonigs",
+  "titoli_alt": [],
+  "editore": "THQ Nordic",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard (German)",
+      "codice_nintendo": "BTXAA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-german",
+          "regione": "EU",
+          "cart_id": "LA-H-BTXAA-EUR",
+          "edizione": "Standard (German)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-03-05",
+          "editore": "THQ Nordic",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

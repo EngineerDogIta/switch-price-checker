@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "legend-of-heroes-trails-through-daybreak-the",
+  "titolo": "Legend of Heroes: Trails Through Daybreak, The",
+  "titolo_norm": "legend of heroes trails through daybreak the",
+  "titoli_alt": [],
+  "editore": "NIS America",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Deluxe",
+      "codice_nintendo": "BC2ZD",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 27,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        },
+        {
+          "tipo": "permuta",
+          "valore": 36,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 55,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-deluxe",
+          "regione": "EU",
+          "cart_id": "LA-H-BC2ZD-EUR",
+          "edizione": "Deluxe",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-07-05",
+          "editore": "NIS America",
+          "barcode": [
+            "0810100863197"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

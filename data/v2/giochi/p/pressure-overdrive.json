@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "pressure-overdrive",
+  "titolo": "Pressure Overdrive",
+  "titolo_norm": "pressure overdrive",
+  "titoli_alt": [],
+  "editore": "Chasing Carrots",
+  "edizioni": [
+    {
+      "id": "nsw1-collectors-1300-limited-1700",
+      "piattaforma": "nsw1",
+      "edizione": "Collectors (1300), Limited (1700)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          1300
+        ],
+        [
+          "Limited",
+          1700
+        ]
+      ],
+      "numero_catalogo": "SLG #36",
+      "codice_nintendo": "AR5QA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_PressureOverdrive_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Pressure-Overdrive-1537112.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-collectors-1300-limited-1700",
+          "regione": "EU",
+          "cart_id": "LA-H-AR5QA-EUR",
+          "edizione": "Collectors (1300), Limited (1700)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-12-15",
+          "editore": "Strictly Limited Games",
+          "numero_lp": "SLG #36",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

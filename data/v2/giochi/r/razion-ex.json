@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "razion-ex",
+  "titolo": "Razion EX",
+  "titolo_norm": "razion ex",
+  "titoli_alt": [],
+  "editore": "NGDEV",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-1500-limited-1500",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (1500+), Limited (1500)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Limited",
+          1500
+        ]
+      ],
+      "numero_catalogo": "NGD #2",
+      "codice_nintendo": "A2YFA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_RazionEx_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Razion-EX-2039745.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-1500-limited-1500",
+          "regione": "EU",
+          "cart_id": "LA-H-A2YFA-EUR",
+          "edizione": "Standard (1500+), Limited (1500)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-05-18",
+          "editore": "NG Dev",
+          "numero_lp": "NGD #2",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

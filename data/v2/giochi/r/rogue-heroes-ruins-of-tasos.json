@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "rogue-heroes-ruins-of-tasos",
+  "titolo": "Rogue Heroes: Ruins of Tasos",
+  "titolo_norm": "rogue heroes ruins of tasos",
+  "titoli_alt": [],
+  "editore": "Team17",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-4000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (4000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          4000
+        ]
+      ],
+      "numero_catalogo": "SuRG #069",
+      "codice_nintendo": "AWW4A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_RogueHeroesRuinsOfTasos_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Rogue-Heroes-Ruins-of-Tasos-1903357.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-4000",
+          "regione": "EU",
+          "cart_id": "LA-H-AWW4A-EUR",
+          "edizione": "Standard (4000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-05-19",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #069",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

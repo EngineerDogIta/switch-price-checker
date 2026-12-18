@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "my-universe-green-adventure-farmers-friends",
+  "titolo": "My Universe - Green Adventure : Farmers Friends",
+  "titolo_norm": "my universe green adventure farmers friends",
+  "titoli_alt": [],
+  "editore": "Microids",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_MyUniverseGreenAdventureFarmersFriends_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/My-Universe-Green-Adventure-Farmers-Friends-2219635.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-06-29",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

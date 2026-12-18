@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "k-pop-idol-stories-road-to-debut",
+  "titolo": "K-pop Idol Stories: Road to Debut",
+  "titolo_norm": "k pop idol stories road to debut",
+  "titoli_alt": [],
+  "editore": "PQube",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kpopidolstoriesroadtodebut/1x1_KpopIdolStoriesRoadToDebut_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/K-pop-Idol-Stories-Road-to-Debut-3124955.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-07-16",
+          "editore": "PQube",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

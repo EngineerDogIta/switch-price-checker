@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "shing",
+  "titolo": "Shing!",
+  "titolo_norm": "shing",
+  "titoli_alt": [],
+  "editore": "We Dig Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-5000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (5000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          5000
+        ]
+      ],
+      "numero_catalogo": "PXH #9",
+      "codice_nintendo": "AV56A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Shing_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Shing--1901155.html",
+      "prezzi": [
+        {
+          "tipo": "listino_fisico",
+          "valore": 40.81,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 40.81,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-5000",
+          "regione": "EU",
+          "cart_id": "LA-H-AV56A-EUR",
+          "edizione": "Standard (5000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-05-28",
+          "editore": "Pixelheart",
+          "numero_lp": "PXH #9",
+          "barcode": [
+            "0789993810697"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

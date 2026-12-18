@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { bucketDi } from "./normalizza.js";
 import type { Gioco } from "../schema/gioco.js";
-import type { CorrezioneGioco } from "../schema/correzione.js";
 
 /**
  * Scrittura atomica tramite file temporaneo nella stessa directory e `renameSync`.
@@ -91,7 +90,7 @@ export function leggiGiochiShardedGrezzi(dirGiochi: string): FileGiocoCaricato[]
 
 /**
  * Scrive l'intero catalogo sharded per gioco (`<dirGiochi>/<bucket>/<id>.json`) e
- * rimuove i file obsoleti non piu' presenti nella riconciliazione completa.
+ * rimuove i file obsoleti non piu' presenti nel catalogo completo.
  */
 export function scriviGiochiSharded(
   dirGiochi: string,
@@ -136,13 +135,3 @@ export function scriviGiochiSharded(
   return { scritti, rimossi };
 }
 
-/** Legge tutte le correzioni manuali sotto `data/v2/correzioni/`. */
-export function leggiCorrezioniGrezze(dirCorrezioni: string): Array<{
-  percorso: string;
-  dato: CorrezioneGioco;
-}> {
-  return elencaFileJsonRicorsivo(dirCorrezioni).map((percorso) => ({
-    percorso,
-    dato: leggiJson<CorrezioneGioco>(percorso),
-  }));
-}

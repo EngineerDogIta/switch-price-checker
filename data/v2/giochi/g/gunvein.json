@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "gunvein",
+  "titolo": "Gunvein",
+  "titolo_norm": "gunvein",
+  "titoli_alt": [],
+  "editore": "NGDEV",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-limited",
+      "piattaforma": "nsw1",
+      "edizione": "Standard, Limited",
+      "edizione_limitata": true,
+      "tirature": [],
+      "numero_catalogo": "NGD #3",
+      "codice_nintendo": "BBY4A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_Gunvein_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Gunvein-2383485.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-BBY4A-EUR",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-09-04",
+          "editore": "NG Dev",
+          "numero_lp": "NGD #3",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

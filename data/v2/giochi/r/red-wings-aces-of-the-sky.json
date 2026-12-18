@@ -1,0 +1,83 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "red-wings-aces-of-the-sky",
+  "titolo": "Red Wings: Aces Of The Sky",
+  "titolo_norm": "red wings aces of the sky",
+  "titoli_alt": [],
+  "editore": "Meridiem",
+  "edizioni": [
+    {
+      "id": "nsw1-baron-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Red Wings: Aces Of The Sky - Baron Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "AUQXA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-AUQXA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-07-02",
+          "editore": "Meridiem",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "titolo": "Red Wings: Aces of the Sky",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_RedWingsAcesOfTheSky_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Red-Wings-Aces-of-the-Sky-1781256.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 19,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 26,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 40,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-05-21",
+          "editore": "Untold Tales",
+          "barcode": [
+            "8437020062367"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "big-pharma",
+  "titolo": "Big Pharma",
+  "titolo_norm": "big pharma",
+  "titoli_alt": [],
+  "editore": "Klabater",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Manager",
+      "codice_nintendo": "AVJWA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_BigPharma_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Big-Pharma-1681331.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 4,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 5,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 8,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-manager",
+          "regione": "EU",
+          "cart_id": "LA-H-AVJWA-EUR",
+          "edizione": "Manager",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-07-03",
+          "editore": "Meridiem",
+          "barcode": [
+            "8437020062114",
+            "8437020062121"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

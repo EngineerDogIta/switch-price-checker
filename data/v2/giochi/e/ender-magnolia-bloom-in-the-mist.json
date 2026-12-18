@@ -1,0 +1,131 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "ender-magnolia-bloom-in-the-mist",
+  "titolo": "ENDER MAGNOLIA: Bloom in the Mist",
+  "titolo_norm": "ender magnolia bloom in the mist",
+  "titoli_alt": [],
+  "editore": "Binary Haze Interactive",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "BG6CA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/endermagnoliabloominthemist/1x1_EnderMagnoliaBloomInTheMist_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/ENDER-MAGNOLIA-Bloom-in-the-Mist-2724189.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 24.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 34.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 34.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "asi-standard-limited",
+          "regione": "ASI",
+          "cart_id": "LA-H-BG6CA-ASI",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-01-23",
+          "editore": "Binary Haze Interactive",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "cht-standard-limited",
+          "regione": "CHT",
+          "cart_id": "LA-H-BG6CA-ASI",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-01-23",
+          "editore": "Binary Haze Interactive",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-BG6CA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-07-25",
+          "editore": "Clear River Games",
+          "barcode": [
+            "7350002938782"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard-limited",
+          "regione": "JP",
+          "cart_id": "LA-H-BG6CA-JPN",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-01-23",
+          "editore": "Binary Haze Interactive",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "kor-standard-limited",
+          "regione": "KOR",
+          "cart_id": "LA-H-BG6CA-ASI",
+          "edizione": "Standard, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-01-23",
+          "editore": "Binary Haze Interactive",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-collectors",
+          "regione": "US",
+          "cart_id": "LA-H-BG6CA-USA",
+          "edizione": "Standard, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-10-31",
+          "editore": "Limited Run Games (Distro)",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

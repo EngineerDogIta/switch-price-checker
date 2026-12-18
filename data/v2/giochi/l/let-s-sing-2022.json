@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "let-s-sing-2022",
+  "titolo": "Let's Sing 2022",
+  "titolo_norm": "let s sing 2022",
+  "titoli_alt": [],
+  "editore": "THQ Nordic",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, 1 Mic Bundle, 2 Mic Bundle",
+      "codice_nintendo": "A329A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_LetsSing2022_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Let-s-Sing-2022-2086783.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "aus-standard-1-mic-bundle-2-mic-bund",
+          "regione": "AUS",
+          "cart_id": "LA-H-A329A-EUR",
+          "edizione": "Standard, 1 Mic Bundle, 2 Mic Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-11-23",
+          "editore": "Ravenscourt",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-1-mic-bundle-2-mic-bund",
+          "regione": "EU",
+          "cart_id": "LA-H-A329A-EUR",
+          "edizione": "Standard, 1 Mic Bundle, 2 Mic Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-11-23",
+          "editore": "Ravenscourt",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

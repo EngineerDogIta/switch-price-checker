@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "neogeo-pocket-color-selection-vol-2",
+  "titolo": "NEOGEO POCKET COLOR SELECTION Vol.2",
+  "titolo_norm": "neogeo pocket color selection vol 2",
+  "titoli_alt": [],
+  "editore": "SNK",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "First, Capcom Deluxe (1000), SNK Deluxe (1000)",
+      "codice_nintendo": "A56AB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_NeogeoPocketColorSelectionVol2_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/NEOGEO-POCKET-COLOR-SELECTION-Vol-2-2298507.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 39.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 46.31,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 46.31,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 1
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-first-capcom-deluxe-1000-snk-del",
+          "regione": "EU",
+          "cart_id": "LA-H-A56AB-EUR",
+          "edizione": "First, Capcom Deluxe (1000), SNK Deluxe (1000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-11-28",
+          "editore": "Pix'n Love",
+          "barcode": [
+            "3770017623444"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

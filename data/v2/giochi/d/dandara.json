@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "dandara",
+  "titolo": "Dandara",
+  "titolo_norm": "dandara",
+  "titoli_alt": [],
+  "editore": "Raw Fury",
+  "edizioni": [
+    {
+      "id": "nsw1-trials-of-fear-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Dandara: Trials of Fear Edition",
+      "edizione": "Standard (5000), Collectors (1000)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          1000
+        ],
+        [
+          "Standard",
+          5000
+        ]
+      ],
+      "numero_catalogo": "SuRG #038, CE #004",
+      "codice_nintendo": "ACM3A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Dandara_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Dandara-Trials-of-Fear-Edition-1332119.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-5000-collectors-1000",
+          "regione": "EU",
+          "cart_id": "LA-H-ACM3A-EUR",
+          "edizione": "Standard (5000), Collectors (1000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-09-10",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #038, CE #004",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

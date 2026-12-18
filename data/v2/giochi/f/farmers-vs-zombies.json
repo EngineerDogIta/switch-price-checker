@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "farmers-vs-zombies",
+  "titolo": "Farmers vs. Zombies",
+  "titolo_norm": "farmers vs zombies",
+  "titoli_alt": [],
+  "editore": "Mindscape",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "A24XA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-A24XA-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2021-06-24",
+          "editore": "Mindscape",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "r-type-dimensions-ex",
+  "titolo": "R-Type Dimensions EX",
+  "titolo_norm": "r type dimensions ex",
+  "titoli_alt": [],
+  "editore": "Tozai Games",
+  "edizioni": [
+    {
+      "id": "nsw1-collectors-2000-limited-3000",
+      "piattaforma": "nsw1",
+      "edizione": "Collectors (2000), Limited (3000)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          2000
+        ],
+        [
+          "Limited",
+          3000
+        ]
+      ],
+      "numero_catalogo": "SLG #3",
+      "codice_nintendo": "AREAD",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_RTypeDimensionsEx_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/R-Type-Dimensions-EX-1470335.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-collectors-2000-limited-3000",
+          "regione": "EU",
+          "cart_id": "LA-H-AREAD-EUR",
+          "edizione": "Collectors (2000), Limited (3000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-06-05",
+          "editore": "Strictly Limited Games",
+          "numero_lp": "SLG #3",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

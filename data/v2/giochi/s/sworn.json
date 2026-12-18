@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "sworn",
+  "titolo": "SWORN",
+  "titolo_norm": "sworn",
+  "titoli_alt": [],
+  "edizioni": [
+    {
+      "id": "nsw1-deluxe-edition",
+      "piattaforma": "nsw1",
+      "titolo": "SWORN - Deluxe Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-05-29",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

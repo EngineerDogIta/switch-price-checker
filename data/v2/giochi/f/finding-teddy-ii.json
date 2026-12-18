@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "finding-teddy-ii",
+  "titolo": "Finding Teddy II",
+  "titolo_norm": "finding teddy ii",
+  "titoli_alt": [],
+  "editore": "Pixelheart",
+  "edizioni": [
+    {
+      "id": "nsw1-definitive-edition",
+      "piattaforma": "nsw1",
+      "titolo": "Finding Teddy II: Definitive Edition",
+      "edizione": "Standard (3000 (RE cover), 1500 (JP cover))",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "PXH #5",
+      "codice_nintendo": "AV37A",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-3000-re-cover-1500-jp-c",
+          "regione": "EU",
+          "cart_id": "LA-H-AV37A-EUR",
+          "edizione": "Standard (3000 (RE cover), 1500 (JP cover))",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2020-05-29",
+          "editore": "Pixelheart",
+          "numero_lp": "PXH #5",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

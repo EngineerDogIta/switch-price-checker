@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "morkull-ragast-s-rage",
+  "titolo": "Morkull Ragast's Rage",
+  "titolo_norm": "morkull ragast s rage",
+  "titoli_alt": [],
+  "editore": "Selecta Play",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Special",
+      "codice_nintendo": "BE7VA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_MorkullRagastsRage_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Morkull-Ragast-s-Rage-2569125.html",
+      "prezzi": [
+        {
+          "tipo": "listino_digitale",
+          "valore": 17.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 40.05,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 40.05,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 2
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-special",
+          "regione": "EU",
+          "cart_id": "LA-H-BE7VA-EUR",
+          "edizione": "Standard, Special",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-12-04",
+          "editore": "Selecta Play",
+          "barcode": [
+            "8424365726672"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

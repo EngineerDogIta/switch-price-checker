@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "asterix-obelix-xxl3-the-crystal-menhir",
+  "titolo": "Asterix & Obelix XXL3: The Crystal Menhir",
+  "titolo_norm": "asterix obelix xxl3 the crystal menhir",
+  "titoli_alt": [],
+  "editore": "Microids",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors, Limited",
+      "codice_nintendo": "AUU4A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_AsterixObelixXXL3TheCrystalMenhir_EN_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Asterix-Obelix-XXL3-The-Crystal-Menhir-1659446.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 7,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 7
+        },
+        {
+          "tipo": "permuta",
+          "valore": 10,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 7
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 15,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 7
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-collectors-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-AUU4A-EUR",
+          "edizione": "Standard, Collectors, Limited",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-11-21",
+          "editore": "Microids",
+          "barcode": [
+            "3760156483641"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

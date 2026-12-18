@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "symphonia",
+  "titolo": "Symphonia",
+  "titolo_norm": "symphonia",
+  "titoli_alt": [],
+  "editore": "Headup Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard (Retail), First Press Special, Collectors",
+      "codice_nintendo": "BD5DA",
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/symphonia/1x1_Symphonia_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Symphonia-2731661.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-retail-first-press-spec",
+          "regione": "EU",
+          "cart_id": "LA-H-BD5DA-EUR",
+          "edizione": "Standard (Retail), First Press Special, Collectors",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2025-07-16",
+          "editore": "Game Fairy",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

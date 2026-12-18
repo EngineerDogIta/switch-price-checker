@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "adventure-pals-collectors-edition-the",
+  "titolo": "Adventure Pals: Collectors Edition, The",
+  "titolo_norm": "adventure pals collectors edition the",
+  "titoli_alt": [],
+  "editore": "Super Rare Games",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-4000",
+      "piattaforma": "nsw1",
+      "edizione": "Standard (4000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Standard",
+          4000
+        ]
+      ],
+      "numero_catalogo": "SuRG #010",
+      "codice_nintendo": "ANNKA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-4000",
+          "regione": "EU",
+          "cart_id": "LA-H-ANNKA-EUR",
+          "edizione": "Standard (4000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-01-17",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #010",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

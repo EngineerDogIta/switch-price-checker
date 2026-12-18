@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 
 /**
  * Normalizzazione di titoli, piattaforme, codici a barre, cart_id ed esclusioni CIAB.
- * UNICA implementazione condivisa tra adattatori, riconciliatore, esportatore e gate.
+ * UNICA implementazione condivisa tra migrazione, esportatore e gate.
  */
 
 const MARCHI_REGISTRATI = /[™®©]/g;

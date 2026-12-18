@@ -1,0 +1,78 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "pocky-rocky-reshrined",
+  "titolo": "Pocky & Rocky Reshrined",
+  "titolo_norm": "pocky rocky reshrined",
+  "titoli_alt": [],
+  "editore": "Natsume Inc.",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Collectors (2000), Limited (2500), CE Plushie Bundle (999)",
+      "codice_nintendo": "A43XB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_PockyAndRockyReshrined_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Pocky-Rocky-Reshrined-2223124.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 8,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 20
+        },
+        {
+          "tipo": "permuta",
+          "valore": 12,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 20
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 18,
+          "valuta": "GBP",
+          "fonte": "cex_uk",
+          "data_lettura": "2026-10-02",
+          "n": 20
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-standard-collectors-2000-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-A43XB-EUR",
+          "edizione": "Standard, Collectors (2000), Limited (2500), CE Plushie Bundle (999)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-07-08",
+          "editore": "Strictly Limited Games / ININ",
+          "barcode": [
+            "4260650743580"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-A43XB-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-06-24",
+          "editore": "Natsume Atari",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "raging-justice",
+  "titolo": "Raging Justice",
+  "titolo_norm": "raging justice",
+  "titoli_alt": [],
+  "editore": "Team17",
+  "edizioni": [
+    {
+      "id": "nsw1-collectors-1300-limited-2700",
+      "piattaforma": "nsw1",
+      "edizione": "Collectors (1300), Limited (2700)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          1300
+        ],
+        [
+          "Limited",
+          2700
+        ]
+      ],
+      "numero_catalogo": "SLG #4",
+      "codice_nintendo": "ANBDA",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_RagingJustice_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Raging-Justice-1374703.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-collectors-1300-limited-2700",
+          "regione": "EU",
+          "cart_id": "LA-H-ANBDA-EUR",
+          "edizione": "Collectors (1300), Limited (2700)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-07-01",
+          "editore": "Strictly Limited Games",
+          "numero_lp": "SLG #4",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

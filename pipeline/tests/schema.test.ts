@@ -3,10 +3,10 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { generaJsonSchema, RADICE_REPO } from "../src/esporta-json-schema.js";
 import {
-  CorrezioneGiocoSchema,
   GiocoSchema,
   PayloadAppSchema,
   RiferimentiSchema,
+  UsciteSenzaGiocoFileSchema,
 } from "../src/schema/index.js";
 
 function giocoValidoBase() {
@@ -34,7 +34,7 @@ function giocoValidoBase() {
         ],
         uscite: [
           {
-            id: "it-cex",
+            id: "eu-standard",
             regione: "EU" as const,
             cart_id: "LA-H-AABPA-EUR",
             stato: "rilasciata" as const,
@@ -49,7 +49,7 @@ function giocoValidoBase() {
                 data_lettura: "2026-10-02",
               },
             ],
-            fonte: "cex_it",
+            fonte: "nswitch_db",
             data_lettura: "2026-10-02",
           },
         ],
@@ -77,7 +77,7 @@ describe("Contratti Zod a 3 livelli e JSON Schema esportati", () => {
       tipo: "usato_mediano" as unknown as "listino_fisico",
       valore: 25,
       valuta: "EUR",
-      fonte: "vinted",
+      fonte: "vinted_switch_deals",
       data_lettura: "2026-10-02",
       n: 2,
     } as never);
@@ -93,31 +93,28 @@ describe("Contratti Zod a 3 livelli e JSON Schema esportati", () => {
     expect(GiocoSchema.safeParse(extraCampo).success).toBe(false);
   });
 
-  it("valida CorrezioneGiocoSchema, RiferimentiSchema e PayloadAppSchema", () => {
-    const corr = CorrezioneGiocoSchema.safeParse({
-      id: "mario-kart-8-deluxe",
-      edizioni: [
-        {
-          id: "nsw1-standard",
-          prezzi: [
-            {
-              tipo: "listino_fisico",
-              valore: 59.99,
-              valuta: "EUR",
-              fonte: "manuale_prezzo",
-              data_lettura: "2026-10-02",
-            },
-          ],
-          uscite: [{ id: "it-cex", cart_id: "LA-H-AABPA-EUR" }],
-        },
-      ],
-    });
-    expect(corr.success).toBe(true);
-
+  it("valida RiferimentiSchema, UsciteSenzaGiocoFileSchema e PayloadAppSchema", () => {
     const rif = JSON.parse(
       fs.readFileSync(path.join(RADICE_REPO, "data", "v2", "riferimenti.json"), "utf8"),
     );
     expect(RiferimentiSchema.safeParse(rif).success).toBe(true);
+
+    const usg = UsciteSenzaGiocoFileSchema.safeParse({
+      uscite: [
+        {
+          id: "us-la-h-test-usa",
+          regione: "US",
+          cart_id: "LA-H-TESTA-USA",
+          stato: "rilasciata",
+          supporto: "cartuccia",
+          barcode: [],
+          prezzi: [],
+          fonte: "nswitch_db",
+          data_lettura: "2026-10-02",
+        },
+      ],
+    });
+    expect(usg.success).toBe(true);
 
     const payloadOk = PayloadAppSchema.safeParse({
       generato: "2026-12-18T10:00:00",
@@ -130,11 +127,15 @@ describe("Contratti Zod a 3 livelli e JSON Schema esportati", () => {
     expect(payloadOk.success).toBe(true);
   });
 
-  it("mantiene schema/*.schema.json allineati byte per byte con Zod", () => {
+  it("mantiene schema/*.schema.json allineati byte per byte con Zod senza file obsoleti", () => {
     const dirSchema = path.join(RADICE_REPO, "schema");
-    for (const def of generaJsonSchema()) {
+    const definiti = generaJsonSchema();
+    const attesi = new Set(definiti.map((d) => d.nomeFile));
+    const presenti = fs.readdirSync(dirSchema).filter((f) => f.endsWith(".schema.json"));
+    expect(presenti.sort()).toEqual([...attesi].sort());
+
+    for (const def of definiti) {
       const p = path.join(dirSchema, def.nomeFile);
-      expect(fs.existsSync(p)).toBe(true);
       expect(fs.readFileSync(p, "utf8")).toBe(def.contenuto);
     }
   });

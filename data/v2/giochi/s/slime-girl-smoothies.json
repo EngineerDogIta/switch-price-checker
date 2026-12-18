@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "slime-girl-smoothies",
+  "titolo": "Slime Girl Smoothies",
+  "titolo_norm": "slime girl smoothies",
+  "titoli_alt": [],
+  "editore": "eastasiasoft",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "codice_nintendo": "BCGVB",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_SlimeGirlSmoothies_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Slime-Girl-Smoothies-2417457.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard",
+          "regione": "EU",
+          "cart_id": "LA-H-BCGVB-EUR",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2023-12-08",
+          "editore": "Funbox Media",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

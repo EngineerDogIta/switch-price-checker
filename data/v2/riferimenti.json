@@ -1,25 +1,31 @@
 {
   "$schema": "../../schema/riferimenti.schema.json",
   "soglie": {
-    "soglia_eur": 5.0,
+    "soglia_eur": 5,
     "soglia_dispersione": 0.2,
     "min_comparabili_usato": 3
   },
   "cambi": {
     "GBP": {
       "base": "EUR",
-      "tasso": 1.17,
-      "data_lettura": "2026-12-18",
-      "fonte": "frankfurter.dev (tassi di riferimento BCE)"
+      "tasso": 1.170097,
+      "data_lettura": "2026-09-30",
+      "fonte": "frankfurter.app (tassi di riferimento BCE)"
     },
     "USD": {
       "base": "EUR",
-      "tasso": 0.88,
-      "data_lettura": "2026-12-18",
-      "fonte": "frankfurter.dev (tassi di riferimento BCE)"
+      "tasso": 0.880669,
+      "data_lettura": "2026-09-30",
+      "fonte": "frankfurter.app (tassi di riferimento BCE)"
     }
   },
   "fonti": {
+    "cataloghi": {
+      "nome": "Cataloghi",
+      "tipo": "catalogo",
+      "url": null,
+      "licenza": null
+    },
     "cex_it": {
       "nome": "CeX Italia",
       "tipo": "statistica",
@@ -32,29 +38,11 @@
       "url": "https://uk.webuy.com/",
       "licenza": null
     },
-    "nintendo_eu": {
-      "nome": "Nintendo Europa",
-      "tipo": "catalogo",
-      "url": "https://www.nintendo.com/",
+    "deku_deals": {
+      "nome": "deku_deals",
+      "tipo": "listino",
+      "url": "https://www.dekudeals.com/",
       "licenza": null
-    },
-    "nintendo_us": {
-      "nome": "Nintendo USA",
-      "tipo": "catalogo",
-      "url": "https://www.nintendo.com/us/",
-      "licenza": null
-    },
-    "rolagames": {
-      "nome": "Rola Games",
-      "tipo": "barcode",
-      "url": "https://www.rolagames.com/TitleListing.php",
-      "licenza": null
-    },
-    "openproductsfacts": {
-      "nome": "Open Products Facts",
-      "tipo": "barcode",
-      "url": "https://world.openproductsfacts.org/",
-      "licenza": "ODbL v1.0"
     },
     "manuale": {
       "nome": "Correzione manuale",
@@ -67,6 +55,24 @@
       "tipo": "listino",
       "url": null,
       "licenza": "opera dell'autore"
+    },
+    "nscollectors": {
+      "nome": "r/NSCollectors",
+      "tipo": "censimento",
+      "url": null,
+      "licenza": null
+    },
+    "nswitch_db": {
+      "nome": "nswitch-db",
+      "tipo": "catalogo",
+      "url": null,
+      "licenza": "dati curati dal repository dell'utente"
+    },
+    "vinted_switch_deals": {
+      "nome": "Vinted",
+      "tipo": "statistica",
+      "url": "https://www.vinted.it/",
+      "licenza": null
     }
   },
   "categorie": [

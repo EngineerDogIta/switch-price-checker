@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "rive",
+  "titolo": "RIVE",
+  "titolo_norm": "rive",
+  "titoli_alt": [],
+  "editore": "Two Tribes Publishing",
+  "edizioni": [
+    {
+      "id": "nsw1-ultimate-edition",
+      "piattaforma": "nsw1",
+      "titolo": "RIVE: Ultimate Edition",
+      "edizione": "Standard (3000), Bundle (2000)",
+      "edizione_limitata": false,
+      "tirature": [
+        [
+          "Bundle",
+          2000
+        ],
+        [
+          "Standard",
+          3000
+        ]
+      ],
+      "numero_catalogo": "SuRG #020",
+      "codice_nintendo": "AD87D",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_RiveUltimateEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/RIVE-Ultimate-Edition-1025152.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-3000-bundle-2000",
+          "regione": "EU",
+          "cart_id": "LA-H-AD87D-EUR",
+          "edizione": "Standard (3000), Bundle (2000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-08-22",
+          "editore": "Super Rare Games",
+          "numero_lp": "SuRG #020",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

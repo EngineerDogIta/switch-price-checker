@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "bud-spencer-terence-hill-slaps-and-beans",
+  "titolo": "Bud Spencer & Terence Hill - Slaps And Beans",
+  "titolo_norm": "bud spencer terence hill slaps and beans",
+  "titoli_alt": [],
+  "editore": "Trinity Team",
+  "edizioni": [
+    {
+      "id": "nsw1-standard-collectors-1500-limited",
+      "piattaforma": "nsw1",
+      "edizione": "Standard, Collectors (1500), Limited (2500)",
+      "edizione_limitata": true,
+      "tirature": [
+        [
+          "Collectors",
+          1500
+        ],
+        [
+          "Limited",
+          2500
+        ]
+      ],
+      "numero_catalogo": "SLG #9",
+      "codice_nintendo": "APS6A",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_BudSpencerAndTerenceHillSlapsAndBeans_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Bud-Spencer-Terence-Hill-Slaps-And-Beans-1405535.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-collectors-1500-limited",
+          "regione": "EU",
+          "cart_id": "LA-H-APS6A-EUR",
+          "edizione": "Standard, Collectors (1500), Limited (2500)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-12-13",
+          "editore": "Strictly Limited Games",
+          "numero_lp": "SLG #9",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

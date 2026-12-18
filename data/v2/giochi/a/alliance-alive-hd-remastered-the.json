@@ -1,0 +1,87 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "alliance-alive-hd-remastered-the",
+  "titolo": "Alliance Alive HD Remastered, The",
+  "titolo_norm": "alliance alive hd remastered the",
+  "titoli_alt": [],
+  "editore": "NIS America",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Limited, Awakening",
+      "codice_nintendo": "AQNLB",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 24,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "permuta",
+          "valore": 32,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 48,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02"
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-awakening",
+          "regione": "AUS",
+          "cart_id": "LA-H-AQNLB-EUR",
+          "edizione": "Awakening",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-10-18",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-limited-awakening",
+          "regione": "EU",
+          "cart_id": "LA-H-AQNLB-EUR",
+          "edizione": "Limited, Awakening",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-10-11",
+          "editore": "NIS America",
+          "barcode": [
+            "0810023033974"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-limited-awakening",
+          "regione": "US",
+          "cart_id": "LA-H-AQNLB-USA",
+          "edizione": "Limited, Awakening",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2019-10-08",
+          "editore": "NIS America",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

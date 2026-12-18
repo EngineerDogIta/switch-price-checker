@@ -1173,10 +1173,10 @@ const ETICHETTE_FONTE = {
   cex_uk: "CeX Regno Unito",
   vinted_switch_deals: "Vinted",
   manuale_prezzo: "Prezzo segnalato",
-  rolagames: "Rola Games",
-  openproductsfacts: "Open Products Facts",
-  nintendo_eu: "Nintendo Europa",
-  nintendo_us: "Nintendo USA",
+  manuale: "Correzione manuale",
+  nswitch_db: "nswitch-db",
+  cataloghi: "Cataloghi",
+  nscollectors: "r/NSCollectors",
   "media dei listini": "media dei listini",
 };
 function fonteLeggibile(f) {

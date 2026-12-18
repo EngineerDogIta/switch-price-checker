@@ -1,0 +1,208 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "pokemon-let-s-go-eevee",
+  "titolo": "Pokémon: Let’s Go, Eevee!",
+  "titolo_norm": "pokemon let s go eevee",
+  "titoli_alt": [],
+  "editore": "Nintendo",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard, Pokeball Plus Bundle",
+      "codice_nintendo": "ADW3A",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 21,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 6
+        },
+        {
+          "tipo": "permuta",
+          "valore": 28,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 6
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 42,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-10-02",
+          "n": 6
+        }
+      ],
+      "uscite": [
+        {
+          "id": "aus-standard-pokeball-plus-bundle",
+          "regione": "AUS",
+          "cart_id": "LA-H-ADW3A-EUR",
+          "edizione": "Standard, Pokeball Plus Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-11-16",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "cht-standard-pokeball-plus-bundle",
+          "regione": "CHT",
+          "cart_id": "LA-H-ADW3A-CHT",
+          "edizione": "Standard, Pokeball Plus Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-11-16",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "eu-standard-pokeball-plus-bundle",
+          "regione": "EU",
+          "cart_id": "LA-H-ADW3A-EUR",
+          "edizione": "Standard, Pokeball Plus Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-11-16",
+          "editore": "Nintendo",
+          "barcode": [
+            "0045496423223",
+            "0045496423230"
+          ],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "jp-standard-pokeball-plus-bundle",
+          "regione": "JP",
+          "cart_id": "LA-H-ADW3A-JPN",
+          "edizione": "Standard, Pokeball Plus Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-11-16",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "kor-standard-pokeball-plus-bundle",
+          "regione": "KOR",
+          "cart_id": "LA-H-ADW3A-KOR",
+          "edizione": "Standard, Pokeball Plus Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-11-16",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard-pokeball-plus-bundle",
+          "regione": "US",
+          "cart_id": "LA-H-ADW3A-USA",
+          "edizione": "Standard, Pokeball Plus Bundle",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-11-16",
+          "editore": "Nintendo",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "id": "nsw1-standard-nsw1-ean-0045496423223",
+      "piattaforma": "nsw1",
+      "titolo": "Pokémon: Let's Go, Eevee!",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_PokemonLetsGoEevee_enGB_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Pokemon-Let-s-Go-Eevee--1382835.html",
+      "prezzi": [
+        {
+          "tipo": "acquisto_contanti",
+          "valore": 21,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 6
+        },
+        {
+          "tipo": "listino_digitale",
+          "valore": 59.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "listino_fisico",
+          "valore": 61.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22"
+        },
+        {
+          "tipo": "minimo_negozio_oggi",
+          "valore": 61.99,
+          "valuta": "EUR",
+          "fonte": "deku_deals",
+          "data_lettura": "2026-09-22",
+          "n": 3
+        },
+        {
+          "tipo": "permuta",
+          "valore": 28,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 6
+        },
+        {
+          "tipo": "usato_negozio",
+          "valore": 42,
+          "valuta": "EUR",
+          "fonte": "cex_it",
+          "data_lettura": "2026-09-30",
+          "n": 6
+        }
+      ],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-11-16",
+          "editore": "Nintendo",
+          "barcode": [
+            "0045496423223",
+            "0045496423230",
+            "0045496593971"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

@@ -5,10 +5,9 @@ import { expect, test } from "@playwright/test";
 import { costruisciApp } from "../src/build.js";
 import { costruisciPayload } from "../src/esporta.js";
 import { RADICE_REPO } from "../src/esporta-json-schema.js";
-import { scriviJsonCanonico } from "../src/lib/io.js";
+import { leggiJson, scriviJsonCanonico } from "../src/lib/io.js";
 import { FRASI_VIETATE_NEL_TESTO } from "../src/lib/vocabolario.js";
-import { riferimentiPredefiniti } from "../src/riconcilia.js";
-import type { Gioco } from "../src/schema/index.js";
+import { type Gioco, RiferimentiSchema } from "../src/schema/index.js";
 
 let dirTmp = "";
 let urlFixtureHtml = "";
@@ -40,7 +39,7 @@ function creaCatalogoFixture(): Gioco[] {
           ],
           uscite: [
             {
-              id: "it-cex",
+              id: "eu-standard",
               regione: "EU",
               cart_id: "LA-H-AABPA-EUR",
               edizione: "Standard",
@@ -71,7 +70,7 @@ function creaCatalogoFixture(): Gioco[] {
                   data_lettura: "2026-12-18",
                 },
               ],
-              fonte: "cex_it",
+              fonte: "nswitch_db",
               data_lettura: "2026-12-18",
             },
           ],
@@ -93,7 +92,7 @@ function creaCatalogoFixture(): Gioco[] {
           prezzi: [],
           uscite: [
             {
-              id: "it-cex",
+              id: "eu-standard",
               regione: "EU",
               cart_id: "LA-H-ZELDA-EUR",
               stato: "rilasciata",
@@ -108,7 +107,7 @@ function creaCatalogoFixture(): Gioco[] {
                   data_lettura: "2026-12-18",
                 },
               ],
-              fonte: "cex_it",
+              fonte: "nswitch_db",
               data_lettura: "2026-12-18",
             },
           ],
@@ -130,13 +129,13 @@ function creaCatalogoFixture(): Gioco[] {
           prezzi: [],
           uscite: [
             {
-              id: "eu-nintendo",
+              id: "eu-catalogo",
               regione: "EU",
               stato: "rilasciata",
               supporto: "cartuccia",
               barcode: [],
               prezzi: [],
-              fonte: "nintendo_eu",
+              fonte: "cataloghi",
               data_lettura: "2026-12-18",
             },
           ],
@@ -168,14 +167,14 @@ function creaCatalogoFixture(): Gioco[] {
           ],
           uscite: [
             {
-              id: "it-cex",
+              id: "eu-standard",
               regione: "EU",
               cart_id: "LA-H-MCDHE-EUR",
               stato: "rilasciata",
               supporto: "cartuccia",
               barcode: ["0045496420611"],
               prezzi: [],
-              fonte: "cex_it",
+              fonte: "nswitch_db",
               data_lettura: "2026-12-18",
             },
           ],
@@ -198,14 +197,14 @@ function creaCatalogoFixture(): Gioco[] {
           ],
           uscite: [
             {
-              id: "it-cex",
+              id: "eu-standard",
               regione: "EU",
               cart_id: "LA-H-MCDUE-EUR",
               stato: "rilasciata",
               supporto: "cartuccia",
               barcode: ["0045496425463"],
               prezzi: [],
-              fonte: "cex_it",
+              fonte: "nswitch_db",
               data_lettura: "2026-12-18",
             },
           ],
@@ -227,14 +226,14 @@ function creaCatalogoFixture(): Gioco[] {
           prezzi: [],
           uscite: [
             {
-              id: "us-rola",
+              id: "us-standard",
               regione: "US",
               cart_id: "LA-H-ADAMA-USA",
               stato: "rilasciata",
               supporto: "cartuccia",
               barcode: ["0045496420048"],
               prezzi: [],
-              fonte: "rolagames",
+              fonte: "nswitch_db",
               data_lettura: "2026-12-18",
             },
           ],
@@ -259,13 +258,13 @@ function creaCatalogoFixture(): Gioco[] {
           prezzi: [],
           uscite: [
             {
-              id: "eu-nintendo",
+              id: "eu-catalogo",
               regione: "EU",
               stato: "rilasciata",
               supporto: "cartuccia",
               barcode: [],
               prezzi: [],
-              fonte: "nintendo_eu",
+              fonte: "cataloghi",
               data_lettura: "2026-12-18",
             },
           ],
@@ -279,7 +278,9 @@ function creaCatalogoFixture(): Gioco[] {
 
 test.beforeAll(() => {
   dirTmp = fs.mkdtempSync(path.join(os.tmpdir(), "spc-v2-e2e-"));
-  const rif = riferimentiPredefiniti("2026-12-18");
+  const rif = RiferimentiSchema.parse(
+    leggiJson(path.join(RADICE_REPO, "data", "v2", "riferimenti.json")),
+  );
   const payload = costruisciPayload(
     creaCatalogoFixture(),
     rif,
@@ -515,7 +516,7 @@ test.describe("Layout responsive, segni visivi e accessibilita'", () => {
     }
   });
 
-  test("accessibilita', live region, navigazione tastiera e smoke test su dist/index.html", async ({
+  test("accessibilita', live region, navigazione tastiera e smoke test su dist/index.html reale (2914 edizioni)", async ({
     page,
   }) => {
     await apriApp(page, 390, 844);
@@ -540,11 +541,18 @@ test.describe("Layout responsive, segni visivi e accessibilita'", () => {
     await expect(page.locator("#chiudi-scheda")).toHaveCount(0);
     expect(await page.evaluate(() => document.activeElement?.id)).toBe("q");
 
-    // Smoke test su dist/index.html del repo reale: nessun errore JS su file://
+    // Smoke test su dist/index.html del repo reale: 2914 righe e ricerca interattiva funzionante
     const errori: string[] = [];
     page.on("pageerror", (e) => errori.push(e.message));
     await page.goto(urlDistRepoHtml);
     await expect(page.locator("h1")).toHaveText("Prezzi Switch");
+    // @ts-expect-error variabile globale in app.js
+    const numRighe = await page.evaluate(() => GIOCHI.length);
+    expect(numRighe).toBe(2914);
+    await cerca(page, "mario kart");
+    expect(await page.locator("#lista button").count()).toBeGreaterThan(0);
+    await page.locator("#lista button").first().click();
+    await expect(page.locator("#risultato .scheda")).toBeVisible();
     expect(errori).toEqual([]);
   });
 });

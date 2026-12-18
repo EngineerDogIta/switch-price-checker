@@ -1,7 +1,5 @@
 import path from "node:path";
-import { applicaCorrezioni } from "./correzioni.js";
 import {
-  leggiCorrezioniGrezze,
   leggiGiochiShardedGrezzi,
   leggiJson,
   scriviJsonCanonico,
@@ -146,6 +144,7 @@ export function costruisciPayload(
         ed.uscite.map((u) => u.editore).find(Boolean) ?? g.editore ?? "";
       const uscitaEu = ed.uscite.find((u) => u.regione === "EU" || u.regione === "IT");
       const primaUscitaConCartId =
+        ed.uscite.find((u) => u.barcode.length > 0 && u.cart_id) ??
         ed.uscite.find((u) => (u.regione === "EU" || u.regione === "IT") && u.cart_id) ??
         ed.uscite.find((u) => Boolean(u.cart_id));
       const cartId = primaUscitaConCartId?.cart_id ?? null;
@@ -255,7 +254,7 @@ export function costruisciPayload(
   });
 }
 
-/** Legge `data/v2/` + `correzioni/`, fonde e scrive `data/v2/catalogo.json`. */
+/** Legge `data/v2/giochi/` e `riferimenti.json` e scrive `data/v2/catalogo.json`. */
 export function esportaCatalogoSuDisco(
   dirV2: string,
   percorsoOut = path.join(dirV2, "catalogo.json"),
@@ -263,19 +262,17 @@ export function esportaCatalogoSuDisco(
   const riferimenti = RiferimentiSchema.parse(
     leggiJson(path.join(dirV2, "riferimenti.json")),
   );
-  const giochiGrezzi = leggiGiochiShardedGrezzi(path.join(dirV2, "giochi")).map((f) =>
+  const giochi = leggiGiochiShardedGrezzi(path.join(dirV2, "giochi")).map((f) =>
     GiocoSchema.parse(f.dato),
   );
-  const correzioni = leggiCorrezioniGrezze(path.join(dirV2, "correzioni")).map((c) => c.dato);
-  const giochiFusi = applicaCorrezioni(giochiGrezzi, correzioni);
-  const payload = costruisciPayload(giochiFusi, riferimenti);
+  const payload = costruisciPayload(giochi, riferimenti);
   const testo = JSON.stringify(payload, null, 1) + "\n";
   if (testo.includes("</script>")) {
     throw new Error("payload contiene '</script>': romperebbe l'HTML incorporato");
   }
   scriviJsonCanonico(percorsoOut, payload, 1);
   console.log(
-    `esporta ok: ${giochiFusi.length} giochi -> ${payload.righe.length} righe in ${percorsoOut}`,
+    `esporta ok: ${giochi.length} giochi -> ${payload.righe.length} righe in ${percorsoOut}`,
   );
   return payload;
 }

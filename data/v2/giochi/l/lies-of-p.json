@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "lies-of-p",
+  "titolo": "Lies of P",
+  "titolo_norm": "lies of p",
+  "titoli_alt": [],
+  "editore": "NEOWIZ",
+  "edizioni": [
+    {
+      "id": "nsw2-complete-edition",
+      "piattaforma": "nsw2",
+      "titolo": "Lies of P: Complete Edition",
+      "edizione_limitata": false,
+      "tirature": [],
+      "boxart": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/liesofpcompleteedition/1x1_LiesOfPCompleteEdition_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Lies-of-P-Complete-Edition-3109443.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-catalogo",
+          "regione": "EU",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2026-08-05",
+          "editore": "NEOWIZ",
+          "barcode": [
+            "0850079591790"
+          ],
+          "prezzi": [],
+          "fonte": "cataloghi",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

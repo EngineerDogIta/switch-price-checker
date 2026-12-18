@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "bd-heros-vol-1",
+  "titolo": "BD Héros - Vol. 1",
+  "titolo_norm": "bd heros vol 1",
+  "titoli_alt": [],
+  "editore": "Microids",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Standard (French)",
+      "codice_nintendo": "BHEQA",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-standard-french",
+          "regione": "EU",
+          "cart_id": "LA-H-BHEQA-EUR",
+          "edizione": "Standard (French)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2024-05-30",
+          "editore": "Microids",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

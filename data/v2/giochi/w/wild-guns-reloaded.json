@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../schema/gioco.schema.json",
+  "id": "wild-guns-reloaded",
+  "titolo": "Wild Guns Reloaded",
+  "titolo_norm": "wild guns reloaded",
+  "titoli_alt": [],
+  "editore": "Natsume Inc.",
+  "edizioni": [
+    {
+      "id": "nsw1-standard",
+      "piattaforma": "nsw1",
+      "titolo": "Wild Guns™ Reloaded",
+      "edizione_limitata": false,
+      "tirature": [],
+      "numero_catalogo": "Collectors (1500), Limited (2000)",
+      "codice_nintendo": "AMPPC",
+      "boxart": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_WildGunsReloaded_image500w.jpg",
+      "url_nintendo": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Wild-Guns-Reloaded-1364514.html",
+      "prezzi": [],
+      "uscite": [
+        {
+          "id": "eu-collectors-1500-limited-2000",
+          "regione": "EU",
+          "cart_id": "LA-H-AMPPC-EUR",
+          "edizione": "Collectors (1500), Limited (2000)",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2022-02-24",
+          "editore": "Strictly Limited Games",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        },
+        {
+          "id": "us-standard",
+          "regione": "US",
+          "cart_id": "LA-H-AMPPC-USA",
+          "edizione": "Standard",
+          "stato": "rilasciata",
+          "supporto": "cartuccia",
+          "data_uscita": "2018-04-17",
+          "editore": "Natsume",
+          "barcode": [],
+          "prezzi": [],
+          "fonte": "nswitch_db",
+          "data_lettura": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}
