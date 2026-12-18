@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schema/riferimenti.schema.json",
+  "soglie": {
+    "soglia_eur": 5.0,
+    "soglia_dispersione": 0.2,
+    "min_comparabili_usato": 3
+  },
+  "cambi": {
+    "GBP": {
+      "base": "EUR",
+      "tasso": 1.17,
+      "data_lettura": "2026-12-18",
+      "fonte": "frankfurter.dev (tassi di riferimento BCE)"
+    },
+    "USD": {
+      "base": "EUR",
+      "tasso": 0.88,
+      "data_lettura": "2026-12-18",
+      "fonte": "frankfurter.dev (tassi di riferimento BCE)"
+    }
+  },
+  "fonti": {
+    "cex_it": {
+      "nome": "CeX Italia",
+      "tipo": "statistica",
+      "url": "https://it.webuy.com/",
+      "licenza": null
+    },
+    "cex_uk": {
+      "nome": "CeX Regno Unito",
+      "tipo": "statistica",
+      "url": "https://uk.webuy.com/",
+      "licenza": null
+    },
+    "nintendo_eu": {
+      "nome": "Nintendo Europa",
+      "tipo": "catalogo",
+      "url": "https://www.nintendo.com/",
+      "licenza": null
+    },
+    "nintendo_us": {
+      "nome": "Nintendo USA",
+      "tipo": "catalogo",
+      "url": "https://www.nintendo.com/us/",
+      "licenza": null
+    },
+    "rolagames": {
+      "nome": "Rola Games",
+      "tipo": "barcode",
+      "url": "https://www.rolagames.com/TitleListing.php",
+      "licenza": null
+    },
+    "openproductsfacts": {
+      "nome": "Open Products Facts",
+      "tipo": "barcode",
+      "url": "https://world.openproductsfacts.org/",
+      "licenza": "ODbL v1.0"
+    },
+    "manuale": {
+      "nome": "Correzione manuale",
+      "tipo": "catalogo",
+      "url": null,
+      "licenza": "opera dell'autore"
+    },
+    "manuale_prezzo": {
+      "nome": "Prezzo segnalato a mano",
+      "tipo": "listino",
+      "url": null,
+      "licenza": "opera dell'autore"
+    }
+  },
+  "categorie": [
+    {
+      "nome": "Identità",
+      "chiavi": {
+        "editore": "Editore",
+        "codice_nintendo": "Codice Nintendo",
+        "cart_id": "Codice confezione",
+        "data_uscita": "Data di uscita",
+        "anno_uscita": "Anno di uscita"
+      }
+    },
+    {
+      "nome": "Edizione",
+      "chiavi": {
+        "edizione_limitata": "Edizione limitata"
+      }
+    }
+  ]
+}

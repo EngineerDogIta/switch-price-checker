@@ -1,0 +1,4 @@
+{
+  "$schema": "../../../schema/uscite-senza-gioco.schema.json",
+  "uscite": []
+}
